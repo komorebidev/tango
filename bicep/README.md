@@ -91,6 +91,16 @@ az webapp deploy `
   --type zip
 ```
 
+## Check deploy status
+
+```powershell
+az webapp log tail --name tangoapp-d3c0 --resource-group tango-d3c0
+```
+
+# Azure Test Lab — RDP Client IP
+
+```
+
 ## Check service plan tier
 
 * Make sure it is free tier
