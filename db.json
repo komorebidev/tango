@@ -938,6 +938,13 @@
     "translation": "Lack of sleep is one factor that reduces concentration."
   },
   {
+    "word": "予想変換",
+    "reading": "よそうへんかん",
+    "meaning": "predictive conversion; autocorrect",
+    "example": "日本語のキーボードには予想変換の機能が組み込まれている。",
+    "translation": "The Japanese keyboard has a predictive conversion function built in."
+  },
+  {
     "word": "余白",
     "reading": "よはく",
     "meaning": "margin; blank space",
