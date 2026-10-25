@@ -361,66 +361,97 @@ def _set_add_ai_job(job_id, **updates):
             job.update(updates)
 
 
+def _build_vocabulary_result(word, on_response=None):
+    """Run the established vocabulary prompt and return its original API shape."""
+    messages = [
+        {"role": "system", "content": (
+            "You are helping a learner create Japanese vocabulary flashcards. "
+            "Return exactly one JSON object, with no Markdown or explanation, "
+            "containing these string fields: word, reading, meaning, example, translation. "
+            "word must be the supplied Japanese word. reading must be the complete "
+            "hiragana reading of the word. meaning must be a concise English meaning. "
+            "example must be one natural Japanese example sentence using the word. "
+            "translation must be the English translation of that sentence. "
+            "Use standard Japanese spelling and do not invent multiple alternatives."
+        )},
+        {"role": "user", "content": f"Create a vocabulary entry for this Japanese word: {word}"}
+    ]
+    ai_result = run_ai(messages)
+    if on_response:
+        on_response()
+    entry, raw_output = extract_ai_json(ai_result)
+    normalized = {
+        "word": str(entry.get("word", word)).strip() or word,
+        "reading": str(entry.get("reading", "")).strip(),
+        "meaning": str(entry.get("meaning", "")).strip(),
+        "example": str(entry.get("example", "")).strip(),
+        "translation": str(entry.get("translation", "")).strip(),
+    }
+    return {"entry": normalized, "raw_output": raw_output}
+
+
+def _build_example_result(word, reading, meaning, on_response=None):
+    """Generate an example while keeping example enrichment separate from Jisho."""
+    messages = [
+        {"role": "system", "content": (
+            "You are a Japanese language tutor. Create one natural Japanese example sentence "
+            "that uses the supplied word naturally, plus a concise accurate English translation. "
+            "Return exactly one JSON object with string fields example and translation. "
+            "No Markdown or additional text."
+        )},
+        {"role": "user", "content": (
+            f"Word: {word}\nReading: {reading}\nMeaning: {meaning}\n"
+            "Create a natural example sentence and its English translation."
+        )}
+    ]
+    ai_result = run_ai(messages)
+    if on_response:
+        on_response()
+    entry, raw_output = extract_ai_json(ai_result)
+    result = {
+        "example": str(entry.get("example", "")).strip(),
+        "translation": str(entry.get("translation", "")).strip(),
+        "raw_output": raw_output,
+    }
+    if not result["example"] or not result["translation"]:
+        raise ValueError("The AI response did not include both example and translation.")
+    return result
+
+
 def _run_add_ai_job(job_id, operation, data):
-    _set_add_ai_job(job_id, stage="inference", stage_label="AI推論を実行中", stage_started=time.time())
+    _set_add_ai_job(
+        job_id, stage="inference", stage_label="AI推論を実行中", stage_started=time.time()
+    )
     try:
+        def mark_response_received():
+            _set_add_ai_job(
+                job_id,
+                stage="response_received",
+                stage_label="AI応答を受信",
+                stage_started=time.time(),
+            )
+
         if operation == "generate":
-            word = data["word"]
-            messages = [
-                {"role": "system", "content": (
-                    "You are helping a learner create Japanese vocabulary flashcards. "
-                    "Return exactly one JSON object, with no Markdown or explanation, "
-                    "containing these string fields: word, reading, meaning, example, translation. "
-                    "word must be the supplied Japanese word. reading must be the complete "
-                    "hiragana reading of the word. meaning must be a concise English meaning. "
-                    "example must be one natural Japanese example sentence using the word. "
-                    "translation must be the English translation of that sentence. "
-                    "Use standard Japanese spelling and do not invent multiple alternatives."
-                )},
-                {"role": "user", "content": f"Create a vocabulary entry for this Japanese word: {word}"}
-            ]
-            ai_result = run_ai(messages)
-            _set_add_ai_job(job_id, stage="response_received", stage_label="AI応答を受信", stage_started=time.time())
-            entry, raw_output = extract_ai_json(ai_result)
-            normalized = {
-                "word": str(entry.get("word", word)).strip() or word,
-                "reading": str(entry.get("reading", "")).strip(),
-                "meaning": str(entry.get("meaning", "")).strip(),
-                "example": str(entry.get("example", "")).strip(),
-                "translation": str(entry.get("translation", "")).strip(),
-            }
-            result = {"entry": normalized, "raw_output": raw_output}
+            result = _build_vocabulary_result(data["word"], mark_response_received)
             complete_label = "下書きを作成しました"
         elif operation == "enrich-example":
-            word = data["word"]
-            messages = [
-                {"role": "system", "content": (
-                    "You are a Japanese language tutor. Create one natural Japanese example sentence "
-                    "that uses the supplied word naturally, plus a concise accurate English translation. "
-                    "Return exactly one JSON object with string fields example and translation. "
-                    "No Markdown or additional text."
-                )},
-                {"role": "user", "content": (
-                    f"Word: {word}\\nReading: {data.get('reading','')}\\nMeaning: {data.get('meaning','')}\\n"
-                    "Create a natural example sentence and its English translation."
-                )}
-            ]
-            ai_result = run_ai(messages)
-            _set_add_ai_job(job_id, stage="response_received", stage_label="AI応答を受信", stage_started=time.time())
-            entry, raw_output = extract_ai_json(ai_result)
-            result = {
-                "example": str(entry.get("example", "")).strip(),
-                "translation": str(entry.get("translation", "")).strip(),
-                "raw_output": raw_output
-            }
-            if not result["example"] or not result["translation"]:
-                raise ValueError("The AI response did not include both example and translation.")
+            result = _build_example_result(
+                data["word"], data.get("reading", ""), data.get("meaning", ""),
+                mark_response_received,
+            )
             complete_label = "例文と英訳を作成しました"
         else:
             raise ValueError("Unsupported AI operation.")
-        _set_add_ai_job(job_id, status="completed", stage="completed",
-                        stage_label=complete_label, result=result, finished_at=time.time())
-    except Exception:
+
+        _set_add_ai_job(
+            job_id,
+            status="completed",
+            stage="completed",
+            stage_label=complete_label,
+            result=result,
+            finished_at=time.time(),
+        )
+    except Exception as exc:
         app.logger.exception("Add Vocabulary AI operation failed: %s", operation)
         with add_ai_jobs_lock:
             job = add_ai_jobs.get(job_id, {})
@@ -432,7 +463,7 @@ def _run_add_ai_job(job_id, operation, data):
                 "stage": "failed",
                 "failed_at_stage": failed_at_stage,
                 "stage_label": "処理に失敗しました",
-                "error": "AI処理に失敗しました。設定・接続を確認して再試行してください。",
+                "error": str(exc) or "AI processing failed.",
                 "finished_at": time.time(),
             })
 
@@ -441,20 +472,42 @@ def _start_add_ai_job(operation, data):
     job_id = uuid.uuid4().hex
     now = time.time()
     with add_ai_jobs_lock:
+        # Keep only recent finished jobs; status is transient and never written to db.json.
         for old_id, job in list(add_ai_jobs.items()):
             if job.get("finished_at", now) < now - 900:
                 add_ai_jobs.pop(old_id, None)
         add_ai_jobs[job_id] = {
-            "status": "running", "stage": "accepted",
+            "status": "running",
+            "stage": "accepted",
             "stage_label": "サーバーでリクエストを受付",
-            "created_at": now, "stage_started": now
+            "created_at": now,
+            "stage_started": now,
         }
-    threading.Thread(target=_run_add_ai_job, args=(job_id, operation, data), daemon=True).start()
+    threading.Thread(
+        target=_run_add_ai_job,
+        args=(job_id, operation, data),
+        daemon=True,
+    ).start()
     return jsonify({"job_id": job_id, "status_url": f"/api/vocabulary/ai-jobs/{job_id}"}), 202
 
 
+# Backward-compatible synchronous endpoints: older Add Vocabulary pages still work.
 @app.route("/api/vocabulary/generate", methods=["POST"])
 def generate_vocabulary():
+    data = request.get_json(silent=True) or {}
+    word = str(data.get("word", "")).strip()
+    if not word:
+        return jsonify({"error": "Enter a Japanese word first."}), 400
+    try:
+        return jsonify(_build_vocabulary_result(word[:1500]))
+    except Exception as exc:
+        app.logger.exception("Vocabulary generation failed")
+        return jsonify({"error": str(exc) or "Vocabulary generation failed."}), 502
+
+
+# Progress-aware endpoints used by the updated Add Vocabulary page.
+@app.route("/api/vocabulary/generate/start", methods=["POST"])
+def start_generate_vocabulary():
     data = request.get_json(silent=True) or {}
     word = str(data.get("word", "")).strip()
     if not word:
@@ -464,6 +517,23 @@ def generate_vocabulary():
 
 @app.route("/api/vocabulary/enrich-example", methods=["POST"])
 def enrich_vocabulary_example():
+    data = request.get_json(silent=True) or {}
+    word = str(data.get("word", "")).strip()
+    if not word:
+        return jsonify({"error": "A word is required."}), 400
+    bounded = {key: str(data.get(key, "")).strip()[:1500]
+               for key in ("word", "reading", "meaning")}
+    try:
+        return jsonify(_build_example_result(
+            bounded["word"], bounded["reading"], bounded["meaning"]
+        ))
+    except Exception as exc:
+        app.logger.exception("Example generation failed")
+        return jsonify({"error": str(exc) or "Example generation failed."}), 502
+
+
+@app.route("/api/vocabulary/enrich-example/start", methods=["POST"])
+def start_enrich_vocabulary_example():
     data = request.get_json(silent=True) or {}
     word = str(data.get("word", "")).strip()
     if not word:

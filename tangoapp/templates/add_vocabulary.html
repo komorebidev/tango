@@ -82,6 +82,15 @@
     .tag { display: inline-block; border: 1px solid #dce5d9; background: var(--soft-green); color: #486650; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
     .meaning-text { margin: 10px 0; overflow-wrap: anywhere; }
     .field-preview { border-radius: 10px; background: var(--soft-green); padding: 10px 12px; margin: 10px 0; }
+    .ai-progress { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 12px; background: #fff; }
+    .ai-progress h3 { margin: 0 0 8px; font-size: 1rem; }
+    .ai-progress ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .ai-progress li { display: flex; gap: 9px; align-items: flex-start; }
+    .ai-progress .stage-icon { width: 1.35rem; flex: 0 0 1.35rem; text-align: center; }
+    .ai-progress .stage-active { font-weight: 750; }
+    .ai-progress .stage-done { color: var(--success); }
+    .ai-progress .stage-pending { color: var(--muted); }
+    .ai-progress .elapsed { margin-top: 10px; color: var(--muted); font-size: .85rem; }
     .step-number { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; margin-right: 7px; background: var(--soft-green); color: var(--accent); font-size: .82rem; }
     @media (max-width: 650px) {
       main { margin-top: 22px; }
@@ -94,8 +103,13 @@
 <body>
 <main>
   <a class="back-link" href="/">← 単語カードに戻る</a>
+  <p class="eyebrow">TANGO / VOCABULARY</p>
   <h1>単語を追加</h1>
+  <p class="muted intro">AIで下書きを作成し、Jishoの辞書情報と照らし合わせて内容を確認してから保存します。</p>
+
   <section class="panel" aria-labelledby="generate-heading">
+    <span class="section-kicker">STEP 1 · CREATE A DRAFT</span>
+    <h2 id="generate-heading">AIで単語を作成</h2>
     <form id="generate-form">
       <div class="field">
         <label for="word-input">日本語の単語</label>
@@ -106,10 +120,16 @@
         <button id="jisho-button" type="button">Jishoで検索</button>
       </div>
       <div id="generate-status" class="status" role="status" aria-live="polite"></div>
+      <section id="ai-progress" class="ai-progress hidden" aria-live="polite">
+        <h3 id="ai-progress-title">AI処理の進捗</h3>
+        <ol id="ai-progress-steps"></ol>
+        <div id="ai-progress-elapsed" class="elapsed"></div>
+      </section>
     </form>
   </section>
 
   <section id="jisho-section" class="panel hidden" aria-labelledby="jisho-heading">
+    <span class="section-kicker">DICTIONARY REFERENCE</span>
     <h2 id="jisho-heading">Jishoの検索結果</h2>
     <p class="muted">候補を選ぶと、読み方や意味を入力欄に反映できます。選択後、AIが例文と英訳の作成を試みます。AIが利用できない場合は、例文と英訳を空欄のまま保存できます。</p>
     <div id="jisho-status" class="status" role="status" aria-live="polite"></div>
@@ -117,6 +137,7 @@
   </section>
 
   <section id="preview-section" class="panel hidden" aria-labelledby="preview-heading">
+    <span class="section-kicker">STEP 2 · REVIEW</span>
     <h2 id="preview-heading">内容を確認・編集</h2>
     <p class="muted">以下の内容が保存されます。単語・読み方・意味は必須です。AIが利用できない場合、例文と英訳は空欄でも構いません。</p>
     <form id="save-form">
@@ -191,6 +212,85 @@
     return data;
   }
 
+  const aiProgress = document.getElementById('ai-progress');
+  const aiProgressTitle = document.getElementById('ai-progress-title');
+  const aiProgressSteps = document.getElementById('ai-progress-steps');
+  const aiProgressElapsed = document.getElementById('ai-progress-elapsed');
+  const stageOrder = ['request', 'accepted', 'inference', 'response_received', 'completed'];
+  let lastAiJobElapsed = 0;
+  const stageLabels = {
+    request: 'ブラウザーからリクエストを送信',
+    accepted: 'サーバーでリクエストを受付',
+    inference: 'AI推論を実行中',
+    response_received: 'AI応答を受信',
+    completed: '結果を画面に反映'
+  };
+
+  function renderAiProgress(title, currentStage, elapsed, failed = false, failedAtStage = null) {
+    aiProgress.classList.remove('hidden');
+    aiProgressTitle.textContent = failed ? `${title} — 失敗` : `${title}の進捗`;
+    aiProgressSteps.replaceChildren();
+    const displayStage = failed ? (failedAtStage || 'request') : currentStage;
+    const currentIndex = stageOrder.indexOf(displayStage);
+    stageOrder.forEach((stage, index) => {
+      const item = document.createElement('li');
+      const icon = document.createElement('span');
+      icon.className = 'stage-icon';
+      const label = document.createElement('span');
+      const isDone = failed ? index < currentIndex : currentIndex > index;
+      const isFailed = failed && stage === displayStage;
+      const isActive = !failed && currentIndex === index;
+      icon.textContent = isDone ? '✓' : isFailed ? '✕' : isActive ? '●' : '○';
+      label.textContent = stageLabels[stage];
+      item.className = isDone ? 'stage-done' : isActive || isFailed ? 'stage-active' : 'stage-pending';
+      item.append(icon, label);
+      aiProgressSteps.appendChild(item);
+    });
+    aiProgressElapsed.textContent = `経過時間：${Number(elapsed || 0).toFixed(1)}秒`;
+  }
+
+  async function runTrackedAiJob(endpoint, payload, title) {
+    aiProgress.classList.remove('hidden');
+    const clientStartedAt = Date.now();
+    let lastStage = 'request';
+    renderAiProgress(title, lastStage, 0);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const started = await readResponse(response);
+      if (!started.job_id || !started.status_url) {
+        throw new Error('サーバーから進捗ジョブ情報が返されませんでした。');
+      }
+      lastStage = 'accepted';
+      renderAiProgress(title, lastStage, (Date.now() - clientStartedAt) / 1000);
+
+      while (true) {
+        await new Promise(resolve => setTimeout(resolve, 700));
+        const statusResponse = await fetch(started.status_url, { cache: 'no-store' });
+        const status = await readResponse(statusResponse);
+        const elapsed = status.elapsed_seconds ?? ((Date.now() - clientStartedAt) / 1000);
+        if (status.status === 'failed') {
+          renderAiProgress(title, 'failed', elapsed, true, status.failed_at_stage || 'inference');
+          throw new Error(status.error || 'AI処理に失敗しました。');
+        }
+        lastStage = status.stage || 'accepted';
+        if (status.status === 'completed') {
+          lastAiJobElapsed = elapsed;
+          return status.result || {};
+        }
+        renderAiProgress(title, lastStage, elapsed);
+      }
+    } catch (error) {
+      if (!aiProgressTitle.textContent.endsWith('失敗')) {
+        renderAiProgress(title, lastStage, (Date.now() - clientStartedAt) / 1000, true, lastStage);
+      }
+      throw error;
+    }
+  }
+
   generateForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const word = wordInput.value.trim();
@@ -200,22 +300,21 @@
     setStatus(generateStatus, '単語データを生成しています…');
     setStatus(saveStatus);
     try {
-      const response = await fetch('/api/vocabulary/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ word })
-      });
-      const data = await readResponse(response);
+      const data = await runTrackedAiJob('/api/vocabulary/generate/start', { word }, '単語データの生成');
       const entry = data.entry || data;
       for (const key of Object.keys(fields)) fields[key].value = entry[key] || '';
       document.getElementById('raw-output').value = data.raw_output || '';
       previewSection.classList.remove('hidden');
       rawSection.classList.remove('hidden');
+      renderAiProgress('単語データの生成', 'completed', lastAiJobElapsed);
       setStatus(generateStatus, '下書きを作成しました。保存前に内容を確認してください。', 'success');
       setStatus(saveStatus);
       previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
       setStatus(generateStatus, error.message || '下書きを作成できませんでした。', 'error');
+      if (!aiProgress.classList.contains('hidden')) {
+        aiProgressTitle.textContent = '単語データの生成 — 失敗';
+      }
     } finally {
       generateButton.disabled = false;
     }
@@ -225,22 +324,17 @@
     const word = fields.word.value.trim() || wordInput.value.trim();
     const reading = fields.reading.value.trim() || result.reading || '';
     const meaning = fields.meaning.value.trim() || result.meaning || '';
-    setStatus(saveStatus, 'Jishoの情報を反映しました。AIが例文を作成しています…');
+    setStatus(saveStatus, 'Jishoの情報を反映しました。AIに例文を依頼しています…');
 
     try {
-      const response = await fetch('/api/vocabulary/enrich-example', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ word, reading, meaning })
-      });
-      const data = await readResponse(response);
+      const data = await runTrackedAiJob('/api/vocabulary/enrich-example/start', { word, reading, meaning }, '例文・英訳の生成');
       fields.example.value = data.example || '';
       fields.translation.value = data.translation || '';
-      setStatus(saveStatus, 'Jishoの情報と例文を反映しました。保存前に内容を確認してください。', 'success');
+      renderAiProgress('例文・英訳の生成', 'completed', lastAiJobElapsed);
+      setStatus(saveStatus, 'Jishoの情報とAI生成の例文を反映しました。保存前に内容を確認してください。', 'success');
     } catch (error) {
-      // Example generation is best-effort. Keep any existing text, and allow
-      // the user to save with blank example/translation fields if needed.
-      setStatus(saveStatus, `Jisho values copied, but AI could not generate an example (${error.message || 'リクエストに失敗しました'}). 例文と英訳を空欄のまま保存することもできます。`, 'error');
+      // Keep the selected Jisho values; AI example generation is best-effort.
+      setStatus(saveStatus, `Jishoの値は反映済みですが、AI例文を作成できませんでした（${error.message || 'リクエストに失敗しました'}）。例文と英訳を確認してください。`, 'error');
     }
   }
 
