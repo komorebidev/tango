@@ -4,6 +4,7 @@ import os
 import re
 import threading
 import time
+import uuid
 from pathlib import Path
 from urllib.parse import quote
 
@@ -31,12 +32,20 @@ VISITS_BLOB_NAME = "visits.json"
 visits_lock = threading.Lock()
 vocabulary_lock = threading.Lock()
 
+# Short-lived in-memory status for live tutor requests; never persisted to db.json.
+tutor_jobs = {}
+tutor_jobs_lock = threading.Lock()
+
+# Short-lived in-memory status for Add Vocabulary AI operations.
+add_ai_jobs = {}
+add_ai_jobs_lock = threading.Lock()
+
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY")
 GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main")
 # Your repository's vocabulary file is at the repository root.
 # Set GITHUB_DB_PATH=db.json in the environment to use it.
-GITHUB_DB_PATH = os.getenv("GITHUB_DB_PATH", "tangoapp/db.json")
+GITHUB_DB_PATH = os.getenv("GITHUB_DB_PATH", "db.json")
 GITHUB_CONFIGURED = bool(GITHUB_TOKEN and GITHUB_REPOSITORY)
 
 JISHO_API_URL = "https://jisho.org/api/v1/search/words"
@@ -345,93 +354,139 @@ def api_vocabulary():
         return jsonify({"error": str(exc)}), 502
 
 
+def _set_add_ai_job(job_id, **updates):
+    with add_ai_jobs_lock:
+        job = add_ai_jobs.get(job_id)
+        if job is not None:
+            job.update(updates)
+
+
+def _run_add_ai_job(job_id, operation, data):
+    _set_add_ai_job(job_id, stage="inference", stage_label="AI推論を実行中", stage_started=time.time())
+    try:
+        if operation == "generate":
+            word = data["word"]
+            messages = [
+                {"role": "system", "content": (
+                    "You are helping a learner create Japanese vocabulary flashcards. "
+                    "Return exactly one JSON object, with no Markdown or explanation, "
+                    "containing these string fields: word, reading, meaning, example, translation. "
+                    "word must be the supplied Japanese word. reading must be the complete "
+                    "hiragana reading of the word. meaning must be a concise English meaning. "
+                    "example must be one natural Japanese example sentence using the word. "
+                    "translation must be the English translation of that sentence. "
+                    "Use standard Japanese spelling and do not invent multiple alternatives."
+                )},
+                {"role": "user", "content": f"Create a vocabulary entry for this Japanese word: {word}"}
+            ]
+            ai_result = run_ai(messages)
+            _set_add_ai_job(job_id, stage="response_received", stage_label="AI応答を受信", stage_started=time.time())
+            entry, raw_output = extract_ai_json(ai_result)
+            normalized = {
+                "word": str(entry.get("word", word)).strip() or word,
+                "reading": str(entry.get("reading", "")).strip(),
+                "meaning": str(entry.get("meaning", "")).strip(),
+                "example": str(entry.get("example", "")).strip(),
+                "translation": str(entry.get("translation", "")).strip(),
+            }
+            result = {"entry": normalized, "raw_output": raw_output}
+            complete_label = "下書きを作成しました"
+        elif operation == "enrich-example":
+            word = data["word"]
+            messages = [
+                {"role": "system", "content": (
+                    "You are a Japanese language tutor. Create one natural Japanese example sentence "
+                    "that uses the supplied word naturally, plus a concise accurate English translation. "
+                    "Return exactly one JSON object with string fields example and translation. "
+                    "No Markdown or additional text."
+                )},
+                {"role": "user", "content": (
+                    f"Word: {word}\\nReading: {data.get('reading','')}\\nMeaning: {data.get('meaning','')}\\n"
+                    "Create a natural example sentence and its English translation."
+                )}
+            ]
+            ai_result = run_ai(messages)
+            _set_add_ai_job(job_id, stage="response_received", stage_label="AI応答を受信", stage_started=time.time())
+            entry, raw_output = extract_ai_json(ai_result)
+            result = {
+                "example": str(entry.get("example", "")).strip(),
+                "translation": str(entry.get("translation", "")).strip(),
+                "raw_output": raw_output
+            }
+            if not result["example"] or not result["translation"]:
+                raise ValueError("The AI response did not include both example and translation.")
+            complete_label = "例文と英訳を作成しました"
+        else:
+            raise ValueError("Unsupported AI operation.")
+        _set_add_ai_job(job_id, status="completed", stage="completed",
+                        stage_label=complete_label, result=result, finished_at=time.time())
+    except Exception:
+        app.logger.exception("Add Vocabulary AI operation failed: %s", operation)
+        with add_ai_jobs_lock:
+            job = add_ai_jobs.get(job_id, {})
+            failed_at_stage = job.get("stage", "inference")
+            if failed_at_stage in ("accepted", "failed", "completed"):
+                failed_at_stage = "inference"
+            job.update({
+                "status": "failed",
+                "stage": "failed",
+                "failed_at_stage": failed_at_stage,
+                "stage_label": "処理に失敗しました",
+                "error": "AI処理に失敗しました。設定・接続を確認して再試行してください。",
+                "finished_at": time.time(),
+            })
+
+
+def _start_add_ai_job(operation, data):
+    job_id = uuid.uuid4().hex
+    now = time.time()
+    with add_ai_jobs_lock:
+        for old_id, job in list(add_ai_jobs.items()):
+            if job.get("finished_at", now) < now - 900:
+                add_ai_jobs.pop(old_id, None)
+        add_ai_jobs[job_id] = {
+            "status": "running", "stage": "accepted",
+            "stage_label": "サーバーでリクエストを受付",
+            "created_at": now, "stage_started": now
+        }
+    threading.Thread(target=_run_add_ai_job, args=(job_id, operation, data), daemon=True).start()
+    return jsonify({"job_id": job_id, "status_url": f"/api/vocabulary/ai-jobs/{job_id}"}), 202
+
+
 @app.route("/api/vocabulary/generate", methods=["POST"])
 def generate_vocabulary():
-    request_started = time.perf_counter()
     data = request.get_json(silent=True) or {}
     word = str(data.get("word", "")).strip()
     if not word:
         return jsonify({"error": "Enter a Japanese word first."}), 400
-
-    app.logger.info("[vocab-generate] started input_length=%s", len(word))
-    messages = [
-        {
-            "role": "system",
-            "content": (
-                "You create Japanese vocabulary flashcards. Return exactly one JSON object, "
-                "with string fields word, reading, meaning, example, translation. "
-                "If the input is clearly a small typo of a known Japanese word, correct it to "
-                "the most likely standard spelling. If it could refer to multiple words, preserve "
-                "the input and do not pretend certainty. Include the complete hiragana reading, "
-                "a concise English meaning, one natural concise Japanese example sentence using "
-                "the selected word, and its accurate English translation. Keep responses concise. "
-                "No Markdown or text outside the JSON object."
-            ),
-        },
-        {"role": "user", "content": f"Create a vocabulary entry for this Japanese input: {word}"},
-    ]
-    ai_started = time.perf_counter()
-    try:
-        ai_result = run_ai(messages)
-        ai_seconds = time.perf_counter() - ai_started
-        app.logger.info("[vocab-generate] ai_response seconds=%.2f", ai_seconds)
-        parse_started = time.perf_counter()
-        entry, raw_output = extract_ai_json(ai_result)
-        app.logger.info("[vocab-generate] json_parse seconds=%.3f", time.perf_counter() - parse_started)
-        normalized = {
-            "word": str(entry.get("word", word)).strip() or word,
-            "reading": str(entry.get("reading", "")).strip(),
-            "meaning": str(entry.get("meaning", "")).strip(),
-            "example": str(entry.get("example", "")).strip(),
-            "translation": str(entry.get("translation", "")).strip(),
-        }
-        return jsonify({"entry": normalized, "raw_output": raw_output,
-                        "timing_seconds": round(time.perf_counter() - request_started, 2)})
-    except Exception as exc:
-        app.logger.exception("[vocab-generate] failed after %.2fs; ai_stage_seconds=%.2f; type=%s",
-                             time.perf_counter() - request_started,
-                             time.perf_counter() - ai_started, type(exc).__name__)
-        return jsonify({"error": str(exc), "stage": "AI request or response parsing",
-                        "elapsed_seconds": round(time.perf_counter() - request_started, 2)}), 502
+    return _start_add_ai_job("generate", {"word": word[:1500]})
 
 
-@app.route("/api/vocabulary/suggest", methods=["POST"])
-def suggest_vocabulary_matches():
+@app.route("/api/vocabulary/enrich-example", methods=["POST"])
+def enrich_vocabulary_example():
     data = request.get_json(silent=True) or {}
     word = str(data.get("word", "")).strip()
     if not word:
-        return jsonify({"error": "Enter a Japanese word to find alternatives."}), 400
-    messages = [
-        {"role": "system", "content": (
-            "You are a Japanese dictionary assistant. Determine whether the input is a recognizable "
-            "Japanese word or expression. Return JSON only with keys matched (boolean) and alternatives "
-            "(an array of objects, each with word, reading, and meaning strings). If it is a known "
-            "word, set matched true and alternatives to []. If it seems misspelled, unknown, or "
-            "unrecognizable, return up to three plausible intended Japanese words, ranked by likelihood. "
-            "Use hiragana readings and concise English meanings. Do not invent certainty; return an empty "
-            "list if no plausible correction exists. Keep output concise and do not include Markdown."
-        )},
-        {"role": "user", "content": f"Check this Japanese input: {word}"},
-    ]
-    started = time.perf_counter()
-    app.logger.info("[vocab-suggest] started input_length=%s", len(word))
-    try:
-        result = run_ai(messages)
-        entry, raw = extract_ai_json(result)
-        alternatives = entry.get("alternatives", [])
-        if not isinstance(alternatives, list):
-            alternatives = []
-        cleaned = []
-        for item in alternatives[:3]:
-            if isinstance(item, dict) and str(item.get("word", "")).strip():
-                cleaned.append({"word": str(item.get("word", "")).strip(),
-                                "reading": str(item.get("reading", "")).strip(),
-                                "meaning": str(item.get("meaning", "")).strip()})
-        app.logger.info("[vocab-suggest] finished seconds=%.2f", time.perf_counter() - started)
-        return jsonify({"matched": bool(entry.get("matched", False)), "alternatives": cleaned, "raw_output": raw})
-    except Exception as exc:
-        app.logger.exception("[vocab-suggest] failed seconds=%.2f", time.perf_counter() - started)
-        return jsonify({"error": str(exc), "elapsed_seconds": round(time.perf_counter() - started, 2)}), 502
+        return jsonify({"error": "A word is required."}), 400
+    bounded = {key: str(data.get(key, "")).strip()[:1500]
+               for key in ("word", "reading", "meaning")}
+    return _start_add_ai_job("enrich-example", bounded)
+
+
+@app.route("/api/vocabulary/ai-jobs/<job_id>", methods=["GET"])
+def add_vocabulary_ai_status(job_id):
+    with add_ai_jobs_lock:
+        job = add_ai_jobs.get(job_id)
+        if job is None:
+            return jsonify({"error": "AI request not found or expired."}), 404
+        result = dict(job)
+    now = time.time()
+    result["elapsed_seconds"] = round(now - result["created_at"], 1)
+    result["stage_seconds"] = round(now - result.get("stage_started", result["created_at"]), 1)
+    result.pop("created_at", None)
+    result.pop("stage_started", None)
+    result.pop("finished_at", None)
+    return jsonify(result)
 
 
 @app.route("/api/vocabulary/jisho", methods=["POST"])
@@ -509,85 +564,77 @@ def jisho_vocabulary():
     return jsonify({"word": word, "results": results})
 
 
-@app.route("/api/vocabulary/enrich-example", methods=["POST"])
-def enrich_vocabulary_example():
-    data = request.get_json(silent=True) or {}
-    word = str(data.get("word", "")).strip()
-    reading = str(data.get("reading", "")).strip()
-    meaning = str(data.get("meaning", "")).strip()
-    if not word:
-        return jsonify({"error": "A Japanese word is required."}), 400
+def _set_tutor_job(job_id, **updates):
+    with tutor_jobs_lock:
+        job = tutor_jobs.get(job_id)
+        if job is not None:
+            job.update(updates)
+
+
+def _run_tutor_job(job_id, data):
+    _set_tutor_job(job_id, stage="inference", stage_label="AI推論を実行中", stage_started=time.time())
+    word = data["word"]
     messages = [
         {"role": "system", "content": (
-            "Return exactly one JSON object with string fields example and translation. "
-            "Write one concise, natural Japanese sentence that uses the exact supplied Japanese word "
-            "or expression naturally, and provide an accurate English translation. Do not change the word. "
-            "No Markdown or extra text."
+            "You are a friendly Japanese tutor explaining vocabulary to an English-speaking learner. "
+            "Explain the expression mainly in natural, friendly Japanese. Explain meaning and nuance, "
+            "break down parts only when linguistically appropriate, give 2-3 natural Japanese example "
+            "sentences with concise English translations, and compare a similar expression when useful. "
+            "Use short headings and bullets. Do not invent etymology. Use the supplied dictionary meaning "
+            "as the starting point. Keep it focused. Return plain text only; no JSON or code fences."
         )},
-        {"role": "user", "content": f"Word: {word}\nReading: {reading}\nMeaning: {meaning}\nCreate an example sentence and translation."},
+        {"role": "user", "content": (
+            f"Word: {word}\nReading: {data.get('reading','')}\nMeaning: {data.get('meaning','')}\n"
+            f"Example: {data.get('example','')}\nTranslation: {data.get('translation','')}\n\n"
+            "Explain this word in a helpful tutor style."
+        )}
     ]
-    started = time.perf_counter()
-    app.logger.info("[vocab-enrich-example] started")
     try:
         result = run_ai(messages)
-        entry, raw = extract_ai_json(result)
-        example = str(entry.get("example", "")).strip()
-        translation = str(entry.get("translation", "")).strip()
-        if not example or not translation:
-            raise ValueError("AI response omitted the example or translation.")
-        app.logger.info("[vocab-enrich-example] finished seconds=%.2f", time.perf_counter() - started)
-        return jsonify({"example": example, "translation": translation, "raw_output": raw})
+        _set_tutor_job(job_id, stage="response_received", stage_label="AI応答を受信", stage_started=time.time())
+        explanation = str(result["choices"][0]["message"]["content"]).strip()
+        if not explanation:
+            raise ValueError("The AI returned an empty explanation.")
+        _set_tutor_job(job_id, status="completed", stage="completed", stage_label="解説を表示できます", explanation=explanation, finished_at=time.time())
     except Exception as exc:
-        app.logger.exception("[vocab-enrich-example] failed seconds=%.2f", time.perf_counter() - started)
-        return jsonify({"error": str(exc), "elapsed_seconds": round(time.perf_counter() - started, 2)}), 502
+        app.logger.exception("Vocabulary explanation failed for %s", word)
+        _set_tutor_job(job_id, status="failed", stage="failed", stage_label="AI推論に失敗しました", error="解説を生成できませんでした。設定・接続を確認して再試行してください。", finished_at=time.time())
 
 
 @app.route("/api/vocabulary/explain", methods=["POST"])
-def explain_vocabulary():
+def start_vocabulary_explanation():
     data = request.get_json(silent=True) or {}
     word = str(data.get("word", "")).strip()
     if not word:
         return jsonify({"error": "A word is required."}), 400
+    # Keep requests bounded; only the current card context is sent to inference.
+    data = {key: str(data.get(key, "")).strip()[:1500] for key in ("word", "reading", "meaning", "example", "translation")}
+    job_id = uuid.uuid4().hex
+    now = time.time()
+    with tutor_jobs_lock:
+        # Remove old completed jobs to keep this process-local status cache small.
+        for old_id, job in list(tutor_jobs.items()):
+            if job.get("finished_at", now) < now - 900:
+                tutor_jobs.pop(old_id, None)
+        tutor_jobs[job_id] = {"status": "running", "stage": "accepted", "stage_label": "サーバーでリクエストを受付", "created_at": now, "stage_started": now}
+    threading.Thread(target=_run_tutor_job, args=(job_id, data), daemon=True).start()
+    return jsonify({"job_id": job_id, "status_url": f"/api/vocabulary/explain/{job_id}"}), 202
 
-    reading = str(data.get("reading", "")).strip()
-    meaning = str(data.get("meaning", "")).strip()
-    example = str(data.get("example", "")).strip()
-    translation = str(data.get("translation", "")).strip()
 
-    messages = [
-        {
-            "role": "system",
-            "content": (
-                "You are a friendly Japanese tutor explaining vocabulary to an English-speaking learner. "
-                "Explain the expression mainly in natural, friendly Japanese, similar to a tutor chatting with a learner. "
-                "Keep it focused and useful: show the word and reading, explain its meaning and nuance, "
-                "break down parts of the expression when helpful, give 2-3 natural Japanese example sentences "
-                "with concise English translations, and compare a similar expression only when it genuinely helps. "
-                "Use short headings and bullets. Do not invent etymology or claim a word is made of parts when it is not. "
-                "Use the supplied dictionary meaning as the starting point. Aim for about 180-300 Japanese words or less. "
-                "Return plain text only; no JSON or Markdown code fences."
-            ),
-        },
-        {
-            "role": "user",
-            "content": (
-                f"Word: {word}\nReading: {reading}\nMeaning: {meaning}\n"
-                f"Example: {example}\nTranslation: {translation}\n\n"
-                "Please explain this word in a helpful tutor style. If it is a compound or set expression, "
-                "explain the parts only when that breakdown is linguistically appropriate."
-            ),
-        },
-    ]
-
-    try:
-        result = run_ai(messages)
-        explanation = str(result["choices"][0]["message"]["content"]).strip()
-        if not explanation:
-            raise ValueError("The AI returned an empty explanation.")
-        return jsonify({"explanation": explanation})
-    except Exception:
-        app.logger.exception("Vocabulary explanation failed for %s", word)
-        return jsonify({"error": "Could not generate an explanation right now."}), 502
+@app.route("/api/vocabulary/explain/<job_id>", methods=["GET"])
+def vocabulary_explanation_status(job_id):
+    with tutor_jobs_lock:
+        job = tutor_jobs.get(job_id)
+        if job is None:
+            return jsonify({"error": "Explanation request not found or expired."}), 404
+        result = dict(job)
+    now = time.time()
+    result["elapsed_seconds"] = round(now - result["created_at"], 1)
+    result["stage_seconds"] = round(now - result.get("stage_started", result["created_at"]), 1)
+    result.pop("created_at", None)
+    result.pop("stage_started", None)
+    result.pop("finished_at", None)
+    return jsonify(result)
 
 
 @app.route("/api/vocabulary/save", methods=["POST"])

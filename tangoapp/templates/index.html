@@ -156,6 +156,64 @@
             margin-top: 8px;
         }
 
+        .tutor-controls {
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .tutor-explanation {
+            margin-top: 16px;
+            padding: 18px;
+            border: 1px solid #e6d9bd;
+            border-radius: 16px;
+            background: #fffaf0;
+            text-align: left;
+            user-select: text;
+        }
+
+        .tutor-explanation h2 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+        }
+
+        .tutor-progress {
+            padding-left: 1.4rem;
+            margin: 10px 0;
+        }
+
+        .tutor-progress li {
+            margin: 7px 0;
+        }
+
+        .tutor-progress li.done {
+            color: #285b47;
+        }
+
+        .tutor-progress li.active {
+            font-weight: 700;
+        }
+
+        .tutor-progress li.failed {
+            color: #b9382d;
+            font-weight: 700;
+        }
+
+        .tutor-status {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        .tutor-content {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+        }
+
+        .tutor-explanation .tutor-retry {
+            margin-top: 12px;
+        }
+
         .button-row {
             display: flex;
             gap: 12px;
@@ -366,6 +424,22 @@
                     </div>
                 </div>
 
+                <div class="tutor-controls hidden" id="tutor-controls">
+                    <button type="button" class="secondary-button" id="tutor-help-button">
+                        💡 AIに解説してもらう
+                    </button>
+                </div>
+
+                <section class="tutor-explanation hidden" id="tutor-explanation" aria-live="polite">
+                    <h2>💡 単語の解説</h2>
+                    <ol class="tutor-progress" id="tutor-progress"></ol>
+                    <p class="tutor-status" id="tutor-status" role="status"></p>
+                    <div class="tutor-content" id="tutor-explanation-content"></div>
+                    <button type="button" class="secondary-button tutor-retry hidden" id="tutor-retry-button">
+                        再試行
+                    </button>
+                </section>
+
                 <div class="button-row">
                     <button
                         type="button"
@@ -454,6 +528,157 @@
         const exampleEnglishElement =
             document.getElementById("example-english");
 
+        // Tutor requests are temporary and are not saved to db.json.
+        const tutorControls = document.getElementById("tutor-controls");
+        const tutorHelpButton = document.getElementById("tutor-help-button");
+        const tutorExplanation = document.getElementById("tutor-explanation");
+        const tutorProgress = document.getElementById("tutor-progress");
+        const tutorStatus = document.getElementById("tutor-status");
+        const tutorExplanationContent = document.getElementById("tutor-explanation-content");
+        const tutorRetryButton = document.getElementById("tutor-retry-button");
+        let currentTutorItem = null;
+        let tutorRequestId = 0;
+        let lastObservedTutorStage = "sending";
+
+        const tutorStages = [
+            ["sending", "解説リクエストを送信"],
+            ["accepted", "サーバーでリクエストを受付"],
+            ["inference", "AI推論を実行中"],
+            ["response_received", "AI応答を受信"],
+            ["completed", "解説を画面に表示"]
+        ];
+
+        function renderTutorProgress(stage, elapsedSeconds) {
+            const isFailed = stage === "failed";
+            const shownStage = isFailed ? lastObservedTutorStage : stage;
+            const activeIndex = tutorStages.findIndex(([key]) => key === shownStage);
+            tutorProgress.replaceChildren();
+
+            tutorStages.forEach(([key, label], index) => {
+                const item = document.createElement("li");
+                const done = stage === "completed" || (!isFailed && index < activeIndex);
+                const active = !isFailed && stage !== "completed" && index === activeIndex;
+                item.textContent = `${done ? "✓" : active ? "●" : "○"} ${label}`;
+                if (done) item.classList.add("done");
+                if (active) item.classList.add("active");
+                tutorProgress.appendChild(item);
+            });
+
+            if (isFailed) {
+                const failure = document.createElement("li");
+                failure.className = "failed";
+                failure.textContent = "! エラーが発生しました";
+                tutorProgress.appendChild(failure);
+            }
+
+            tutorStatus.textContent = Number.isFinite(elapsedSeconds)
+                ? `サーバーでの経過時間：${elapsedSeconds} 秒`
+                : "";
+        }
+
+        function resetTutorForNewCard() {
+            tutorRequestId++;
+            currentTutorItem = null;
+            tutorControls.classList.add("hidden");
+            tutorExplanation.classList.add("hidden");
+            tutorExplanationContent.textContent = "";
+            tutorProgress.replaceChildren();
+            tutorStatus.textContent = "";
+            tutorRetryButton.classList.add("hidden");
+            tutorHelpButton.disabled = false;
+            tutorHelpButton.textContent = "💡 AIに解説してもらう";
+            lastObservedTutorStage = "sending";
+        }
+
+        async function loadTutorExplanation(item) {
+            if (!item) return;
+
+            const requestId = ++tutorRequestId;
+            currentTutorItem = item;
+            lastObservedTutorStage = "sending";
+            tutorExplanation.classList.remove("hidden");
+            tutorExplanationContent.textContent = "";
+            tutorRetryButton.classList.add("hidden");
+            renderTutorProgress("sending");
+            tutorHelpButton.disabled = true;
+            tutorHelpButton.textContent = "解説をリクエスト中…";
+
+            try {
+                const response = await fetch("/api/vocabulary/explain", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        word: item.word,
+                        reading: item.reading || "",
+                        meaning: item.meaning || "",
+                        example: getExampleJapanese(item),
+                        translation: getExampleEnglish(item)
+                    })
+                });
+                const started = await response.json();
+                if (!response.ok) {
+                    throw new Error(started.error || `リクエストに失敗しました（HTTP ${response.status}）。`);
+                }
+                if (requestId !== tutorRequestId) return;
+
+                lastObservedTutorStage = "accepted";
+                renderTutorProgress("accepted");
+                const statusUrl = started.status_url || `/api/vocabulary/explain/${encodeURIComponent(started.job_id)}`;
+                if (!started.job_id || !statusUrl) {
+                    throw new Error("サーバーから進捗確認用の情報が返されませんでした。");
+                }
+
+                while (requestId === tutorRequestId) {
+                    const statusResponse = await fetch(statusUrl, { cache: "no-store" });
+                    const status = await statusResponse.json();
+                    if (!statusResponse.ok) {
+                        throw new Error(status.error || `進捗を取得できませんでした（HTTP ${statusResponse.status}）。`);
+                    }
+                    if (requestId !== tutorRequestId) return;
+
+                    if (status.stage && status.stage !== "failed") {
+                        lastObservedTutorStage = status.stage;
+                    }
+                    renderTutorProgress(status.stage || lastObservedTutorStage, status.elapsed_seconds);
+
+                    if (status.status === "completed") {
+                        tutorExplanationContent.textContent = status.explanation || "解説が空でした。もう一度お試しください。";
+                        renderTutorProgress("completed", status.elapsed_seconds);
+                        tutorHelpButton.textContent = "💡 もう一度解説してもらう";
+                        break;
+                    }
+                    if (status.status === "failed" || status.stage === "failed") {
+                        throw new Error(status.error || "AI推論に失敗しました。");
+                    }
+                    await new Promise(resolve => setTimeout(resolve, 700));
+                }
+            } catch (error) {
+                if (requestId === tutorRequestId) {
+                    renderTutorProgress("failed");
+                    const detail = error && error.message ? error.message : "不明なエラー";
+                    tutorStatus.textContent = `失敗：${detail}`;
+                    tutorExplanationContent.textContent = "解説を取得できませんでした。接続状態とサーバーログを確認して再試行してください。";
+                    tutorRetryButton.classList.remove("hidden");
+                }
+            } finally {
+                if (requestId === tutorRequestId) {
+                    tutorHelpButton.disabled = false;
+                    if (tutorHelpButton.textContent === "解説をリクエスト中…") {
+                        tutorHelpButton.textContent = "💡 AIに解説してもらう";
+                    }
+                }
+            }
+        }
+
+        tutorHelpButton.addEventListener("click", event => {
+            event.stopPropagation();
+            loadTutorExplanation(currentTutorItem);
+        });
+        tutorRetryButton.addEventListener("click", event => {
+            event.stopPropagation();
+            loadTutorExplanation(currentTutorItem);
+        });
+
         const cardLabel = document.getElementById("card-label");
         const roundLabel = document.getElementById("round-label");
         const progressLabel = document.getElementById("progress-label");
@@ -504,6 +729,7 @@
             readingElement.classList.add("hidden");
             meaningElement.classList.add("hidden");
             exampleElement.classList.add("hidden");
+            resetTutorForNewCard();
         }
 
         function showAnswer(item, asMissedFeedback = false) {
@@ -526,6 +752,8 @@
 
             answerRevealed = true;
             answerShownAsFeedback = asMissedFeedback;
+            currentTutorItem = item;
+            tutorControls.classList.remove("hidden");
             cardLabel.textContent = asMissedFeedback
                 ? "答え"
                 : "読み方と意味を確認して、覚えていたか回答してください";
