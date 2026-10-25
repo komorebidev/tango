@@ -65,6 +65,69 @@
             margin: 0 0 24px;
         }
 
+        .level-picker {
+            margin: 20px 0;
+            padding: 28px 24px;
+            background: #fffefa;
+            border: 1px solid #ebe5da;
+            border-radius: 24px;
+            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.07);
+        }
+
+        .level-picker h2 {
+            margin: 0 0 8px;
+        }
+
+        .level-description {
+            margin: 0;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .level-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .level-button {
+            display: flex;
+            min-height: 96px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 16px 12px;
+            border: 1px solid #ebe5da;
+            border-radius: 16px;
+            background: #f7f4ee;
+            color: #292a27;
+        }
+
+        .level-button strong {
+            font-size: 1.15rem;
+        }
+
+        .level-button span {
+            color: #777;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .level-button.recommended {
+            border-color: #c4dbce;
+            background: #e1eee6;
+            color: #285b47;
+        }
+
+        .level-note {
+            margin: 16px 0 0;
+            color: #888;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
         .progress-section {
             margin-bottom: 20px;
         }
@@ -306,7 +369,7 @@
 
         .summary-stats {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 12px;
             margin: 20px 0;
         }
@@ -365,6 +428,23 @@
             .summary-actions {
                 flex-direction: column;
             }
+
+            .summary-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .level-picker {
+                padding: 22px 16px;
+            }
+
+            .level-options {
+                gap: 8px;
+            }
+
+            .level-button {
+                min-height: 84px;
+                padding: 12px 8px;
+            }
         }
     </style>
 </head>
@@ -382,6 +462,32 @@
         <p class="visit-counter">
             学習完了回数： <span id="visit-count">{{ visit_count }}</span>
         </p>
+
+        <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
+            <h2 id="level-heading">学習レベルを選択</h2>
+            <p class="level-description">今回学習する単語数を選んでください。データベースの全単語を一度に学習する必要はありません。</p>
+
+            <div class="level-options">
+                <button type="button" class="level-button" data-size="10">
+                    <strong>ライト</strong>
+                    <span>10語まで</span>
+                </button>
+                <button type="button" class="level-button recommended" data-size="20">
+                    <strong>スタンダード</strong>
+                    <span>20語まで</span>
+                </button>
+                <button type="button" class="level-button" data-size="40">
+                    <strong>集中</strong>
+                    <span>40語まで</span>
+                </button>
+                <button type="button" class="level-button" data-size="80">
+                    <strong>チャレンジ</strong>
+                    <span>80語まで</span>
+                </button>
+            </div>
+
+            <p class="level-note">単語はランダムな順番で出題され、学習済みのセッションを完了してから次の単語へ進みます。同じ単語が一巡する前に繰り返し出にくくなります。</p>
+        </section>
 
         <section id="study-section">
             <div class="progress-section">
@@ -470,11 +576,6 @@
 
             <div class="summary-stats">
                 <div class="stat">
-                    <div class="stat-value" id="stat-total">0</div>
-                    <div class="stat-label">学習した単語数</div>
-                </div>
-
-                <div class="stat">
                     <div class="stat-value" id="stat-accuracy">0%</div>
                     <div class="stat-label">初回の正答率</div>
                 </div>
@@ -513,6 +614,7 @@
     <script>
         const studySection = document.getElementById("study-section");
         const summarySection = document.getElementById("summary-section");
+        const levelSection = document.getElementById("level-section");
 
         const loading = document.getElementById("loading");
         const errorMessage = document.getElementById("error-message");
@@ -692,8 +794,16 @@
 
         let originalDeck = [];
         let currentDeck = [];
+        let sessionDeck = [];
         let currentIndex = 0;
         let currentRound = 1;
+
+        let shuffleBag = [];
+        let nextBagIndex = 0;
+        let sessionStartIndex = 0;
+        let selectedSessionSize = 20;
+        let shuffleCycle = 1;
+        const SHUFFLE_BAG_KEY = "tango-study-shuffle-bag-v1";
 
         let missedThisRound = [];
         let missedFirstRound = [];
@@ -715,6 +825,84 @@
             }
 
             return result;
+        }
+
+        function getVocabularyWords() {
+            return originalDeck.map(item => item.word);
+        }
+
+        function saveShuffleProgress() {
+            try {
+                localStorage.setItem(
+                    SHUFFLE_BAG_KEY,
+                    JSON.stringify({
+                        version: 1,
+                        vocabularyWords: getVocabularyWords(),
+                        shuffledWords: shuffleBag,
+                        nextIndex: nextBagIndex,
+                        cycle: shuffleCycle
+                    })
+                );
+            } catch (error) {
+                console.warn("学習順序を保存できませんでした：", error);
+            }
+        }
+
+        function loadShuffleProgress() {
+            const vocabularyWords = getVocabularyWords();
+            const vocabularyWordSet = new Set(vocabularyWords);
+
+            try {
+                const saved = JSON.parse(
+                    localStorage.getItem(SHUFFLE_BAG_KEY) || "null"
+                );
+
+                const validSavedState =
+                    saved &&
+                    saved.version === 1 &&
+                    Array.isArray(saved.vocabularyWords) &&
+                    Array.isArray(saved.shuffledWords) &&
+                    saved.vocabularyWords.length === vocabularyWords.length &&
+                    new Set(saved.vocabularyWords).size === vocabularyWords.length &&
+                    saved.vocabularyWords.every(word => vocabularyWordSet.has(word)) &&
+                    saved.shuffledWords.length === vocabularyWords.length &&
+                    new Set(saved.shuffledWords).size === vocabularyWords.length &&
+                    saved.shuffledWords.every(word => vocabularyWordSet.has(word)) &&
+                    Number.isInteger(saved.nextIndex) &&
+                    saved.nextIndex >= 0 &&
+                    saved.nextIndex <= saved.shuffledWords.length &&
+                    Number.isInteger(saved.cycle) &&
+                    saved.cycle >= 1;
+
+                if (validSavedState) {
+                    shuffleBag = saved.shuffledWords;
+                    nextBagIndex = saved.nextIndex;
+                    shuffleCycle = saved.cycle;
+                    return;
+                }
+            } catch (error) {
+                console.warn("保存済み学習順序を読み込めませんでした：", error);
+            }
+
+            shuffleBag = shuffle(vocabularyWords);
+            nextBagIndex = 0;
+            shuffleCycle = 1;
+            saveShuffleProgress();
+        }
+
+        function getNextSessionWords(size) {
+            if (nextBagIndex >= shuffleBag.length) {
+                shuffleBag = shuffle(getVocabularyWords());
+                nextBagIndex = 0;
+                shuffleCycle++;
+                saveShuffleProgress();
+            }
+
+            sessionStartIndex = nextBagIndex;
+            const endIndex = Math.min(sessionStartIndex + size, shuffleBag.length);
+            return shuffleBag
+                .slice(sessionStartIndex, endIndex)
+                .map(word => originalDeck.find(item => item.word === word));
         }
 
         function getExampleJapanese(item) {
@@ -920,16 +1108,23 @@
 
             sessionFinished = true;
 
+            // Advance the vocabulary cycle only after this session and its missed-word review finish.
+            // If the page is closed before completion, this batch will be offered again.
+            nextBagIndex = Math.min(
+                sessionStartIndex + selectedSessionSize,
+                shuffleBag.length
+            );
+            saveShuffleProgress();
+
             studySection.classList.add("hidden");
             summarySection.classList.remove("hidden");
 
-            const total = originalDeck.length;
+            const total = sessionDeck.length;
             const remembered = firstRoundRemembered.size;
             const accuracy = total === 0
                 ? 0
                 : Math.round((remembered / total) * 100);
 
-            document.getElementById("stat-total").textContent = total;
             document.getElementById("stat-accuracy").textContent =
                 `${accuracy}%`;
             document.getElementById("stat-corrected").textContent =
@@ -988,11 +1183,29 @@
             renderCard();
         }
 
-        function restartSession() {
-            currentDeck = shuffle(originalDeck);
+        function returnToLevelSelection() {
+            summarySection.classList.add("hidden");
+            studySection.classList.add("hidden");
+            levelSection.classList.remove("hidden");
+            errorMessage.classList.add("hidden");
+            resetTutorForNewCard();
+        }
+
+        function startSession(size) {
+            currentDeck = getNextSessionWords(size);
+            sessionDeck = [...currentDeck];
+            selectedSessionSize = currentDeck.length;
+
+            if (currentDeck.length === 0 || currentDeck.some(item => !item)) {
+                levelSection.classList.add("hidden");
+                studySection.classList.remove("hidden");
+                errorMessage.textContent = "学習できる単語がありません。単語データを確認してください。";
+                errorMessage.classList.remove("hidden");
+                return;
+            }
+
             currentIndex = 0;
             currentRound = 1;
-
             missedThisRound = [];
             missedFirstRound = [];
             firstRoundRemembered = new Set();
@@ -1003,6 +1216,7 @@
             sessionFinished = false;
             sessionCounted = false;
 
+            levelSection.classList.add("hidden");
             summarySection.classList.add("hidden");
             studySection.classList.remove("hidden");
             loading.classList.add("hidden");
@@ -1029,9 +1243,19 @@
                 }
 
                 originalDeck = vocabulary;
-                restartSession();
+
+                const wordNames = getVocabularyWords();
+                if (new Set(wordNames).size !== wordNames.length) {
+                    throw new Error("単語データに同じ単語が重複しています。単語データベースを確認してください。");
+                }
+
+                loadShuffleProgress();
+                loading.classList.add("hidden");
+                studySection.classList.add("hidden");
+                levelSection.classList.remove("hidden");
             } catch (error) {
                 loading.classList.add("hidden");
+                studySection.classList.remove("hidden");
                 errorMessage.textContent =
                     `単語を読み込めませんでした：${error.message}`;
                 errorMessage.classList.remove("hidden");
@@ -1041,7 +1265,13 @@
         missedButton.addEventListener("click", markMissed);
         rememberedButton.addEventListener("click", markRemembered);
         reviewButton.addEventListener("click", startReviewAgain);
-        restartButton.addEventListener("click", restartSession);
+        restartButton.addEventListener("click", returnToLevelSelection);
+
+        document.querySelectorAll(".level-button").forEach(button => {
+            button.addEventListener("click", () => {
+                startSession(Number(button.dataset.size));
+            });
+        });
 
         document.addEventListener("keydown", event => {
             if (
