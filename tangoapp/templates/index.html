@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,14 +14,14 @@
             margin: 0;
             min-height: 100vh;
             font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-            background: #f5f6fa;
-            color: #222;
+            background: #f7f4ee;
+            color: #292a27;
         }
 
         .container {
-            width: min(100% - 32px, 720px);
+            width: min(100% - 32px, 760px);
             margin: 0 auto;
-            padding: 28px 0 40px;
+            padding: 32px 0 48px;
         }
 
         header {
@@ -36,8 +36,8 @@
             display: inline-block;
             flex-shrink: 0;
             padding: 10px 14px;
-            border-radius: 10px;
-            background: #315bd6;
+            border-radius: 999px;
+            background: #315c50;
             color: #fff;
             text-decoration: none;
             font-weight: 650;
@@ -65,72 +65,6 @@
             margin: 0 0 24px;
         }
 
-        .level-picker {
-            background: white;
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-            margin-top: 20px;
-        }
-
-        .level-picker h2 {
-            margin: 0 0 8px;
-        }
-
-        .level-picker p {
-            color: #666;
-            margin: 0 0 18px;
-            line-height: 1.5;
-        }
-
-        .level-options {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .level-button {
-            min-height: 104px;
-            background: #e9edf5;
-            color: #222;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .level-button strong {
-            font-size: 1.05rem;
-        }
-
-        .level-button span {
-            color: #555;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .level-button.recommended {
-            background: #e5f7eb;
-            color: #197341;
-        }
-
-        .level-button.intensive {
-            background: #fff0ee;
-            color: #b9382d;
-        }
-
-        .level-button.intensive span {
-            color: #b9382d;
-        }
-
-        .saved-progress-note {
-            color: #888;
-            font-size: 0.82rem;
-            margin-top: 14px !important;
-            margin-bottom: 0 !important;
-        }
-
         .progress-section {
             margin-bottom: 20px;
         }
@@ -147,7 +81,7 @@
         .progress-track {
             width: 100%;
             height: 8px;
-            background: #e1e3e8;
+            background: #e6e0d7;
             border-radius: 999px;
             overflow: hidden;
         }
@@ -155,17 +89,18 @@
         .progress-bar {
             width: 0;
             height: 100%;
-            background: #4776e6;
+            background: #477b68;
             border-radius: 999px;
             transition: width 0.2s ease;
         }
 
         .card {
             min-height: 300px;
-            background: white;
-            border-radius: 20px;
-            padding: 32px 24px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            background: #fffefa;
+            border: 1px solid #ebe5da;
+            border-radius: 24px;
+            padding: 36px 28px;
+            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.07);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -238,7 +173,16 @@
         }
 
         button:hover {
-            opacity: 0.88;
+            opacity: 0.9;
+        }
+
+        button:focus-visible, a:focus-visible, .card:focus-visible {
+            outline: 3px solid #91b9a8;
+            outline-offset: 3px;
+        }
+
+        h1, h2, .word {
+            letter-spacing: 0.015em;
         }
 
         button:active {
@@ -256,18 +200,18 @@
         }
 
         .missed-button {
-            background: #fff0ee;
-            color: #b9382d;
+            background: #f8e9e4;
+            color: #a74335;
         }
 
         .remembered-button {
-            background: #e5f7eb;
-            color: #197341;
+            background: #e1eee6;
+            color: #285b47;
         }
 
         .secondary-button {
-            background: #e9edf5;
-            color: #333;
+            background: #eee9df;
+            color: #373832;
         }
 
         .hint {
@@ -291,10 +235,11 @@
         }
 
         .summary {
-            background: white;
-            border-radius: 20px;
+            background: #fffefa;
+            border: 1px solid #ebe5da;
+            border-radius: 24px;
             padding: 28px 24px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.07);
         }
 
         .summary h2 {
@@ -309,7 +254,7 @@
         }
 
         .stat {
-            background: #f5f6fa;
+            background: #f7f4ee;
             border-radius: 12px;
             padding: 16px;
         }
@@ -362,18 +307,6 @@
             .summary-actions {
                 flex-direction: column;
             }
-
-            .level-picker {
-                padding: 20px 16px;
-            }
-
-            .level-options {
-                grid-template-columns: 1fr;
-            }
-
-            .level-button {
-                min-height: 72px;
-            }
         }
     </style>
 </head>
@@ -385,47 +318,23 @@
                 <h1>Tango</h1>
                 <div class="subtitle">復習アプリ</div>
             </div>
-            <a class="add-vocabulary-link" href="/add-vocabulary">＋ Add vocabulary</a>
+            <a class="add-vocabulary-link" href="/add-vocabulary">＋ 単語を追加</a>
         </header>
 
         <p class="visit-counter">
-            Completed study sessions: <span id="visit-count">{{ visit_count }}</span>
+            学習完了回数： <span id="visit-count">{{ visit_count }}</span>
         </p>
 
-        <section id="level-section" class="level-picker hidden">
-            <h2>Choose your study level</h2>
-            <p>Choose how many words to study in this session.</p>
-
-            <div class="level-options">
-                <button type="button" class="level-button" data-size="10">
-                    <strong>Light</strong>
-                    <span>10 words</span>
-                </button>
-                <button type="button" class="level-button recommended" data-size="20">
-                    <strong>Standard</strong>
-                    <span>20 words</span>
-                </button>
-                <button type="button" class="level-button intensive" data-size="40">
-                    <strong>Intensive</strong>
-                    <span>40 words</span>
-                </button>
-            </div>
-
-            <p class="saved-progress-note">
-                Your place in the vocabulary cycle is saved in this browser.
-            </p>
-        </section>
-
-        <section id="study-section" class="hidden">
+        <section id="study-section">
             <div class="progress-section">
                 <div class="progress-labels">
-                    <span id="round-label">Round 1</span>
+                    <span id="round-label">ラウンド 1</span>
                     <span id="progress-label">0 / 0</span>
                 </div>
                 <div
                     class="progress-track"
                     role="progressbar"
-                    aria-label="Study progress"
+                    aria-label="学習の進捗"
                     aria-valuemin="0"
                     aria-valuemax="100"
                     aria-valuenow="0"
@@ -436,7 +345,7 @@
             </div>
 
             <div id="loading" class="message">
-                Loading vocabulary...
+                単語を読み込んでいます…
             </div>
 
             <div id="error-message" class="message error hidden"></div>
@@ -444,7 +353,7 @@
             <div id="card-area" class="hidden">
                 <div class="card" id="flashcard">
                     <div class="card-label" id="card-label">
-                        What does this word mean?
+                        この単語の意味は？
                     </div>
 
                     <div class="word" id="word"></div>
@@ -463,7 +372,7 @@
                         class="action-button missed-button"
                         id="missed-button"
                     >
-                        ← Didn't remember
+                        ← 思い出せなかった
                     </button>
 
                     <button
@@ -471,39 +380,39 @@
                         class="action-button remembered-button"
                         id="remembered-button"
                     >
-                        Remembered →
+                        覚えていた →
                     </button>
                 </div>
 
                 <div class="hint">
-                    Tap the card to reveal the reading and meaning. Use ← and →, or swipe to rate your answer.
+                    カードをタップすると読み方・意味が表示されます。←／→キー、またはスワイプでも回答できます。
                 </div>
             </div>
         </section>
 
         <section id="summary-section" class="summary hidden">
-            <h2 id="summary-title">Study complete!</h2>
+            <h2 id="summary-title">学習完了！</h2>
             <p id="summary-message"></p>
 
             <div class="summary-stats">
                 <div class="stat">
                     <div class="stat-value" id="stat-total">0</div>
-                    <div class="stat-label">Unique words studied</div>
+                    <div class="stat-label">学習した単語数</div>
                 </div>
 
                 <div class="stat">
                     <div class="stat-value" id="stat-accuracy">0%</div>
-                    <div class="stat-label">First-round accuracy</div>
+                    <div class="stat-label">初回の正答率</div>
                 </div>
 
                 <div class="stat">
                     <div class="stat-value" id="stat-corrected">0</div>
-                    <div class="stat-label">Words corrected</div>
+                    <div class="stat-label">復習で覚えた単語数</div>
                 </div>
 
                 <div class="stat">
                     <div class="stat-value" id="stat-rounds">0</div>
-                    <div class="stat-label">Rounds completed</div>
+                    <div class="stat-label">完了したラウンド数</div>
                 </div>
             </div>
 
@@ -513,7 +422,7 @@
                     class="secondary-button"
                     id="review-button"
                 >
-                    Review missed words again
+                    間違えた単語をもう一度復習
                 </button>
 
                 <button
@@ -521,14 +430,13 @@
                     class="remembered-button"
                     id="restart-button"
                 >
-                    Choose another session
+                    別の学習を始める
                 </button>
             </div>
         </section>
     </main>
 
     <script>
-        const levelSection = document.getElementById("level-section");
         const studySection = document.getElementById("study-section");
         const summarySection = document.getElementById("summary-section");
 
@@ -560,13 +468,6 @@
         let originalDeck = [];
         let currentDeck = [];
         let currentIndex = 0;
-        let shuffleBag = [];
-        let nextBagIndex = 0;
-        let sessionStartIndex = 0;
-        let selectedSessionSize = 20;
-        let shuffleCycle = 1;
-
-        const SHUFFLE_BAG_KEY = "tango-study-shuffle-bag-v1";
         let currentRound = 1;
 
         let missedThisRound = [];
@@ -589,91 +490,6 @@
             }
 
             return result;
-        }
-
-        function getVocabularyWords() {
-            return originalDeck.map(item => item.word);
-        }
-
-        function saveShuffleProgress() {
-            try {
-                localStorage.setItem(
-                    SHUFFLE_BAG_KEY,
-                    JSON.stringify({
-                        version: 1,
-                        vocabularyWords: getVocabularyWords(),
-                        shuffledWords: shuffleBag,
-                        nextIndex: nextBagIndex,
-                        cycle: shuffleCycle
-                    })
-                );
-            } catch (error) {
-                console.warn("Could not save Tango study progress:", error);
-            }
-        }
-
-        function loadShuffleProgress() {
-            const vocabularyWords = getVocabularyWords();
-            const vocabularyWordSet = new Set(vocabularyWords);
-
-            try {
-                const saved = JSON.parse(
-                    localStorage.getItem(SHUFFLE_BAG_KEY) || "null"
-                );
-
-                const validSavedState =
-                    saved &&
-                    saved.version === 1 &&
-                    Array.isArray(saved.vocabularyWords) &&
-                    Array.isArray(saved.shuffledWords) &&
-                    saved.vocabularyWords.length === vocabularyWords.length &&
-                    new Set(saved.vocabularyWords).size === vocabularyWords.length &&
-                    saved.vocabularyWords.every(word => vocabularyWordSet.has(word)) &&
-                    saved.shuffledWords.length === vocabularyWords.length &&
-                    new Set(saved.shuffledWords).size === vocabularyWords.length &&
-                    saved.shuffledWords.every(word => vocabularyWordSet.has(word)) &&
-                    Number.isInteger(saved.nextIndex) &&
-                    saved.nextIndex >= 0 &&
-                    saved.nextIndex <= saved.shuffledWords.length &&
-                    Number.isInteger(saved.cycle) &&
-                    saved.cycle >= 1;
-
-                if (validSavedState) {
-                    shuffleBag = saved.shuffledWords;
-                    nextBagIndex = saved.nextIndex;
-                    shuffleCycle = saved.cycle;
-                    return;
-                }
-            } catch (error) {
-                console.warn("Could not read Tango study progress:", error);
-            }
-
-            // Rebuild only study order if vocabulary or saved progress changed.
-            shuffleBag = shuffle(vocabularyWords);
-            nextBagIndex = 0;
-            shuffleCycle = 1;
-            saveShuffleProgress();
-        }
-
-        function getNextSessionWords(size) {
-            // Start a new cycle only after every word in the current cycle
-            // has been assigned to a completed session.
-            if (nextBagIndex >= shuffleBag.length) {
-                shuffleBag = shuffle(getVocabularyWords());
-                nextBagIndex = 0;
-                shuffleCycle++;
-                saveShuffleProgress();
-            }
-
-            sessionStartIndex = nextBagIndex;
-            const endIndex = Math.min(
-                sessionStartIndex + size,
-                shuffleBag.length
-            );
-            // Preserve the order selected by the shuffle bag.
-            return shuffleBag
-                .slice(sessionStartIndex, endIndex)
-                .map(word => originalDeck.find(item => item.word === word));
         }
 
         function getExampleJapanese(item) {
@@ -711,15 +527,15 @@
             answerRevealed = true;
             answerShownAsFeedback = asMissedFeedback;
             cardLabel.textContent = asMissedFeedback
-                ? "Answer"
-                : "Reading and meaning — did you remember?";
+                ? "答え"
+                : "読み方と意味を確認して、覚えていたか回答してください";
 
             if (asMissedFeedback) {
-                missedButton.textContent = "← Next";
-                rememberedButton.textContent = "Next →";
+                missedButton.textContent = "← 次へ";
+                rememberedButton.textContent = "次へ →";
             } else {
-                missedButton.textContent = "← Didn't remember";
-                rememberedButton.textContent = "Remembered →";
+                missedButton.textContent = "← 思い出せなかった";
+                rememberedButton.textContent = "覚えていた →";
             }
         }
 
@@ -730,7 +546,7 @@
                 ? 0
                 : (completed / total) * 100;
 
-            roundLabel.textContent = `Round ${currentRound}`;
+            roundLabel.textContent = `ラウンド ${currentRound}`;
             progressLabel.textContent = `${completed} / ${total}`;
             progressBar.style.width = `${percentage}%`;
 
@@ -753,9 +569,9 @@
 
             answerRevealed = false;
             answerShownAsFeedback = false;
-            cardLabel.textContent = "What does this word mean?";
-            missedButton.textContent = "← Didn't remember";
-            rememberedButton.textContent = "Remembered →";
+            cardLabel.textContent = "この単語の意味は？";
+            missedButton.textContent = "← 思い出せなかった";
+            rememberedButton.textContent = "覚えていた →";
 
             updateProgress();
         }
@@ -773,9 +589,9 @@
             if (!answerShownAsFeedback) {
                 hideAnswer();
                 answerRevealed = false;
-                cardLabel.textContent = "What does this word mean?";
-                missedButton.textContent = "← Didn't remember";
-                rememberedButton.textContent = "Remembered →";
+                cardLabel.textContent = "この単語の意味は？";
+                missedButton.textContent = "← 思い出せなかった";
+                rememberedButton.textContent = "覚えていた →";
             }
         }
 
@@ -835,8 +651,9 @@
                 correctedWords.add(item.word);
             }
 
-            currentIndex++;
-            renderCard();
+            // Correct answers also reveal the definition and example.
+            // The next click on either action button advances to the next card.
+            showAnswer(item, true);
         }
 
         function finishRound() {
@@ -875,14 +692,6 @@
 
             sessionFinished = true;
 
-            // Advance only after the main round and missed-word review finish.
-            // If a session is abandoned, the same batch will be offered again.
-            nextBagIndex = Math.min(
-                sessionStartIndex + selectedSessionSize,
-                shuffleBag.length
-            );
-            saveShuffleProgress();
-
             studySection.classList.add("hidden");
             summarySection.classList.remove("hidden");
 
@@ -901,12 +710,12 @@
                 completedRounds;
 
             document.getElementById("summary-title").textContent =
-                "Study complete!";
+                "学習完了！";
 
             document.getElementById("summary-message").textContent =
                 missedFirstRound.length === 0
-                    ? "Excellent! You remembered every word in the first round."
-                    : "You've finished this session. Keep practising to improve your recall.";
+                    ? "すばらしい！初回ですべての単語を覚えていました。"
+                    : "今回の学習は終了です。繰り返し復習して、記憶を定着させましょう。";
 
             reviewButton.classList.toggle(
                 "hidden",
@@ -920,7 +729,7 @@
                 fetch("/api/study-session/complete", { method: "POST" })
                     .then(response => {
                         if (!response.ok) {
-                            throw new Error("Could not record completed study session.");
+                            throw new Error("学習完了を記録できませんでした。");
                         }
                         return response.json();
                     })
@@ -929,7 +738,7 @@
                             result.count;
                     })
                     .catch(error => {
-                        console.error("Failed to record completed study session:", error);
+                        console.error("学習完了の記録に失敗しました：", error);
                     });
             }
         }
@@ -951,25 +760,11 @@
             renderCard();
         }
 
-        function returnToLevelSelection() {
-            summarySection.classList.add("hidden");
-            studySection.classList.add("hidden");
-            levelSection.classList.remove("hidden");
-        }
-
-        function startSession(size) {
-            currentDeck = getNextSessionWords(size);
-            selectedSessionSize = currentDeck.length;
-
-            if (currentDeck.length === 0 || currentDeck.some(item => !item)) {
-                levelSection.classList.add("hidden");
-                errorMessage.textContent = "No valid vocabulary is available for study.";
-                errorMessage.classList.remove("hidden");
-                return;
-            }
-
+        function restartSession() {
+            currentDeck = shuffle(originalDeck);
             currentIndex = 0;
             currentRound = 1;
+
             missedThisRound = [];
             missedFirstRound = [];
             firstRoundRemembered = new Set();
@@ -980,7 +775,6 @@
             sessionFinished = false;
             sessionCounted = false;
 
-            levelSection.classList.add("hidden");
             summarySection.classList.add("hidden");
             studySection.classList.remove("hidden");
             loading.classList.add("hidden");
@@ -996,32 +790,22 @@
 
                 if (!response.ok) {
                     throw new Error(
-                        `Could not load vocabulary (HTTP ${response.status}).`
+                        `単語を読み込めませんでした（HTTP ${response.status}）。`
                     );
                 }
 
                 const vocabulary = await response.json();
 
                 if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
-                    throw new Error("Your vocabulary database is empty.");
+                    throw new Error("単語データベースに単語がありません。");
                 }
 
                 originalDeck = vocabulary;
-
-                const wordNames = getVocabularyWords();
-                if (new Set(wordNames).size !== wordNames.length) {
-                    throw new Error(
-                        "Each vocabulary entry must have a unique word for reliable study tracking."
-                    );
-                }
-
-                loadShuffleProgress();
-                loading.classList.add("hidden");
-                levelSection.classList.remove("hidden");
+                restartSession();
             } catch (error) {
                 loading.classList.add("hidden");
                 errorMessage.textContent =
-                    `Unable to load vocabulary: ${error.message}`;
+                    `単語を読み込めませんでした：${error.message}`;
                 errorMessage.classList.remove("hidden");
             }
         }
@@ -1029,13 +813,7 @@
         missedButton.addEventListener("click", markMissed);
         rememberedButton.addEventListener("click", markRemembered);
         reviewButton.addEventListener("click", startReviewAgain);
-        restartButton.addEventListener("click", returnToLevelSelection);
-
-        document.querySelectorAll(".level-button").forEach(button => {
-            button.addEventListener("click", () => {
-                startSession(Number(button.dataset.size));
-            });
-        });
+        restartButton.addEventListener("click", restartSession);
 
         document.addEventListener("keydown", event => {
             if (

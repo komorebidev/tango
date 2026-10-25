@@ -1,109 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>追加 | 単語</title>
   <style>
-    :root { color-scheme: light dark; --bg:#f5f6f8; --panel:#fff; --text:#20242b; --muted:#687180; --line:#d9dee7; --accent:#315bd6; --danger:#b42318; --success:#167647; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#15171b; --panel:#202329; --text:#f2f4f7; --muted:#aab2bf; --line:#3b414c; --accent:#8aa7ff; --danger:#ff938a; --success:#7dd9a7; } }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    main { width:min(900px, calc(100% - 32px)); margin:32px auto 64px; }
-    a { color:var(--accent); }
-    h1 { margin:0 0 8px; font-size:clamp(1.7rem,4vw,2.2rem); }
-    h2 { margin:0 0 12px; font-size:1.2rem; }
-    p { margin:0 0 14px; }
-    .muted { color:var(--muted); }
-    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:20px; box-shadow:0 3px 14px #00000008; }
-    label { display:block; font-weight:650; margin:0 0 6px; }
-    input, textarea { width:100%; border:1px solid var(--line); border-radius:9px; background:var(--panel); color:var(--text); padding:11px 12px; font:inherit; }
-    textarea { min-height:88px; resize:vertical; }
-    .field { margin:14px 0; }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
-    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    button { border:1px solid var(--line); border-radius:9px; padding:10px 14px; font:inherit; font-weight:650; cursor:pointer; background:var(--panel); color:var(--text); }
-    button.primary { background:var(--accent); border-color:var(--accent); color:white; }
-    button:disabled { opacity:.55; cursor:wait; }
-    .status { margin-top:12px; white-space:pre-wrap; }
-    .status.error { color:var(--danger); }
-    .status.success { color:var(--success); }
-    .hidden { display:none !important; }
-    .raw-output { min-height:130px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.9rem; }
-    .jisho-result { border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:12px; }
-    .result-heading { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
-    .japanese { font-size:1.12rem; font-weight:750; }
-    .tag { display:inline-block; border:1px solid var(--line); color:var(--muted); border-radius:99px; padding:2px 8px; font-size:.8rem; margin:3px 4px 0 0; }
-    .meaning-text { margin:8px 0; overflow-wrap:anywhere; }
-    .field-preview { border-radius:8px; background:var(--bg); padding:10px 12px; margin:10px 0; }
-    @media (max-width:650px) { main { margin-top:20px; } .panel { padding:16px; } .grid { grid-template-columns:1fr; } }
+    :root {
+      color-scheme: light;
+      --bg: #f7f5ef;
+      --panel: #fffefa;
+      --text: #24332c;
+      --muted: #68766e;
+      --line: #e1e5dc;
+      --accent: #315b45;
+      --accent-hover: #244735;
+      --danger: #a33e36;
+      --success: #2d704e;
+      --soft-green: #edf4ed;
+      --soft-rose: #fbefec;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(222, 232, 216, .55), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { width: min(820px, calc(100% - 32px)); margin: 34px auto 72px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: .94rem; margin-bottom: 18px; }
+    .back-link:hover { color: var(--accent); }
+    .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 5vw, 2.55rem); line-height: 1.2; letter-spacing: -.04em; }
+    h2 { margin: 0 0 8px; font-size: 1.22rem; line-height: 1.35; letter-spacing: -.02em; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+    .intro { max-width: 620px; margin-bottom: 26px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(18px, 4vw, 28px);
+      margin-top: 18px;
+      box-shadow: 0 8px 28px rgba(40, 58, 44, .045);
+    }
+    .section-kicker { display: inline-block; margin-bottom: 8px; color: var(--muted); font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    label { display: block; font-weight: 700; margin: 0 0 7px; }
+    input, textarea {
+      width: 100%; border: 1px solid #d5ddd2; border-radius: 12px;
+      background: #fff; color: var(--text); padding: 12px 14px; font: inherit;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49, 91, 69, .13); }
+    input::placeholder, textarea::placeholder { color: #9aa59b; }
+    textarea { min-height: 92px; resize: vertical; }
+    .field { margin: 16px 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+    button {
+      border: 1px solid #d7dfd4; border-radius: 999px; padding: 10px 17px;
+      font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer;
+      background: #fff; color: var(--text); transition: transform .15s, background .15s, border-color .15s;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); border-color: #a9bba9; background: #f6f8f3; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button:focus-visible, a:focus-visible { outline: 3px solid #93b99b; outline-offset: 3px; }
+    button:disabled { opacity: .55; cursor: wait; transform: none; }
+    .status { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
+    .status.error { color: var(--danger); }
+    .status.success { color: var(--success); }
+    .hidden { display: none !important; }
+    .raw-output { min-height: 130px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9rem; }
+    .jisho-result { border: 1px solid var(--line); border-radius: 15px; padding: 18px; margin-top: 12px; background: #fff; }
+    .result-heading { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .japanese { font-size: 1.12rem; font-weight: 800; }
+    .tag { display: inline-block; border: 1px solid #dce5d9; background: var(--soft-green); color: #486650; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
+    .meaning-text { margin: 10px 0; overflow-wrap: anywhere; }
+    .field-preview { border-radius: 10px; background: var(--soft-green); padding: 10px 12px; margin: 10px 0; }
+    .step-number { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; margin-right: 7px; background: var(--soft-green); color: var(--accent); font-size: .82rem; }
+    @media (max-width: 650px) {
+      main { margin-top: 22px; }
+      .grid { grid-template-columns: 1fr; }
+      .panel { border-radius: 16px; }
+      .actions button { flex: 1 1 auto; }
+    }
   </style>
 </head>
 <body>
 <main>
-  <p><a href="/">← 戻る</a></p>
-  <h1>Add vocabulary</h1>
-  <p class="muted">Generate a draft with AI, compare it with Jisho, edit the fields, then save.</p>
+  <a class="back-link" href="/">← 単語カードに戻る</a>
+  <p class="eyebrow">TANGO / VOCABULARY</p>\n  <h1>単語を追加</h1>
+  <p class="muted intro">AIで下書きを作成し、Jishoの辞書情報と照らし合わせて内容を確認してから保存します。</p>
 
   <section class="panel" aria-labelledby="generate-heading">
-    <h2 id="generate-heading">Generate with AI</h2>
+    <span class="section-kicker">STEP 1 · CREATE A DRAFT</span>\n    <h2 id="generate-heading">AIで単語を作成</h2>
     <form id="generate-form">
       <div class="field">
-        <label for="word-input">Japanese word</label>
-        <input id="word-input" name="word" type="text" required autocomplete="off" placeholder="e.g. 意思表示">
+        <label for="word-input">日本語の単語</label>
+        <input id="word-input" name="word" type="text" required autocomplete="off" placeholder="例：意思表示">
       </div>
       <div class="actions">
-        <button id="generate-button" class="primary" type="submit">Generate entry</button>
-        <button id="jisho-button" type="button">Look up on Jisho</button>
+        <button id="generate-button" class="primary" type="submit">AIで下書きを作成</button>
+        <button id="jisho-button" type="button">Jishoで検索</button>
       </div>
       <div id="generate-status" class="status" role="status" aria-live="polite"></div>
     </form>
   </section>
 
   <section id="jisho-section" class="panel hidden" aria-labelledby="jisho-heading">
-    <h2 id="jisho-heading">Jisho reference</h2>
-    <p class="muted">Choose a result below to copy its reading and/or meaning. Each selection also asks AI to try to create an example sentence and translation. If AI is unavailable, you can still save with those two fields blank.</p>
+    <span class="section-kicker">DICTIONARY REFERENCE</span>\n    <h2 id="jisho-heading">Jishoの検索結果</h2>
+    <p class="muted">候補を選ぶと、読み方や意味を入力欄に反映できます。選択後、AIが例文と英訳の作成を試みます。AIが利用できない場合は、例文と英訳を空欄のまま保存できます。</p>
     <div id="jisho-status" class="status" role="status" aria-live="polite"></div>
     <div id="jisho-results"></div>
   </section>
 
   <section id="preview-section" class="panel hidden" aria-labelledby="preview-heading">
-    <h2 id="preview-heading">2. Review and edit entry</h2>
-    <p class="muted">These are the values that will be saved. Word, reading, and meaning are required; example and translation may be blank if AI is unavailable.</p>
+    <span class="section-kicker">STEP 2 · REVIEW</span>\n    <h2 id="preview-heading">内容を確認・編集</h2>
+    <p class="muted">以下の内容が保存されます。単語・読み方・意味は必須です。AIが利用できない場合、例文と英訳は空欄でも構いません。</p>
     <form id="save-form">
       <div class="grid">
         <div class="field">
-          <label for="entry-word">Word</label>
+          <label for="entry-word">単語</label>
           <input id="entry-word" name="word" required>
         </div>
         <div class="field">
-          <label for="entry-reading">Reading</label>
+          <label for="entry-reading">読み方</label>
           <input id="entry-reading" name="reading" required>
         </div>
       </div>
       <div class="field">
-        <label for="entry-meaning">English meaning</label>
+        <label for="entry-meaning">意味（英語）</label>
         <textarea id="entry-meaning" name="meaning" required></textarea>
       </div>
       <div class="field">
-        <label for="entry-example">Example sentence (Japanese)</label>
+        <label for="entry-example">例文（日本語）</label>
         <textarea id="entry-example" name="example"></textarea>
       </div>
       <div class="field">
-        <label for="entry-translation">Example translation (English)</label>
+        <label for="entry-translation">例文の英訳</label>
         <textarea id="entry-translation" name="translation"></textarea>
       </div>
       <div class="actions">
-        <button class="primary" id="save-button" type="submit">Confirm and save</button>
-        <button id="discard-button" type="button">Discard draft</button>
+        <button class="primary" id="save-button" type="submit">確認して保存</button>
+        <button id="discard-button" type="button">下書きを破棄</button>
       </div>
       <div id="save-status" class="status" role="status" aria-live="polite"></div>
     </form>
   </section>
 
   <section id="raw-section" class="panel hidden" aria-labelledby="raw-heading">
-    <h2 id="raw-heading">Raw AI output</h2>
-    <p class="muted">The original response returned by the model, before the app parses it into fields.</p>
+    <h2 id="raw-heading">AIの元の出力</h2>
+    <p class="muted">AIモデルの回答を、入力欄に分割する前の状態で表示します。</p>
     <textarea id="raw-output" class="raw-output" readonly spellcheck="false"></textarea>
   </section>
 </main>
@@ -148,7 +200,7 @@
     if (!word) return;
 
     generateButton.disabled = true;
-    setStatus(generateStatus, 'Generating entry…');
+    setStatus(generateStatus, '単語データを生成しています…');
     setStatus(saveStatus);
     try {
       const response = await fetch('/api/vocabulary/generate', {
@@ -162,11 +214,11 @@
       document.getElementById('raw-output').value = data.raw_output || '';
       previewSection.classList.remove('hidden');
       rawSection.classList.remove('hidden');
-      setStatus(generateStatus, 'Draft generated. Review the fields before saving.', 'success');
+      setStatus(generateStatus, '下書きを作成しました。保存前に内容を確認してください。', 'success');
       setStatus(saveStatus);
       previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
-      setStatus(generateStatus, error.message || 'Could not generate the entry.', 'error');
+      setStatus(generateStatus, error.message || '下書きを作成できませんでした。', 'error');
     } finally {
       generateButton.disabled = false;
     }
@@ -176,7 +228,7 @@
     const word = fields.word.value.trim() || wordInput.value.trim();
     const reading = fields.reading.value.trim() || result.reading || '';
     const meaning = fields.meaning.value.trim() || result.meaning || '';
-    setStatus(saveStatus, 'Jisho values selected. Asking AI to create an example sentence…');
+    setStatus(saveStatus, 'Jishoの情報を反映しました。AIが例文を作成しています…');
 
     try {
       const response = await fetch('/api/vocabulary/enrich-example', {
@@ -187,18 +239,18 @@
       const data = await readResponse(response);
       fields.example.value = data.example || '';
       fields.translation.value = data.translation || '';
-      setStatus(saveStatus, 'Jisho values copied and an example was generated. Review the fields before saving.', 'success');
+      setStatus(saveStatus, 'Jishoの情報と例文を反映しました。保存前に内容を確認してください。', 'success');
     } catch (error) {
       // Example generation is best-effort. Keep any existing text, and allow
       // the user to save with blank example/translation fields if needed.
-      setStatus(saveStatus, `Jisho values copied, but AI could not generate an example (${error.message || 'request failed'}). You can still save with the example and translation blank.`, 'error');
+      setStatus(saveStatus, `Jisho values copied, but AI could not generate an example (${error.message || 'リクエストに失敗しました'}). 例文と英訳を空欄のまま保存することもできます。`, 'error');
     }
   }
 
   jishoButton.addEventListener('click', async () => {
     const word = (fields.word.value.trim() || wordInput.value.trim());
     if (!word) {
-      setStatus(jishoStatus, 'Enter a Japanese word first.', 'error');
+      setStatus(jishoStatus, '先に日本語の単語を入力してください。', 'error');
       jishoSection.classList.remove('hidden');
       return;
     }
@@ -206,7 +258,7 @@
     jishoButton.disabled = true;
     jishoSection.classList.remove('hidden');
     jishoResults.replaceChildren();
-    setStatus(jishoStatus, 'Searching Jisho…');
+    setStatus(jishoStatus, 'Jishoを検索しています…');
     try {
       const response = await fetch('/api/vocabulary/jisho', {
         method: 'POST',
@@ -215,10 +267,10 @@
       });
       const data = await readResponse(response);
       if (!data.results || data.results.length === 0) {
-        setStatus(jishoStatus, `No dictionary results found for “${word}”.`, '');
+        setStatus(jishoStatus, `「${word}」の辞書候補が見つかりませんでした。`, '');
         return;
       }
-      setStatus(jishoStatus, `${data.results.length} result(s) found. Choose the most appropriate entry.`);
+      setStatus(jishoStatus, `${data.results.length}件の候補が見つかりました。最も適切なものを選んでください。`);
       data.results.forEach((result, index) => {
         const card = document.createElement('article');
         card.className = 'jisho-result';
@@ -232,7 +284,7 @@
         if (result.is_common) {
           const common = document.createElement('span');
           common.className = 'tag';
-          common.textContent = 'Common word';
+          common.textContent = 'よく使われる単語';
           heading.appendChild(common);
         }
         card.appendChild(heading);
@@ -250,14 +302,14 @@
 
         const meaning = document.createElement('p');
         meaning.className = 'meaning-text';
-        meaning.textContent = result.meaning || 'No English definitions supplied.';
+        meaning.textContent = result.meaning || '英語の意味は登録されていません。';
         card.appendChild(meaning);
 
         const actions = document.createElement('div');
         actions.className = 'actions';
         const useReading = document.createElement('button');
         useReading.type = 'button';
-        useReading.textContent = 'Use reading';
+        useReading.textContent = '読み方を使う';
         useReading.disabled = !result.reading;
         useReading.addEventListener('click', async () => {
           fields.word.value = result.word || word;
@@ -267,7 +319,7 @@
         });
         const useMeaning = document.createElement('button');
         useMeaning.type = 'button';
-        useMeaning.textContent = 'Use meaning';
+        useMeaning.textContent = '意味を使う';
         useMeaning.disabled = !result.meaning;
         useMeaning.addEventListener('click', async () => {
           fields.word.value = result.word || word;
@@ -278,7 +330,7 @@
         const useBoth = document.createElement('button');
         useBoth.type = 'button';
         useBoth.className = 'primary';
-        useBoth.textContent = 'Use both';
+        useBoth.textContent = '両方を使う';
         useBoth.disabled = !result.reading && !result.meaning;
         useBoth.addEventListener('click', async () => {
           fields.word.value = result.word || word;
@@ -291,14 +343,14 @@
         link.href = result.url || `https://jisho.org/search/${encodeURIComponent(word)}`;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = 'Open on Jisho ↗';
+        link.textContent = 'Jishoで開く ↗';
         link.style.alignSelf = 'center';
         actions.append(useReading, useMeaning, useBoth, link);
         card.appendChild(actions);
         jishoResults.appendChild(card);
       });
     } catch (error) {
-      setStatus(jishoStatus, error.message || 'Jisho lookup failed.', 'error');
+      setStatus(jishoStatus, error.message || 'Jishoの検索に失敗しました。', 'error');
     } finally {
       jishoButton.disabled = false;
     }
@@ -310,7 +362,7 @@
       Object.entries(fields).map(([key, element]) => [key, element.value.trim()])
     );
     saveButton.disabled = true;
-    setStatus(saveStatus, 'Saving vocabulary entry…');
+    setStatus(saveStatus, '単語を保存しています…');
     try {
       const response = await fetch('/api/vocabulary/save', {
         method: 'POST',
@@ -318,18 +370,18 @@
         body: JSON.stringify(entry)
       });
       const data = await readResponse(response);
-      const destination = data.destination === 'github' ? 'GitHub' : 'the local database';
+      const destination = data.destination === 'github' ? 'GitHub' : 'ローカルデータベース';
       const hasExample = Boolean(entry.example && entry.translation);
-      setStatus(saveStatus, `Saved successfully to ${destination}.${hasExample ? '' : ' This entry has no example sentence or translation.'}`, 'success');
+      setStatus(saveStatus, `${destination}に保存しました。${hasExample ? '' : ' 例文または英訳が入力されていません。'}`, 'success');
     } catch (error) {
-      setStatus(saveStatus, error.message || 'Could not save the entry.', 'error');
+      setStatus(saveStatus, error.message || '単語を保存できませんでした。', 'error');
     } finally {
       saveButton.disabled = false;
     }
   });
 
   document.getElementById('discard-button').addEventListener('click', () => {
-    if (!confirm('Discard this draft?')) return;
+    if (!confirm('この下書きを破棄しますか？')) return;
     for (const element of Object.values(fields)) element.value = '';
     document.getElementById('raw-output').value = '';
     previewSection.classList.add('hidden');
