@@ -73,31 +73,7 @@ az deployment tenant create --name tango-entra-deployment --location japaneast -
 * Inside the package directory (flask files)
 
 ```python
-Set-Location "xxxapp"
-
-@'
-from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
-
-root = Path.cwd()
-output = root.parent / "tangoapp.zip"
-
-files = [
-    "app.py",
-    "cloudflare_ai.py",
-    "requirements.txt",
-    "templates/style.css",
-    "templates/app.js",
-    "templates/add_vocabulary.html",
-    "templates/index.html",
-]
-
-with ZipFile(output, "w", ZIP_DEFLATED) as z:
-    for name in files:
-        z.write(root / name, arcname=name)
-
-print(f"Created {output}")
-'@ | python -
+python -c "import os, zipfile; zip_path = '../app.zip'; zipf = zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED); [zipf.write(os.path.relpath(os.path.join(r, f), '.')) for r, d, fs in os.walk('.') for f in fs if os.path.relpath(os.path.join(r, f), '.') != '../app.zip']; zipf.close(); print(f'Successfully created zip at: {os.path.abspath(zip_path)}')"
 ```
 
 ### Flask deployment command
@@ -111,7 +87,7 @@ $app = "tangoapp-$suffix"
 az webapp deploy `
   --resource-group $rg `
   --name $app `
-  --src-path "tangoapp.zip" `
+  --src-path "app.zip" `
   --type zip
 ```
 
