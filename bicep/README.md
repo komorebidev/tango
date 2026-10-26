@@ -79,16 +79,7 @@ python -c "import os, zipfile; zip_path = '../app.zip'; zipf = zipfile.ZipFile(z
 ### Flask deployment command
 
 ```powershell
-$subId = az account show --query id --output tsv
-$suffix = $subId.Substring($subId.Length - 4)
-$rg = "tango-$suffix"
-$app = "tangoapp-$suffix"
-
-az webapp deploy `
-  --resource-group $rg `
-  --name $app `
-  --src-path "app.zip" `
-  --type zip
+$subId = az account show --query id --output tsv; $suffix = $subId.Substring($subId.Length - 4); $rg = "tango-$suffix"; $app = "tangoapp-$suffix"; az webapp deploy --resource-group $rg --name $app --src-path "app.zip" --type zip
 ```
 
 ## Check deploy status
