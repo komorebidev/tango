@@ -268,9 +268,100 @@
         }
 
         .tutor-content {
-            white-space: pre-wrap;
+            white-space: normal;
             overflow-wrap: anywhere;
             line-height: 1.8;
+        }
+
+        .tutor-content > :first-child {
+            margin-top: 0;
+        }
+
+        .tutor-content > :last-child {
+            margin-bottom: 0;
+        }
+
+        .tutor-content h1,
+        .tutor-content h2,
+        .tutor-content h3,
+        .tutor-content h4 {
+            line-height: 1.45;
+            margin: 1.1em 0 0.45em;
+        }
+
+        .tutor-content h1 { font-size: 1.3rem; }
+        .tutor-content h2 { font-size: 1.18rem; }
+        .tutor-content h3 { font-size: 1.08rem; }
+        .tutor-content h4 { font-size: 1rem; }
+
+        .tutor-content p {
+            margin: 0 0 0.9em;
+        }
+
+        .tutor-content ul,
+        .tutor-content ol {
+            padding-left: 1.5rem;
+            margin: 0.45em 0 1em;
+        }
+
+        .tutor-content li + li {
+            margin-top: 0.25em;
+        }
+
+        .tutor-content code {
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            background: #f0eadf;
+            border-radius: 4px;
+            padding: 0.12em 0.35em;
+            font-size: 0.92em;
+            overflow-wrap: anywhere;
+        }
+
+        .tutor-content pre {
+            background: #f0eadf;
+            border-radius: 9px;
+            padding: 12px;
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .tutor-content pre code {
+            background: transparent;
+            padding: 0;
+            overflow-wrap: normal;
+        }
+
+        .tutor-content blockquote {
+            margin: 0.8em 0;
+            padding-left: 1em;
+            border-left: 3px solid #d9c8a6;
+            color: #666;
+        }
+
+        .tutor-content hr {
+            border: 0;
+            border-top: 1px solid #e6d9bd;
+            margin: 1em 0;
+        }
+
+        .tutor-content a {
+            color: #315c50;
+            text-decoration: underline;
+            overflow-wrap: anywhere;
+        }
+
+        .tutor-content table {
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+        }
+
+        .tutor-content th,
+        .tutor-content td {
+            border: 1px solid #e6d9bd;
+            padding: 6px 9px;
+            text-align: left;
         }
 
         .tutor-explanation .tutor-retry {
@@ -611,6 +702,8 @@
         </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js"></script>
     <script>
         const studySection = document.getElementById("study-section");
         const summarySection = document.getElementById("summary-section");
@@ -649,6 +742,26 @@
             ["response_received", "AI応答を受信"],
             ["completed", "解説を画面に表示"]
         ];
+
+        // Render AI-generated Markdown as formatted HTML. Marked converts
+        // Markdown; DOMPurify sanitizes the generated HTML before insertion.
+        // If either CDN library fails to load, fall back to safe plain text.
+        function renderTutorMarkdown(markdown) {
+            const source = String(markdown ?? "");
+
+            if (window.marked && window.DOMPurify) {
+                const html = window.marked.parse(source, {
+                    gfm: true,
+                    breaks: true
+                });
+                tutorExplanationContent.innerHTML = window.DOMPurify.sanitize(html, {
+                    USE_PROFILES: { html: true }
+                });
+            } else {
+                tutorExplanationContent.textContent = source;
+                console.warn("Markdown libraries did not load; showing tutor output as plain text.");
+            }
+        }
 
         function renderTutorProgress(stage, elapsedSeconds) {
             const isFailed = stage === "failed";
@@ -744,7 +857,7 @@
                     renderTutorProgress(status.stage || lastObservedTutorStage, status.elapsed_seconds);
 
                     if (status.status === "completed") {
-                        tutorExplanationContent.textContent = status.explanation || "解説が空でした。もう一度お試しください。";
+                        renderTutorMarkdown(status.explanation || "解説が空でした。もう一度お試しください。");
                         renderTutorProgress("completed", status.elapsed_seconds);
                         tutorHelpButton.textContent = "💡 もう一度解説してもらう";
                         break;
