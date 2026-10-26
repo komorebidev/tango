@@ -273,6 +273,10 @@
             line-height: 1.8;
         }
 
+        .tutor-content.tutor-content-plain {
+            white-space: pre-wrap;
+        }
+
         .tutor-content > :first-child {
             margin-top: 0;
         }
@@ -702,8 +706,9 @@
         </section>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js"></script>
+    <!-- Pinned browser builds loaded from jsDelivr; no files are added to the repository. -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js" crossorigin="anonymous"></script>
     <script>
         const studySection = document.getElementById("study-section");
         const summarySection = document.getElementById("summary-section");
@@ -743,24 +748,199 @@
             ["completed", "解説を画面に表示"]
         ];
 
-        // Render AI-generated Markdown as formatted HTML. Marked converts
-        // Markdown; DOMPurify sanitizes the generated HTML before insertion.
-        // If either CDN library fails to load, fall back to safe plain text.
-        function renderTutorMarkdown(markdown) {
-            const source = String(markdown ?? "");
+        // Render common Markdown without relying on external CDN scripts.
+        // All model-provided text is HTML-escaped before safe formatting tags are added.
+        function escapeTutorHtml(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
 
-            if (window.marked && window.DOMPurify) {
-                const html = window.marked.parse(source, {
-                    gfm: true,
-                    breaks: true
-                });
-                tutorExplanationContent.innerHTML = window.DOMPurify.sanitize(html, {
-                    USE_PROFILES: { html: true }
-                });
-            } else {
-                tutorExplanationContent.textContent = source;
-                console.warn("Markdown libraries did not load; showing tutor output as plain text.");
+        function renderTutorInline(text) {
+            const codeParts = [];
+            const codeToken = index => `\uE000${index}\uE001`;
+            let safeText = String(text).replace(/`([^`\n]+)`/g, (_match, code) => {
+                const index = codeParts.length;
+                codeParts.push(`<code>${escapeTutorHtml(code)}</code>`);
+                return codeToken(index);
+            });
+
+            safeText = escapeTutorHtml(safeText);
+            safeText = safeText
+                .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+                .replace(/__(.+?)__/g, "<strong>$1</strong>")
+                .replace(/~~(.+?)~~/g, "<del>$1</del>")
+                .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+
+            // Restore code spans after all other inline formatting so their contents remain literal.
+            safeText = safeText.replace(/\uE000(\d+)\uE001/g, (_match, index) => codeParts[Number(index)] || "");
+            return safeText;
+        }
+
+        function isTutorUnorderedList(line) {
+            return /^\s*[-*+]\s+/.test(line);
+        }
+
+        function isTutorOrderedList(line) {
+            return /^\s*\d+[.)]\s+/.test(line);
+        }
+
+        function isTutorRule(line) {
+            return /^\s{0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(line);
+        }
+
+        function splitTutorTableRow(line) {
+            let row = line.trim();
+            if (row.startsWith("|")) row = row.slice(1);
+            if (row.endsWith("|")) row = row.slice(0, -1);
+            return row.split("|").map(cell => cell.trim());
+        }
+
+        function renderTutorMarkdownFallback(markdown) {
+            let source = String(markdown ?? "").replace(/\r\n?/g, "\n");
+
+            // Some model responses may encode line breaks as literal backslash+n.
+            // Convert them only when the response contains no actual line breaks.
+            if (!source.includes("\n") && /\\n/.test(source)) {
+                source = source.replace(/(?:\\r)?\\n/g, "\n");
             }
+
+            const lines = source.split("\n");
+            const blocks = [];
+            let paragraph = [];
+
+            const flushParagraph = () => {
+                if (paragraph.length) {
+                    // Keep single newlines visible instead of collapsing them into one long line.
+                    blocks.push(`<p>${paragraph.map(renderTutorInline).join("<br>\n")}</p>`);
+                    paragraph = [];
+                }
+            };
+
+            let i = 0;
+            while (i < lines.length) {
+                const line = lines[i];
+                const trimmed = line.trim();
+
+                if (!trimmed) {
+                    flushParagraph();
+                    i++;
+                    continue;
+                }
+
+                // Fenced code block.
+                const fence = trimmed.match(/^(```+|~~~+)(.*)$/);
+                if (fence) {
+                    flushParagraph();
+                    const fenceMarker = fence[1].charAt(0);
+                    i++;
+                    const codeLines = [];
+                    while (i < lines.length && !new RegExp(`^\\s*${fenceMarker}{3,}\\s*$`).test(lines[i])) {
+                        codeLines.push(lines[i]);
+                        i++;
+                    }
+                    if (i < lines.length) i++;
+                    blocks.push(`<pre><code>${escapeTutorHtml(codeLines.join("\n"))}</code></pre>`);
+                    continue;
+                }
+
+                // ATX headings.
+                const heading = trimmed.match(/^(#{1,6})\s+(.+?)\s*#*$/);
+                if (heading) {
+                    flushParagraph();
+                    const level = heading[1].length;
+                    blocks.push(`<h${level}>${renderTutorInline(heading[2])}</h${level}>`);
+                    i++;
+                    continue;
+                }
+
+                if (isTutorRule(trimmed)) {
+                    flushParagraph();
+                    blocks.push("<hr>");
+                    i++;
+                    continue;
+                }
+
+                // GFM-style simple table: a header row followed by a separator row.
+                if (trimmed.includes("|") && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1].trim())) {
+                    flushParagraph();
+                    const headers = splitTutorTableRow(line);
+                    i += 2; // Skip header and separator.
+                    const rows = [];
+                    while (i < lines.length && lines[i].trim().includes("|") && lines[i].trim()) {
+                        rows.push(splitTutorTableRow(lines[i]));
+                        i++;
+                    }
+                    const headHtml = headers.map(cell => `<th>${renderTutorInline(cell)}</th>`).join("");
+                    const bodyHtml = rows.map(row => `<tr>${headers.map((_h, index) => `<td>${renderTutorInline(row[index] || "")}</td>`).join("")}</tr>`).join("");
+                    blocks.push(`<table><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table>`);
+                    continue;
+                }
+
+                // Consecutive unordered or ordered list items.
+                if (isTutorUnorderedList(line) || isTutorOrderedList(line)) {
+                    flushParagraph();
+                    const ordered = isTutorOrderedList(line);
+                    const items = [];
+                    while (i < lines.length && (ordered ? isTutorOrderedList(lines[i]) : isTutorUnorderedList(lines[i]))) {
+                        const itemText = lines[i].replace(ordered ? /^\s*\d+[.)]\s+/ : /^\s*[-*+]\s+/, "");
+                        items.push(`<li>${renderTutorInline(itemText)}</li>`);
+                        i++;
+                    }
+                    blocks.push(`<${ordered ? "ol" : "ul"}>${items.join("")}</${ordered ? "ol" : "ul"}>`);
+                    continue;
+                }
+
+                // Blockquotes.
+                if (/^\s*>/.test(line)) {
+                    flushParagraph();
+                    const quoteLines = [];
+                    while (i < lines.length && /^\s*>/.test(lines[i])) {
+                        quoteLines.push(lines[i].replace(/^\s*>\s?/, ""));
+                        i++;
+                    }
+                    blocks.push(`<blockquote><p>${quoteLines.map(renderTutorInline).join("<br>\n")}</p></blockquote>`);
+                    continue;
+                }
+
+                // Plain text lines remain separated by visible line breaks.
+                paragraph.push(line.trim());
+                i++;
+            }
+
+            flushParagraph();
+            tutorExplanationContent.innerHTML = blocks.join("\n") || "<p>解説が空でした。</p>";
+        }
+
+        // Prefer the pinned CDN libraries. The built-in fallback keeps headings,
+        // lists, and line breaks readable if either CDN request is blocked.
+        function renderTutorMarkdown(markdown) {
+            const source = String(markdown ?? "").replace(/\r\n?/g, "\n");
+
+            try {
+                if (
+                    window.marked && typeof window.marked.parse === "function" &&
+                    window.DOMPurify && typeof window.DOMPurify.sanitize === "function"
+                ) {
+                    const renderedHtml = window.marked.parse(source, {
+                        gfm: true,
+                        breaks: true
+                    });
+                    const safeHtml = window.DOMPurify.sanitize(renderedHtml, {
+                        USE_PROFILES: { html: true }
+                    });
+                    tutorExplanationContent.innerHTML = safeHtml || "<p>解説が空でした。</p>";
+                    tutorExplanationContent.classList.remove("tutor-content-plain");
+                    return;
+                }
+            } catch (error) {
+                console.error("Markdown rendering failed; using the built-in fallback.", error);
+            }
+
+            renderTutorMarkdownFallback(source);
         }
 
         function renderTutorProgress(stage, elapsedSeconds) {
