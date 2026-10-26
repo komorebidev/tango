@@ -77,6 +77,9 @@
     .hidden { display: none !important; }
     .raw-output { min-height: 130px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9rem; }
     .jisho-result { border: 1px solid var(--line); border-radius: 15px; padding: 18px; margin-top: 12px; background: #fff; }
+    .suggestion-card { border: 1px solid var(--line); border-radius: 15px; padding: 16px; margin-top: 12px; background: #fff; }
+    .suggestion-title { font-size: 1.08rem; font-weight: 800; overflow-wrap: anywhere; }
+    .suggestion-card .meaning-text { margin: 8px 0 12px; }
     .result-heading { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
     .japanese { font-size: 1.12rem; font-weight: 800; }
     .tag { display: inline-block; border: 1px solid #dce5d9; background: var(--soft-green); color: #486650; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
@@ -126,6 +129,14 @@
         <div id="ai-progress-elapsed" class="elapsed"></div>
       </section>
     </form>
+  </section>
+
+  <section id="suggest-section" class="panel hidden" aria-labelledby="suggest-heading">
+    <span class="section-kicker">ALTERNATIVE WORDS</span>
+    <h2 id="suggest-heading">もしかして、この単語ですか？</h2>
+    <p class="muted">入力された単語を特定できない場合、AIが考えられる候補を最大3件提案します。候補を選ぶと、その単語で下書きを作成します。</p>
+    <div id="suggest-status" class="status" role="status" aria-live="polite"></div>
+    <div id="suggest-results"></div>
   </section>
 
   <section id="jisho-section" class="panel hidden" aria-labelledby="jisho-heading">
@@ -187,6 +198,9 @@
   const jishoSection = document.getElementById('jisho-section');
   const jishoStatus = document.getElementById('jisho-status');
   const jishoResults = document.getElementById('jisho-results');
+  const suggestSection = document.getElementById('suggest-section');
+  const suggestStatus = document.getElementById('suggest-status');
+  const suggestResults = document.getElementById('suggest-results');
   const previewSection = document.getElementById('preview-section');
   const rawSection = document.getElementById('raw-section');
   const saveForm = document.getElementById('save-form');
@@ -274,7 +288,9 @@
         const elapsed = status.elapsed_seconds ?? ((Date.now() - clientStartedAt) / 1000);
         if (status.status === 'failed') {
           renderAiProgress(title, 'failed', elapsed, true, status.failed_at_stage || 'inference');
-          throw new Error(status.error || 'AI処理に失敗しました。');
+          const error = new Error(status.error || 'AI処理に失敗しました。');
+          error.suggestAvailable = Boolean(status.suggest_available);
+          throw error;
         }
         lastStage = status.stage || 'accepted';
         if (status.status === 'completed') {
@@ -291,21 +307,97 @@
     }
   }
 
+  function renderSuggestionResults(inputWord, alternatives) {
+    suggestSection.classList.remove('hidden');
+    suggestResults.replaceChildren();
+    const safeAlternatives = Array.isArray(alternatives)
+      ? alternatives.filter(item => item && typeof item.word === 'string' && item.word.trim()).slice(0, 3)
+      : [];
+
+    if (safeAlternatives.length === 0) {
+      setStatus(suggestStatus, `「${inputWord}」に近い候補を確信をもって見つけられませんでした。入力を確認するか、Jishoで検索してください。`);
+      suggestSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+
+    setStatus(suggestStatus, `「${inputWord}」の候補を${safeAlternatives.length}件表示しています。正しいと思うものを選んでください。`);
+    safeAlternatives.forEach((item, index) => {
+      const card = document.createElement('article');
+      card.className = 'suggestion-card';
+      const heading = document.createElement('div');
+      heading.className = 'suggestion-title';
+      heading.textContent = `${index + 1}. ${item.word}${item.reading ? `（${item.reading}）` : ''}`;
+      const meaning = document.createElement('p');
+      meaning.className = 'meaning-text';
+      meaning.textContent = item.meaning || '意味の候補はありません。';
+      const choose = document.createElement('button');
+      choose.type = 'button';
+      choose.className = 'primary';
+      choose.textContent = 'この候補で下書きを作成';
+      choose.addEventListener('click', () => {
+        wordInput.value = item.word;
+        generateForm.requestSubmit();
+      });
+      card.append(heading, meaning, choose);
+      suggestResults.appendChild(card);
+    });
+    suggestSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  async function requestAlternativeSuggestions(inputWord, reason) {
+    suggestSection.classList.remove('hidden');
+    suggestResults.replaceChildren();
+    setStatus(suggestStatus, `${reason} AIに代替候補を確認しています…`);
+    try {
+      const data = await runTrackedAiJob(
+        '/api/vocabulary/suggest/start',
+        { word: inputWord },
+        '代替候補の提案'
+      );
+      renderAiProgress('代替候補の提案', 'completed', lastAiJobElapsed);
+      renderSuggestionResults(inputWord, data.alternatives || []);
+    } catch (error) {
+      setStatus(
+        suggestStatus,
+        `代替候補も取得できませんでした（${error.message || 'AI処理に失敗しました'}）。入力を確認するか、Jishoで検索してください。`,
+        'error'
+      );
+    }
+  }
+
   generateForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const word = wordInput.value.trim();
     if (!word) return;
 
     generateButton.disabled = true;
+    suggestSection.classList.add('hidden');
+    suggestResults.replaceChildren();
     setStatus(generateStatus, '単語データを生成しています…');
     setStatus(saveStatus);
+    previewSection.classList.add('hidden');
+    rawSection.classList.add('hidden');
     try {
       const data = await runTrackedAiJob('/api/vocabulary/generate/start', { word }, '単語データの生成');
-      const entry = data.entry || data;
-      for (const key of Object.keys(fields)) fields[key].value = entry[key] || '';
       document.getElementById('raw-output').value = data.raw_output || '';
+      const entry = data.entry || null;
+      const hasUsableEntry = entry && entry.word && entry.reading && entry.meaning;
+
+      if (data.matched === false || !hasUsableEntry) {
+        setStatus(generateStatus, `「${word}」に一致する単語を特定できませんでした。候補を確認してください。`);
+        if (data.raw_output) rawSection.classList.remove('hidden');
+        const alternatives = Array.isArray(data.alternatives) ? data.alternatives : [];
+        if (alternatives.length) {
+          renderSuggestionResults(word, alternatives);
+        } else {
+          await requestAlternativeSuggestions(word, '単語を特定できませんでした。');
+        }
+        return;
+      }
+
+      for (const key of Object.keys(fields)) fields[key].value = entry[key] || '';
+      rawSection.classList.toggle('hidden', !data.raw_output);
       previewSection.classList.remove('hidden');
-      rawSection.classList.remove('hidden');
       renderAiProgress('単語データの生成', 'completed', lastAiJobElapsed);
       setStatus(generateStatus, '下書きを作成しました。保存前に内容を確認してください。', 'success');
       setStatus(saveStatus);
@@ -314,6 +406,10 @@
       setStatus(generateStatus, error.message || '下書きを作成できませんでした。', 'error');
       if (!aiProgress.classList.contains('hidden')) {
         aiProgressTitle.textContent = '単語データの生成 — 失敗';
+      }
+      // If the model returned an unusable response, try a separate candidate search.
+      if (error.suggestAvailable) {
+        await requestAlternativeSuggestions(word, 'AIが下書きを作成できませんでした。');
       }
     } finally {
       generateButton.disabled = false;
@@ -358,7 +454,8 @@
       });
       const data = await readResponse(response);
       if (!data.results || data.results.length === 0) {
-        setStatus(jishoStatus, `「${word}」の辞書候補が見つかりませんでした。`, '');
+        setStatus(jishoStatus, `「${word}」の辞書候補が見つかりませんでした。AIで近い候補を探しています…`, '');
+        await requestAlternativeSuggestions(word, 'Jishoで一致する単語が見つかりませんでした。');
         return;
       }
       setStatus(jishoStatus, `${data.results.length}件の候補が見つかりました。最も適切なものを選んでください。`);
@@ -477,6 +574,9 @@
     document.getElementById('raw-output').value = '';
     previewSection.classList.add('hidden');
     rawSection.classList.add('hidden');
+    suggestSection.classList.add('hidden');
+    suggestResults.replaceChildren();
+    setStatus(suggestStatus);
     setStatus(saveStatus);
     setStatus(generateStatus);
   });

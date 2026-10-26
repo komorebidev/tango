@@ -361,25 +361,61 @@ def _set_add_ai_job(job_id, **updates):
             job.update(updates)
 
 
+def _clean_vocabulary_alternatives(items):
+    """Validate and cap AI-suggested alternative Japanese words."""
+    if not isinstance(items, list):
+        return []
+    alternatives = []
+    seen = set()
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        candidate = str(item.get("word", "")).strip()
+        if not candidate or candidate in seen:
+            continue
+        seen.add(candidate)
+        alternatives.append({
+            "word": candidate[:100],
+            "reading": str(item.get("reading", "")).strip()[:100],
+            "meaning": str(item.get("meaning", "")).strip()[:300],
+        })
+        if len(alternatives) == 3:
+            break
+    return alternatives
+
+
 def _build_vocabulary_result(word, on_response=None):
-    """Run the established vocabulary prompt and return its original API shape."""
+    """Generate a card, or explicitly return alternatives when no confident match exists."""
     messages = [
         {"role": "system", "content": (
-            "You are helping a learner create Japanese vocabulary flashcards. "
-            "Return exactly one JSON object, with no Markdown or explanation, "
-            "containing these string fields: word, reading, meaning, example, translation. "
-            "word must be the supplied Japanese word. reading must be the complete "
-            "hiragana reading of the word. meaning must be a concise English meaning. "
-            "example must be one natural Japanese example sentence using the word. "
-            "translation must be the English translation of that sentence. "
-            "Use standard Japanese spelling and do not invent multiple alternatives."
+            "You help a learner create Japanese vocabulary flashcards. Return exactly one JSON object "
+            "with no Markdown or explanation. First decide whether the input can be confidently identified "
+            "as one real Japanese word or expression. If it can, return keys matched (boolean true), word, "
+            "reading, meaning, example, translation, and alternatives (empty array). The word should use "
+            "standard Japanese spelling; if there is an obvious, high-confidence typo correction, use the "
+            "corrected standard spelling. reading is the complete hiragana reading, meaning is a concise "
+            "English meaning, example is one natural Japanese sentence using the word, and translation is "
+            "its accurate English translation. If the input is not recognizable, is likely misspelled and "
+            "cannot be corrected confidently, or is too ambiguous to identify one intended word, do NOT "
+            "invent a vocabulary card. Instead return matched (boolean false) and alternatives: an array of "
+            "up to three objects containing word, reading, and meaning strings, ranked by likelihood. "
+            "Suggest real Japanese words that plausibly match the spelling, sound, or likely intended meaning. "
+            "If none are plausible, return an empty alternatives array. Never make up a word or claim certainty."
         )},
-        {"role": "user", "content": f"Create a vocabulary entry for this Japanese word: {word}"}
+        {"role": "user", "content": f"Create a vocabulary entry for this Japanese input: {word}"}
     ]
     ai_result = run_ai(messages)
     if on_response:
         on_response()
     entry, raw_output = extract_ai_json(ai_result)
+
+    matched_value = entry.get("matched", True)
+    matched = not (matched_value is False or str(matched_value).strip().lower() in {"false", "no", "0"})
+    alternatives = _clean_vocabulary_alternatives(entry.get("alternatives", []))
+
+    if not matched:
+        return {"matched": False, "alternatives": alternatives, "raw_output": raw_output}
+
     normalized = {
         "word": str(entry.get("word", word)).strip() or word,
         "reading": str(entry.get("reading", "")).strip(),
@@ -387,7 +423,35 @@ def _build_vocabulary_result(word, on_response=None):
         "example": str(entry.get("example", "")).strip(),
         "translation": str(entry.get("translation", "")).strip(),
     }
-    return {"entry": normalized, "raw_output": raw_output}
+    # Never silently present an incomplete card as a confident match.
+    if not normalized["word"] or not normalized["reading"] or not normalized["meaning"]:
+        return {"matched": False, "alternatives": alternatives, "raw_output": raw_output}
+    return {"matched": True, "entry": normalized, "raw_output": raw_output}
+
+
+def _build_vocabulary_suggestions(word, on_response=None):
+    """Ask the model for up to three plausible alternatives when card generation cannot match."""
+    messages = [
+        {"role": "system", "content": (
+            "You are a Japanese vocabulary matching assistant. The input could be misspelled, "
+            "partially remembered, entered in the wrong script, or an uncertain fragment. Return exactly "
+            "one JSON object with key alternatives, an array of up to three objects with string fields "
+            "word, reading, and meaning. Rank suggestions by likelihood of being the word the learner intended. "
+            "Consider close kana/kanji spellings, similar sounds, common transcription mistakes, and related "
+            "meanings when appropriate. Suggest only real, standard Japanese words; do not invent entries. "
+            "The suggestions must be alternatives, not just a repetition of the input. If no plausible candidates "
+            "exist, return an empty array. Do not include Markdown or text outside JSON."
+        )},
+        {"role": "user", "content": f"Suggest up to three likely intended Japanese words for this input: {word}"}
+    ]
+    ai_result = run_ai(messages)
+    if on_response:
+        on_response()
+    entry, raw_output = extract_ai_json(ai_result)
+    return {
+        "alternatives": _clean_vocabulary_alternatives(entry.get("alternatives", [])),
+        "raw_output": raw_output,
+    }
 
 
 def _build_example_result(word, reading, meaning, on_response=None):
@@ -433,7 +497,10 @@ def _run_add_ai_job(job_id, operation, data):
 
         if operation == "generate":
             result = _build_vocabulary_result(data["word"], mark_response_received)
-            complete_label = "下書きを作成しました"
+            complete_label = "下書きを作成しました" if result.get("matched", True) else "候補確認が必要です"
+        elif operation == "suggest":
+            result = _build_vocabulary_suggestions(data["word"], mark_response_received)
+            complete_label = "代替候補を確認しました"
         elif operation == "enrich-example":
             result = _build_example_result(
                 data["word"], data.get("reading", ""), data.get("meaning", ""),
@@ -464,6 +531,9 @@ def _run_add_ai_job(job_id, operation, data):
                 "failed_at_stage": failed_at_stage,
                 "stage_label": "処理に失敗しました",
                 "error": str(exc) or "AI processing failed.",
+                # Parse/shape failures may mean the model could not identify the input;
+                # the browser can safely try a separate alternatives request in that case.
+                "suggest_available": operation == "generate" and isinstance(exc, ValueError),
                 "finished_at": time.time(),
             })
 
@@ -557,6 +627,30 @@ def add_vocabulary_ai_status(job_id):
     result.pop("stage_started", None)
     result.pop("finished_at", None)
     return jsonify(result)
+
+
+@app.route("/api/vocabulary/suggest", methods=["POST"])
+def suggest_vocabulary_matches():
+    """Synchronous compatibility endpoint for older clients."""
+    data = request.get_json(silent=True) or {}
+    word = str(data.get("word", "")).strip()
+    if not word:
+        return jsonify({"error": "Enter a Japanese word to find alternatives."}), 400
+    try:
+        return jsonify(_build_vocabulary_suggestions(word[:1500]))
+    except Exception as exc:
+        app.logger.exception("Vocabulary alternative suggestions failed")
+        return jsonify({"error": str(exc) or "Could not suggest alternatives."}), 502
+
+
+@app.route("/api/vocabulary/suggest/start", methods=["POST"])
+def start_vocabulary_suggestions():
+    """Progress-aware endpoint used by the redesigned Add Vocabulary page."""
+    data = request.get_json(silent=True) or {}
+    word = str(data.get("word", "")).strip()
+    if not word:
+        return jsonify({"error": "Enter a Japanese word to find alternatives."}), 400
+    return _start_add_ai_job("suggest", {"word": word[:1500]})
 
 
 @app.route("/api/vocabulary/jisho", methods=["POST"])
