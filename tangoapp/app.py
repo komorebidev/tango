@@ -46,6 +46,8 @@ GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main")
 # Your repository's vocabulary file is at the repository root.
 # Set GITHUB_DB_PATH=db.json in the environment to use it.
 GITHUB_DB_PATH = os.getenv("GITHUB_DB_PATH", "db.json")
+# Read-only alternative study deck. Keep vocabulary saving pointed at GITHUB_DB_PATH.
+GITHUB_COMMON_DB_PATH = os.getenv("GITHUB_COMMON_DB_PATH", "common.json")
 GITHUB_CONFIGURED = bool(GITHUB_TOKEN and GITHUB_REPOSITORY)
 
 JISHO_API_URL = "https://jisho.org/api/v1/search/words"
@@ -229,24 +231,42 @@ def github_headers():
     }
 
 
-def github_file_url():
+def github_file_url(path=None):
     repo = (GITHUB_REPOSITORY or "").strip().strip("/")
-    path = quote(GITHUB_DB_PATH.strip("/"), safe="/")
-    return f"https://api.github.com/repos/{repo}/contents/{path}"
+    selected_path = GITHUB_DB_PATH if path is None else path
+    encoded_path = quote(selected_path.strip("/"), safe="/")
+    return f"https://api.github.com/repos/{repo}/contents/{encoded_path}"
 
 
-def read_vocabulary():
+def read_vocabulary(deck="main"):
+    """Read either the editable main deck or the read-only Common deck."""
+    if deck not in ("main", "common"):
+        raise ValueError("Unknown vocabulary deck.")
+
+    selected_path = GITHUB_DB_PATH if deck == "main" else GITHUB_COMMON_DB_PATH
+
     if not GITHUB_CONFIGURED:
-        if not DB_FILE.exists():
+        if deck == "main":
+            local_file = DB_FILE
+        else:
+            local_file = Path(selected_path)
+            if not local_file.is_absolute():
+                local_file = BASE_DIR / local_file
+
+        if not local_file.exists():
+            if deck == "common":
+                raise FileNotFoundError(
+                    f"Common deck JSON file was not found: {selected_path}"
+                )
             return []
-        with DB_FILE.open("r", encoding="utf-8") as file:
+        with local_file.open("r", encoding="utf-8") as file:
             data = json.load(file)
         if not isinstance(data, list):
             raise ValueError("Vocabulary database must be a JSON array.")
         return data
 
     response = requests.get(
-        github_file_url(),
+        github_file_url(selected_path),
         headers=github_headers(),
         params={"ref": GITHUB_BRANCH},
         timeout=20,
@@ -347,11 +367,15 @@ def add_vocabulary_page():
 
 @app.route("/api/vocabulary", methods=["GET"])
 def api_vocabulary():
+    deck = (request.args.get("deck") or "main").strip().lower()
+    if deck not in ("main", "common"):
+        return jsonify({"error": "Unknown vocabulary deck."}), 400
+
     try:
-        return jsonify(read_vocabulary())
+        return jsonify(read_vocabulary(deck))
     except (requests.RequestException, ValueError, OSError, KeyError) as exc:
-        app.logger.exception("Could not read vocabulary database")
-        return jsonify({"error": str(exc)}), 502
+        app.logger.exception("Could not read %s vocabulary deck", deck)
+        return jsonify({"error": f"Could not load the {deck} vocabulary deck: {exc}"}), 502
 
 
 def _set_add_ai_job(job_id, **updates):

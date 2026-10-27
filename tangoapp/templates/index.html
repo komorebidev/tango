@@ -48,6 +48,74 @@
             opacity: 0.88;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .deck-switcher {
+            position: relative;
+        }
+
+        .deck-switch-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: #eee9df;
+            color: #373832;
+            font-size: 0.92rem;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .deck-switch-button[aria-expanded="true"] {
+            outline: 2px solid #91b9a8;
+            outline-offset: 2px;
+        }
+
+        .deck-menu {
+            position: absolute;
+            z-index: 30;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 210px;
+            padding: 6px;
+            border: 1px solid #ebe5da;
+            border-radius: 14px;
+            background: #fffefa;
+            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.14);
+        }
+
+        .deck-menu-item {
+            display: block;
+            width: 100%;
+            padding: 12px 13px;
+            border-radius: 9px;
+            background: transparent;
+            color: #292a27;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 550;
+        }
+
+        .deck-menu-item:hover,
+        .deck-menu-item:focus-visible {
+            background: #f1eee7;
+        }
+
+        .active-deck-label {
+            margin: 0 0 8px;
+            color: #477b68;
+            font-size: 0.84rem;
+            font-weight: 650;
+        }
+
         h1 {
             margin: 0;
             font-size: 2rem;
@@ -63,6 +131,28 @@
             color: #888;
             font-size: 0.8rem;
             margin: 0 0 24px;
+        }
+
+        .session-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .session-end-button {
+            background: #eee9df;
+            color: #373832;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .session-header .add-vocabulary-link {
+            white-space: nowrap;
         }
 
         .level-picker {
@@ -524,6 +614,17 @@
                 flex-direction: column;
             }
 
+            header {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                align-items: stretch;
+                min-width: 118px;
+            }
+
             .summary-stats {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -546,19 +647,43 @@
 
 <body>
     <main class="container">
-        <header>
+        <header id="page-header">
             <div>
                 <h1>Tango</h1>
                 <div class="subtitle">復習アプリ</div>
             </div>
-            <a class="add-vocabulary-link" href="/add-vocabulary">＋ 単語を追加</a>
+            <div class="header-actions">
+                <a class="add-vocabulary-link" href="/add-vocabulary">＋ 単語を追加</a>
+                <div class="deck-switcher" id="deck-switcher">
+                    <button
+                        type="button"
+                        class="deck-switch-button"
+                        id="other-deck-button"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="other-deck-menu"
+                    >
+                        別のデッキ <span aria-hidden="true">▾</span>
+                    </button>
+                    <div class="deck-menu hidden" id="other-deck-menu" role="menu" aria-label="語彙デッキを選択">
+                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="main">My vocabulary</button>
+                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="common">Common</button>
+                    </div>
+                </div>
+            </div>
         </header>
 
-        <p class="visit-counter">
+        <p class="visit-counter" id="visit-counter">
             学習完了回数： <span id="visit-count">{{ visit_count }}</span>
         </p>
 
+        <div class="session-header hidden" id="session-header" aria-label="学習中の操作">
+            <button type="button" class="session-end-button" id="exit-session-button">終了</button>
+            <a class="add-vocabulary-link" href="/add-vocabulary" target="_blank" rel="noopener">＋ 単語を追加</a>
+        </div>
+
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
+            <p class="active-deck-label" id="active-deck-label">Deck: My vocabulary</p>
             <h2 id="level-heading">学習レベルを選択</h2>
             <p class="level-description">今回学習する単語数を選んでください。データベースの全単語を一度に学習する必要はありません。</p>
 
@@ -710,9 +835,19 @@
     <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js" crossorigin="anonymous"></script>
     <script>
+        const pageHeader = document.getElementById("page-header");
+        const visitCounter = document.getElementById("visit-counter");
+        const sessionHeader = document.getElementById("session-header");
+        const exitSessionButton = document.getElementById("exit-session-button");
         const studySection = document.getElementById("study-section");
         const summarySection = document.getElementById("summary-section");
         const levelSection = document.getElementById("level-section");
+
+        function setSessionChrome(sessionActive) {
+            pageHeader.classList.toggle("hidden", sessionActive);
+            visitCounter.classList.toggle("hidden", sessionActive);
+            sessionHeader.classList.toggle("hidden", !sessionActive);
+        }
 
         const loading = document.getElementById("loading");
         const errorMessage = document.getElementById("error-message");
@@ -1084,6 +1219,9 @@
         const rememberedButton = document.getElementById("remembered-button");
         const reviewButton = document.getElementById("review-button");
         const restartButton = document.getElementById("restart-button");
+        const otherDeckButton = document.getElementById("other-deck-button");
+        const otherDeckMenu = document.getElementById("other-deck-menu");
+        const activeDeckLabel = document.getElementById("active-deck-label");
 
         let originalDeck = [];
         let currentDeck = [];
@@ -1096,7 +1234,20 @@
         let sessionStartIndex = 0;
         let selectedSessionSize = 20;
         let shuffleCycle = 1;
-        const SHUFFLE_BAG_KEY = "tango-study-shuffle-bag-v1";
+        let activeDeckId = "main";
+        const SHUFFLE_BAG_KEY_PREFIX = "tango-study-shuffle-bag-v1";
+        let vocabularyLoadRequestId = 0;
+        const deckNames = {
+            main: "My vocabulary",
+            common: "Common"
+        };
+
+        function getShuffleBagKey() {
+            // Preserve the existing main-deck storage key so its rotation state survives this update.
+            return activeDeckId === "main"
+                ? SHUFFLE_BAG_KEY_PREFIX
+                : `${SHUFFLE_BAG_KEY_PREFIX}:${activeDeckId}`;
+        }
 
         let missedThisRound = [];
         let missedFirstRound = [];
@@ -1127,7 +1278,7 @@
         function saveShuffleProgress() {
             try {
                 localStorage.setItem(
-                    SHUFFLE_BAG_KEY,
+                    getShuffleBagKey(),
                     JSON.stringify({
                         version: 1,
                         vocabularyWords: getVocabularyWords(),
@@ -1147,7 +1298,7 @@
 
             try {
                 const saved = JSON.parse(
-                    localStorage.getItem(SHUFFLE_BAG_KEY) || "null"
+                    localStorage.getItem(getShuffleBagKey()) || "null"
                 );
 
                 const validSavedState =
@@ -1400,6 +1551,7 @@
             }
 
             sessionFinished = true;
+            setSessionChrome(false);
 
             // Advance the vocabulary cycle only after this session and its missed-word review finish.
             // If the page is closed before completion, this batch will be offered again.
@@ -1466,6 +1618,7 @@
 
             summarySection.classList.add("hidden");
             studySection.classList.remove("hidden");
+            setSessionChrome(true);
 
             currentRound++;
             currentDeck = shuffle(missedFirstRound);
@@ -1477,11 +1630,31 @@
         }
 
         function returnToLevelSelection() {
+            setSessionChrome(false);
             summarySection.classList.add("hidden");
             studySection.classList.add("hidden");
             levelSection.classList.remove("hidden");
             errorMessage.classList.add("hidden");
             resetTutorForNewCard();
+        }
+
+        function exitSessionEarly() {
+            if (sessionFinished || !currentDeck.length) {
+                returnToLevelSelection();
+                return;
+            }
+
+            const confirmed = window.confirm(
+                "現在の学習を終了して、レベル選択に戻りますか？\nこのセッションは完了として記録されません。"
+            );
+            if (!confirmed) return;
+
+            // Do not count this as a completed session or advance the shuffle bag.
+            sessionFinished = true;
+            currentDeck = [];
+            sessionDeck = [];
+            currentIndex = 0;
+            returnToLevelSelection();
         }
 
         function startSession(size) {
@@ -1512,6 +1685,7 @@
             levelSection.classList.add("hidden");
             summarySection.classList.add("hidden");
             studySection.classList.remove("hidden");
+            setSessionChrome(true);
             loading.classList.add("hidden");
             errorMessage.classList.add("hidden");
             cardArea.classList.remove("hidden");
@@ -1519,20 +1693,37 @@
             renderCard();
         }
 
-        async function loadVocabulary() {
+        async function loadVocabulary(deckId = activeDeckId) {
+            setSessionChrome(false);
+            const loadRequestId = ++vocabularyLoadRequestId;
+            loading.textContent = `${deckNames[deckId] || "単語"}を読み込んでいます…`;
+            loading.classList.remove("hidden");
+            errorMessage.classList.add("hidden");
+            cardArea.classList.add("hidden");
+            summarySection.classList.add("hidden");
+            levelSection.classList.add("hidden");
+            studySection.classList.remove("hidden");
+            resetTutorForNewCard();
+
             try {
-                const response = await fetch("/api/vocabulary");
+                const response = await fetch(`/api/vocabulary?deck=${encodeURIComponent(deckId)}`);
 
                 if (!response.ok) {
-                    throw new Error(
-                        `単語を読み込めませんでした（HTTP ${response.status}）。`
-                    );
+                    let detail = `HTTP ${response.status}`;
+                    try {
+                        const body = await response.json();
+                        if (body && body.error) detail = body.error;
+                    } catch (_) {
+                        // Keep the HTTP status when the server does not return JSON.
+                    }
+                    throw new Error(`単語を読み込めませんでした（${detail}）。`);
                 }
 
                 const vocabulary = await response.json();
+                if (loadRequestId !== vocabularyLoadRequestId) return;
 
                 if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
-                    throw new Error("単語データベースに単語がありません。");
+                    throw new Error(`${deckNames[deckId] || "選択した"}デッキに単語がありません。JSONファイルを確認してください。`);
                 }
 
                 originalDeck = vocabulary;
@@ -1543,17 +1734,82 @@
                 }
 
                 loadShuffleProgress();
+                activeDeckLabel.textContent = `Deck: ${deckNames[deckId] || deckId}`;
                 loading.classList.add("hidden");
                 studySection.classList.add("hidden");
                 levelSection.classList.remove("hidden");
             } catch (error) {
+                if (loadRequestId !== vocabularyLoadRequestId) return;
                 loading.classList.add("hidden");
                 studySection.classList.remove("hidden");
+                cardArea.classList.add("hidden");
                 errorMessage.textContent =
                     `単語を読み込めませんでした：${error.message}`;
                 errorMessage.classList.remove("hidden");
             }
         }
+
+        async function switchVocabularyDeck(deckId) {
+            if (!Object.prototype.hasOwnProperty.call(deckNames, deckId)) return;
+            if (deckId === activeDeckId) {
+                otherDeckMenu.classList.add("hidden");
+                otherDeckButton.setAttribute("aria-expanded", "false");
+                return;
+            }
+
+            const inActiveStudy = !studySection.classList.contains("hidden") &&
+                !cardArea.classList.contains("hidden") &&
+                !sessionFinished && currentDeck.length > 0;
+            if (inActiveStudy &&
+                !window.confirm("デッキを切り替えると、現在のセッションは終了します。切り替えますか？")) {
+                otherDeckMenu.classList.add("hidden");
+                otherDeckButton.setAttribute("aria-expanded", "false");
+                return;
+            }
+
+            activeDeckId = deckId;
+            otherDeckMenu.classList.add("hidden");
+            otherDeckButton.setAttribute("aria-expanded", "false");
+            currentDeck = [];
+            sessionDeck = [];
+            currentIndex = 0;
+            missedThisRound = [];
+            missedFirstRound = [];
+            firstRoundRemembered = new Set();
+            correctedWords = new Set();
+            completedRounds = 0;
+            sessionFinished = false;
+            sessionCounted = false;
+            await loadVocabulary(deckId);
+        }
+
+        exitSessionButton.addEventListener("click", exitSessionEarly);
+
+        otherDeckButton.addEventListener("click", () => {
+            const willOpen = otherDeckMenu.classList.contains("hidden");
+            otherDeckMenu.classList.toggle("hidden", !willOpen);
+            otherDeckButton.setAttribute("aria-expanded", String(willOpen));
+        });
+
+        otherDeckMenu.querySelectorAll("[data-deck]").forEach(button => {
+            button.addEventListener("click", () => {
+                switchVocabularyDeck(button.dataset.deck);
+            });
+        });
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest("#deck-switcher")) {
+                otherDeckMenu.classList.add("hidden");
+                otherDeckButton.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                otherDeckMenu.classList.add("hidden");
+                otherDeckButton.setAttribute("aria-expanded", "false");
+            }
+        });
 
         missedButton.addEventListener("click", markMissed);
         rememberedButton.addEventListener("click", markRemembered);
@@ -1571,7 +1827,8 @@
                 event.target instanceof HTMLInputElement ||
                 event.target instanceof HTMLTextAreaElement ||
                 event.target instanceof HTMLSelectElement ||
-                event.target.isContentEditable
+                event.target.isContentEditable ||
+                event.target.closest("#deck-switcher")
             ) {
                 return;
             }
