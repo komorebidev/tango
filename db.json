@@ -1008,6 +1008,13 @@
     "translation": "He is generous and always treats his friends to meals."
   },
   {
+    "word": "扶養親族",
+    "reading": "ふようしんぞく",
+    "meaning": "tax dependent; dependent family member",
+    "example": "所得税の確定申告では、扶養親族の人数によって控除額が変わります。",
+    "translation": "In income tax final declarations, the deduction amount changes depending on the number of dependents."
+  },
+  {
     "word": "侮辱的",
     "reading": "ぶじょくてき",
     "meaning": "insulting; offensive",
