@@ -48,6 +48,7 @@ GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main")
 GITHUB_DB_PATH = os.getenv("GITHUB_DB_PATH", "db.json")
 # Read-only alternative study deck. Keep vocabulary saving pointed at GITHUB_DB_PATH.
 GITHUB_COMMON_DB_PATH = os.getenv("GITHUB_COMMON_DB_PATH", "common.json")
+GITHUB_SCHOOL_DB_PATH = os.getenv("GITHUB_SCHOOL_DB_PATH", "school.json")
 GITHUB_CONFIGURED = bool(GITHUB_TOKEN and GITHUB_REPOSITORY)
 
 JISHO_API_URL = "https://jisho.org/api/v1/search/words"
@@ -239,11 +240,16 @@ def github_file_url(path=None):
 
 
 def read_vocabulary(deck="main"):
-    """Read either the editable main deck or the read-only Common deck."""
-    if deck not in ("main", "common"):
+    """Read the editable main deck or a read-only alternative deck."""
+    if deck not in ("main", "common", "school"):
         raise ValueError("Unknown vocabulary deck.")
 
-    selected_path = GITHUB_DB_PATH if deck == "main" else GITHUB_COMMON_DB_PATH
+    selected_paths = {
+        "main": GITHUB_DB_PATH,
+        "common": GITHUB_COMMON_DB_PATH,
+        "school": GITHUB_SCHOOL_DB_PATH,
+    }
+    selected_path = selected_paths[deck]
 
     if not GITHUB_CONFIGURED:
         if deck == "main":
@@ -254,9 +260,9 @@ def read_vocabulary(deck="main"):
                 local_file = BASE_DIR / local_file
 
         if not local_file.exists():
-            if deck == "common":
+            if deck in ("common", "school"):
                 raise FileNotFoundError(
-                    f"Common deck JSON file was not found: {selected_path}"
+                    f"{deck.title()} deck JSON file was not found: {selected_path}"
                 )
             return []
         with local_file.open("r", encoding="utf-8") as file:
@@ -368,7 +374,7 @@ def add_vocabulary_page():
 @app.route("/api/vocabulary", methods=["GET"])
 def api_vocabulary():
     deck = (request.args.get("deck") or "main").strip().lower()
-    if deck not in ("main", "common"):
+    if deck not in ("main", "common", "school"):
         return jsonify({"error": "Unknown vocabulary deck."}), 400
 
     try:

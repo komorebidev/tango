@@ -668,6 +668,7 @@
                     <div class="deck-menu hidden" id="other-deck-menu" role="menu" aria-label="語彙デッキを選択">
                         <button type="button" class="deck-menu-item" role="menuitem" data-deck="main">My vocabulary</button>
                         <button type="button" class="deck-menu-item" role="menuitem" data-deck="common">Common</button>
+                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="school">School</button>
                     </div>
                 </div>
             </div>
@@ -1239,7 +1240,8 @@
         let vocabularyLoadRequestId = 0;
         const deckNames = {
             main: "My vocabulary",
-            common: "Common"
+            common: "Common",
+            school: "School"
         };
 
         function getShuffleBagKey() {
