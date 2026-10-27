@@ -1,0 +1,3425 @@
+[
+  {
+    "word": "相手",
+    "reading": "あいて",
+    "meaning": "the other person; counterpart; opponent",
+    "example": "相手の話を最後まで聞いてから、自分の意見を伝えた。",
+    "translation": "I listened to the other person to the end before sharing my opinion."
+  },
+  {
+    "word": "敢えて",
+    "reading": "あえて",
+    "meaning": "daringly; deliberately; intentionally",
+    "example": "反対意見も聞きたかったので、あえて結論を先に伝えなかった。",
+    "translation": "I deliberately didn’t give the conclusion first because I wanted to hear opposing views too."
+  },
+  {
+    "word": "預かる",
+    "reading": "あずかる",
+    "meaning": "to look after; to keep in custody",
+    "example": "会議中、同僚の荷物を預かっておいた。",
+    "translation": "I kept my colleague’s belongings while they were in the meeting."
+  },
+  {
+    "word": "与える",
+    "reading": "あたえる",
+    "meaning": "to give; to provide; to cause",
+    "example": "その発言は、周囲に大きな影響を与えた。",
+    "translation": "That remark had a major impact on those around him."
+  },
+  {
+    "word": "あっさり",
+    "reading": "あっさり",
+    "meaning": "easily; simply; without fuss",
+    "example": "難しいと思っていた問題が、意外にもあっさり解決した。",
+    "translation": "The problem I thought would be difficult was surprisingly easy to solve."
+  },
+  {
+    "word": "扱い",
+    "reading": "あつかい",
+    "meaning": "treatment; handling",
+    "example": "新人だからといって、特別な扱いをする必要はない。",
+    "translation": "There is no need to treat them specially just because they are new."
+  },
+  {
+    "word": "余り",
+    "reading": "あまり",
+    "meaning": "not very; so much; remainder (context-dependent)",
+    "example": "余りにも急な話だったので、その場では返事ができなかった。",
+    "translation": "It was such a sudden request that I couldn’t answer on the spot."
+  },
+  {
+    "word": "有り難い",
+    "reading": "ありがたい",
+    "meaning": "grateful; appreciated; welcome",
+    "example": "忙しい時期に手伝ってもらえて、本当にありがたい。",
+    "translation": "I’m truly grateful for your help during such a busy period."
+  },
+  {
+    "word": "安全",
+    "reading": "あんぜん",
+    "meaning": "safety; safe",
+    "example": "安全を確保するため、作業前に設備を点検する。",
+    "translation": "We inspect the equipment before work to ensure safety."
+  },
+  {
+    "word": "安定",
+    "reading": "あんてい",
+    "meaning": "stability; stable",
+    "example": "生活が安定してから、資格の勉強を始めた。",
+    "translation": "I started studying for a qualification after my life became stable."
+  },
+  {
+    "word": "言い訳",
+    "reading": "いいわけ",
+    "meaning": "excuse; to make excuses",
+    "example": "言い訳をするより、まず自分にできることを考えたい。",
+    "translation": "Rather than make excuses, I want to think about what I can do first."
+  },
+  {
+    "word": "如何",
+    "reading": "いかが",
+    "meaning": "how; in what way (formal/old-fashioned)",
+    "example": "今後の進め方はいかがでしょうか。",
+    "translation": "How do you think we should proceed from here?"
+  },
+  {
+    "word": "勢い",
+    "reading": "いきおい",
+    "meaning": "momentum; force; energy",
+    "example": "話が盛り上がり、その勢いで次の旅行も決まった。",
+    "translation": "The conversation got lively, and on that momentum we planned the next trip too."
+  },
+  {
+    "word": "行成",
+    "reading": "いきなり",
+    "meaning": "suddenly (usually いきなり)",
+    "example": "いきなり結論を出すのではなく、まず状況を整理しよう。",
+    "translation": "Rather than jumping straight to a conclusion, let’s first organize the situation."
+  },
+  {
+    "word": "意見",
+    "reading": "いけん",
+    "meaning": "opinion; view",
+    "example": "反対意見も含めて、全員の意見を聞きたい。",
+    "translation": "I want to hear everyone’s opinions, including opposing views."
+  },
+  {
+    "word": "以降",
+    "reading": "いこう",
+    "meaning": "from; after; thereafter",
+    "example": "来月以降の予定については、決まり次第連絡します。",
+    "translation": "I’ll let you know once the plans from next month onward are decided."
+  },
+  {
+    "word": "意識",
+    "reading": "いしき",
+    "meaning": "consciousness; awareness; to be conscious of",
+    "example": "相手の立場を意識して話すようにしている。",
+    "translation": "I try to speak with the other person’s position in mind."
+  },
+  {
+    "word": "位置",
+    "reading": "いち",
+    "meaning": "position; location",
+    "example": "地図で現在の位置を確認してから、目的地へ向かった。",
+    "translation": "I checked my current location on the map before heading to the destination."
+  },
+  {
+    "word": "一部",
+    "reading": "いちぶ",
+    "meaning": "part; some; a portion",
+    "example": "一部の機能は、メンテナンス中のため利用できない。",
+    "translation": "Some features are unavailable because of maintenance."
+  },
+  {
+    "word": "一気",
+    "reading": "いっき",
+    "meaning": "all at once; in one go",
+    "example": "仕事を一気に片付けようとしたら、かえって時間がかかった。",
+    "translation": "Trying to get all the work done at once actually took longer."
+  },
+  {
+    "word": "一切",
+    "reading": "いっさい",
+    "meaning": "at all; entirely; without exception",
+    "example": "その件について、私は一切関わっていません。",
+    "translation": "I have absolutely nothing to do with that matter."
+  },
+  {
+    "word": "一瞬",
+    "reading": "いっしゅん",
+    "meaning": "an instant; a moment",
+    "example": "一瞬何が起きたのか分からなかった。",
+    "translation": "For a moment, I didn’t understand what had happened."
+  },
+  {
+    "word": "一定",
+    "reading": "いってい",
+    "meaning": "fixed; certain; constant",
+    "example": "一定の基準を満たした商品だけが、審査を通過する。",
+    "translation": "Only products that meet certain standards pass the screening."
+  },
+  {
+    "word": "一般",
+    "reading": "いっぱん",
+    "meaning": "general; ordinary; the public",
+    "example": "このイベントは専門家だけでなく、一般の人も参加できる。",
+    "translation": "The event is open to the general public, not just specialists."
+  },
+  {
+    "word": "移動",
+    "reading": "いどう",
+    "meaning": "movement; transfer; to move",
+    "example": "会場までの移動に時間がかかるので、早めに出発しよう。",
+    "translation": "It takes time to get to the venue, so let’s leave early."
+  },
+  {
+    "word": "以来",
+    "reading": "いらい",
+    "meaning": "since; ever since",
+    "example": "日本に来て以来、毎日少しずつ日本語を使っている。",
+    "translation": "Ever since coming to Japan, I’ve used Japanese a little every day."
+  },
+  {
+    "word": "依頼",
+    "reading": "いらい",
+    "meaning": "request; to request",
+    "example": "修正を依頼する前に、問題点を整理しておいた。",
+    "translation": "I organized the issues before requesting revisions."
+  },
+  {
+    "word": "所謂",
+    "reading": "いわゆる",
+    "meaning": "so-called",
+    "example": "彼は、いわゆる「できる人」だと思われている。",
+    "translation": "He is considered what you’d call a high achiever."
+  },
+  {
+    "word": "印象",
+    "reading": "いんしょう",
+    "meaning": "impression",
+    "example": "第一印象だけで人を判断しないようにしている。",
+    "translation": "I try not to judge people by first impressions alone."
+  },
+  {
+    "word": "引退",
+    "reading": "いんたい",
+    "meaning": "retirement; to retire",
+    "example": "長年続けてきた仕事から、今年度末に引退するそうだ。",
+    "translation": "Apparently, they will retire from the job they’ve done for many years at the end of this fiscal year."
+  },
+  {
+    "word": "売り上げ",
+    "reading": "うりあげ",
+    "meaning": "sales; revenue",
+    "example": "新商品の発売後、店の売り上げが大きく伸びた。",
+    "translation": "After the new product launched, the store’s sales increased significantly."
+  },
+  {
+    "word": "うろうろ",
+    "reading": "うろうろ",
+    "meaning": "to wander around; to loiter",
+    "example": "道が分からず、駅の周りをしばらくうろうろしていた。",
+    "translation": "I didn’t know the way, so I wandered around the station for a while."
+  },
+  {
+    "word": "運営",
+    "reading": "うんえい",
+    "meaning": "management; operation",
+    "example": "イベントの運営には、多くの人の協力が必要だ。",
+    "translation": "Running the event requires the cooperation of many people."
+  },
+  {
+    "word": "影響",
+    "reading": "えいきょう",
+    "meaning": "influence; effect; impact",
+    "example": "天候の影響で、電車に遅れが出ている。",
+    "translation": "Train delays are occurring because of the weather."
+  },
+  {
+    "word": "営業",
+    "reading": "えいぎょう",
+    "meaning": "business; sales; operation",
+    "example": "この店は日曜日も営業している。",
+    "translation": "This shop is open on Sundays, too."
+  },
+  {
+    "word": "栄養",
+    "reading": "えいよう",
+    "meaning": "nutrition; nourishment",
+    "example": "栄養のバランスを考えて、毎日の食事を選んでいる。",
+    "translation": "I choose my daily meals with nutritional balance in mind."
+  },
+  {
+    "word": "延長",
+    "reading": "えんちょう",
+    "meaning": "extension; to extend",
+    "example": "会議が長引いたため、終了時間を三十分延長した。",
+    "translation": "The meeting ran long, so we extended the end time by thirty minutes."
+  },
+  {
+    "word": "往復",
+    "reading": "おうふく",
+    "meaning": "round trip; going and returning",
+    "example": "会場までの往復に、電車で二時間ほどかかった。",
+    "translation": "The round trip to the venue took about two hours by train."
+  },
+  {
+    "word": "恐らく",
+    "reading": "おそらく",
+    "meaning": "probably; most likely",
+    "example": "恐らく予定どおりに終わると思いますが、念のため確認します。",
+    "translation": "It will probably finish on schedule, but I’ll check just in case."
+  },
+  {
+    "word": "落ち着く",
+    "reading": "おちつく",
+    "meaning": "to calm down; to settle",
+    "example": "まず落ち着いて、何が起きたのか順番に確認しよう。",
+    "translation": "First, calm down and check what happened step by step."
+  },
+  {
+    "word": "仰る",
+    "reading": "おっしゃる",
+    "meaning": "to say (honorific)",
+    "example": "おっしゃるとおり、事前の確認が必要ですね。",
+    "translation": "As you say, checking in advance is necessary."
+  },
+  {
+    "word": "会員",
+    "reading": "かいいん",
+    "meaning": "member",
+    "example": "会員になると、イベントの先行予約ができる。",
+    "translation": "Members can reserve event tickets in advance."
+  },
+  {
+    "word": "解決",
+    "reading": "かいけつ",
+    "meaning": "solution; to resolve",
+    "example": "問題を解決するには、まず原因を正確に把握する必要がある。",
+    "translation": "To solve the problem, we first need to understand its cause accurately."
+  },
+  {
+    "word": "介護",
+    "reading": "かいご",
+    "meaning": "nursing care; caregiving",
+    "example": "仕事と介護を両立するため、勤務時間を調整している。",
+    "translation": "I’m adjusting my working hours to balance work and caregiving."
+  },
+  {
+    "word": "開催",
+    "reading": "かいさい",
+    "meaning": "holding; hosting; to hold an event",
+    "example": "来月、地域の文化を紹介するイベントが開催される。",
+    "translation": "An event introducing local culture will be held next month."
+  },
+  {
+    "word": "回収",
+    "reading": "かいしゅう",
+    "meaning": "collection; recovery; to collect",
+    "example": "使い終わった機器は、指定された場所で回収している。",
+    "translation": "Used equipment is collected at the designated location."
+  },
+  {
+    "word": "会場",
+    "reading": "かいじょう",
+    "meaning": "venue; event site",
+    "example": "会場は駅の近くなので、迷う心配はないと思います。",
+    "translation": "The venue is near the station, so I don’t think you’ll get lost."
+  },
+  {
+    "word": "開発",
+    "reading": "かいはつ",
+    "meaning": "development; to develop",
+    "example": "利用者の要望を取り入れながら、新しい機能を開発している。",
+    "translation": "We are developing a new feature while incorporating users’ requests."
+  },
+  {
+    "word": "価格",
+    "reading": "かかく",
+    "meaning": "price",
+    "example": "価格だけを見るのではなく、品質も確認したほうがいい。",
+    "translation": "You should check the quality too, rather than looking only at the price."
+  },
+  {
+    "word": "関わる",
+    "reading": "かかわる",
+    "meaning": "to be involved; to relate to",
+    "example": "この仕事に関わる人には、全員に情報を共有したい。",
+    "translation": "I want to share the information with everyone involved in this work."
+  },
+  {
+    "word": "科学",
+    "reading": "かがく",
+    "meaning": "science",
+    "example": "科学の進歩によって、以前は難しかった検査も可能になった。",
+    "translation": "Advances in science have made tests possible that used to be difficult."
+  },
+  {
+    "word": "限り",
+    "reading": "かぎり",
+    "meaning": "as far as; as long as; limit",
+    "example": "私が知っている限り、その話は事実ではない。",
+    "translation": "As far as I know, that story isn’t true."
+  },
+  {
+    "word": "限る",
+    "reading": "かぎる",
+    "meaning": "to limit; to be limited to; only",
+    "example": "このサービスは、登録した会員に限って利用できる。",
+    "translation": "This service is available only to registered members."
+  },
+  {
+    "word": "確実",
+    "reading": "かくじつ",
+    "meaning": "certain; reliable; sure",
+    "example": "確実に届くように、追跡できる方法で送りました。",
+    "translation": "I sent it with a trackable service to make sure it arrives."
+  },
+  {
+    "word": "確定",
+    "reading": "かくてい",
+    "meaning": "confirmation; finalization; to finalize",
+    "example": "参加者が決まり次第、日程を確定します。",
+    "translation": "We’ll finalize the schedule once the participants are decided."
+  },
+  {
+    "word": "確認",
+    "reading": "かくにん",
+    "meaning": "confirmation; to check",
+    "example": "送信する前に、宛先と添付ファイルを確認してください。",
+    "translation": "Please check the recipient and attachment before sending."
+  },
+  {
+    "word": "革命",
+    "reading": "かくめい",
+    "meaning": "revolution",
+    "example": "インターネットの普及は、情報の伝わり方に大きな革命をもたらした。",
+    "translation": "The spread of the internet brought a major revolution in how information is shared."
+  },
+  {
+    "word": "確率",
+    "reading": "かくりつ",
+    "meaning": "probability; likelihood",
+    "example": "雨が降る確率が高いので、傘を持っていったほうがいい。",
+    "translation": "There is a high chance of rain, so you should take an umbrella."
+  },
+  {
+    "word": "加減",
+    "reading": "かげん",
+    "meaning": "degree; adjustment; moderation",
+    "example": "塩の加減は、最後に味を見ながら調整してください。",
+    "translation": "Adjust the amount of salt at the end by tasting as you go."
+  },
+  {
+    "word": "過去",
+    "reading": "かこ",
+    "meaning": "the past; past",
+    "example": "過去の失敗から学ぶことも、成長するためには必要だ。",
+    "translation": "Learning from past mistakes is also necessary for growth."
+  },
+  {
+    "word": "重なる",
+    "reading": "かさなる",
+    "meaning": "to overlap; to coincide; to pile up",
+    "example": "締め切りが重なってしまい、予定を調整する必要がある。",
+    "translation": "The deadlines overlap, so I need to adjust my schedule."
+  },
+  {
+    "word": "箇所",
+    "reading": "かしょ",
+    "meaning": "place; location; point; section",
+    "example": "資料の間違っている箇所に印を付けておいた。",
+    "translation": "I marked the incorrect sections in the document."
+  },
+  {
+    "word": "課税",
+    "reading": "かぜい",
+    "meaning": "taxation; to tax",
+    "example": "所得の種類によって、課税の方法が異なる。",
+    "translation": "The method of taxation differs depending on the type of income."
+  },
+  {
+    "word": "課題",
+    "reading": "かだい",
+    "meaning": "task; issue; challenge",
+    "example": "今後の課題を整理して、優先順位を決めた。",
+    "translation": "We organized the issues ahead and set priorities."
+  },
+  {
+    "word": "価値",
+    "reading": "かち",
+    "meaning": "value; worth",
+    "example": "この経験には、失敗も含めて大きな価値がある。",
+    "translation": "This experience has great value, including the failures."
+  },
+  {
+    "word": "活動",
+    "reading": "かつどう",
+    "meaning": "activity; action",
+    "example": "地域の環境保護活動に、週末だけ参加している。",
+    "translation": "I take part in local environmental protection activities on weekends."
+  },
+  {
+    "word": "活躍",
+    "reading": "かつやく",
+    "meaning": "active success; to play an active role",
+    "example": "彼女は海外でも活躍していて、最近よくニュースに出ている。",
+    "translation": "She is active overseas too and has been in the news a lot lately."
+  },
+  {
+    "word": "可能",
+    "reading": "かのう",
+    "meaning": "possible; feasible",
+    "example": "今日中に対応することは可能ですが、少し時間がかかります。",
+    "translation": "It is possible to handle it today, but it will take some time."
+  },
+  {
+    "word": "構う",
+    "reading": "かまう",
+    "meaning": "to mind; to care; to bother",
+    "example": "遅くなっても構わないので、気をつけて帰ってきてください。",
+    "translation": "I don’t mind if you’re late, so please get home safely."
+  },
+  {
+    "word": "通う",
+    "reading": "かよう",
+    "meaning": "to commute; to attend regularly",
+    "example": "彼は週に二回、仕事のあとで日本語教室に通っている。",
+    "translation": "He attends Japanese classes twice a week after work."
+  },
+  {
+    "word": "代わり",
+    "reading": "かわり",
+    "meaning": "instead; in place of; substitute",
+    "example": "今日は私が行くので、彼の代わりに説明します。",
+    "translation": "I’ll go today and explain on his behalf."
+  },
+  {
+    "word": "感覚",
+    "reading": "かんかく",
+    "meaning": "sense; feeling; intuition",
+    "example": "彼とは時間の感覚が違うので、待ち合わせには注意している。",
+    "translation": "He and I have different ideas about time, so I’m careful when meeting up."
+  },
+  {
+    "word": "環境",
+    "reading": "かんきょう",
+    "meaning": "environment; circumstances",
+    "example": "集中できる環境を整えると、作業の効率が上がる。",
+    "translation": "Creating an environment where you can concentrate improves efficiency."
+  },
+  {
+    "word": "看護",
+    "reading": "かんご",
+    "meaning": "nursing; nursing care",
+    "example": "彼女は病院で看護の仕事をしている。",
+    "translation": "She works in nursing at a hospital."
+  },
+  {
+    "word": "感情",
+    "reading": "かんじょう",
+    "meaning": "emotion; feeling",
+    "example": "感情的にならず、落ち着いて話し合うことが大切だ。",
+    "translation": "It’s important to discuss things calmly without getting emotional."
+  },
+  {
+    "word": "関する",
+    "reading": "かんする",
+    "meaning": "to concern; to relate to",
+    "example": "この問題に関する資料をまとめておきました。",
+    "translation": "I have compiled the materials related to this issue."
+  },
+  {
+    "word": "完成",
+    "reading": "かんせい",
+    "meaning": "completion; to complete",
+    "example": "何度も修正を重ねて、ようやく資料が完成した。",
+    "translation": "After many revisions, the document was finally complete."
+  },
+  {
+    "word": "完全",
+    "reading": "かんぜん",
+    "meaning": "complete; perfect",
+    "example": "説明書を読んだが、仕組みを完全には理解できなかった。",
+    "translation": "I read the instructions, but I couldn’t fully understand how it works."
+  },
+  {
+    "word": "感想",
+    "reading": "かんそう",
+    "meaning": "impression; thoughts; feedback",
+    "example": "本を読み終えたあと、感じたことを短くまとめた。",
+    "translation": "After finishing the book, I briefly summarized my impressions."
+  },
+  {
+    "word": "管理",
+    "reading": "かんり",
+    "meaning": "management; control",
+    "example": "パスワードは安全な方法で管理してください。",
+    "translation": "Please manage your passwords securely."
+  },
+  {
+    "word": "関連",
+    "reading": "かんれん",
+    "meaning": "relation; connection; related",
+    "example": "この問題に関連する資料を、先に読んでおいてください。",
+    "translation": "Please read the materials related to this issue beforehand."
+  },
+  {
+    "word": "外部",
+    "reading": "がいぶ",
+    "meaning": "outside; external",
+    "example": "外部の人に情報を共有する前に、許可を取ってください。",
+    "translation": "Please get permission before sharing information with people outside the organization."
+  },
+  {
+    "word": "学習",
+    "reading": "がくしゅう",
+    "meaning": "learning; study",
+    "example": "短時間でも毎日続けることが、語学学習では大切だ。",
+    "translation": "In language learning, it’s important to continue every day, even for a short time."
+  },
+  {
+    "word": "我慢",
+    "reading": "がまん",
+    "meaning": "patience; endurance; to put up with",
+    "example": "無理に我慢せず、体調が悪いときは休んでください。",
+    "translation": "Don’t force yourself to endure it; rest when you feel unwell."
+  },
+  {
+    "word": "画面",
+    "reading": "がめん",
+    "meaning": "screen; display",
+    "example": "画面に表示された案内に従って、必要な情報を入力してください。",
+    "translation": "Follow the instructions on the screen and enter the required information."
+  },
+  {
+    "word": "記憶",
+    "reading": "きおく",
+    "meaning": "memory; recollection",
+    "example": "その出来事は、今でもはっきり記憶に残っている。",
+    "translation": "That event is still clearly etched in my memory."
+  },
+  {
+    "word": "機会",
+    "reading": "きかい",
+    "meaning": "opportunity; chance",
+    "example": "海外で働く機会があれば、ぜひ挑戦してみたい。",
+    "translation": "If I have the opportunity to work abroad, I’d definitely like to try it."
+  },
+  {
+    "word": "機械",
+    "reading": "きかい",
+    "meaning": "machine; machinery",
+    "example": "この機械は操作が簡単なので、初めてでも使いやすい。",
+    "translation": "This machine is easy to operate, so it’s easy to use even for beginners."
+  },
+  {
+    "word": "企画",
+    "reading": "きかく",
+    "meaning": "plan; project; to plan",
+    "example": "若い社員が中心となって、新しい企画を進めている。",
+    "translation": "Younger employees are leading a new project."
+  },
+  {
+    "word": "期間",
+    "reading": "きかん",
+    "meaning": "period; term; duration",
+    "example": "申し込み期間は今月末までなので、忘れないようにしてください。",
+    "translation": "The application period lasts until the end of this month, so don’t forget."
+  },
+  {
+    "word": "企業",
+    "reading": "きぎょう",
+    "meaning": "company; corporation",
+    "example": "多くの企業が、働き方の見直しを進めている。",
+    "translation": "Many companies are reviewing their working practices."
+  },
+  {
+    "word": "利く",
+    "reading": "きく",
+    "meaning": "to work; to be effective; to be perceptive",
+    "example": "この薬はよく効くが、眠くなることがある。",
+    "translation": "This medicine works well, but it can make you sleepy."
+  },
+  {
+    "word": "機材",
+    "reading": "きざい",
+    "meaning": "equipment; gear",
+    "example": "イベントで使う機材は、前日までに会場へ運んでおく。",
+    "translation": "The equipment for the event will be taken to the venue by the previous day."
+  },
+  {
+    "word": "記事",
+    "reading": "きじ",
+    "meaning": "article; report",
+    "example": "その記事は、複数の専門家の意見をもとに書かれている。",
+    "translation": "The article is written based on the opinions of several experts."
+  },
+  {
+    "word": "基準",
+    "reading": "きじゅん",
+    "meaning": "standard; criterion",
+    "example": "選ぶ基準を決めておくと、比較しやすい。",
+    "translation": "It is easier to compare options if you decide on the criteria beforehand."
+  },
+  {
+    "word": "期待",
+    "reading": "きたい",
+    "meaning": "expectation; to expect",
+    "example": "新しい制度が、働く人の負担を減らすことを期待している。",
+    "translation": "I hope the new system will reduce the burden on workers."
+  },
+  {
+    "word": "貴重",
+    "reading": "きちょう",
+    "meaning": "valuable; precious",
+    "example": "忙しい中、時間を作ってくれて本当に貴重な機会になった。",
+    "translation": "Even though everyone was busy, they made time, and it became a truly valuable opportunity."
+  },
+  {
+    "word": "切っ掛け",
+    "reading": "きっかけ",
+    "meaning": "trigger; opportunity; impetus",
+    "example": "日本語を勉強し始めたきっかけは、旅行での経験だった。",
+    "translation": "My experience while traveling was what prompted me to start studying Japanese."
+  },
+  {
+    "word": "記念",
+    "reading": "きねん",
+    "meaning": "commemoration; anniversary; memorial",
+    "example": "開店十周年を記念して、特別な商品が発売された。",
+    "translation": "A special product was released to commemorate the shop’s tenth anniversary."
+  },
+  {
+    "word": "機能",
+    "reading": "きのう",
+    "meaning": "function; feature; to function",
+    "example": "この機能を使えば、複数のファイルを一度に確認できる。",
+    "translation": "With this feature, you can check multiple files at once."
+  },
+  {
+    "word": "厳しい",
+    "reading": "きびしい",
+    "meaning": "strict; severe; tough",
+    "example": "今月は予算が厳しいので、出費を減らしたい。",
+    "translation": "Our budget is tight this month, so I want to cut expenses."
+  },
+  {
+    "word": "寄付",
+    "reading": "きふ",
+    "meaning": "donation; to donate",
+    "example": "集まった寄付は、被災地の支援に使われる。",
+    "translation": "The donations collected will be used to support disaster-affected areas."
+  },
+  {
+    "word": "希望",
+    "reading": "きぼう",
+    "meaning": "hope; request; to hope",
+    "example": "参加を希望する人は、金曜日までに申し込んでください。",
+    "translation": "Those who wish to participate should apply by Friday."
+  },
+  {
+    "word": "キャンセル",
+    "reading": "きゃんせる",
+    "meaning": "cancellation; to cancel",
+    "example": "予約をキャンセルする場合は、前日までにご連絡ください。",
+    "translation": "If you need to cancel your reservation, please contact us by the day before."
+  },
+  {
+    "word": "給料",
+    "reading": "きゅうりょう",
+    "meaning": "salary; wages",
+    "example": "給料の一部を毎月貯金するようにしている。",
+    "translation": "I try to save part of my salary every month."
+  },
+  {
+    "word": "教育",
+    "reading": "きょういく",
+    "meaning": "education; training",
+    "example": "会社は新入社員の教育に力を入れている。",
+    "translation": "The company puts a lot of effort into training new employees."
+  },
+  {
+    "word": "協議",
+    "reading": "きょうぎ",
+    "meaning": "consultation; deliberation; discussion",
+    "example": "関係部署と協議したうえで、対応方針を決めた。",
+    "translation": "After consulting the relevant departments, we decided on a response policy."
+  },
+  {
+    "word": "強制",
+    "reading": "きょうせい",
+    "meaning": "compulsion; force; to force",
+    "example": "参加を強制するのではなく、本人の意思を尊重すべきだ。",
+    "translation": "Rather than forcing participation, we should respect the person’s wishes."
+  },
+  {
+    "word": "共通",
+    "reading": "きょうつう",
+    "meaning": "common; shared; in common",
+    "example": "二人には共通の趣味があるので、すぐに仲良くなった。",
+    "translation": "They have a hobby in common, so they quickly became friends."
+  },
+  {
+    "word": "興味",
+    "reading": "きょうみ",
+    "meaning": "interest; curiosity",
+    "example": "彼女は以前から環境問題に強い興味を持っている。",
+    "translation": "She has long had a strong interest in environmental issues."
+  },
+  {
+    "word": "共有",
+    "reading": "きょうゆう",
+    "meaning": "sharing; to share",
+    "example": "変更点を全員で共有しておけば、作業の重複を防げる。",
+    "translation": "Sharing the changes with everyone can prevent duplicated work."
+  },
+  {
+    "word": "協力",
+    "reading": "きょうりょく",
+    "meaning": "cooperation; to cooperate",
+    "example": "予定どおりに終えるため、皆さんの協力が必要です。",
+    "translation": "We need everyone’s cooperation to finish on schedule."
+  },
+  {
+    "word": "許可",
+    "reading": "きょか",
+    "meaning": "permission; authorization; to permit",
+    "example": "写真を公開する前に、本人の許可を取った。",
+    "translation": "I got the person’s permission before publishing the photo."
+  },
+  {
+    "word": "極端",
+    "reading": "きょくたん",
+    "meaning": "extreme; excessive",
+    "example": "極端な考え方をせず、いくつかの可能性を考えよう。",
+    "translation": "Let’s consider several possibilities instead of thinking in extremes."
+  },
+  {
+    "word": "距離",
+    "reading": "きょり",
+    "meaning": "distance",
+    "example": "駅から会社までの距離は、歩いて十分ほどだ。",
+    "translation": "The distance from the station to the office is about ten minutes on foot."
+  },
+  {
+    "word": "記録",
+    "reading": "きろく",
+    "meaning": "record; to record",
+    "example": "念のため、話し合いの内容を記録しておいた。",
+    "translation": "Just in case, I made a record of the discussion."
+  },
+  {
+    "word": "金額",
+    "reading": "きんがく",
+    "meaning": "amount of money; sum",
+    "example": "請求書の金額に間違いがないか、もう一度確認した。",
+    "translation": "I checked again to make sure the amount on the invoice was correct."
+  },
+  {
+    "word": "緊張",
+    "reading": "きんちょう",
+    "meaning": "nervousness; tension",
+    "example": "大勢の前で話すときは、今でも少し緊張する。",
+    "translation": "I still get a little nervous when speaking in front of a crowd."
+  },
+  {
+    "word": "技術",
+    "reading": "ぎじゅつ",
+    "meaning": "technology; technique; skill",
+    "example": "新しい技術を導入する前に、社員への説明が必要だ。",
+    "translation": "Before introducing new technology, the employees need an explanation."
+  },
+  {
+    "word": "疑問",
+    "reading": "ぎもん",
+    "meaning": "question; doubt",
+    "example": "説明を聞いても疑問が残ったので、もう一度確認した。",
+    "translation": "I still had questions after hearing the explanation, so I checked again."
+  },
+  {
+    "word": "業者",
+    "reading": "ぎょうしゃ",
+    "meaning": "vendor; contractor; business operator",
+    "example": "複数の業者から見積もりを取り、条件を比較した。",
+    "translation": "We got quotes from several vendors and compared the terms."
+  },
+  {
+    "word": "業務",
+    "reading": "ぎょうむ",
+    "meaning": "duties; business operations",
+    "example": "業務に必要な情報は、チーム内で共有することになっている。",
+    "translation": "Information needed for work is supposed to be shared within the team."
+  },
+  {
+    "word": "議論",
+    "reading": "ぎろん",
+    "meaning": "discussion; debate; to discuss",
+    "example": "結論を出す前に、もう少し議論する時間が必要だ。",
+    "translation": "We need a little more time to discuss it before reaching a conclusion."
+  },
+  {
+    "word": "暮らす",
+    "reading": "くらす",
+    "meaning": "to live; to make a living",
+    "example": "自然に囲まれた町で、静かに暮らしたいと思っている。",
+    "translation": "I’d like to live quietly in a town surrounded by nature."
+  },
+  {
+    "word": "苦労",
+    "reading": "くろう",
+    "meaning": "hardship; effort; to struggle",
+    "example": "初めての仕事には苦労したが、その経験が今に生きている。",
+    "translation": "I struggled with my first job, but that experience helps me now."
+  },
+  {
+    "word": "詳しい",
+    "reading": "くわしい",
+    "meaning": "detailed; knowledgeable",
+    "example": "彼はこの地域に詳しいので、おすすめの店を教えてくれた。",
+    "translation": "He knows this area well, so he recommended some places."
+  },
+  {
+    "word": "具体",
+    "reading": "ぐたい",
+    "meaning": "concrete; specific",
+    "example": "具体的な例を挙げてもらえると、もっと理解しやすい。",
+    "translation": "It would be easier to understand if you could give a specific example."
+  },
+  {
+    "word": "経営",
+    "reading": "けいえい",
+    "meaning": "management; running a business",
+    "example": "物価が上がり、店の経営が以前より難しくなった。",
+    "translation": "With prices rising, running the shop has become more difficult than before."
+  },
+  {
+    "word": "計画",
+    "reading": "けいかく",
+    "meaning": "plan; to plan",
+    "example": "計画どおりに進まなかったが、最終的には間に合った。",
+    "translation": "Things didn’t go according to plan, but we finished in time in the end."
+  },
+  {
+    "word": "形式",
+    "reading": "けいしき",
+    "meaning": "format; form; style",
+    "example": "提出するファイルの形式を、指定されたものに変更した。",
+    "translation": "I changed the file to the required format before submitting it."
+  },
+  {
+    "word": "経費",
+    "reading": "けいひ",
+    "meaning": "expenses; costs",
+    "example": "出張にかかった経費は、月末までに申請してください。",
+    "translation": "Please submit the expenses incurred on your business trip by the end of the month."
+  },
+  {
+    "word": "契約",
+    "reading": "けいやく",
+    "meaning": "contract; agreement",
+    "example": "契約を結ぶ前に、解約の条件も確認したほうがいい。",
+    "translation": "You should check the cancellation terms before signing the contract."
+  },
+  {
+    "word": "経由",
+    "reading": "けいゆ",
+    "meaning": "via; by way of",
+    "example": "東京経由で大阪へ行く予定です。",
+    "translation": "I plan to go to Osaka via Tokyo."
+  },
+  {
+    "word": "結果",
+    "reading": "けっか",
+    "meaning": "result; outcome",
+    "example": "何度か試した結果、ようやく原因を特定できた。",
+    "translation": "After trying several times, we finally identified the cause."
+  },
+  {
+    "word": "決定",
+    "reading": "けってい",
+    "meaning": "decision; determination",
+    "example": "開催するかどうかは、来週の会議で決定する。",
+    "translation": "Whether to hold it will be decided at next week’s meeting."
+  },
+  {
+    "word": "結論",
+    "reading": "けつろん",
+    "meaning": "conclusion",
+    "example": "結論を急ぐ前に、もう少し情報を集めよう。",
+    "translation": "Let’s gather a little more information before rushing to a conclusion."
+  },
+  {
+    "word": "健康",
+    "reading": "けんこう",
+    "meaning": "health",
+    "example": "健康を保つために、毎日少しでも体を動かしている。",
+    "translation": "I exercise at least a little every day to stay healthy."
+  },
+  {
+    "word": "検索",
+    "reading": "けんさく",
+    "meaning": "search; to search",
+    "example": "必要な情報を検索したが、信頼できる資料は見つからなかった。",
+    "translation": "I searched for the information I needed, but couldn’t find a reliable source."
+  },
+  {
+    "word": "研修",
+    "reading": "けんしゅう",
+    "meaning": "training; workshop",
+    "example": "新入社員向けの研修は、来週から始まる。",
+    "translation": "Training for new employees starts next week."
+  },
+  {
+    "word": "検討",
+    "reading": "けんとう",
+    "meaning": "consideration; examination; to consider",
+    "example": "費用と効果を比較したうえで、導入するか検討します。",
+    "translation": "We’ll consider whether to introduce it after comparing the cost and benefits."
+  },
+  {
+    "word": "懸命",
+    "reading": "けんめい",
+    "meaning": "hard; desperately; with all one’s might",
+    "example": "彼は問題を解決しようと懸命に取り組んだ。",
+    "translation": "He worked hard to solve the problem."
+  },
+  {
+    "word": "原因",
+    "reading": "げんいん",
+    "meaning": "cause; origin",
+    "example": "原因を特定できなかったため、追加の調査を行うことになった。",
+    "translation": "Because we couldn’t identify the cause, further investigation was planned."
+  },
+  {
+    "word": "限界",
+    "reading": "げんかい",
+    "meaning": "limit; boundary",
+    "example": "一人でできることには限界があるので、必要なら助けを求めよう。",
+    "translation": "There are limits to what one person can do, so ask for help if needed."
+  },
+  {
+    "word": "原稿",
+    "reading": "げんこう",
+    "meaning": "manuscript; draft",
+    "example": "発表の原稿を書いたあと、声に出して練習した。",
+    "translation": "After writing the presentation script, I practiced reading it aloud."
+  },
+  {
+    "word": "言語",
+    "reading": "げんご",
+    "meaning": "language",
+    "example": "このアプリは、複数の言語に対応している。",
+    "translation": "This app supports multiple languages."
+  },
+  {
+    "word": "現在",
+    "reading": "げんざい",
+    "meaning": "current; present; currently",
+    "example": "現在の方法には時間がかかるため、別の方法を検討している。",
+    "translation": "The current method takes too much time, so we’re considering another approach."
+  },
+  {
+    "word": "現状",
+    "reading": "げんじょう",
+    "meaning": "current situation; status quo",
+    "example": "現状を正しく把握してから、改善策を考えたい。",
+    "translation": "I want to understand the current situation accurately before considering improvements."
+  },
+  {
+    "word": "現代",
+    "reading": "げんだい",
+    "meaning": "modern times; contemporary",
+    "example": "現代社会では、情報を正しく見極める力が重要だ。",
+    "translation": "In modern society, the ability to assess information accurately is important."
+  },
+  {
+    "word": "現地",
+    "reading": "げんち",
+    "meaning": "the site; local area; on location",
+    "example": "詳しい状況を確認するため、担当者が現地へ向かった。",
+    "translation": "The person in charge went to the site to check the situation in detail."
+  },
+  {
+    "word": "限定",
+    "reading": "げんてい",
+    "meaning": "limitation; limited; to limit",
+    "example": "この商品は、期間限定で販売されている。",
+    "translation": "This product is being sold for a limited time."
+  },
+  {
+    "word": "現場",
+    "reading": "げんば",
+    "meaning": "site; workplace; scene",
+    "example": "現場の意見を聞かずに、実際に使える仕組みは作れない。",
+    "translation": "You can’t create a practical system without listening to people on the ground."
+  },
+  {
+    "word": "効果",
+    "reading": "こうか",
+    "meaning": "effect; effectiveness",
+    "example": "使い方を見直したことで、作業時間を短縮する効果があった。",
+    "translation": "Reviewing how we use it had the effect of reducing work time."
+  },
+  {
+    "word": "公開",
+    "reading": "こうかい",
+    "meaning": "public; release; to make public",
+    "example": "詳細は、準備が整い次第公開する予定です。",
+    "translation": "The details are scheduled to be made public as soon as preparations are complete."
+  },
+  {
+    "word": "高級",
+    "reading": "こうきゅう",
+    "meaning": "high-class; luxury",
+    "example": "特別な日に、高級なレストランで食事をした。",
+    "translation": "I ate at an upscale restaurant for a special occasion."
+  },
+  {
+    "word": "航空",
+    "reading": "こうくう",
+    "meaning": "aviation; air transport",
+    "example": "悪天候のため、航空便に遅れが出ている。",
+    "translation": "Air services are delayed due to bad weather."
+  },
+  {
+    "word": "貢献",
+    "reading": "こうけん",
+    "meaning": "contribution; to contribute",
+    "example": "自分の経験を生かして、チームに貢献したい。",
+    "translation": "I want to use my experience to contribute to the team."
+  },
+  {
+    "word": "講師",
+    "reading": "こうし",
+    "meaning": "instructor; lecturer",
+    "example": "経験豊富な講師が、具体例を使って説明してくれた。",
+    "translation": "An experienced instructor explained it using concrete examples."
+  },
+  {
+    "word": "交渉",
+    "reading": "こうしょう",
+    "meaning": "negotiation; to negotiate",
+    "example": "条件について交渉した結果、双方が納得できる形になった。",
+    "translation": "After negotiating the terms, we reached an arrangement both sides could accept."
+  },
+  {
+    "word": "更新",
+    "reading": "こうしん",
+    "meaning": "renewal; update; to update",
+    "example": "安全に使い続けるため、ソフトウェアを定期的に更新してください。",
+    "translation": "Please update the software regularly to keep using it safely."
+  },
+  {
+    "word": "交通",
+    "reading": "こうつう",
+    "meaning": "traffic; transportation",
+    "example": "交通の便がよい場所に住むと、通勤時間を短縮できる。",
+    "translation": "Living somewhere with good transportation access can shorten your commute."
+  },
+  {
+    "word": "行動",
+    "reading": "こうどう",
+    "meaning": "action; behavior; to act",
+    "example": "問題に気づいたら、考えるだけでなく行動に移すことが大切だ。",
+    "translation": "When you notice a problem, it’s important to act rather than just think about it."
+  },
+  {
+    "word": "候補",
+    "reading": "こうほ",
+    "meaning": "candidate; option",
+    "example": "いくつか候補を挙げてから、全員で比較しよう。",
+    "translation": "Let’s list a few options and then compare them together."
+  },
+  {
+    "word": "項目",
+    "reading": "こうもく",
+    "meaning": "item; entry; category",
+    "example": "申請書の必要な項目をすべて記入してください。",
+    "translation": "Please fill in all the required fields on the application."
+  },
+  {
+    "word": "効率",
+    "reading": "こうりつ",
+    "meaning": "efficiency",
+    "example": "効率を上げるために、無駄な作業を減らした。",
+    "translation": "I reduced unnecessary tasks to improve efficiency."
+  },
+  {
+    "word": "交流",
+    "reading": "こうりゅう",
+    "meaning": "interaction; exchange",
+    "example": "地域の人との交流を通して、町のことをよく知るようになった。",
+    "translation": "Through interacting with local people, I came to know the town better."
+  },
+  {
+    "word": "高齢",
+    "reading": "こうれい",
+    "meaning": "old age; elderly (usually 高齢者)",
+    "example": "高齢の利用者にも分かりやすい案内を用意した。",
+    "translation": "We prepared instructions that are easy for elderly users to understand."
+  },
+  {
+    "word": "呼吸",
+    "reading": "こきゅう",
+    "meaning": "breathing; respiration",
+    "example": "緊張したときは、ゆっくり呼吸すると落ち着きやすい。",
+    "translation": "When you’re nervous, breathing slowly can help you calm down."
+  },
+  {
+    "word": "個人",
+    "reading": "こじん",
+    "meaning": "individual; private person",
+    "example": "個人の情報を外部に公開してはいけない。",
+    "translation": "Personal information must not be disclosed externally."
+  },
+  {
+    "word": "こだわり",
+    "reading": "こだわり",
+    "meaning": "particularity; strong preference",
+    "example": "彼女は道具へのこだわりが強く、長く使えるものを選ぶ。",
+    "translation": "She has strong preferences about tools and chooses things that will last."
+  },
+  {
+    "word": "こだわる",
+    "reading": "こだわる",
+    "meaning": "to be particular about; to care deeply about",
+    "example": "彼は細かいところにこだわるので、完成まで時間がかかる。",
+    "translation": "He is particular about the details, so it takes time to finish."
+  },
+  {
+    "word": "固定",
+    "reading": "こてい",
+    "meaning": "fixing; fixing in place; fixed",
+    "example": "毎月の支出を固定費と変動費に分けて管理している。",
+    "translation": "I manage monthly expenses by separating fixed and variable costs."
+  },
+  {
+    "word": "断る",
+    "reading": "ことわる",
+    "meaning": "to refuse; to decline",
+    "example": "急な依頼だったので、理由を説明して断った。",
+    "translation": "It was a last-minute request, so I explained the reason and declined."
+  },
+  {
+    "word": "今後",
+    "reading": "こんご",
+    "meaning": "from now on; in the future",
+    "example": "今後の対応については、改めて話し合うことになった。",
+    "translation": "We decided to discuss how to handle things going forward."
+  },
+  {
+    "word": "語彙",
+    "reading": "ごい",
+    "meaning": "vocabulary",
+    "example": "語彙を増やすには、単語を文の中で覚えると効果的だ。",
+    "translation": "To expand your vocabulary, it’s effective to learn words in context."
+  },
+  {
+    "word": "豪華",
+    "reading": "ごうか",
+    "meaning": "luxurious; lavish",
+    "example": "予算は限られているが、見た目は豪華に仕上がった。",
+    "translation": "The budget was limited, but the result looked lavish."
+  },
+  {
+    "word": "最終",
+    "reading": "さいしゅう",
+    "meaning": "final; last",
+    "example": "最終的な判断は、責任者に任せることになった。",
+    "translation": "The final decision was left to the person in charge."
+  },
+  {
+    "word": "採用",
+    "reading": "さいよう",
+    "meaning": "employment; adoption; to hire/adopt",
+    "example": "会社は経験よりも、学ぶ姿勢を重視して採用を決めた。",
+    "translation": "The company decided whom to hire by valuing willingness to learn over experience."
+  },
+  {
+    "word": "詐欺",
+    "reading": "さぎ",
+    "meaning": "fraud; scam",
+    "example": "知らない番号からお金を要求されたら、詐欺を疑ったほうがいい。",
+    "translation": "If an unknown number asks you for money, you should suspect a scam."
+  },
+  {
+    "word": "作品",
+    "reading": "さくひん",
+    "meaning": "work; creation; piece",
+    "example": "この監督の作品は、海外でも高く評価されている。",
+    "translation": "This director’s work is highly regarded overseas as well."
+  },
+  {
+    "word": "支える",
+    "reading": "ささえる",
+    "meaning": "to support; to sustain",
+    "example": "周りの人に支えられて、最後までやり遂げることができた。",
+    "translation": "Supported by the people around me, I was able to see it through to the end."
+  },
+  {
+    "word": "流石",
+    "reading": "さすが",
+    "meaning": "as expected; indeed",
+    "example": "さすが専門家だけあって、説明が分かりやすかった。",
+    "translation": "As you’d expect from an expert, the explanation was easy to understand."
+  },
+  {
+    "word": "参加",
+    "reading": "さんか",
+    "meaning": "participation; to participate",
+    "example": "参加できるかどうか、金曜日までに返事をください。",
+    "translation": "Please let me know by Friday whether you can participate."
+  },
+  {
+    "word": "参考",
+    "reading": "さんこう",
+    "meaning": "reference; to use as a guide",
+    "example": "いただいた意見を参考にして、計画を修正しました。",
+    "translation": "I revised the plan using the feedback you gave me as a reference."
+  },
+  {
+    "word": "残業",
+    "reading": "ざんぎょう",
+    "meaning": "overtime work",
+    "example": "今日は残業になりそうなので、夕食はいらないと連絡した。",
+    "translation": "I told them I probably wouldn’t need dinner because I’d be working overtime."
+  },
+  {
+    "word": "資格",
+    "reading": "しかく",
+    "meaning": "qualification; certification",
+    "example": "この仕事に応募するには、特別な資格が必要ですか。",
+    "translation": "Do you need a special qualification to apply for this job?"
+  },
+  {
+    "word": "仕方無い",
+    "reading": "しかたない",
+    "meaning": "it can’t be helped; there is no choice",
+    "example": "電車が止まってしまったので、歩いて帰るしか仕方がなかった。",
+    "translation": "The train stopped, so I had no choice but to walk home."
+  },
+  {
+    "word": "敷地",
+    "reading": "しきち",
+    "meaning": "site; grounds; premises",
+    "example": "工事中は、許可なく敷地内に入らないでください。",
+    "translation": "During construction, please do not enter the premises without permission."
+  },
+  {
+    "word": "資金",
+    "reading": "しきん",
+    "meaning": "funds; capital",
+    "example": "新しい事業を始めるための資金を集めている。",
+    "translation": "We’re raising funds to start a new business."
+  },
+  {
+    "word": "仕組み",
+    "reading": "しくみ",
+    "meaning": "mechanism; system; structure",
+    "example": "このサービスの仕組みを理解すれば、もっと便利に使える。",
+    "translation": "If you understand how this service works, you can use it more effectively."
+  },
+  {
+    "word": "指示",
+    "reading": "しじ",
+    "meaning": "instruction; direction; to instruct",
+    "example": "指示が曖昧だったため、作業のやり直しが発生した。",
+    "translation": "The instructions were unclear, so the work had to be redone."
+  },
+  {
+    "word": "次第",
+    "reading": "しだい",
+    "meaning": "depending on; as soon as; the moment",
+    "example": "結果次第では、計画を変更する必要がある。",
+    "translation": "Depending on the result, we may need to change the plan."
+  },
+  {
+    "word": "確り",
+    "reading": "しっかり",
+    "meaning": "firmly; properly; reliably",
+    "example": "内容をしっかり確認してから、申請を送信してください。",
+    "translation": "Please check the details carefully before submitting the application."
+  },
+  {
+    "word": "指定",
+    "reading": "してい",
+    "meaning": "designation; specification; to specify",
+    "example": "申請書には、指定された形式で住所を入力してください。",
+    "translation": "Enter the address in the specified format on the application."
+  },
+  {
+    "word": "指導",
+    "reading": "しどう",
+    "meaning": "guidance; instruction; coaching",
+    "example": "新人への指導は、経験のある社員が担当する。",
+    "translation": "Experienced employees are responsible for guiding new staff."
+  },
+  {
+    "word": "暫く",
+    "reading": "しばらく",
+    "meaning": "for a while; for some time",
+    "example": "しばらく連絡がなかったので、こちらから電話した。",
+    "translation": "I hadn’t heard from them for a while, so I called."
+  },
+  {
+    "word": "社会",
+    "reading": "しゃかい",
+    "meaning": "society; social world",
+    "example": "社会に出てから、時間を守る大切さを実感した。",
+    "translation": "After entering the working world, I realized how important punctuality is."
+  },
+  {
+    "word": "集合",
+    "reading": "しゅうごう",
+    "meaning": "gathering; assembly; to gather",
+    "example": "明日は午前八時に駅前へ集合してください。",
+    "translation": "Please gather in front of the station at eight tomorrow morning."
+  },
+  {
+    "word": "就職",
+    "reading": "しゅうしょく",
+    "meaning": "finding employment; getting a job",
+    "example": "大学を卒業したあと、地元の企業に就職した。",
+    "translation": "After graduating from university, I got a job at a local company."
+  },
+  {
+    "word": "集中",
+    "reading": "しゅうちゅう",
+    "meaning": "concentration; to concentrate",
+    "example": "短い休憩を取ると、もう一度集中しやすくなる。",
+    "translation": "Taking a short break makes it easier to concentrate again."
+  },
+  {
+    "word": "終了",
+    "reading": "しゅうりょう",
+    "meaning": "end; conclusion; to finish",
+    "example": "受付は午後五時に終了します。",
+    "translation": "Registration closes at five p.m."
+  },
+  {
+    "word": "取材",
+    "reading": "しゅざい",
+    "meaning": "reporting; news gathering; interview",
+    "example": "記者が現地を取材し、住民の話を聞いた。",
+    "translation": "A reporter visited the site and interviewed residents."
+  },
+  {
+    "word": "出身",
+    "reading": "しゅっしん",
+    "meaning": "origin; hometown; graduate of",
+    "example": "彼女は大阪出身で、今は東京で働いている。",
+    "translation": "She is from Osaka and now works in Tokyo."
+  },
+  {
+    "word": "出張",
+    "reading": "しゅっちょう",
+    "meaning": "business trip",
+    "example": "来週は出張があるため、会議にはオンラインで参加する。",
+    "translation": "I have a business trip next week, so I’ll join the meeting online."
+  },
+  {
+    "word": "瞬間",
+    "reading": "しゅんかん",
+    "meaning": "moment; instant",
+    "example": "ドアを開けた瞬間、部屋の中から大きな音が聞こえた。",
+    "translation": "The moment I opened the door, I heard a loud sound from inside the room."
+  },
+  {
+    "word": "紹介",
+    "reading": "しょうかい",
+    "meaning": "introduction; to introduce",
+    "example": "同僚に紹介してもらった人と、来週会うことになった。",
+    "translation": "I’m going to meet next week the person my colleague introduced me to."
+  },
+  {
+    "word": "証明",
+    "reading": "しょうめい",
+    "meaning": "proof; evidence; to prove",
+    "example": "領収書があれば、支払いを証明できます。",
+    "translation": "If you have a receipt, you can prove that you paid."
+  },
+  {
+    "word": "職員",
+    "reading": "しょくいん",
+    "meaning": "staff member; official",
+    "example": "施設の職員が、利用者に避難方法を説明した。",
+    "translation": "A staff member explained the evacuation procedure to the users."
+  },
+  {
+    "word": "職場",
+    "reading": "しょくば",
+    "meaning": "workplace",
+    "example": "職場で困ったことがあれば、一人で抱え込まずに相談してください。",
+    "translation": "If you have a problem at work, talk to someone instead of keeping it to yourself."
+  },
+  {
+    "word": "食品",
+    "reading": "しょくひん",
+    "meaning": "food product; foodstuff",
+    "example": "食品を購入するときは、原材料と期限を確認している。",
+    "translation": "When buying food products, I check the ingredients and expiration date."
+  },
+  {
+    "word": "所属",
+    "reading": "しょぞく",
+    "meaning": "affiliation; to belong to",
+    "example": "現在は東京の支社に所属しています。",
+    "translation": "I’m currently affiliated with the Tokyo branch."
+  },
+  {
+    "word": "しょっちゅう",
+    "reading": "しょっちゅう",
+    "meaning": "frequently; all the time",
+    "example": "彼はしょっちゅう予定を変更するので、確認が必要だ。",
+    "translation": "He changes plans all the time, so I need to check with him."
+  },
+  {
+    "word": "所得",
+    "reading": "しょとく",
+    "meaning": "income; earnings",
+    "example": "所得によって、支払う税金の額が変わる。",
+    "translation": "The amount of tax you pay varies depending on your income."
+  },
+  {
+    "word": "処理",
+    "reading": "しょり",
+    "meaning": "processing; handling; to process",
+    "example": "大量のデータを処理するには、新しいシステムが必要だ。",
+    "translation": "A new system is needed to process a large amount of data."
+  },
+  {
+    "word": "使用",
+    "reading": "しよう",
+    "meaning": "use; usage; to use",
+    "example": "使用する前に、注意事項をよく読んでください。",
+    "translation": "Please read the precautions carefully before use."
+  },
+  {
+    "word": "資料",
+    "reading": "しりょう",
+    "meaning": "materials; documents; reference materials",
+    "example": "会議で使う資料を全員に共有しておいた。",
+    "translation": "I shared the materials for the meeting with everyone."
+  },
+  {
+    "word": "神経",
+    "reading": "しんけい",
+    "meaning": "nerves; sensitivity; nervous system",
+    "example": "細かい点に神経を使いすぎると、作業が進まなくなる。",
+    "translation": "If you worry too much about details, the work stops progressing."
+  },
+  {
+    "word": "進行",
+    "reading": "しんこう",
+    "meaning": "progression; advancement; to proceed",
+    "example": "予定より遅れているため、進行状況を確認した。",
+    "translation": "We checked the progress because we were behind schedule."
+  },
+  {
+    "word": "審査",
+    "reading": "しんさ",
+    "meaning": "screening; examination; judging",
+    "example": "応募者が多いため、書類の審査に時間がかかっている。",
+    "translation": "Because there are many applicants, reviewing the documents is taking time."
+  },
+  {
+    "word": "申請",
+    "reading": "しんせい",
+    "meaning": "application; to apply",
+    "example": "補助金を受けるには、期限までに申請する必要がある。",
+    "translation": "To receive the subsidy, you need to apply by the deadline."
+  },
+  {
+    "word": "進捗",
+    "reading": "しんちょく",
+    "meaning": "progress; status update",
+    "example": "進捗に遅れが出ているので、今日中に原因を確認します。",
+    "translation": "We’re behind on progress, so I’ll check the cause today."
+  },
+  {
+    "word": "心理",
+    "reading": "しんり",
+    "meaning": "psychology; mental state",
+    "example": "相手の心理を考えすぎると、かえって話しにくくなる。",
+    "translation": "Overthinking the other person’s psychology can actually make it harder to talk."
+  },
+  {
+    "word": "進路",
+    "reading": "しんろ",
+    "meaning": "future path; course of study/career",
+    "example": "進路を決める前に、いくつかの仕事を体験してみたい。",
+    "translation": "Before deciding on my career path, I’d like to try out a few jobs."
+  },
+  {
+    "word": "事業",
+    "reading": "じぎょう",
+    "meaning": "business; enterprise; project",
+    "example": "新しい事業を始める前に、市場の状況を調べた。",
+    "translation": "Before starting a new business, we researched the market situation."
+  },
+  {
+    "word": "事件",
+    "reading": "じけん",
+    "meaning": "incident; case; event",
+    "example": "事件の詳しい経緯は、警察が調べている。",
+    "translation": "The police are investigating the details of the incident."
+  },
+  {
+    "word": "自己",
+    "reading": "じこ",
+    "meaning": "self; oneself",
+    "example": "自己紹介では、仕事の経験について簡単に話した。",
+    "translation": "In my self-introduction, I briefly talked about my work experience."
+  },
+  {
+    "word": "事項",
+    "reading": "じこう",
+    "meaning": "item; matter; point",
+    "example": "申し込みに必要な事項を、事前に確認しておいてください。",
+    "translation": "Please check the required items for the application in advance."
+  },
+  {
+    "word": "自身",
+    "reading": "じしん",
+    "meaning": "oneself; own; self",
+    "example": "自分自身で確かめてから、判断したい。",
+    "translation": "I want to check it myself before making a decision."
+  },
+  {
+    "word": "事情",
+    "reading": "じじょう",
+    "meaning": "circumstances; situation",
+    "example": "事情があって参加できなくなったので、早めに連絡した。",
+    "translation": "I let them know early because circumstances made it impossible for me to attend."
+  },
+  {
+    "word": "事前",
+    "reading": "じぜん",
+    "meaning": "in advance; beforehand",
+    "example": "事前に予約しておけば、長く待たずに済む。",
+    "translation": "If you book in advance, you won’t have to wait long."
+  },
+  {
+    "word": "自体",
+    "reading": "じたい",
+    "meaning": "itself; in and of itself",
+    "example": "計画自体は悪くないが、実行方法を考え直す必要がある。",
+    "translation": "The plan itself is not bad, but we need to reconsider how to carry it out."
+  },
+  {
+    "word": "自宅",
+    "reading": "じたく",
+    "meaning": "one’s home",
+    "example": "今日は自宅で仕事をするので、オンライン会議に参加します。",
+    "translation": "I’m working from home today, so I’ll join the meeting online."
+  },
+  {
+    "word": "実験",
+    "reading": "じっけん",
+    "meaning": "experiment; to experiment",
+    "example": "実験の結果、温度が反応に影響することが分かった。",
+    "translation": "The experiment showed that temperature affects the reaction."
+  },
+  {
+    "word": "実習",
+    "reading": "じっしゅう",
+    "meaning": "practical training; practicum",
+    "example": "研修の最後に、実際の機器を使った実習が行われた。",
+    "translation": "At the end of the training, there was a practical session using the actual equipment."
+  },
+  {
+    "word": "時点",
+    "reading": "じてん",
+    "meaning": "point in time; as of",
+    "example": "その時点では、まだ何も決まっていなかった。",
+    "translation": "At that point, nothing had been decided yet."
+  },
+  {
+    "word": "地元",
+    "reading": "じもと",
+    "meaning": "hometown; local area",
+    "example": "地元の友達とは、今でも定期的に会っている。",
+    "translation": "I still meet up regularly with friends from my hometown."
+  },
+  {
+    "word": "若干",
+    "reading": "じゃっかん",
+    "meaning": "somewhat; a little; a certain amount",
+    "example": "予定より若干遅れていますが、今日中には終わる見込みです。",
+    "translation": "We’re running slightly behind schedule, but expect to finish today."
+  },
+  {
+    "word": "住所",
+    "reading": "じゅうしょ",
+    "meaning": "address",
+    "example": "登録した住所が変わった場合は、早めに更新してください。",
+    "translation": "If your registered address changes, please update it promptly."
+  },
+  {
+    "word": "渋滞",
+    "reading": "じゅうたい",
+    "meaning": "traffic jam; congestion",
+    "example": "事故の影響で渋滞が発生し、到着が遅れた。",
+    "translation": "An accident caused a traffic jam, and I arrived late."
+  },
+  {
+    "word": "重要",
+    "reading": "じゅうよう",
+    "meaning": "important; importance",
+    "example": "判断する前に、重要な点を三つに整理した。",
+    "translation": "Before making a decision, I organized the three important points."
+  },
+  {
+    "word": "受講",
+    "reading": "じゅこう",
+    "meaning": "attending a course; taking a class",
+    "example": "この研修を受講するには、事前の登録が必要です。",
+    "translation": "You must register in advance to take this training course."
+  },
+  {
+    "word": "需要",
+    "reading": "じゅよう",
+    "meaning": "demand; need",
+    "example": "在宅勤務が増えて、このサービスの需要も高まっている。",
+    "translation": "As remote work increases, demand for this service is growing too."
+  },
+  {
+    "word": "順番",
+    "reading": "じゅんばん",
+    "meaning": "order; turn; sequence",
+    "example": "順番に説明しますので、少しお待ちください。",
+    "translation": "I’ll explain in order, so please wait a moment."
+  },
+  {
+    "word": "準備",
+    "reading": "じゅんび",
+    "meaning": "preparation; to prepare",
+    "example": "発表の準備に思った以上に時間がかかった。",
+    "translation": "Preparing for the presentation took longer than I expected."
+  },
+  {
+    "word": "状況",
+    "reading": "じょうきょう",
+    "meaning": "situation; circumstances",
+    "example": "状況が変わり次第、こちらから連絡します。",
+    "translation": "I’ll contact you as soon as the situation changes."
+  },
+  {
+    "word": "条件",
+    "reading": "じょうけん",
+    "meaning": "condition; requirement; terms",
+    "example": "条件をよく確認してから、契約に同意してください。",
+    "translation": "Check the terms carefully before agreeing to the contract."
+  },
+  {
+    "word": "状態",
+    "reading": "じょうたい",
+    "meaning": "condition; state",
+    "example": "機械の状態を確認してから、作業を始めてください。",
+    "translation": "Check the condition of the machine before starting work."
+  },
+  {
+    "word": "人口",
+    "reading": "じんこう",
+    "meaning": "population",
+    "example": "この町は人口が減っているため、学校の統合が検討されている。",
+    "translation": "The town’s population is declining, so merging schools is being considered."
+  },
+  {
+    "word": "推薦",
+    "reading": "すいせん",
+    "meaning": "recommendation; to recommend",
+    "example": "先輩に推薦されて、そのプロジェクトに参加することになった。",
+    "translation": "A senior colleague recommended me, and I ended up joining the project."
+  },
+  {
+    "word": "水分",
+    "reading": "すいぶん",
+    "meaning": "moisture; fluids",
+    "example": "暑い日は、喉が渇く前に水分を取るようにしている。",
+    "translation": "On hot days, I try to drink fluids before I get thirsty."
+  },
+  {
+    "word": "既に",
+    "reading": "すでに",
+    "meaning": "already",
+    "example": "店に着いたときには、会議は既に始まっていた。",
+    "translation": "By the time I arrived, the meeting had already started."
+  },
+  {
+    "word": "ストレス",
+    "reading": "すとれす",
+    "meaning": "stress",
+    "example": "ストレスがたまったときは、少し外を歩くようにしている。",
+    "translation": "When stress builds up, I try to take a short walk outside."
+  },
+  {
+    "word": "随分",
+    "reading": "ずいぶん",
+    "meaning": "considerably; quite; a long time",
+    "example": "久しぶりに会ったら、随分雰囲気が変わっていた。",
+    "translation": "When I saw them after a long time, their whole vibe had changed quite a bit."
+  },
+  {
+    "word": "成果",
+    "reading": "せいか",
+    "meaning": "result; achievement; outcome",
+    "example": "短期間でも、毎日続ければ成果が見えてくる。",
+    "translation": "Even in a short period, you’ll see results if you keep at it every day."
+  },
+  {
+    "word": "正解",
+    "reading": "せいかい",
+    "meaning": "correct answer",
+    "example": "一つの正解にこだわらず、いろいろな考え方を試してみよう。",
+    "translation": "Rather than fixating on one correct answer, let’s try different ways of thinking."
+  },
+  {
+    "word": "性格",
+    "reading": "せいかく",
+    "meaning": "personality; character",
+    "example": "彼は明るい性格で、初対面の人ともすぐに打ち解ける。",
+    "translation": "He has a cheerful personality and quickly gets along with people he has just met."
+  },
+  {
+    "word": "請求",
+    "reading": "せいきゅう",
+    "meaning": "claim; billing; to request payment",
+    "example": "今月分の料金が二重に請求されていた。",
+    "translation": "I had been billed twice for this month’s fees."
+  },
+  {
+    "word": "制限",
+    "reading": "せいげん",
+    "meaning": "restriction; limit; to restrict",
+    "example": "安全のため、入場できる人数に制限がある。",
+    "translation": "For safety reasons, there is a limit on the number of people who can enter."
+  },
+  {
+    "word": "生産",
+    "reading": "せいさん",
+    "meaning": "production; to produce",
+    "example": "この工場では、環境への負担を減らしながら生産を続けている。",
+    "translation": "This factory continues production while reducing its environmental impact."
+  },
+  {
+    "word": "精神",
+    "reading": "せいしん",
+    "meaning": "mind; spirit; mentality",
+    "example": "新しいことを学ぶには、失敗を恐れない精神も必要だ。",
+    "translation": "Learning something new also requires a mindset that isn’t afraid of failure."
+  },
+  {
+    "word": "成長",
+    "reading": "せいちょう",
+    "meaning": "growth; development; to grow",
+    "example": "失敗から学ぶことが、自分の成長につながる。",
+    "translation": "Learning from mistakes leads to personal growth."
+  },
+  {
+    "word": "制度",
+    "reading": "せいど",
+    "meaning": "system; institution",
+    "example": "制度が変わったので、申請方法も確認する必要がある。",
+    "translation": "The system has changed, so we need to check the application procedure too."
+  },
+  {
+    "word": "整理",
+    "reading": "せいり",
+    "meaning": "organizing; sorting out",
+    "example": "考えを整理してから話したので、説明しやすかった。",
+    "translation": "It was easier to explain because I organized my thoughts first."
+  },
+  {
+    "word": "責任",
+    "reading": "せきにん",
+    "meaning": "responsibility",
+    "example": "結果に責任を持つためにも、判断の根拠を記録しておこう。",
+    "translation": "Let’s record the basis for the decision so we can take responsibility for the result."
+  },
+  {
+    "word": "世代",
+    "reading": "せだい",
+    "meaning": "generation",
+    "example": "世代が違っても、同じ音楽を好きになることはある。",
+    "translation": "Even people from different generations can like the same music."
+  },
+  {
+    "word": "折角",
+    "reading": "せっかく",
+    "meaning": "with great effort; taking the trouble; since (opportunity)",
+    "example": "せっかく来てくれたのだから、ゆっくりしていってください。",
+    "translation": "Since you went to the trouble of coming, please stay and relax."
+  },
+  {
+    "word": "設計",
+    "reading": "せっけい",
+    "meaning": "design; planning; to design",
+    "example": "使う人の立場に立って、画面を設計する必要がある。",
+    "translation": "We need to design the screen from the user’s point of view."
+  },
+  {
+    "word": "設定",
+    "reading": "せってい",
+    "meaning": "setting; configuration; to set",
+    "example": "アプリの設定を変えたら、通知が届くようになった。",
+    "translation": "After changing the app settings, notifications started coming through."
+  },
+  {
+    "word": "選択",
+    "reading": "せんたく",
+    "meaning": "choice; selection; to choose",
+    "example": "選択肢が多すぎて、どれを選べばよいか迷っている。",
+    "translation": "There are so many options that I’m unsure which to choose."
+  },
+  {
+    "word": "宣伝",
+    "reading": "せんでん",
+    "meaning": "advertising; publicity; to promote",
+    "example": "新商品を宣伝するため、SNSを活用している。",
+    "translation": "We’re using social media to promote the new product."
+  },
+  {
+    "word": "専門",
+    "reading": "せんもん",
+    "meaning": "specialty; field of expertise",
+    "example": "彼の専門は法律だが、ITにも詳しい。",
+    "translation": "His specialty is law, but he also knows a lot about IT."
+  },
+  {
+    "word": "税金",
+    "reading": "ぜいきん",
+    "meaning": "tax; taxes",
+    "example": "税金の使い道について、もっと分かりやすい説明が必要だ。",
+    "translation": "A clearer explanation is needed about how tax money is used."
+  },
+  {
+    "word": "贅沢",
+    "reading": "ぜいたく",
+    "meaning": "luxury; extravagant; lavish",
+    "example": "毎日は無理だけれど、たまに外食するくらいの贅沢はしたい。",
+    "translation": "I can’t do it every day, but I want the luxury of eating out once in a while."
+  },
+  {
+    "word": "全国",
+    "reading": "ぜんこく",
+    "meaning": "nationwide",
+    "example": "全国から集まった参加者が、意見を交換した。",
+    "translation": "Participants from across the country exchanged opinions."
+  },
+  {
+    "word": "全体",
+    "reading": "ぜんたい",
+    "meaning": "the whole; overall",
+    "example": "細かい部分だけでなく、全体の流れも見てください。",
+    "translation": "Please look at the overall flow, not just the details."
+  },
+  {
+    "word": "前提",
+    "reading": "ぜんてい",
+    "meaning": "premise; assumption",
+    "example": "その計画は、全員が参加できることを前提にしている。",
+    "translation": "The plan assumes that everyone can participate."
+  },
+  {
+    "word": "総合",
+    "reading": "そうごう",
+    "meaning": "overall; comprehensive",
+    "example": "総合的に判断すると、この案が最も現実的だ。",
+    "translation": "Judging overall, this proposal is the most realistic."
+  },
+  {
+    "word": "想像",
+    "reading": "そうぞう",
+    "meaning": "imagination; to imagine",
+    "example": "実際に働いてみると、想像していたより忙しかった。",
+    "translation": "When I actually started working, it was busier than I had imagined."
+  },
+  {
+    "word": "相談",
+    "reading": "そうだん",
+    "meaning": "consultation; to discuss with someone",
+    "example": "一人で決める前に、経験のある人に相談したほうがいい。",
+    "translation": "You should consult someone experienced before deciding on your own."
+  },
+  {
+    "word": "想定",
+    "reading": "そうてい",
+    "meaning": "assumption; expectation; to anticipate",
+    "example": "想定外の問題が起きても対応できるように準備しておく。",
+    "translation": "We’ll prepare so we can respond even if an unexpected problem occurs."
+  },
+  {
+    "word": "相当",
+    "reading": "そうとう",
+    "meaning": "considerable; fairly; equivalent",
+    "example": "修理には相当な時間がかかるらしい。",
+    "translation": "Apparently, the repairs will take quite a long time."
+  },
+  {
+    "word": "存在",
+    "reading": "そんざい",
+    "meaning": "existence; to exist",
+    "example": "問題の存在に気づいたのは、運用を始めてからだった。",
+    "translation": "We didn’t notice the problem existed until after operations began."
+  },
+  {
+    "word": "対応",
+    "reading": "たいおう",
+    "meaning": "response; handling; to deal with",
+    "example": "予想外の問題にも、落ち着いて対応する必要がある。",
+    "translation": "We need to handle unexpected problems calmly, too."
+  },
+  {
+    "word": "体験",
+    "reading": "たいけん",
+    "meaning": "experience; to experience",
+    "example": "実際に体験してみると、説明だけでは分からないことが多い。",
+    "translation": "When you experience it yourself, there are many things you can’t understand from an explanation alone."
+  },
+  {
+    "word": "対策",
+    "reading": "たいさく",
+    "meaning": "countermeasure; measure",
+    "example": "被害を防ぐために、早めに対策を取る必要がある。",
+    "translation": "We need to take measures early to prevent damage."
+  },
+  {
+    "word": "大した",
+    "reading": "たいした",
+    "meaning": "not much; considerable",
+    "example": "彼は大した準備もせずに、落ち着いて説明した。",
+    "translation": "He explained calmly without much preparation."
+  },
+  {
+    "word": "対象",
+    "reading": "たいしょう",
+    "meaning": "target; subject; eligible for",
+    "example": "この割引は、会員を対象にしています。",
+    "translation": "This discount is intended for members."
+  },
+  {
+    "word": "対する",
+    "reading": "たいする",
+    "meaning": "to face; to be in contrast to; toward",
+    "example": "彼は批判に対して、冷静に説明した。",
+    "translation": "He calmly explained himself in response to the criticism."
+  },
+  {
+    "word": "体制",
+    "reading": "たいせい",
+    "meaning": "system; structure; framework",
+    "example": "緊急時に対応できる体制を整える必要がある。",
+    "translation": "We need to establish a system that can respond to emergencies."
+  },
+  {
+    "word": "大抵",
+    "reading": "たいてい",
+    "meaning": "usually; generally; most",
+    "example": "大抵の問題は、早めに相談すれば大きくならずに済む。",
+    "translation": "Most problems can be kept from growing if you discuss them early."
+  },
+  {
+    "word": "タイミング",
+    "reading": "たいみんぐ",
+    "meaning": "timing",
+    "example": "話を切り出すタイミングをずっと考えていた。",
+    "translation": "I’d been thinking about when to bring it up."
+  },
+  {
+    "word": "大量",
+    "reading": "たいりょう",
+    "meaning": "large quantity; mass",
+    "example": "大量のメールが届いていて、確認するだけでも時間がかかる。",
+    "translation": "So many emails have arrived that even checking them takes time."
+  },
+  {
+    "word": "体力",
+    "reading": "たいりょく",
+    "meaning": "physical strength; stamina",
+    "example": "長時間歩く予定なので、体力をつけておきたい。",
+    "translation": "I want to build up my stamina because we plan to walk for a long time."
+  },
+  {
+    "word": "耐える",
+    "reading": "たえる",
+    "meaning": "to endure; to withstand",
+    "example": "忙しい時期を耐えれば、来月は少し余裕ができるはずだ。",
+    "translation": "If I get through this busy period, I should have a little more breathing room next month."
+  },
+  {
+    "word": "互い",
+    "reading": "たがい",
+    "meaning": "each other; mutual",
+    "example": "互いの考えを尊重しながら、解決策を探した。",
+    "translation": "We looked for a solution while respecting each other’s views."
+  },
+  {
+    "word": "確か",
+    "reading": "たしか",
+    "meaning": "certain; if I remember correctly",
+    "example": "確か、次の会議は午後二時からだったと思います。",
+    "translation": "If I remember correctly, the next meeting was at two in the afternoon."
+  },
+  {
+    "word": "多少",
+    "reading": "たしょう",
+    "meaning": "somewhat; to some extent",
+    "example": "多少時間はかかりますが、確実に進めています。",
+    "translation": "It takes some time, but we’re making steady progress."
+  },
+  {
+    "word": "立場",
+    "reading": "たちば",
+    "meaning": "position; standpoint; situation",
+    "example": "立場が違えば、同じ出来事でも見方が変わる。",
+    "translation": "People see the same event differently depending on their position."
+  },
+  {
+    "word": "タッチ",
+    "reading": "たっち",
+    "meaning": "touch; contact; style (loanword)",
+    "example": "画面にタッチすると、次のページに進みます。",
+    "translation": "Touch the screen to go to the next page."
+  },
+  {
+    "word": "経つ",
+    "reading": "たつ",
+    "meaning": "to pass (time)",
+    "example": "日本に来てから、もう三年が経った。",
+    "translation": "It has already been three years since I came to Japan."
+  },
+  {
+    "word": "単位",
+    "reading": "たんい",
+    "meaning": "unit; credit (academic)",
+    "example": "卒業に必要な単位を確認して、履修計画を立てた。",
+    "translation": "I checked the credits required for graduation and made a course plan."
+  },
+  {
+    "word": "単純",
+    "reading": "たんじゅん",
+    "meaning": "simple; straightforward",
+    "example": "原因は意外と単純で、設定を一つ変えるだけで直った。",
+    "translation": "The cause was surprisingly simple; changing one setting fixed it."
+  },
+  {
+    "word": "担当",
+    "reading": "たんとう",
+    "meaning": "person in charge; to be responsible for",
+    "example": "この件は私が担当するので、何かあれば声をかけてください。",
+    "translation": "I’m in charge of this matter, so let me know if anything comes up."
+  },
+  {
+    "word": "代表",
+    "reading": "だいひょう",
+    "meaning": "representative; to represent",
+    "example": "彼がチームを代表して、結果を発表した。",
+    "translation": "He announced the results on behalf of the team."
+  },
+  {
+    "word": "大分",
+    "reading": "だいぶ",
+    "meaning": "considerably; quite a bit",
+    "example": "修正を重ねたので、最初の案より大分よくなった。",
+    "translation": "After repeated revisions, it became considerably better than the original draft."
+  },
+  {
+    "word": "打撃",
+    "reading": "だげき",
+    "meaning": "blow; impact; damage",
+    "example": "材料費の上昇は、小さな会社にとって大きな打撃になった。",
+    "translation": "The rise in material costs was a major blow to small companies."
+  },
+  {
+    "word": "段階",
+    "reading": "だんかい",
+    "meaning": "stage; phase",
+    "example": "今はまだ検討の段階なので、結論は出ていない。",
+    "translation": "We’re still at the consideration stage, so no conclusion has been reached."
+  },
+  {
+    "word": "団体",
+    "reading": "だんたい",
+    "meaning": "organization; group",
+    "example": "地域の団体が協力して、清掃活動を行った。",
+    "translation": "Local organizations worked together to carry out a cleanup."
+  },
+  {
+    "word": "地域",
+    "reading": "ちいき",
+    "meaning": "region; local area",
+    "example": "地域によって、同じ料理でも味付けが違う。",
+    "translation": "Seasoning differs by region, even for the same dish."
+  },
+  {
+    "word": "知恵",
+    "reading": "ちえ",
+    "meaning": "wisdom; ingenuity",
+    "example": "経験のある人の知恵を借りて、問題を解決した。",
+    "translation": "We solved the problem by drawing on the wisdom of experienced people."
+  },
+  {
+    "word": "知識",
+    "reading": "ちしき",
+    "meaning": "knowledge",
+    "example": "知識を増やすだけでなく、実際に使ってみることも大切だ。",
+    "translation": "It is important not only to gain knowledge but also to try using it."
+  },
+  {
+    "word": "馳走",
+    "reading": "ちそう",
+    "meaning": "feast; treat (as ご馳走)",
+    "example": "昨日は友人にごちそうになったので、次は私が払うつもりだ。",
+    "translation": "A friend treated me yesterday, so I intend to pay next time."
+  },
+  {
+    "word": "地方",
+    "reading": "ちほう",
+    "meaning": "region; countryside; local area",
+    "example": "地方では、公共交通機関が少ない地域もある。",
+    "translation": "Some rural areas have few public transportation options."
+  },
+  {
+    "word": "注意",
+    "reading": "ちゅうい",
+    "meaning": "caution; attention; to warn",
+    "example": "個人情報を入力する際は、送信先に注意してください。",
+    "translation": "When entering personal information, pay attention to where you send it."
+  },
+  {
+    "word": "中止",
+    "reading": "ちゅうし",
+    "meaning": "cancellation; suspension",
+    "example": "安全を確保できない場合は、作業を中止する。",
+    "translation": "If safety cannot be ensured, stop the work."
+  },
+  {
+    "word": "中心",
+    "reading": "ちゅうしん",
+    "meaning": "center; main focus",
+    "example": "駅を中心に、飲食店や商業施設が集まっている。",
+    "translation": "Restaurants and commercial facilities are clustered around the station."
+  },
+  {
+    "word": "中途",
+    "reading": "ちゅうと",
+    "meaning": "midway; in the middle; mid-career (context)",
+    "example": "中途半端な状態で終わらせず、最後まで仕上げたい。",
+    "translation": "I want to finish it completely rather than leave it half-done."
+  },
+  {
+    "word": "調査",
+    "reading": "ちょうさ",
+    "meaning": "investigation; survey; research",
+    "example": "原因を調査するため、関係者から話を聞いた。",
+    "translation": "We spoke with the people involved to investigate the cause."
+  },
+  {
+    "word": "調整",
+    "reading": "ちょうせい",
+    "meaning": "adjustment; coordination",
+    "example": "全員の都合に合わせて、会議の日程を調整します。",
+    "translation": "I’ll coordinate the meeting schedule to suit everyone."
+  },
+  {
+    "word": "直接",
+    "reading": "ちょくせつ",
+    "meaning": "directly; in person",
+    "example": "細かい点は、メールより直接話したほうが伝わりやすい。",
+    "translation": "Details are easier to communicate in person than by email."
+  },
+  {
+    "word": "直前",
+    "reading": "ちょくぜん",
+    "meaning": "just before; immediately prior",
+    "example": "締め切り直前になって、書類の間違いに気づいた。",
+    "translation": "I noticed an error in the document just before the deadline."
+  },
+  {
+    "word": "追加",
+    "reading": "ついか",
+    "meaning": "addition; to add",
+    "example": "説明が足りなかったので、資料に情報を追加した。",
+    "translation": "The explanation was insufficient, so I added information to the materials."
+  },
+  {
+    "word": "通知",
+    "reading": "つうち",
+    "meaning": "notification; notice",
+    "example": "設定を変更すると、確認の通知が届く。",
+    "translation": "When you change the settings, a confirmation notification arrives."
+  },
+  {
+    "word": "都合",
+    "reading": "つごう",
+    "meaning": "convenience; circumstances",
+    "example": "ご都合のよい日時を教えていただけますか。",
+    "translation": "Could you tell me a date and time that works for you?"
+  },
+  {
+    "word": "勤める",
+    "reading": "つとめる",
+    "meaning": "to work for; to be employed at",
+    "example": "姉は医療関係の会社に勤めている。",
+    "translation": "My older sister works for a healthcare-related company."
+  },
+  {
+    "word": "繋がる",
+    "reading": "つながる",
+    "meaning": "to connect; to lead to; to be linked",
+    "example": "小さな改善が、大きな成果に繋がることもある。",
+    "translation": "Small improvements can sometimes lead to major results."
+  },
+  {
+    "word": "提案",
+    "reading": "ていあん",
+    "meaning": "proposal; suggestion; to propose",
+    "example": "費用を抑えるために、別の方法を提案した。",
+    "translation": "I suggested another method to keep costs down."
+  },
+  {
+    "word": "定期",
+    "reading": "ていき",
+    "meaning": "regular; periodic",
+    "example": "定期的に内容を見直して、古い情報を更新している。",
+    "translation": "We review the content regularly and update outdated information."
+  },
+  {
+    "word": "提供",
+    "reading": "ていきょう",
+    "meaning": "provision; to provide",
+    "example": "利用者に正確な情報を提供することが重要だ。",
+    "translation": "It is important to provide users with accurate information."
+  },
+  {
+    "word": "提出",
+    "reading": "ていしゅつ",
+    "meaning": "submission; to submit",
+    "example": "必要書類を期限までに提出してください。",
+    "translation": "Please submit the required documents by the deadline."
+  },
+  {
+    "word": "程度",
+    "reading": "ていど",
+    "meaning": "degree; extent; about",
+    "example": "修理には一週間程度かかるそうだ。",
+    "translation": "Apparently, the repairs will take about a week."
+  },
+  {
+    "word": "丁寧",
+    "reading": "ていねい",
+    "meaning": "polite; careful; thorough",
+    "example": "問い合わせに対して、担当者が丁寧に説明してくれた。",
+    "translation": "The person in charge explained things carefully in response to my inquiry."
+  },
+  {
+    "word": "適当",
+    "reading": "てきとう",
+    "meaning": "suitable; appropriate; careless (context-dependent)",
+    "example": "適当な言葉が見つからず、しばらく黙っていた。",
+    "translation": "I couldn’t find the right words, so I stayed quiet for a while."
+  },
+  {
+    "word": "徹底",
+    "reading": "てってい",
+    "meaning": "thoroughness; thoroughly enforce",
+    "example": "情報管理を徹底するため、社内のルールを見直した。",
+    "translation": "We reviewed internal rules to ensure thorough information management."
+  },
+  {
+    "word": "手間",
+    "reading": "てま",
+    "meaning": "effort; trouble",
+    "example": "手間はかかるが、一度整理すれば管理しやすくなる。",
+    "translation": "It takes effort, but once organized, it becomes easier to manage."
+  },
+  {
+    "word": "展開",
+    "reading": "てんかい",
+    "meaning": "development; unfolding; to develop",
+    "example": "話が意外な方向に展開して、最後まで目が離せなかった。",
+    "translation": "The story developed in an unexpected direction, and I couldn’t look away until the end."
+  },
+  {
+    "word": "転勤",
+    "reading": "てんきん",
+    "meaning": "job transfer; relocation for work",
+    "example": "来年、地方の支社へ転勤することになった。",
+    "translation": "I’m being transferred to a regional branch next year."
+  },
+  {
+    "word": "店舗",
+    "reading": "てんぽ",
+    "meaning": "store; retail outlet",
+    "example": "この商品は、一部の店舗では取り扱っていない。",
+    "translation": "This product is not available at some stores."
+  },
+  {
+    "word": "電子",
+    "reading": "でんし",
+    "meaning": "electronic",
+    "example": "書類を電子データで保存すれば、検索しやすくなる。",
+    "translation": "Saving documents electronically makes them easier to search."
+  },
+  {
+    "word": "統一",
+    "reading": "とういつ",
+    "meaning": "unification; standardization; to unify",
+    "example": "資料の形式を統一すると、確認しやすくなる。",
+    "translation": "Standardizing the document format makes it easier to check."
+  },
+  {
+    "word": "統計",
+    "reading": "とうけい",
+    "meaning": "statistics",
+    "example": "統計を見ると、利用者の数は年々増えている。",
+    "translation": "The statistics show that the number of users is increasing every year."
+  },
+  {
+    "word": "当然",
+    "reading": "とうぜん",
+    "meaning": "natural; as a matter of course",
+    "example": "安全が確認できなければ、作業を止めるのは当然だ。",
+    "translation": "If safety cannot be confirmed, stopping the work is only natural."
+  },
+  {
+    "word": "登録",
+    "reading": "とうろく",
+    "meaning": "registration; to register",
+    "example": "サービスを利用するには、メールアドレスの登録が必要だ。",
+    "translation": "You need to register an email address to use the service."
+  },
+  {
+    "word": "特殊",
+    "reading": "とくしゅ",
+    "meaning": "special; particular; unique",
+    "example": "この機械には特殊な部品が使われている。",
+    "translation": "This machine uses specialized parts."
+  },
+  {
+    "word": "都市",
+    "reading": "とし",
+    "meaning": "city; urban area",
+    "example": "大都市では便利な一方、家賃が高いという問題もある。",
+    "translation": "Large cities are convenient, but high rent is also a problem."
+  },
+  {
+    "word": "途中",
+    "reading": "とちゅう",
+    "meaning": "on the way; midway; in the middle of",
+    "example": "帰宅する途中で、昔の同僚に会った。",
+    "translation": "I ran into a former colleague on my way home."
+  },
+  {
+    "word": "突然",
+    "reading": "とつぜん",
+    "meaning": "suddenly; unexpectedly",
+    "example": "会議中に突然停電し、全員が驚いた。",
+    "translation": "The power suddenly went out during the meeting, and everyone was surprised."
+  },
+  {
+    "word": "迚も",
+    "reading": "とても",
+    "meaning": "very; by no means (usually とても)",
+    "example": "この量を一人で終えるのは、とても無理だと思う。",
+    "translation": "I think it’s impossible for one person to finish this amount."
+  },
+  {
+    "word": "兎に角",
+    "reading": "とにかく",
+    "meaning": "anyway; in any case",
+    "example": "とにかく一度試してみて、問題があれば修正しよう。",
+    "translation": "Anyway, let’s try it once and fix any problems."
+  },
+  {
+    "word": "同時",
+    "reading": "どうじ",
+    "meaning": "simultaneous; at the same time",
+    "example": "二つの作業を同時に進めるのは難しい。",
+    "translation": "It is difficult to work on two tasks at the same time."
+  },
+  {
+    "word": "どうせ",
+    "reading": "どうせ",
+    "meaning": "anyway; in any case; after all",
+    "example": "どうせやるなら、最初から丁寧に進めたい。",
+    "translation": "If I’m going to do it anyway, I want to do it carefully from the start."
+  },
+  {
+    "word": "導入",
+    "reading": "どうにゅう",
+    "meaning": "introduction; implementation; to introduce",
+    "example": "新しいシステムを導入する前に、社員向けの説明会を開いた。",
+    "translation": "Before implementing the new system, we held an information session for employees."
+  },
+  {
+    "word": "努力",
+    "reading": "どりょく",
+    "meaning": "effort; to make an effort",
+    "example": "結果がすぐに出なくても、努力を続けることが大切だ。",
+    "translation": "Even if results don’t come immediately, it’s important to keep making an effort."
+  },
+  {
+    "word": "内容",
+    "reading": "ないよう",
+    "meaning": "content; details",
+    "example": "説明の内容が少し変わったので、資料を修正した。",
+    "translation": "The explanation changed a little, so I revised the materials."
+  },
+  {
+    "word": "納得",
+    "reading": "なっとく",
+    "meaning": "understanding; acceptance; to be convinced",
+    "example": "理由を聞いて、ようやく納得できた。",
+    "translation": "After hearing the reason, I was finally convinced."
+  },
+  {
+    "word": "懐かしい",
+    "reading": "なつかしい",
+    "meaning": "nostalgic; fondly remembered",
+    "example": "この曲を聞くと、学生時代を思い出して懐かしくなる。",
+    "translation": "This song makes me nostalgic for my student days."
+  },
+  {
+    "word": "悩む",
+    "reading": "なやむ",
+    "meaning": "to worry; to agonize over",
+    "example": "転職するべきかどうか、ずっと悩んでいる。",
+    "translation": "I’ve been agonizing over whether I should change jobs."
+  },
+  {
+    "word": "苦手",
+    "reading": "にがて",
+    "meaning": "not good at; weak point; dislike",
+    "example": "人前で話すのは苦手だが、少しずつ慣れてきた。",
+    "translation": "I’m not good at speaking in front of people, but I’m gradually getting used to it."
+  },
+  {
+    "word": "日程",
+    "reading": "にってい",
+    "meaning": "schedule; dates",
+    "example": "参加できる日程を確認して、明日までに返事をください。",
+    "translation": "Check which dates you can attend and reply by tomorrow."
+  },
+  {
+    "word": "入力",
+    "reading": "にゅうりょく",
+    "meaning": "input; to enter data",
+    "example": "必要事項を入力したら、内容に間違いがないか確認する。",
+    "translation": "After entering the required information, check that the details are correct."
+  },
+  {
+    "word": "認識",
+    "reading": "にんしき",
+    "meaning": "recognition; understanding; perception",
+    "example": "担当者の間で認識に違いがあったため、説明し直した。",
+    "translation": "There was a difference in understanding among the people in charge, so we explained it again."
+  },
+  {
+    "word": "認知",
+    "reading": "にんち",
+    "meaning": "recognition; awareness; cognition",
+    "example": "このサービスは便利だが、まだ十分に認知されていない。",
+    "translation": "This service is useful, but it is not yet widely known."
+  },
+  {
+    "word": "狙う",
+    "reading": "ねらう",
+    "meaning": "to aim for; to target",
+    "example": "今年は売り上げの一〇パーセント増を狙っている。",
+    "translation": "This year we’re aiming for a ten percent increase in sales."
+  },
+  {
+    "word": "年金",
+    "reading": "ねんきん",
+    "meaning": "pension",
+    "example": "将来に備えて、年金制度について調べている。",
+    "translation": "I’m researching the pension system to prepare for the future."
+  },
+  {
+    "word": "年代",
+    "reading": "ねんだい",
+    "meaning": "era; age group; decade",
+    "example": "年代によって、よく使われる言葉や表現が異なる。",
+    "translation": "Common words and expressions differ by generation."
+  },
+  {
+    "word": "年度",
+    "reading": "ねんど",
+    "meaning": "fiscal/academic year",
+    "example": "今年度の目標は、業務の効率を上げることだ。",
+    "translation": "This fiscal year’s goal is to improve work efficiency."
+  },
+  {
+    "word": "年末",
+    "reading": "ねんまつ",
+    "meaning": "year-end",
+    "example": "年末は仕事が忙しくなるので、早めに予定を立てている。",
+    "translation": "Work gets busy at year-end, so I make plans early."
+  },
+  {
+    "word": "年齢",
+    "reading": "ねんれい",
+    "meaning": "age",
+    "example": "年齢に関係なく、誰でも参加できます。",
+    "translation": "Anyone can participate regardless of age."
+  },
+  {
+    "word": "能力",
+    "reading": "のうりょく",
+    "meaning": "ability; capability",
+    "example": "この仕事では、専門知識だけでなく調整する能力も求められる。",
+    "translation": "This job requires not only specialized knowledge but also the ability to coordinate."
+  },
+  {
+    "word": "把握",
+    "reading": "はあく",
+    "meaning": "grasp; understanding; to grasp",
+    "example": "現状を把握しないまま対策を決めても、うまくいかない。",
+    "translation": "Deciding on countermeasures without understanding the current situation won’t work well."
+  },
+  {
+    "word": "激しい",
+    "reading": "はげしい",
+    "meaning": "intense; violent; severe",
+    "example": "昨日は雨が激しく、電車も大幅に遅れていた。",
+    "translation": "The rain was intense yesterday, and trains were significantly delayed."
+  },
+  {
+    "word": "発見",
+    "reading": "はっけん",
+    "meaning": "discovery; to discover",
+    "example": "調査を続けた結果、これまで知られていなかった問題が発見された。",
+    "translation": "Continued investigation uncovered a previously unknown problem."
+  },
+  {
+    "word": "発行",
+    "reading": "はっこう",
+    "meaning": "issuance; publication; to issue",
+    "example": "新しい社員証は、来週発行される予定だ。",
+    "translation": "The new employee ID cards are scheduled to be issued next week."
+  },
+  {
+    "word": "発信",
+    "reading": "はっしん",
+    "meaning": "transmission; dissemination; to communicate",
+    "example": "正確な情報を発信するため、公開前に内容を確認している。",
+    "translation": "We check the content before publishing to ensure accurate information is shared."
+  },
+  {
+    "word": "発生",
+    "reading": "はっせい",
+    "meaning": "occurrence; to occur",
+    "example": "システムに障害が発生したため、一時的に利用できなくなった。",
+    "translation": "A system failure occurred, so the service became temporarily unavailable."
+  },
+  {
+    "word": "発想",
+    "reading": "はっそう",
+    "meaning": "idea; way of thinking; conception",
+    "example": "今までにない発想が、問題を解決するきっかけになった。",
+    "translation": "A new way of thinking became the key to solving the problem."
+  },
+  {
+    "word": "発達",
+    "reading": "はったつ",
+    "meaning": "development; to develop",
+    "example": "技術の発達によって、遠くにいる人とも簡単に話せるようになった。",
+    "translation": "Advances in technology have made it easy to talk to people far away."
+  },
+  {
+    "word": "発表",
+    "reading": "はっぴょう",
+    "meaning": "announcement; presentation",
+    "example": "調査結果は来月の会議で発表される予定だ。",
+    "translation": "The findings are scheduled to be announced at next month’s meeting."
+  },
+  {
+    "word": "発言",
+    "reading": "はつげん",
+    "meaning": "remark; statement; to speak up",
+    "example": "会議では、立場に関係なく自由に発言できる。",
+    "translation": "At the meeting, everyone can speak freely regardless of their position."
+  },
+  {
+    "word": "離れる",
+    "reading": "はなれる",
+    "meaning": "to leave; to move away; to be distant",
+    "example": "しばらく仕事から離れて、ゆっくり休むことにした。",
+    "translation": "I decided to step away from work for a while and get some rest."
+  },
+  {
+    "word": "範囲",
+    "reading": "はんい",
+    "meaning": "range; scope; extent",
+    "example": "今日中に終わる範囲で、できるところまで進めよう。",
+    "translation": "Let’s make as much progress as we can within the scope of what can be finished today."
+  },
+  {
+    "word": "反省",
+    "reading": "はんせい",
+    "meaning": "reflection; regret; to reflect",
+    "example": "失敗した理由を反省して、次に生かしたい。",
+    "translation": "I want to reflect on why I failed and apply what I learn next time."
+  },
+  {
+    "word": "判断",
+    "reading": "はんだん",
+    "meaning": "judgment; decision",
+    "example": "情報が足りないまま判断するのは危険だ。",
+    "translation": "It is dangerous to make a judgment without enough information."
+  },
+  {
+    "word": "反応",
+    "reading": "はんのう",
+    "meaning": "reaction; response",
+    "example": "思ったより反応がよかったので、同じ企画を続けることにした。",
+    "translation": "The response was better than expected, so we decided to continue the same project."
+  },
+  {
+    "word": "販売",
+    "reading": "はんばい",
+    "meaning": "sale; selling; to sell",
+    "example": "この商品は、来月からオンラインでも販売される。",
+    "translation": "This product will also be sold online starting next month."
+  },
+  {
+    "word": "比較",
+    "reading": "ひかく",
+    "meaning": "comparison; to compare",
+    "example": "値段だけでなく、使いやすさも比較して選んだ。",
+    "translation": "I compared not only the prices but also how easy they were to use."
+  },
+  {
+    "word": "引き継ぐ",
+    "reading": "ひきつぐ",
+    "meaning": "to take over; to hand over",
+    "example": "担当が変わるので、必要な情報を後任に引き継いだ。",
+    "translation": "Since the person in charge is changing, I handed the necessary information over to the successor."
+  },
+  {
+    "word": "久しい",
+    "reading": "ひさしい",
+    "meaning": "long time; long-awaited",
+    "example": "彼と会うのは久しぶりだったので、話が弾んだ。",
+    "translation": "It had been a long time since I saw him, so we had a lively conversation."
+  },
+  {
+    "word": "非常",
+    "reading": "ひじょう",
+    "meaning": "extreme; emergency; very",
+    "example": "非常の場合に備えて、避難経路を確認しておこう。",
+    "translation": "Let’s check the evacuation route in preparation for an emergency."
+  },
+  {
+    "word": "必死",
+    "reading": "ひっし",
+    "meaning": "desperate; frantic; with all one’s might",
+    "example": "締め切りに間に合わせるため、皆が必死に作業していた。",
+    "translation": "Everyone was working desperately to meet the deadline."
+  },
+  {
+    "word": "否定",
+    "reading": "ひてい",
+    "meaning": "denial; negation",
+    "example": "その可能性を否定する前に、十分な証拠を確認したい。",
+    "translation": "Before ruling out that possibility, I want to check sufficient evidence."
+  },
+  {
+    "word": "評価",
+    "reading": "ひょうか",
+    "meaning": "evaluation; assessment; to evaluate",
+    "example": "結果だけでなく、努力の過程も評価してほしい。",
+    "translation": "I want the process and effort to be evaluated, not just the result."
+  },
+  {
+    "word": "表現",
+    "reading": "ひょうげん",
+    "meaning": "expression; way of expressing",
+    "example": "同じ内容でも、表現を変えると印象が大きく変わる。",
+    "translation": "Even with the same content, changing the wording can greatly change the impression."
+  },
+  {
+    "word": "表示",
+    "reading": "ひょうじ",
+    "meaning": "display; indication; to display",
+    "example": "画面にエラーが表示されたら、まず再起動してください。",
+    "translation": "If an error appears on the screen, try restarting first."
+  },
+  {
+    "word": "標準",
+    "reading": "ひょうじゅん",
+    "meaning": "standard; norm",
+    "example": "標準の設定では使いにくいので、自分に合うように変更した。",
+    "translation": "The default settings were awkward to use, so I changed them to suit me."
+  },
+  {
+    "word": "評判",
+    "reading": "ひょうばん",
+    "meaning": "reputation; reviews",
+    "example": "評判がよかったので、週末にその店へ行ってみた。",
+    "translation": "The place had a good reputation, so I tried going there on the weekend."
+  },
+  {
+    "word": "微妙",
+    "reading": "びみょう",
+    "meaning": "subtle; delicate; questionable; not quite right",
+    "example": "味は悪くないけれど、値段を考えると微妙だ。",
+    "translation": "It doesn’t taste bad, but considering the price, I’m not so sure."
+  },
+  {
+    "word": "美容",
+    "reading": "びよう",
+    "meaning": "beauty; cosmetology",
+    "example": "美容に関する情報を調べて、自分に合う方法を選んだ。",
+    "translation": "I researched beauty-related information and chose a method that suited me."
+  },
+  {
+    "word": "不安",
+    "reading": "ふあん",
+    "meaning": "anxiety; uneasiness",
+    "example": "初めての発表で不安だったが、練習したおかげで落ち着いて話せた。",
+    "translation": "I was anxious about my first presentation, but practice helped me speak calmly."
+  },
+  {
+    "word": "含める",
+    "reading": "ふくめる",
+    "meaning": "to include",
+    "example": "交通費も含めて、全部で一万円でした。",
+    "translation": "It came to 10,000 yen in total, including transportation."
+  },
+  {
+    "word": "不足",
+    "reading": "ふそく",
+    "meaning": "shortage; insufficiency",
+    "example": "説明が不足していたため、誤解が生じてしまった。",
+    "translation": "The explanation was insufficient, which led to a misunderstanding."
+  },
+  {
+    "word": "負担",
+    "reading": "ふたん",
+    "meaning": "burden; load",
+    "example": "作業を分担すれば、一人当たりの負担を減らせる。",
+    "translation": "Sharing the work can reduce the burden on each person."
+  },
+  {
+    "word": "普段",
+    "reading": "ふだん",
+    "meaning": "usually; ordinarily",
+    "example": "普段は自炊しているが、今日は外で食べることにした。",
+    "translation": "I usually cook for myself, but today I decided to eat out."
+  },
+  {
+    "word": "触れる",
+    "reading": "ふれる",
+    "meaning": "to touch; to mention; to come into contact with",
+    "example": "会議では時間が足りず、その問題には触れられなかった。",
+    "translation": "There wasn’t enough time in the meeting to address that issue."
+  },
+  {
+    "word": "雰囲気",
+    "reading": "ふんいき",
+    "meaning": "atmosphere; mood; vibe",
+    "example": "初めての店だったが、落ち着いた雰囲気で居心地がよかった。",
+    "translation": "It was my first time at the restaurant, but the calm atmosphere made it comfortable."
+  },
+  {
+    "word": "物件",
+    "reading": "ぶっけん",
+    "meaning": "property; real estate listing",
+    "example": "駅に近い物件は便利だが、家賃が高い傾向がある。",
+    "translation": "Properties near the station are convenient, but tend to have high rent."
+  },
+  {
+    "word": "文化",
+    "reading": "ぶんか",
+    "meaning": "culture",
+    "example": "異なる文化を理解するには、実際に交流することも大切だ。",
+    "translation": "To understand a different culture, it is also important to interact with people."
+  },
+  {
+    "word": "文章",
+    "reading": "ぶんしょう",
+    "meaning": "writing; text; sentence",
+    "example": "文章を短くしたら、内容が伝わりやすくなった。",
+    "translation": "Shortening the text made the message easier to understand."
+  },
+  {
+    "word": "分析",
+    "reading": "ぶんせき",
+    "meaning": "analysis; to analyze",
+    "example": "感覚だけで判断せず、データを分析してから決めよう。",
+    "translation": "Rather than deciding based on intuition alone, let’s analyze the data first."
+  },
+  {
+    "word": "分野",
+    "reading": "ぶんや",
+    "meaning": "field; area; discipline",
+    "example": "異なる分野の専門家が協力して、問題を解決した。",
+    "translation": "Experts from different fields worked together to solve the problem."
+  },
+  {
+    "word": "分類",
+    "reading": "ぶんるい",
+    "meaning": "classification; category; to classify",
+    "example": "集めた意見を内容ごとに分類して、傾向を調べた。",
+    "translation": "We classified the collected opinions by topic and examined the trends."
+  },
+  {
+    "word": "平均",
+    "reading": "へいきん",
+    "meaning": "average; on average",
+    "example": "平均すると、通勤に片道四十分ほどかかる。",
+    "translation": "On average, my one-way commute takes about forty minutes."
+  },
+  {
+    "word": "平和",
+    "reading": "へいわ",
+    "meaning": "peace",
+    "example": "平和を守るために何ができるか、改めて考える必要がある。",
+    "translation": "We need to think again about what we can do to protect peace."
+  },
+  {
+    "word": "変化",
+    "reading": "へんか",
+    "meaning": "change; variation",
+    "example": "小さな変化に気づくことが、問題の早期発見につながる。",
+    "translation": "Noticing small changes can lead to early detection of problems."
+  },
+  {
+    "word": "変更",
+    "reading": "へんこう",
+    "meaning": "change; modification; to change",
+    "example": "予定に変更があった場合は、関係者全員に知らせてください。",
+    "translation": "If the schedule changes, please inform everyone involved."
+  },
+  {
+    "word": "編集",
+    "reading": "へんしゅう",
+    "meaning": "editing; to edit",
+    "example": "記事を編集するときは、事実関係を必ず確認する。",
+    "translation": "When editing an article, always check the facts."
+  },
+  {
+    "word": "返信",
+    "reading": "へんしん",
+    "meaning": "reply; response; to reply",
+    "example": "確認してから返信するので、少し時間をください。",
+    "translation": "Please give me a little time; I’ll reply after checking."
+  },
+  {
+    "word": "方言",
+    "reading": "ほうげん",
+    "meaning": "dialect",
+    "example": "同じ県内でも、地域によって方言が少しずつ違う。",
+    "translation": "Even within the same prefecture, dialects vary slightly by region."
+  },
+  {
+    "word": "方向",
+    "reading": "ほうこう",
+    "meaning": "direction; course",
+    "example": "話し合いの結果、計画を少し変更する方向になった。",
+    "translation": "After discussion, we decided to move toward making a few changes to the plan."
+  },
+  {
+    "word": "報告",
+    "reading": "ほうこく",
+    "meaning": "report; to report",
+    "example": "作業が終わったら、結果を上司に報告してください。",
+    "translation": "When you finish the task, report the results to your manager."
+  },
+  {
+    "word": "方式",
+    "reading": "ほうしき",
+    "meaning": "method; system; format",
+    "example": "新しい方式を採用すれば、作業時間を短縮できる可能性がある。",
+    "translation": "Adopting the new method may reduce the time needed for the work."
+  },
+  {
+    "word": "方針",
+    "reading": "ほうしん",
+    "meaning": "policy; course of action",
+    "example": "会社の方針が変わったため、作業の進め方も見直した。",
+    "translation": "The company’s policy changed, so we reviewed how to proceed with the work."
+  },
+  {
+    "word": "法人",
+    "reading": "ほうじん",
+    "meaning": "corporation; legal entity",
+    "example": "法人向けのサービスは、個人向けとは料金体系が異なる。",
+    "translation": "The pricing structure for corporate services differs from that for individuals."
+  },
+  {
+    "word": "方法",
+    "reading": "ほうほう",
+    "meaning": "method; way",
+    "example": "別の方法を試したら、すぐに問題が解決した。",
+    "translation": "When I tried another method, the problem was solved immediately."
+  },
+  {
+    "word": "保険",
+    "reading": "ほけん",
+    "meaning": "insurance",
+    "example": "海外へ行く前に、旅行保険に加入しておいた。",
+    "translation": "I took out travel insurance before going abroad."
+  },
+  {
+    "word": "保護",
+    "reading": "ほご",
+    "meaning": "protection; to protect",
+    "example": "個人情報を保護するため、ファイルにパスワードを設定した。",
+    "translation": "I set a password on the file to protect personal information."
+  },
+  {
+    "word": "補助",
+    "reading": "ほじょ",
+    "meaning": "assistance; support; subsidy",
+    "example": "操作が難しい場合は、スタッフが補助します。",
+    "translation": "If the operation is difficult, a staff member will assist you."
+  },
+  {
+    "word": "殆ど",
+    "reading": "ほとんど",
+    "meaning": "almost; hardly (with negative)",
+    "example": "忙しくて、週末はほとんど休めなかった。",
+    "translation": "I was so busy that I could hardly rest over the weekend."
+  },
+  {
+    "word": "本気",
+    "reading": "ほんき",
+    "meaning": "seriousness; in earnest",
+    "example": "本気で日本語を上達させたいなら、毎日使う機会を作ろう。",
+    "translation": "If you seriously want to improve your Japanese, create opportunities to use it every day."
+  },
+  {
+    "word": "本人",
+    "reading": "ほんにん",
+    "meaning": "the person themself",
+    "example": "申し込みには、本人確認が必要です。",
+    "translation": "Identity verification is required for the application."
+  },
+  {
+    "word": "本来",
+    "reading": "ほんらい",
+    "meaning": "originally; by nature; should be",
+    "example": "本来なら先週終わる予定だったが、確認に時間がかかった。",
+    "translation": "It was originally supposed to finish last week, but checking took time."
+  },
+  {
+    "word": "募集",
+    "reading": "ぼしゅう",
+    "meaning": "recruitment; to invite applications",
+    "example": "新しいプロジェクトの参加者を募集しています。",
+    "translation": "We are recruiting participants for a new project."
+  },
+  {
+    "word": "任せる",
+    "reading": "まかせる",
+    "meaning": "to entrust; to leave something to someone",
+    "example": "細かい作業は彼に任せて、私は全体を確認する。",
+    "translation": "I’ll leave the detailed work to him and check the overall result."
+  },
+  {
+    "word": "まさか",
+    "reading": "まさか",
+    "meaning": "no way; surely not; unexpectedly",
+    "example": "まさか彼がその提案に賛成するとは思わなかった。",
+    "translation": "I never expected him to agree to that proposal."
+  },
+  {
+    "word": "真面目",
+    "reading": "まじめ",
+    "meaning": "serious; diligent",
+    "example": "彼は真面目に取り組んでいるが、少し考えすぎるところがある。",
+    "translation": "He works seriously, though he tends to overthink things a little."
+  },
+  {
+    "word": "纏める",
+    "reading": "まとめる",
+    "meaning": "to summarize; to put together; to settle",
+    "example": "会議で出た意見をまとめて、全員に送ります。",
+    "translation": "I’ll summarize the opinions from the meeting and send them to everyone."
+  },
+  {
+    "word": "守る",
+    "reading": "まもる",
+    "meaning": "to protect; to keep; to obey",
+    "example": "個人情報を守るために、アクセス権を定期的に確認している。",
+    "translation": "We regularly review access permissions to protect personal information."
+  },
+  {
+    "word": "迷う",
+    "reading": "まよう",
+    "meaning": "to hesitate; to get lost; to be unsure",
+    "example": "二つの案で迷ったが、長期的な効果を考えて決めた。",
+    "translation": "I was torn between two proposals, but decided based on their long-term effects."
+  },
+  {
+    "word": "満足",
+    "reading": "まんぞく",
+    "meaning": "satisfaction; to be satisfied",
+    "example": "結果には満足しているが、まだ改善できる点はある。",
+    "translation": "I’m satisfied with the result, but there is still room for improvement."
+  },
+  {
+    "word": "認める",
+    "reading": "みとめる",
+    "meaning": "to recognize; to admit; to approve",
+    "example": "彼は自分の間違いを認め、すぐに謝った。",
+    "translation": "He admitted his mistake and apologized right away."
+  },
+  {
+    "word": "未来",
+    "reading": "みらい",
+    "meaning": "future",
+    "example": "未来の社会で必要とされる能力について、学校で話し合った。",
+    "translation": "We discussed at school the abilities that will be needed in future society."
+  },
+  {
+    "word": "魅力",
+    "reading": "みりょく",
+    "meaning": "charm; appeal",
+    "example": "この仕事の魅力は、自分のアイデアを形にできることだ。",
+    "translation": "The appeal of this job is being able to turn your ideas into reality."
+  },
+  {
+    "word": "無視",
+    "reading": "むし",
+    "meaning": "ignoring; to ignore",
+    "example": "小さな違和感を無視すると、後で大きな問題になることがある。",
+    "translation": "Ignoring a small concern can sometimes lead to a bigger problem later."
+  },
+  {
+    "word": "寧ろ",
+    "reading": "むしろ",
+    "meaning": "rather; instead",
+    "example": "無理に急ぐより、むしろ確実に進めたほうがいい。",
+    "translation": "Rather than rushing, it’s better to proceed carefully."
+  },
+  {
+    "word": "無駄",
+    "reading": "むだ",
+    "meaning": "waste; useless; in vain",
+    "example": "同じ失敗を繰り返さないようにすれば、この経験も無駄にはならない。",
+    "translation": "If we avoid repeating the same mistake, this experience won’t be wasted."
+  },
+  {
+    "word": "無料",
+    "reading": "むりょう",
+    "meaning": "free of charge",
+    "example": "この講座は無料だが、事前の申し込みが必要だ。",
+    "translation": "This course is free, but registration in advance is required."
+  },
+  {
+    "word": "迷惑",
+    "reading": "めいわく",
+    "meaning": "trouble; nuisance; inconvenience",
+    "example": "夜遅くに大きな音を出すと、近所の人に迷惑がかかる。",
+    "translation": "Making loud noises late at night bothers the neighbors."
+  },
+  {
+    "word": "目指す",
+    "reading": "めざす",
+    "meaning": "to aim for; to aspire to",
+    "example": "チームは、今年中に目標を達成することを目指している。",
+    "translation": "The team aims to achieve its goal by the end of the year."
+  },
+  {
+    "word": "珍しい",
+    "reading": "めずらしい",
+    "meaning": "rare; unusual",
+    "example": "この地域では、冬に雪が降るのは珍しい。",
+    "translation": "It’s unusual for it to snow in this region in winter."
+  },
+  {
+    "word": "目茶苦茶",
+    "reading": "めちゃくちゃ",
+    "meaning": "messy; absurd; extremely",
+    "example": "予定がめちゃくちゃになったので、全体を組み直した。",
+    "translation": "The schedule became a mess, so I reorganized the whole thing."
+  },
+  {
+    "word": "目茶目茶",
+    "reading": "めちゃめちゃ",
+    "meaning": "a mess; chaotic; extremely",
+    "example": "急な変更で、計画がめちゃめちゃになってしまった。",
+    "translation": "The sudden change threw the plan into chaos."
+  },
+  {
+    "word": "免疫",
+    "reading": "めんえき",
+    "meaning": "immunity",
+    "example": "十分な睡眠は、免疫の働きを保つうえでも重要だ。",
+    "translation": "Adequate sleep is also important for maintaining immune function."
+  },
+  {
+    "word": "免許",
+    "reading": "めんきょ",
+    "meaning": "license; permit",
+    "example": "運転免許を更新するため、必要な書類を準備した。",
+    "translation": "I prepared the necessary documents to renew my driver’s license."
+  },
+  {
+    "word": "面接",
+    "reading": "めんせつ",
+    "meaning": "interview",
+    "example": "面接では、経験だけでなく考え方も聞かれた。",
+    "translation": "In the interview, they asked about my way of thinking as well as my experience."
+  },
+  {
+    "word": "申し込む",
+    "reading": "もうしこむ",
+    "meaning": "to apply; to sign up",
+    "example": "講座に参加したい人は、ウェブサイトから申し込んでください。",
+    "translation": "Those who want to attend the course should apply through the website."
+  },
+  {
+    "word": "申し訳",
+    "reading": "もうしわけ",
+    "meaning": "apology; excuse (in 申し訳ない)",
+    "example": "急な変更になってしまい、申し訳ありません。",
+    "translation": "I’m sorry for the sudden change."
+  },
+  {
+    "word": "目的",
+    "reading": "もくてき",
+    "meaning": "purpose; objective",
+    "example": "目的が共有されていないと、作業の方向性がずれてしまう。",
+    "translation": "If the objective isn’t shared, the work can go off course."
+  },
+  {
+    "word": "目標",
+    "reading": "もくひょう",
+    "meaning": "goal; target",
+    "example": "目標を具体的に決めると、何をすべきか見えやすくなる。",
+    "translation": "Setting a specific goal makes it easier to see what needs to be done."
+  },
+  {
+    "word": "求める",
+    "reading": "もとめる",
+    "meaning": "to seek; to request; to require",
+    "example": "会社は経験だけでなく、柔軟な考え方も求めている。",
+    "translation": "The company seeks not only experience but also flexible thinking."
+  },
+  {
+    "word": "元々",
+    "reading": "もともと",
+    "meaning": "originally; by nature",
+    "example": "彼は元々人前で話すのが得意ではない。",
+    "translation": "He was never particularly good at speaking in front of people."
+  },
+  {
+    "word": "物凄い",
+    "reading": "ものすごい",
+    "meaning": "tremendous; incredible; intense",
+    "example": "締め切り前は、ものすごい量の仕事が一気に来る。",
+    "translation": "Right before a deadline, an incredible amount of work comes in at once."
+  },
+  {
+    "word": "文句",
+    "reading": "もんく",
+    "meaning": "complaint; objection",
+    "example": "文句を言う前に、まず理由を確認してみよう。",
+    "translation": "Before complaining, let’s check the reason first."
+  },
+  {
+    "word": "役員",
+    "reading": "やくいん",
+    "meaning": "executive; board member; officer",
+    "example": "役員会で、新しい方針について話し合われた。",
+    "translation": "The board discussed the new policy."
+  },
+  {
+    "word": "役割",
+    "reading": "やくわり",
+    "meaning": "role; function",
+    "example": "それぞれの役割を明確にすると、チーム全体が動きやすくなる。",
+    "translation": "Clarifying everyone’s role makes it easier for the whole team to work."
+  },
+  {
+    "word": "雇う",
+    "reading": "やとう",
+    "meaning": "to employ; to hire",
+    "example": "繁忙期だけ、短期間スタッフを雇うことにした。",
+    "translation": "We decided to hire staff temporarily just for the busy season."
+  },
+  {
+    "word": "唯一",
+    "reading": "ゆいいつ",
+    "meaning": "only; sole; unique",
+    "example": "彼はこの分野で唯一、両方の資格を持っている人だ。",
+    "translation": "He is the only person in this field who holds both qualifications."
+  },
+  {
+    "word": "優秀",
+    "reading": "ゆうしゅう",
+    "meaning": "excellent; outstanding",
+    "example": "優秀な人材を採用するだけでなく、育てる仕組みも必要だ。",
+    "translation": "We need a system not only to hire excellent talent but also to develop it."
+  },
+  {
+    "word": "優先",
+    "reading": "ゆうせん",
+    "meaning": "priority; to prioritize",
+    "example": "急ぎの仕事を優先して、残りは明日対応する。",
+    "translation": "I’ll prioritize the urgent work and handle the rest tomorrow."
+  },
+  {
+    "word": "用事",
+    "reading": "ようじ",
+    "meaning": "errand; business; something to do",
+    "example": "用事が済んだら、職場に戻る予定です。",
+    "translation": "I plan to return to work after I finish my errand."
+  },
+  {
+    "word": "様子",
+    "reading": "ようす",
+    "meaning": "state; appearance; situation",
+    "example": "しばらく様子を見てから、次の対応を決めよう。",
+    "translation": "Let’s observe the situation for a while before deciding what to do next."
+  },
+  {
+    "word": "要する",
+    "reading": "ようする",
+    "meaning": "to require; to take (time/effort)",
+    "example": "この作業を終えるには、あと二日ほど要する。",
+    "translation": "This task will take about two more days to finish."
+  },
+  {
+    "word": "要素",
+    "reading": "ようそ",
+    "meaning": "element; factor",
+    "example": "成功には、努力だけでなく運も一つの要素になる。",
+    "translation": "Success depends not only on effort but also, in part, on luck."
+  },
+  {
+    "word": "翌日",
+    "reading": "よくじつ",
+    "meaning": "the following day; next day",
+    "example": "資料は翌日までに共有すると約束した。",
+    "translation": "I promised to share the materials by the following day."
+  },
+  {
+    "word": "余計",
+    "reading": "よけい",
+    "meaning": "extra; unnecessary; excessive",
+    "example": "余計な心配をかけたくなかったので、詳しく話さなかった。",
+    "translation": "I didn’t explain in detail because I didn’t want to cause unnecessary worry."
+  },
+  {
+    "word": "予算",
+    "reading": "よさん",
+    "meaning": "budget",
+    "example": "予算が限られているので、優先順位を決めよう。",
+    "translation": "Since the budget is limited, let’s set priorities."
+  },
+  {
+    "word": "予想",
+    "reading": "よそう",
+    "meaning": "expectation; prediction; to predict",
+    "example": "予想していたより早く作業が終わった。",
+    "translation": "The work finished sooner than I expected."
+  },
+  {
+    "word": "予備",
+    "reading": "よび",
+    "meaning": "spare; reserve; backup",
+    "example": "念のため、予備の鍵を職場に置いてある。",
+    "translation": "Just in case, I keep a spare key at work."
+  },
+  {
+    "word": "余程",
+    "reading": "よほど",
+    "meaning": "very; considerably; unless",
+    "example": "よほど疲れていたのか、帰宅してすぐに眠ってしまった。",
+    "translation": "He must have been very tired, because he fell asleep as soon as he got home."
+  },
+  {
+    "word": "余裕",
+    "reading": "よゆう",
+    "meaning": "room to spare; leeway; composure",
+    "example": "時間に余裕を持って出発したので、慌てずに済んだ。",
+    "translation": "We left with plenty of time, so we didn’t have to rush."
+  },
+  {
+    "word": "利益",
+    "reading": "りえき",
+    "meaning": "profit; benefit; interest",
+    "example": "短期的な利益だけでなく、長期的な影響も考える必要がある。",
+    "translation": "We need to consider long-term effects as well as short-term profits."
+  },
+  {
+    "word": "理解",
+    "reading": "りかい",
+    "meaning": "understanding; comprehension",
+    "example": "説明を聞いて、ようやく全体の仕組みを理解できた。",
+    "translation": "After hearing the explanation, I finally understood how the whole system works."
+  },
+  {
+    "word": "理想",
+    "reading": "りそう",
+    "meaning": "ideal; ideal state",
+    "example": "理想どおりにはいかなくても、少しずつ近づければいい。",
+    "translation": "Even if things don’t go exactly as you’d like, it’s fine to get closer little by little."
+  },
+  {
+    "word": "立派",
+    "reading": "りっぱ",
+    "meaning": "admirable; fine; impressive",
+    "example": "若いのに、最後まで責任を果たしたのは立派だ。",
+    "translation": "It’s admirable that they fulfilled their responsibilities to the end despite being young."
+  },
+  {
+    "word": "了解",
+    "reading": "りょうかい",
+    "meaning": "understanding; acknowledgment; got it",
+    "example": "変更の件、了解しました。新しい予定に合わせます。",
+    "translation": "Understood about the change. I’ll adjust to the new schedule."
+  },
+  {
+    "word": "理論",
+    "reading": "りろん",
+    "meaning": "theory",
+    "example": "理論は理解できても、実際に使うのは難しいことがある。",
+    "translation": "Even when you understand the theory, it can be difficult to apply it in practice."
+  },
+  {
+    "word": "労働",
+    "reading": "ろうどう",
+    "meaning": "labor; work",
+    "example": "労働時間を減らすため、業務の進め方を見直している。",
+    "translation": "We’re reviewing how work is done to reduce working hours."
+  },
+  {
+    "word": "録音",
+    "reading": "ろくおん",
+    "meaning": "audio recording; to record",
+    "example": "会議を録音する場合は、参加者全員の許可を取ってください。",
+    "translation": "If you record the meeting, please get permission from all participants."
+  },
+  {
+    "word": "態々",
+    "reading": "わざわざ",
+    "meaning": "to go out of one’s way; specially",
+    "example": "わざわざ遠くから来てくれて、ありがとう。",
+    "translation": "Thank you for coming all this way."
+  },
+  {
+    "word": "話題",
+    "reading": "わだい",
+    "meaning": "topic; subject of conversation",
+    "example": "最近は、職場でも物価の上昇が話題になっている。",
+    "translation": "Recently, rising prices have become a topic of conversation at work too."
+  },
+  {
+    "word": "割と",
+    "reading": "わりと",
+    "meaning": "relatively; fairly; more than expected",
+    "example": "この店は駅から遠いけれど、割と人気がある。",
+    "translation": "This place is far from the station, but it is fairly popular."
+  }
+]
