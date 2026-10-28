@@ -1,0 +1,1724 @@
+[
+  {
+    "word": "概念",
+    "reading": "がいねん",
+    "meaning": "concept",
+    "example": "この概念を理解するには、具体例を考える必要がある。"
+  },
+  {
+    "word": "定義",
+    "reading": "ていぎ",
+    "meaning": "definition",
+    "example": "教科書では、まず重要な用語の定義を確認する。"
+  },
+  {
+    "word": "論理",
+    "reading": "ろんり",
+    "meaning": "logic; reasoning",
+    "example": "文章の論理が明確なので、主張を理解しやすい。"
+  },
+  {
+    "word": "論点",
+    "reading": "ろんてん",
+    "meaning": "point at issue",
+    "example": "話し合いの前に、中心となる論点を整理した。"
+  },
+  {
+    "word": "主張",
+    "reading": "しゅちょう",
+    "meaning": "claim; argument",
+    "example": "筆者の主張を支える根拠を探しなさい。"
+  },
+  {
+    "word": "根拠",
+    "reading": "こんきょ",
+    "meaning": "basis; grounds",
+    "example": "その結論には十分な根拠が示されていない。"
+  },
+  {
+    "word": "証拠",
+    "reading": "しょうこ",
+    "meaning": "evidence",
+    "example": "仮説を確かめるために、複数の証拠を集めた。"
+  },
+  {
+    "word": "仮説",
+    "reading": "かせつ",
+    "meaning": "hypothesis",
+    "example": "実験の結果から、最初の仮説を修正した。"
+  },
+  {
+    "word": "理論",
+    "reading": "りろん",
+    "meaning": "theory",
+    "example": "この理論は多くの観察結果を説明できる。"
+  },
+  {
+    "word": "原理",
+    "reading": "げんり",
+    "meaning": "principle",
+    "example": "装置が動く原理を図を使って説明する。"
+  },
+  {
+    "word": "法則",
+    "reading": "ほうそく",
+    "meaning": "law; rule",
+    "example": "物体の運動を物理法則に基づいて考える。"
+  },
+  {
+    "word": "前提",
+    "reading": "ぜんてい",
+    "meaning": "premise; assumption",
+    "example": "議論を始める前に、共通の前提を確認した。"
+  },
+  {
+    "word": "条件",
+    "reading": "じょうけん",
+    "meaning": "condition",
+    "example": "この条件を満たす数をすべて求めなさい。"
+  },
+  {
+    "word": "要因",
+    "reading": "よういん",
+    "meaning": "factor",
+    "example": "複数の要因が重なって、人口が減少した。"
+  },
+  {
+    "word": "原因",
+    "reading": "げんいん",
+    "meaning": "cause",
+    "example": "事故の原因を詳しく調査する必要がある。"
+  },
+  {
+    "word": "結果",
+    "reading": "けっか",
+    "meaning": "result",
+    "example": "実験の結果を表にまとめた。"
+  },
+  {
+    "word": "結論",
+    "reading": "けつろん",
+    "meaning": "conclusion",
+    "example": "資料を比較したうえで、結論を導いた。"
+  },
+  {
+    "word": "影響",
+    "reading": "えいきょう",
+    "meaning": "influence; effect",
+    "example": "気候の変化は農業に大きな影響を与える。"
+  },
+  {
+    "word": "関連",
+    "reading": "かんれん",
+    "meaning": "relation; connection",
+    "example": "二つの現象の関連を調べた。"
+  },
+  {
+    "word": "相関",
+    "reading": "そうかん",
+    "meaning": "correlation",
+    "example": "調査では、運動時間と睡眠時間に相関が見られた。"
+  },
+  {
+    "word": "比較",
+    "reading": "ひかく",
+    "meaning": "comparison",
+    "example": "二つの地域の人口構成を比較する。"
+  },
+  {
+    "word": "対照",
+    "reading": "たいしょう",
+    "meaning": "contrast; comparison",
+    "example": "対照的な二つの意見を取り上げて考察した。"
+  },
+  {
+    "word": "共通点",
+    "reading": "きょうつうてん",
+    "meaning": "common point",
+    "example": "二つの作品の共通点を三つ挙げなさい。"
+  },
+  {
+    "word": "相違点",
+    "reading": "そういてん",
+    "meaning": "difference",
+    "example": "資料から両者の相違点を読み取る。"
+  },
+  {
+    "word": "特徴",
+    "reading": "とくちょう",
+    "meaning": "characteristic",
+    "example": "この地域の気候には、明確な特徴がある。"
+  },
+  {
+    "word": "性質",
+    "reading": "せいしつ",
+    "meaning": "property; nature",
+    "example": "物質の性質を調べるために加熱した。"
+  },
+  {
+    "word": "構造",
+    "reading": "こうぞう",
+    "meaning": "structure",
+    "example": "細胞の構造を模式図で示す。"
+  },
+  {
+    "word": "機能",
+    "reading": "きのう",
+    "meaning": "function",
+    "example": "各器官の機能を説明しなさい。"
+  },
+  {
+    "word": "役割",
+    "reading": "やくわり",
+    "meaning": "role",
+    "example": "植物は生態系の中で重要な役割を果たす。"
+  },
+  {
+    "word": "仕組み",
+    "reading": "しくみ",
+    "meaning": "mechanism; system",
+    "example": "税金が社会で使われる仕組みを学んだ。"
+  },
+  {
+    "word": "分類",
+    "reading": "ぶんるい",
+    "meaning": "classification",
+    "example": "生物を特徴に基づいて分類する。"
+  },
+  {
+    "word": "区別",
+    "reading": "くべつ",
+    "meaning": "distinction",
+    "example": "事実と意見を区別して読むことが大切だ。"
+  },
+  {
+    "word": "分析",
+    "reading": "ぶんせき",
+    "meaning": "analysis",
+    "example": "集めたデータを分析して傾向を調べた。"
+  },
+  {
+    "word": "考察",
+    "reading": "こうさつ",
+    "meaning": "consideration; discussion",
+    "example": "実験結果から考えられることを考察に書く。"
+  },
+  {
+    "word": "検証",
+    "reading": "けんしょう",
+    "meaning": "verification; testing",
+    "example": "追加の実験によって仮説を検証した。"
+  },
+  {
+    "word": "実証",
+    "reading": "じっしょう",
+    "meaning": "empirical demonstration",
+    "example": "資料を用いて、その説明が正しいことを実証した。"
+  },
+  {
+    "word": "推論",
+    "reading": "すいろん",
+    "meaning": "inference; reasoning",
+    "example": "観察した事実から合理的な推論を行う。"
+  },
+  {
+    "word": "推測",
+    "reading": "すいそく",
+    "meaning": "conjecture; estimate",
+    "example": "限られた情報だけで結果を推測するのは難しい。"
+  },
+  {
+    "word": "解釈",
+    "reading": "かいしゃく",
+    "meaning": "interpretation",
+    "example": "同じ文章でも、読み手によって解釈が異なる。"
+  },
+  {
+    "word": "議論",
+    "reading": "ぎろん",
+    "meaning": "discussion; argument",
+    "example": "異なる立場から問題を議論した。"
+  },
+  {
+    "word": "展開",
+    "reading": "てんかい",
+    "meaning": "development; progression",
+    "example": "筆者の議論がどのように展開するかを追う。"
+  },
+  {
+    "word": "意義",
+    "reading": "いぎ",
+    "meaning": "significance",
+    "example": "この研究の意義を最初に説明する。"
+  },
+  {
+    "word": "妥当",
+    "reading": "だとう",
+    "meaning": "valid; reasonable",
+    "example": "その結論が妥当かどうか、根拠を確認する。"
+  },
+  {
+    "word": "適切",
+    "reading": "てきせつ",
+    "meaning": "appropriate",
+    "example": "目的に応じて適切な方法を選ぶ。"
+  },
+  {
+    "word": "客観的",
+    "reading": "きゃっかんてき",
+    "meaning": "objective",
+    "example": "客観的なデータに基づいて判断する。"
+  },
+  {
+    "word": "主観的",
+    "reading": "しゅかんてき",
+    "meaning": "subjective",
+    "example": "感想と客観的な事実を分けて書く。"
+  },
+  {
+    "word": "合理的",
+    "reading": "ごうりてき",
+    "meaning": "rational",
+    "example": "限られた時間で合理的な方法を選択した。"
+  },
+  {
+    "word": "具体的",
+    "reading": "ぐたいてき",
+    "meaning": "concrete; specific",
+    "example": "主張を具体的な例で説明しなさい。"
+  },
+  {
+    "word": "抽象的",
+    "reading": "ちゅうしょうてき",
+    "meaning": "abstract",
+    "example": "抽象的な説明を、身近な例に置き換える。"
+  },
+  {
+    "word": "普遍的",
+    "reading": "ふへんてき",
+    "meaning": "universal",
+    "example": "作品には時代を超えた普遍的なテーマがある。"
+  },
+  {
+    "word": "個別",
+    "reading": "こべつ",
+    "meaning": "individual; specific",
+    "example": "全体の傾向だけでなく、個別の事例も調べる。"
+  },
+  {
+    "word": "傾向",
+    "reading": "けいこう",
+    "meaning": "tendency; trend",
+    "example": "近年、この地域では高齢化の傾向が見られる。"
+  },
+  {
+    "word": "推移",
+    "reading": "すいい",
+    "meaning": "transition; changes over time",
+    "example": "十年間の人口の推移をグラフに示した。"
+  },
+  {
+    "word": "増加",
+    "reading": "ぞうか",
+    "meaning": "increase",
+    "example": "調査対象の数は前年より増加した。"
+  },
+  {
+    "word": "減少",
+    "reading": "げんしょう",
+    "meaning": "decrease",
+    "example": "出生数の減少が社会的な課題になっている。"
+  },
+  {
+    "word": "拡大",
+    "reading": "かくだい",
+    "meaning": "expansion",
+    "example": "交通網の拡大によって移動が便利になった。"
+  },
+  {
+    "word": "縮小",
+    "reading": "しゅくしょう",
+    "meaning": "shrinkage; reduction",
+    "example": "市場の縮小に対応する必要がある。"
+  },
+  {
+    "word": "維持",
+    "reading": "いじ",
+    "meaning": "maintenance",
+    "example": "健康を維持するには、十分な睡眠が必要だ。"
+  },
+  {
+    "word": "発展",
+    "reading": "はってん",
+    "meaning": "development",
+    "example": "技術の発展によって生活が変化した。"
+  },
+  {
+    "word": "成立",
+    "reading": "せいりつ",
+    "meaning": "establishment; formation",
+    "example": "この制度は明治時代に成立した。"
+  },
+  {
+    "word": "実現",
+    "reading": "じつげん",
+    "meaning": "realization",
+    "example": "計画を実現するには、協力が欠かせない。"
+  },
+  {
+    "word": "達成",
+    "reading": "たっせい",
+    "meaning": "achievement",
+    "example": "目標を達成するために学習計画を立てた。"
+  },
+  {
+    "word": "解決",
+    "reading": "かいけつ",
+    "meaning": "solution; resolution",
+    "example": "問題の解決には、原因を特定する必要がある。"
+  },
+  {
+    "word": "対応",
+    "reading": "たいおう",
+    "meaning": "response; handling",
+    "example": "環境の変化に柔軟に対応する。"
+  },
+  {
+    "word": "適用",
+    "reading": "てきよう",
+    "meaning": "application",
+    "example": "この公式を別の問題にも適用できる。"
+  },
+  {
+    "word": "応用",
+    "reading": "おうよう",
+    "meaning": "application; practical use",
+    "example": "学んだ原理を実際の課題に応用する。"
+  },
+  {
+    "word": "抽出",
+    "reading": "ちゅうしゅつ",
+    "meaning": "extraction; selection",
+    "example": "資料から必要な情報を抽出する。"
+  },
+  {
+    "word": "測定",
+    "reading": "そくてい",
+    "meaning": "measurement",
+    "example": "温度を一定の間隔で測定した。"
+  },
+  {
+    "word": "観察",
+    "reading": "かんさつ",
+    "meaning": "observation",
+    "example": "植物の成長を毎日観察して記録する。"
+  },
+  {
+    "word": "調査",
+    "reading": "ちょうさ",
+    "meaning": "investigation; survey",
+    "example": "地域の住民を対象に意識調査を行った。"
+  },
+  {
+    "word": "実験",
+    "reading": "じっけん",
+    "meaning": "experiment",
+    "example": "条件を変えて実験を繰り返した。"
+  },
+  {
+    "word": "統計",
+    "reading": "とうけい",
+    "meaning": "statistics",
+    "example": "統計を読むときは、調査対象にも注意する。"
+  },
+  {
+    "word": "資料",
+    "reading": "しりょう",
+    "meaning": "materials; source data",
+    "example": "複数の資料を比較して、共通する点を探した。"
+  },
+  {
+    "word": "数値",
+    "reading": "すうち",
+    "meaning": "numerical value",
+    "example": "測定した数値を表に記録する。"
+  },
+  {
+    "word": "指標",
+    "reading": "しひょう",
+    "meaning": "indicator",
+    "example": "平均寿命は健康状態を示す指標の一つだ。"
+  },
+  {
+    "word": "割合",
+    "reading": "わりあい",
+    "meaning": "proportion; percentage",
+    "example": "全体に占める若者の割合を計算した。"
+  },
+  {
+    "word": "平均",
+    "reading": "へいきん",
+    "meaning": "average; mean",
+    "example": "五回の測定値の平均を求める。"
+  },
+  {
+    "word": "分布",
+    "reading": "ぶんぷ",
+    "meaning": "distribution",
+    "example": "地域ごとの人口分布を地図で確認する。"
+  },
+  {
+    "word": "範囲",
+    "reading": "はんい",
+    "meaning": "range; scope",
+    "example": "指定された範囲の文章を読んで答えなさい。"
+  },
+  {
+    "word": "規模",
+    "reading": "きぼ",
+    "meaning": "scale; size",
+    "example": "都市の規模によって必要な交通手段は異なる。"
+  },
+  {
+    "word": "水準",
+    "reading": "すいじゅん",
+    "meaning": "level; standard",
+    "example": "教育水準の変化を国ごとに比較した。"
+  },
+  {
+    "word": "基準",
+    "reading": "きじゅん",
+    "meaning": "standard; criterion",
+    "example": "同じ基準を使って結果を評価する。"
+  },
+  {
+    "word": "限界",
+    "reading": "げんかい",
+    "meaning": "limit; limitation",
+    "example": "この調査には、対象者が少ないという限界がある。"
+  },
+  {
+    "word": "可能性",
+    "reading": "かのうせい",
+    "meaning": "possibility",
+    "example": "別の要因が結果に影響した可能性もある。"
+  },
+  {
+    "word": "有効",
+    "reading": "ゆうこう",
+    "meaning": "effective; valid",
+    "example": "この方法が有効かどうかを検討する。"
+  },
+  {
+    "word": "顕著",
+    "reading": "けんちょ",
+    "meaning": "remarkable; pronounced",
+    "example": "この地域では人口減少が顕著になっている。"
+  },
+  {
+    "word": "著しい",
+    "reading": "いちじるしい",
+    "meaning": "remarkable; considerable",
+    "example": "短期間で技術が著しく進歩した。"
+  },
+  {
+    "word": "示す",
+    "reading": "しめす",
+    "meaning": "to show; indicate",
+    "example": "このグラフは気温の変化を示している。"
+  },
+  {
+    "word": "捉える",
+    "reading": "とらえる",
+    "meaning": "to grasp; interpret",
+    "example": "問題を複数の視点から捉えることが重要だ。"
+  },
+  {
+    "word": "促す",
+    "reading": "うながす",
+    "meaning": "to prompt; encourage",
+    "example": "教師は生徒に自分で考えるよう促した。"
+  },
+  {
+    "word": "導く",
+    "reading": "みちびく",
+    "meaning": "to lead; derive",
+    "example": "式を変形して答えを導く。"
+  },
+  {
+    "word": "仮定する",
+    "reading": "かていする",
+    "meaning": "to assume",
+    "example": "摩擦がないものと仮定して計算する。"
+  },
+  {
+    "word": "論じる",
+    "reading": "ろんじる",
+    "meaning": "to discuss; argue",
+    "example": "本文を踏まえて、筆者の考えを論じなさい。"
+  },
+  {
+    "word": "裏付ける",
+    "reading": "うらづける",
+    "meaning": "to substantiate; support",
+    "example": "新しい資料がその説を裏付けている。"
+  },
+  {
+    "word": "見なす",
+    "reading": "みなす",
+    "meaning": "to regard as; consider",
+    "example": "この値を誤差の範囲内と見なす。"
+  },
+  {
+    "word": "伴う",
+    "reading": "ともなう",
+    "meaning": "to accompany; entail",
+    "example": "経済成長には、資源の消費が伴う場合がある。"
+  },
+  {
+    "word": "基づく",
+    "reading": "もとづく",
+    "meaning": "to be based on",
+    "example": "判断は事実に基づいて行うべきだ。"
+  },
+  {
+    "word": "左右する",
+    "reading": "さゆうする",
+    "meaning": "to influence; determine",
+    "example": "気温は作物の収穫量を左右する。"
+  },
+  {
+    "word": "示唆",
+    "reading": "しさ",
+    "meaning": "implication; suggestion",
+    "example": "結果は、睡眠と記憶に関係があることを示唆している。"
+  },
+  {
+    "word": "前後",
+    "reading": "ぜんご",
+    "meaning": "before and after; approximately",
+    "example": "実験の前後で、質量を測定した。"
+  },
+  {
+    "word": "一方",
+    "reading": "いっぽう",
+    "meaning": "on the other hand; while",
+    "example": "都市では人口が増える一方、地方では減少している。"
+  },
+  {
+    "word": "したがって",
+    "reading": "したがって",
+    "meaning": "therefore",
+    "example": "すべての条件が満たされた。したがって、この解は適切である。"
+  },
+  {
+    "word": "ただし",
+    "reading": "ただし",
+    "meaning": "however; provided that",
+    "example": "この方法は便利だ。ただし、費用が高い。"
+  },
+  {
+    "word": "すなわち",
+    "reading": "すなわち",
+    "meaning": "namely; in other words",
+    "example": "光合成、すなわち光のエネルギーを利用する反応を学ぶ。"
+  },
+  {
+    "word": "なお",
+    "reading": "なお",
+    "meaning": "in addition; note that",
+    "example": "なお、回答には理由も記入すること。"
+  },
+  {
+    "word": "逆に",
+    "reading": "ぎゃくに",
+    "meaning": "conversely; on the contrary",
+    "example": "価格が上がると、需要が減る場合がある。逆に、供給が増えることもある。"
+  },
+  {
+    "word": "必ずしも",
+    "reading": "かならずしも",
+    "meaning": "not necessarily",
+    "example": "数値が大きいからといって、必ずしも効果が高いとは限らない。"
+  },
+  {
+    "word": "少なくとも",
+    "reading": "すくなくとも",
+    "meaning": "at least",
+    "example": "この実験では、少なくとも三回測定する。"
+  },
+  {
+    "word": "おおむね",
+    "reading": "おおむね",
+    "meaning": "generally; roughly",
+    "example": "二つの地域の傾向はおおむね一致している。"
+  },
+  {
+    "word": "文脈",
+    "reading": "ぶんみゃく",
+    "meaning": "context",
+    "example": "語の意味は、文脈によって変わることがある。"
+  },
+  {
+    "word": "要旨",
+    "reading": "ようし",
+    "meaning": "gist; main point",
+    "example": "本文の要旨を百字以内でまとめなさい。"
+  },
+  {
+    "word": "要約",
+    "reading": "ようやく",
+    "meaning": "summary",
+    "example": "長い文章を三つの段落に分けて要約した。"
+  },
+  {
+    "word": "主題",
+    "reading": "しゅだい",
+    "meaning": "theme; subject",
+    "example": "作品の主題を、表現に注目して考える。"
+  },
+  {
+    "word": "比喩",
+    "reading": "ひゆ",
+    "meaning": "metaphor; figurative expression",
+    "example": "筆者は比喩を用いて複雑な感情を表現した。"
+  },
+  {
+    "word": "修辞",
+    "reading": "しゅうじ",
+    "meaning": "rhetoric; rhetorical technique",
+    "example": "この詩では、反復という修辞が使われている。"
+  },
+  {
+    "word": "描写",
+    "reading": "びょうしゃ",
+    "meaning": "description; portrayal",
+    "example": "風景の描写から、登場人物の心情を読み取る。"
+  },
+  {
+    "word": "心情",
+    "reading": "しんじょう",
+    "meaning": "feelings; state of mind",
+    "example": "会話や行動を手がかりに、人物の心情を考える。"
+  },
+  {
+    "word": "視点",
+    "reading": "してん",
+    "meaning": "viewpoint; perspective",
+    "example": "異なる視点から同じ出来事を描いている。"
+  },
+  {
+    "word": "表現",
+    "reading": "ひょうげん",
+    "meaning": "expression",
+    "example": "この表現が読者に与える効果を説明しなさい。"
+  },
+  {
+    "word": "文体",
+    "reading": "ぶんたい",
+    "meaning": "writing style",
+    "example": "二人の作家の文体を比較する。"
+  },
+  {
+    "word": "構成",
+    "reading": "こうせい",
+    "meaning": "composition; structure",
+    "example": "文章の構成を確認してから、細部を読む。"
+  },
+  {
+    "word": "段落",
+    "reading": "だんらく",
+    "meaning": "paragraph",
+    "example": "各段落の役割を考えながら読み進める。"
+  },
+  {
+    "word": "要点",
+    "reading": "ようてん",
+    "meaning": "main point",
+    "example": "説明を聞きながら、重要な要点をメモする。"
+  },
+  {
+    "word": "引用",
+    "reading": "いんよう",
+    "meaning": "quotation; citation",
+    "example": "他人の文章を引用した場合は、出典を明記する。"
+  },
+  {
+    "word": "出典",
+    "reading": "しゅってん",
+    "meaning": "source; reference",
+    "example": "図表の出典を確認してからレポートに使う。"
+  },
+  {
+    "word": "文献",
+    "reading": "ぶんけん",
+    "meaning": "literature; reference material",
+    "example": "関連する文献を読んで、研究の背景を調べた。"
+  },
+  {
+    "word": "論文",
+    "reading": "ろんぶん",
+    "meaning": "academic paper; thesis",
+    "example": "論文では、主張と根拠を明確に示す。"
+  },
+  {
+    "word": "記述",
+    "reading": "きじゅつ",
+    "meaning": "description; written account",
+    "example": "資料を読み取り、指定された欄に記述する。"
+  },
+  {
+    "word": "要請",
+    "reading": "ようせい",
+    "meaning": "request; demand",
+    "example": "設問の要請に沿って、理由を二つ挙げる。"
+  },
+  {
+    "word": "設問",
+    "reading": "せつもん",
+    "meaning": "question; test item",
+    "example": "設問をよく読み、答える範囲を確認する。"
+  },
+  {
+    "word": "趣旨",
+    "reading": "しゅし",
+    "meaning": "purpose; intent; gist",
+    "example": "発言の趣旨を正確に理解する。"
+  },
+  {
+    "word": "主旨",
+    "reading": "しゅし",
+    "meaning": "main point; gist",
+    "example": "文章全体の主旨を一文で表す。"
+  },
+  {
+    "word": "反論",
+    "reading": "はんろん",
+    "meaning": "counterargument; rebuttal",
+    "example": "相手の反論を検討し、自分の主張を修正した。"
+  },
+  {
+    "word": "説得力",
+    "reading": "せっとくりょく",
+    "meaning": "persuasiveness",
+    "example": "具体例を加えると、説明の説得力が増す。"
+  },
+  {
+    "word": "矛盾",
+    "reading": "むじゅん",
+    "meaning": "contradiction",
+    "example": "二つの説明には矛盾がある。"
+  },
+  {
+    "word": "曖昧",
+    "reading": "あいまい",
+    "meaning": "ambiguous; vague",
+    "example": "曖昧な表現を避け、意味を明確にする。"
+  },
+  {
+    "word": "簡潔",
+    "reading": "かんけつ",
+    "meaning": "concise",
+    "example": "結論を簡潔にまとめてから、理由を説明する。"
+  },
+  {
+    "word": "精密",
+    "reading": "せいみつ",
+    "meaning": "precise; detailed",
+    "example": "精密な測定には、適切な器具が必要だ。"
+  },
+  {
+    "word": "厳密",
+    "reading": "げんみつ",
+    "meaning": "strict; rigorous",
+    "example": "厳密な定義に従って用語を使う。"
+  },
+  {
+    "word": "方程式",
+    "reading": "ほうていしき",
+    "meaning": "equation",
+    "example": "二次方程式を解き、解を確かめなさい。"
+  },
+  {
+    "word": "不等式",
+    "reading": "ふとうしき",
+    "meaning": "inequality",
+    "example": "この不等式を満たす整数を求める。"
+  },
+  {
+    "word": "関数",
+    "reading": "かんすう",
+    "meaning": "function",
+    "example": "関数のグラフから、増減の様子を読み取る。"
+  },
+  {
+    "word": "変数",
+    "reading": "へんすう",
+    "meaning": "variable",
+    "example": "変数の値を変えて、式の変化を調べる。"
+  },
+  {
+    "word": "定数",
+    "reading": "ていすう",
+    "meaning": "constant",
+    "example": "この式では、aを定数として扱う。"
+  },
+  {
+    "word": "比例",
+    "reading": "ひれい",
+    "meaning": "proportionality",
+    "example": "距離が時間に比例する場合を考える。"
+  },
+  {
+    "word": "反比例",
+    "reading": "はんぴれい",
+    "meaning": "inverse proportionality",
+    "example": "反比例の関係をグラフで表した。"
+  },
+  {
+    "word": "座標",
+    "reading": "ざひょう",
+    "meaning": "coordinates",
+    "example": "点の座標を求め、図に記入する。"
+  },
+  {
+    "word": "図形",
+    "reading": "ずけい",
+    "meaning": "geometric figure",
+    "example": "図形の性質を利用して長さを求める。"
+  },
+  {
+    "word": "証明",
+    "reading": "しょうめい",
+    "meaning": "proof",
+    "example": "合同条件を使って、二つの三角形が合同であることを証明する。"
+  },
+  {
+    "word": "定理",
+    "reading": "ていり",
+    "meaning": "theorem",
+    "example": "定理を適用できる条件を確認する。"
+  },
+  {
+    "word": "平方根",
+    "reading": "へいほうこん",
+    "meaning": "square root",
+    "example": "平方根の性質を使って式を簡単にする。"
+  },
+  {
+    "word": "指数",
+    "reading": "しすう",
+    "meaning": "exponent; index",
+    "example": "指数法則を使って式を整理する。"
+  },
+  {
+    "word": "対数",
+    "reading": "たいすう",
+    "meaning": "logarithm",
+    "example": "対数の定義に基づいて値を求める。"
+  },
+  {
+    "word": "微分",
+    "reading": "びぶん",
+    "meaning": "differentiation",
+    "example": "微分を使って関数の増減を調べる。"
+  },
+  {
+    "word": "積分",
+    "reading": "せきぶん",
+    "meaning": "integration",
+    "example": "定積分を用いて面積を求める。"
+  },
+  {
+    "word": "極限",
+    "reading": "きょくげん",
+    "meaning": "limit",
+    "example": "数列の極限を計算する。"
+  },
+  {
+    "word": "数列",
+    "reading": "すうれつ",
+    "meaning": "sequence",
+    "example": "数列の一般項を求めなさい。"
+  },
+  {
+    "word": "確率",
+    "reading": "かくりつ",
+    "meaning": "probability",
+    "example": "さいころを二回振るときの確率を求める。"
+  },
+  {
+    "word": "場合の数",
+    "reading": "ばあいのかず",
+    "meaning": "number of possible cases",
+    "example": "場合の数を数えて、組合せを求める。"
+  },
+  {
+    "word": "組合せ",
+    "reading": "くみあわせ",
+    "meaning": "combination",
+    "example": "異なる五人から二人を選ぶ組合せを考える。"
+  },
+  {
+    "word": "ベクトル",
+    "reading": "べくとる",
+    "meaning": "vector",
+    "example": "ベクトルを用いて点の位置関係を表す。"
+  },
+  {
+    "word": "行列",
+    "reading": "ぎょうれつ",
+    "meaning": "matrix",
+    "example": "行列の計算方法を確認する。"
+  },
+  {
+    "word": "整数",
+    "reading": "せいすう",
+    "meaning": "integer",
+    "example": "条件を満たす整数をすべて挙げなさい。"
+  },
+  {
+    "word": "有理数",
+    "reading": "ゆうりすう",
+    "meaning": "rational number",
+    "example": "有理数と無理数の違いを説明する。"
+  },
+  {
+    "word": "実数",
+    "reading": "じっすう",
+    "meaning": "real number",
+    "example": "実数の範囲で方程式を解く。"
+  },
+  {
+    "word": "近似値",
+    "reading": "きんじち",
+    "meaning": "approximate value",
+    "example": "計算結果を有効数字三桁の近似値で表す。"
+  },
+  {
+    "word": "誤差",
+    "reading": "ごさ",
+    "meaning": "error; measurement error",
+    "example": "測定値には一定の誤差が含まれる。"
+  },
+  {
+    "word": "中央値",
+    "reading": "ちゅうおうち",
+    "meaning": "median",
+    "example": "データを小さい順に並べ、中央値を求める。"
+  },
+  {
+    "word": "標準偏差",
+    "reading": "ひょうじゅんへんさ",
+    "meaning": "standard deviation",
+    "example": "標準偏差を使って、データの散らばりを比較する。"
+  },
+  {
+    "word": "物質",
+    "reading": "ぶっしつ",
+    "meaning": "substance; matter",
+    "example": "物質の状態が温度によって変化する。"
+  },
+  {
+    "word": "原子",
+    "reading": "げんし",
+    "meaning": "atom",
+    "example": "原子は原子核と電子から構成される。"
+  },
+  {
+    "word": "分子",
+    "reading": "ぶんし",
+    "meaning": "molecule",
+    "example": "水の分子は水素原子と酸素原子からできている。"
+  },
+  {
+    "word": "元素",
+    "reading": "げんそ",
+    "meaning": "chemical element",
+    "example": "元素の種類は原子番号によって区別される。"
+  },
+  {
+    "word": "化合物",
+    "reading": "かごうぶつ",
+    "meaning": "compound",
+    "example": "水は水素と酸素からなる化合物である。"
+  },
+  {
+    "word": "混合物",
+    "reading": "こんごうぶつ",
+    "meaning": "mixture",
+    "example": "混合物から成分を分離する方法を学ぶ。"
+  },
+  {
+    "word": "化学反応",
+    "reading": "かがくはんのう",
+    "meaning": "chemical reaction",
+    "example": "化学反応の前後で、原子の種類と数は変わらない。"
+  },
+  {
+    "word": "酸化",
+    "reading": "さんか",
+    "meaning": "oxidation",
+    "example": "金属が酸化すると、表面の色が変わることがある。"
+  },
+  {
+    "word": "還元",
+    "reading": "かんげん",
+    "meaning": "reduction",
+    "example": "酸化と還元は電子の移動に関係している。"
+  },
+  {
+    "word": "溶液",
+    "reading": "ようえき",
+    "meaning": "solution",
+    "example": "溶液の濃度を計算する。"
+  },
+  {
+    "word": "濃度",
+    "reading": "のうど",
+    "meaning": "concentration",
+    "example": "溶質の量から溶液の濃度を求める。"
+  },
+  {
+    "word": "電解質",
+    "reading": "でんかいしつ",
+    "meaning": "electrolyte",
+    "example": "電解質を水に溶かすと、電流が流れる場合がある。"
+  },
+  {
+    "word": "圧力",
+    "reading": "あつりょく",
+    "meaning": "pressure",
+    "example": "気体の圧力は温度や体積によって変わる。"
+  },
+  {
+    "word": "密度",
+    "reading": "みつど",
+    "meaning": "density",
+    "example": "質量と体積から物質の密度を求める。"
+  },
+  {
+    "word": "速度",
+    "reading": "そくど",
+    "meaning": "speed; velocity",
+    "example": "速度と時間の関係をグラフに表す。"
+  },
+  {
+    "word": "加速度",
+    "reading": "かそくど",
+    "meaning": "acceleration",
+    "example": "物体の加速度を運動方程式から求める。"
+  },
+  {
+    "word": "力学",
+    "reading": "りきがく",
+    "meaning": "mechanics",
+    "example": "力学では、物体の運動と力の関係を扱う。"
+  },
+  {
+    "word": "慣性",
+    "reading": "かんせい",
+    "meaning": "inertia",
+    "example": "慣性によって、物体は運動状態を保とうとする。"
+  },
+  {
+    "word": "摩擦",
+    "reading": "まさつ",
+    "meaning": "friction",
+    "example": "摩擦が運動に与える影響を考える。"
+  },
+  {
+    "word": "エネルギー",
+    "reading": "えねるぎー",
+    "meaning": "energy",
+    "example": "エネルギーはさまざまな形に変換される。"
+  },
+  {
+    "word": "電流",
+    "reading": "でんりゅう",
+    "meaning": "electric current",
+    "example": "回路に流れる電流を測定した。"
+  },
+  {
+    "word": "電圧",
+    "reading": "でんあつ",
+    "meaning": "voltage",
+    "example": "抵抗にかかる電圧を計算する。"
+  },
+  {
+    "word": "抵抗",
+    "reading": "ていこう",
+    "meaning": "resistance",
+    "example": "抵抗の大きさによって電流が変わる。"
+  },
+  {
+    "word": "波長",
+    "reading": "はちょう",
+    "meaning": "wavelength",
+    "example": "波長と振動数の関係を調べる。"
+  },
+  {
+    "word": "振動数",
+    "reading": "しんどうすう",
+    "meaning": "frequency",
+    "example": "音の振動数が高いほど、音は高く聞こえる。"
+  },
+  {
+    "word": "放射線",
+    "reading": "ほうしゃせん",
+    "meaning": "radiation",
+    "example": "放射線を扱う際は、安全基準を守る。"
+  },
+  {
+    "word": "触媒",
+    "reading": "しょくばい",
+    "meaning": "catalyst",
+    "example": "触媒は化学反応の速度を変える働きを持つ。"
+  },
+  {
+    "word": "中和",
+    "reading": "ちゅうわ",
+    "meaning": "neutralization",
+    "example": "酸と塩基を反応させて中和を確かめる。"
+  },
+  {
+    "word": "有機化合物",
+    "reading": "ゆうきかごうぶつ",
+    "meaning": "organic compound",
+    "example": "有機化合物の構造と性質を学ぶ。"
+  },
+  {
+    "word": "細胞",
+    "reading": "さいぼう",
+    "meaning": "cell",
+    "example": "植物の細胞には細胞壁がある。"
+  },
+  {
+    "word": "組織",
+    "reading": "そしき",
+    "meaning": "tissue; organization",
+    "example": "複数の細胞が集まって組織をつくる。"
+  },
+  {
+    "word": "器官",
+    "reading": "きかん",
+    "meaning": "organ",
+    "example": "肺は呼吸に関わる器官である。"
+  },
+  {
+    "word": "遺伝",
+    "reading": "いでん",
+    "meaning": "heredity; genetics",
+    "example": "遺伝によって親の特徴が子に伝わる。"
+  },
+  {
+    "word": "染色体",
+    "reading": "せんしょくたい",
+    "meaning": "chromosome",
+    "example": "染色体には遺伝情報が含まれている。"
+  },
+  {
+    "word": "進化",
+    "reading": "しんか",
+    "meaning": "evolution",
+    "example": "生物は長い時間をかけて進化してきた。"
+  },
+  {
+    "word": "生態系",
+    "reading": "せいたいけい",
+    "meaning": "ecosystem",
+    "example": "生態系では生物と環境が相互に関係している。"
+  },
+  {
+    "word": "食物連鎖",
+    "reading": "しょくもつれんさ",
+    "meaning": "food chain",
+    "example": "食物連鎖を通じてエネルギーが移動する。"
+  },
+  {
+    "word": "光合成",
+    "reading": "こうごうせい",
+    "meaning": "photosynthesis",
+    "example": "植物は光合成によって有機物をつくる。"
+  },
+  {
+    "word": "呼吸",
+    "reading": "こきゅう",
+    "meaning": "respiration",
+    "example": "細胞は呼吸によってエネルギーを取り出す。"
+  },
+  {
+    "word": "酵素",
+    "reading": "こうそ",
+    "meaning": "enzyme",
+    "example": "酵素の働きは温度によって変化する。"
+  },
+  {
+    "word": "免疫",
+    "reading": "めんえき",
+    "meaning": "immunity",
+    "example": "免疫は病原体などから体を守る仕組みである。"
+  },
+  {
+    "word": "恒常性",
+    "reading": "こうじょうせい",
+    "meaning": "homeostasis",
+    "example": "体には内部環境を一定に保つ恒常性がある。"
+  },
+  {
+    "word": "地層",
+    "reading": "ちそう",
+    "meaning": "geological stratum",
+    "example": "地層の重なりから、地形の歴史を推定する。"
+  },
+  {
+    "word": "地殻",
+    "reading": "ちかく",
+    "meaning": "Earth's crust",
+    "example": "地殻は地球の表面を構成する部分である。"
+  },
+  {
+    "word": "気候",
+    "reading": "きこう",
+    "meaning": "climate",
+    "example": "気候の違いが地域の農業に影響する。"
+  },
+  {
+    "word": "気象",
+    "reading": "きしょう",
+    "meaning": "weather; meteorology",
+    "example": "気象データを用いて翌日の天気を予測する。"
+  },
+  {
+    "word": "水循環",
+    "reading": "みずじゅんかん",
+    "meaning": "water cycle",
+    "example": "水循環によって海と陸の間で水が移動する。"
+  },
+  {
+    "word": "プレート",
+    "reading": "ぷれーと",
+    "meaning": "tectonic plate",
+    "example": "プレートの運動は地震や火山活動に関係する。"
+  },
+  {
+    "word": "政権",
+    "reading": "せいけん",
+    "meaning": "government; political administration",
+    "example": "新しい政権は制度の改革を進めた。"
+  },
+  {
+    "word": "統治",
+    "reading": "とうち",
+    "meaning": "rule; governance",
+    "example": "当時、この地域は別の政府によって統治されていた。"
+  },
+  {
+    "word": "革命",
+    "reading": "かくめい",
+    "meaning": "revolution",
+    "example": "革命によって政治や社会の仕組みが大きく変わった。"
+  },
+  {
+    "word": "条約",
+    "reading": "じょうやく",
+    "meaning": "treaty",
+    "example": "両国は平和条約を締結した。"
+  },
+  {
+    "word": "主権",
+    "reading": "しゅけん",
+    "meaning": "sovereignty",
+    "example": "主権がどこにあるかは、政治制度を考えるうえで重要だ。"
+  },
+  {
+    "word": "憲法",
+    "reading": "けんぽう",
+    "meaning": "constitution",
+    "example": "憲法は国の統治の基本的な仕組みを定める。"
+  },
+  {
+    "word": "権利",
+    "reading": "けんり",
+    "meaning": "right",
+    "example": "他者の権利を尊重することが求められる。"
+  },
+  {
+    "word": "義務",
+    "reading": "ぎむ",
+    "meaning": "duty; obligation",
+    "example": "権利と義務の関係について考える。"
+  },
+  {
+    "word": "議会",
+    "reading": "ぎかい",
+    "meaning": "parliament; assembly",
+    "example": "議会で法案について議論が行われた。"
+  },
+  {
+    "word": "民主主義",
+    "reading": "みんしゅしゅぎ",
+    "meaning": "democracy",
+    "example": "民主主義では、市民の政治参加が重要である。"
+  },
+  {
+    "word": "選挙",
+    "reading": "せんきょ",
+    "meaning": "election",
+    "example": "選挙の仕組みと投票率について学ぶ。"
+  },
+  {
+    "word": "行政",
+    "reading": "ぎょうせい",
+    "meaning": "administration; executive government",
+    "example": "行政機関は法律に基づいて政策を実施する。"
+  },
+  {
+    "word": "司法",
+    "reading": "しほう",
+    "meaning": "judiciary",
+    "example": "司法は法律に基づいて紛争などを判断する。"
+  },
+  {
+    "word": "財政",
+    "reading": "ざいせい",
+    "meaning": "public finance; fiscal affairs",
+    "example": "政府の財政には税収と支出が含まれる。"
+  },
+  {
+    "word": "税制",
+    "reading": "ぜいせい",
+    "meaning": "tax system",
+    "example": "税制の変更が家計に与える影響を考える。"
+  },
+  {
+    "word": "需要",
+    "reading": "じゅよう",
+    "meaning": "demand",
+    "example": "需要が増えると、価格が上昇する場合がある。"
+  },
+  {
+    "word": "供給",
+    "reading": "きょうきゅう",
+    "meaning": "supply",
+    "example": "企業は市場の需要に応じて商品を供給する。"
+  },
+  {
+    "word": "市場",
+    "reading": "しじょう",
+    "meaning": "market",
+    "example": "市場では需要と供給が価格に影響する。"
+  },
+  {
+    "word": "景気",
+    "reading": "けいき",
+    "meaning": "economic conditions; business cycle",
+    "example": "景気の変化は雇用や消費に影響を与える。"
+  },
+  {
+    "word": "物価",
+    "reading": "ぶっか",
+    "meaning": "prices; price level",
+    "example": "物価の上昇によって家計の負担が増えた。"
+  },
+  {
+    "word": "インフレーション",
+    "reading": "いんふれーしょん",
+    "meaning": "inflation",
+    "example": "インフレーションが進むと、貨幣の購買力が低下する。"
+  },
+  {
+    "word": "失業率",
+    "reading": "しつぎょうりつ",
+    "meaning": "unemployment rate",
+    "example": "失業率の推移を国ごとに比較した。"
+  },
+  {
+    "word": "国内総生産",
+    "reading": "こくないそうせいさん",
+    "meaning": "gross domestic product (GDP)",
+    "example": "国内総生産は、一定期間に国内で生み出された付加価値の合計である。"
+  },
+  {
+    "word": "人口密度",
+    "reading": "じんこうみつど",
+    "meaning": "population density",
+    "example": "人口密度が高い地域では、住宅需要も大きくなりやすい。"
+  },
+  {
+    "word": "資源",
+    "reading": "しげん",
+    "meaning": "resources",
+    "example": "限られた資源を効率的に利用する方法を考える。"
+  },
+  {
+    "word": "産業",
+    "reading": "さんぎょう",
+    "meaning": "industry",
+    "example": "地域の産業構造が雇用に影響している。"
+  },
+  {
+    "word": "貿易",
+    "reading": "ぼうえき",
+    "meaning": "trade",
+    "example": "国際貿易によって商品やサービスが国境を越えて取引される。"
+  },
+  {
+    "word": "為替",
+    "reading": "かわせ",
+    "meaning": "foreign exchange",
+    "example": "為替の変動は輸出企業の収益に影響する。"
+  },
+  {
+    "word": "都市化",
+    "reading": "としか",
+    "meaning": "urbanization",
+    "example": "都市化に伴い、人口や産業が都市部に集中した。"
+  },
+  {
+    "word": "過疎化",
+    "reading": "かそか",
+    "meaning": "depopulation of rural areas",
+    "example": "過疎化によって地域の公共交通を維持しにくくなっている。"
+  },
+  {
+    "word": "高齢化",
+    "reading": "こうれいか",
+    "meaning": "population aging",
+    "example": "高齢化に対応した社会保障制度が課題となっている。"
+  },
+  {
+    "word": "持続可能",
+    "reading": "じぞくかのう",
+    "meaning": "sustainable",
+    "example": "資源を将来にわたって利用するには、持続可能な方法が必要だ。"
+  },
+  {
+    "word": "環境問題",
+    "reading": "かんきょうもんだい",
+    "meaning": "environmental problem",
+    "example": "環境問題を解決するには国際的な協力が欠かせない。"
+  },
+  {
+    "word": "先行研究",
+    "reading": "せんこうけんきゅう",
+    "meaning": "previous research",
+    "example": "先行研究を整理して、まだ解明されていない点を確認した。"
+  },
+  {
+    "word": "研究対象",
+    "reading": "けんきゅうたいしょう",
+    "meaning": "research subject; object of study",
+    "example": "この研究では、若年層の読書習慣を研究対象とする。"
+  },
+  {
+    "word": "研究方法",
+    "reading": "けんきゅうほうほう",
+    "meaning": "research method",
+    "example": "研究方法を明確に説明し、結果を再現できるようにする。"
+  },
+  {
+    "word": "研究課題",
+    "reading": "けんきゅうかだい",
+    "meaning": "research question; research problem",
+    "example": "研究課題を具体的に設定してから資料を集める。"
+  },
+  {
+    "word": "調査対象",
+    "reading": "ちょうさたいしょう",
+    "meaning": "survey population; target of investigation",
+    "example": "調査対象の選び方によって、結果が変わる可能性がある。"
+  },
+  {
+    "word": "標本",
+    "reading": "ひょうほん",
+    "meaning": "sample",
+    "example": "母集団の特徴を推定するために標本を抽出した。"
+  },
+  {
+    "word": "母集団",
+    "reading": "ぼしゅうだん",
+    "meaning": "population; statistical population",
+    "example": "母集団を明確に定めてから標本を選ぶ。"
+  },
+  {
+    "word": "再現性",
+    "reading": "さいげんせい",
+    "meaning": "reproducibility",
+    "example": "実験の手順を記録し、結果の再現性を確かめる。"
+  },
+  {
+    "word": "信頼性",
+    "reading": "しんらいせい",
+    "meaning": "reliability",
+    "example": "測定方法の信頼性を確認する必要がある。"
+  },
+  {
+    "word": "妥当性",
+    "reading": "だとうせい",
+    "meaning": "validity",
+    "example": "調査項目が目的に合っているか、妥当性を検討した。"
+  },
+  {
+    "word": "倫理",
+    "reading": "りんり",
+    "meaning": "ethics",
+    "example": "人を対象とする研究では、研究倫理を守らなければならない。"
+  },
+  {
+    "word": "査読",
+    "reading": "さどく",
+    "meaning": "peer review",
+    "example": "学術誌に投稿された論文は、通常、査読を受ける。"
+  },
+  {
+    "word": "学術",
+    "reading": "がくじゅつ",
+    "meaning": "scholarship; academic study",
+    "example": "学術的な文章では、根拠を明確に示すことが重要だ。"
+  },
+  {
+    "word": "学説",
+    "reading": "がくせつ",
+    "meaning": "academic theory; scholarly view",
+    "example": "この学説は、新たな史料の発見によって見直された。"
+  },
+  {
+    "word": "学派",
+    "reading": "がくは",
+    "meaning": "school of thought",
+    "example": "異なる学派が同じ問題について議論している。"
+  },
+  {
+    "word": "仮定",
+    "reading": "かてい",
+    "meaning": "assumption",
+    "example": "計算で用いた仮定が妥当かどうかを確認する。"
+  },
+  {
+    "word": "検討",
+    "reading": "けんとう",
+    "meaning": "examination; consideration",
+    "example": "複数の選択肢を検討して、最適な方法を選ぶ。"
+  },
+  {
+    "word": "提言",
+    "reading": "ていげん",
+    "meaning": "proposal; recommendation",
+    "example": "報告書の最後に、具体的な提言をまとめた。"
+  },
+  {
+    "word": "課題",
+    "reading": "かだい",
+    "meaning": "task; issue; challenge",
+    "example": "この分野には、今後解決すべき課題が残されている。"
+  },
+  {
+    "word": "成果",
+    "reading": "せいか",
+    "meaning": "result; achievement",
+    "example": "研究の成果を学会で発表した。"
+  },
+  {
+    "word": "限界点",
+    "reading": "げんかいてん",
+    "meaning": "limitation",
+    "example": "報告書では、分析の限界点についても説明する。"
+  },
+  {
+    "word": "要因分析",
+    "reading": "よういんぶんせき",
+    "meaning": "factor analysis; analysis of factors",
+    "example": "売上の変化について要因分析を行った。"
+  },
+  {
+    "word": "因果関係",
+    "reading": "いんがかんけい",
+    "meaning": "causal relationship",
+    "example": "相関があるだけでは、因果関係があるとは限らない。"
+  },
+  {
+    "word": "客観性",
+    "reading": "きゃっかんせい",
+    "meaning": "objectivity",
+    "example": "研究では、分析の客観性を保つ工夫が必要だ。"
+  },
+  {
+    "word": "一般化",
+    "reading": "いっぱんか",
+    "meaning": "generalization",
+    "example": "少数の事例から結論を一般化するには注意が必要だ。"
+  },
+  {
+    "word": "具体例",
+    "reading": "ぐたいれい",
+    "meaning": "specific example",
+    "example": "抽象的な説明の後に、具体例を示す。"
+  },
+  {
+    "word": "多角的",
+    "reading": "たかくてき",
+    "meaning": "multifaceted; from multiple angles",
+    "example": "社会問題を多角的に検討する。"
+  },
+  {
+    "word": "包括的",
+    "reading": "ほうかつてき",
+    "meaning": "comprehensive; inclusive",
+    "example": "包括的な調査を行うには、複数の資料が必要だ。"
+  },
+  {
+    "word": "体系的",
+    "reading": "たいけいてき",
+    "meaning": "systematic",
+    "example": "関連する知識を体系的に整理する。"
+  },
+  {
+    "word": "段階的",
+    "reading": "だんかいてき",
+    "meaning": "step-by-step; phased",
+    "example": "難しい問題は段階的に解決していく。"
+  },
+  {
+    "word": "相互作用",
+    "reading": "そうごさよう",
+    "meaning": "interaction",
+    "example": "生物と環境の相互作用を調べる。"
+  },
+  {
+    "word": "因果",
+    "reading": "いんが",
+    "meaning": "cause and effect",
+    "example": "この資料だけでは、因果を特定できない。"
+  },
+  {
+    "word": "仮説検証",
+    "reading": "かせつけんしょう",
+    "meaning": "hypothesis testing",
+    "example": "仮説検証の手順を明確にして実験を行う。"
+  },
+  {
+    "word": "情報源",
+    "reading": "じょうほうげん",
+    "meaning": "information source",
+    "example": "情報源の信頼性を確認してから引用する。"
+  },
+  {
+    "word": "情報リテラシー",
+    "reading": "じょうほうりてらしー",
+    "meaning": "information literacy",
+    "example": "情報リテラシーには、情報を評価する力も含まれる。"
+  },
+  {
+    "word": "著作権",
+    "reading": "ちょさくけん",
+    "meaning": "copyright",
+    "example": "資料や画像を利用するときは著作権に注意する。"
+  },
+  {
+    "word": "個人情報",
+    "reading": "こじんじょうほう",
+    "meaning": "personal information",
+    "example": "調査で得た個人情報は適切に管理する。"
+  }
+]
