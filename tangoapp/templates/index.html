@@ -309,6 +309,46 @@
             margin-top: 8px;
         }
 
+        .example-hint-controls {
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .example-hint-panel {
+            margin-top: 14px;
+            padding: 18px;
+            border: 1px solid #d7e5da;
+            border-radius: 16px;
+            background: #f5fbf6;
+            text-align: left;
+            user-select: text;
+        }
+
+        .example-hint-panel h2 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+        }
+
+        .example-hint-sentence {
+            margin: 12px 0 8px;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .example-hint-translation {
+            margin: 0 0 12px;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .example-hint-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .tutor-controls {
             margin-top: 14px;
             text-align: center;
@@ -751,6 +791,25 @@
                     </div>
                 </div>
 
+                <div class="example-hint-controls" id="example-hint-controls">
+                    <button type="button" class="secondary-button" id="example-hint-button">
+                        💡 AIで例文ヒントを生成
+                    </button>
+                </div>
+
+                <section class="example-hint-panel hidden" id="example-hint-panel" aria-live="polite">
+                    <h2>💡 例文ヒント</h2>
+                    <ol class="tutor-progress" id="example-hint-progress"></ol>
+                    <p class="tutor-status" id="example-hint-status" role="status"></p>
+                    <p class="example-hint-sentence" id="example-hint-sentence"></p>
+                    <p class="example-hint-translation hidden" id="example-hint-translation"></p>
+                    <div class="example-hint-actions">
+                        <button type="button" class="secondary-button hidden" id="example-hint-translation-button">
+                            英訳を見る
+                        </button>
+                    </div>
+                </section>
+
                 <div class="tutor-controls hidden" id="tutor-controls">
                     <button type="button" class="secondary-button" id="tutor-help-button">
                         💡 AIに解説してもらう
@@ -872,6 +931,26 @@
         const tutorStatus = document.getElementById("tutor-status");
         const tutorExplanationContent = document.getElementById("tutor-explanation-content");
         const tutorRetryButton = document.getElementById("tutor-retry-button");
+
+        // AI example hints are generated on demand and only after the learner clicks.
+        const exampleHintButton = document.getElementById("example-hint-button");
+        const exampleHintPanel = document.getElementById("example-hint-panel");
+        const exampleHintProgress = document.getElementById("example-hint-progress");
+        const exampleHintStatus = document.getElementById("example-hint-status");
+        const exampleHintSentence = document.getElementById("example-hint-sentence");
+        const exampleHintTranslation = document.getElementById("example-hint-translation");
+        const exampleHintTranslationButton = document.getElementById("example-hint-translation-button");
+        let exampleHintRequestId = 0;
+        let lastObservedExampleHintStage = "sending";
+
+        const exampleHintStages = [
+            ["sending", "ヒントのリクエストを送信"],
+            ["accepted", "サーバーでリクエストを受付"],
+            ["inference", "AIが例文を生成中"],
+            ["response_received", "AI応答を受信"],
+            ["completed", "例文ヒントを表示"]
+        ];
+
         let currentTutorItem = null;
         let tutorRequestId = 0;
         let lastObservedTutorStage = "sending";
@@ -1106,6 +1185,147 @@
                 ? `サーバーでの経過時間：${elapsedSeconds} 秒`
                 : "";
         }
+
+        function renderExampleHintProgress(stage, elapsedSeconds) {
+            const failed = stage === "failed";
+            const visibleStage = failed ? lastObservedExampleHintStage : stage;
+            const activeIndex = exampleHintStages.findIndex(([key]) => key === visibleStage);
+            exampleHintProgress.replaceChildren();
+
+            exampleHintStages.forEach(([key, label], index) => {
+                const item = document.createElement("li");
+                const done = stage === "completed" || (!failed && index < activeIndex);
+                const active = !failed && stage !== "completed" && index === activeIndex;
+                item.textContent = `${done ? "✓" : active ? "●" : "○"} ${label}`;
+                if (done) item.classList.add("done");
+                if (active) item.classList.add("active");
+                exampleHintProgress.appendChild(item);
+            });
+
+            if (failed) {
+                const failure = document.createElement("li");
+                failure.className = "failed";
+                failure.textContent = "! 例文ヒントの生成に失敗しました";
+                exampleHintProgress.appendChild(failure);
+            }
+            exampleHintStatus.textContent = Number.isFinite(elapsedSeconds)
+                ? `AI処理の経過時間：${elapsedSeconds} 秒`
+                : "";
+        }
+
+        function resetExampleHintForNewCard() {
+            exampleHintRequestId++;
+            exampleHintPanel.classList.add("hidden");
+            exampleHintProgress.replaceChildren();
+            exampleHintStatus.textContent = "";
+            exampleHintSentence.textContent = "";
+            exampleHintTranslation.textContent = "";
+            exampleHintTranslation.classList.add("hidden");
+            exampleHintTranslationButton.classList.add("hidden");
+            exampleHintTranslationButton.textContent = "英訳を見る";
+            exampleHintButton.disabled = false;
+            exampleHintButton.textContent = "💡 AIで例文ヒントを生成";
+            lastObservedExampleHintStage = "sending";
+        }
+
+        async function loadExampleHint(item) {
+            if (!item || sessionFinished) return;
+
+            const requestId = ++exampleHintRequestId;
+            lastObservedExampleHintStage = "sending";
+            exampleHintPanel.classList.remove("hidden");
+            exampleHintProgress.replaceChildren();
+            exampleHintSentence.textContent = "";
+            exampleHintTranslation.textContent = "";
+            exampleHintTranslation.classList.add("hidden");
+            exampleHintTranslationButton.classList.add("hidden");
+            exampleHintStatus.textContent = "";
+            renderExampleHintProgress("sending", 0);
+            exampleHintButton.disabled = true;
+            exampleHintButton.textContent = "例文ヒントを生成中…";
+
+            try {
+                const response = await fetch("/api/vocabulary/hint/start", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        word: item.word,
+                        reading: item.reading || "",
+                        meaning: item.meaning || ""
+                    })
+                });
+                const started = await response.json();
+                if (!response.ok) {
+                    throw new Error(started.error || `リクエストに失敗しました（HTTP ${response.status}）。`);
+                }
+                if (requestId !== exampleHintRequestId) return;
+                if (!started.job_id || !started.status_url) {
+                    throw new Error("進捗確認用の情報がサーバーから返されませんでした。");
+                }
+
+                lastObservedExampleHintStage = "accepted";
+                renderExampleHintProgress("accepted", 0);
+
+                while (requestId === exampleHintRequestId) {
+                    const statusResponse = await fetch(started.status_url, { cache: "no-store" });
+                    const status = await statusResponse.json();
+                    if (!statusResponse.ok) {
+                        throw new Error(status.error || `進捗を取得できませんでした（HTTP ${statusResponse.status}）。`);
+                    }
+                    if (requestId !== exampleHintRequestId) return;
+
+                    if (status.stage && status.stage !== "failed") {
+                        lastObservedExampleHintStage = status.stage;
+                    }
+                    renderExampleHintProgress(status.stage || lastObservedExampleHintStage, status.elapsed_seconds);
+
+                    if (status.status === "completed") {
+                        const result = status.result || {};
+                        if (!result.example) {
+                            throw new Error("AI応答に例文が含まれていませんでした。");
+                        }
+                        exampleHintSentence.textContent = result.example;
+                        if (result.translation) {
+                            exampleHintTranslation.textContent = result.translation;
+                            exampleHintTranslationButton.classList.remove("hidden");
+                        }
+                        renderExampleHintProgress("completed", status.elapsed_seconds);
+                        exampleHintButton.textContent = "🔄 別の例文を生成";
+                        break;
+                    }
+                    if (status.status === "failed" || status.stage === "failed") {
+                        throw new Error(status.error || "AI推論に失敗しました。");
+                    }
+                    await new Promise(resolve => setTimeout(resolve, 700));
+                }
+            } catch (error) {
+                if (requestId === exampleHintRequestId) {
+                    renderExampleHintProgress("failed");
+                    exampleHintStatus.textContent = `失敗：${error && error.message ? error.message : "不明なエラー"}`;
+                    exampleHintButton.textContent = "再試行";
+                }
+            } finally {
+                if (requestId === exampleHintRequestId) {
+                    exampleHintButton.disabled = false;
+                }
+            }
+        }
+
+        exampleHintButton.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            if (currentIndex >= 0 && currentIndex < currentDeck.length) {
+                loadExampleHint(currentDeck[currentIndex]);
+            }
+        });
+
+        exampleHintTranslationButton.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            const willShow = exampleHintTranslation.classList.contains("hidden");
+            exampleHintTranslation.classList.toggle("hidden", !willShow);
+            exampleHintTranslationButton.textContent = willShow ? "英訳を隠す" : "英訳を見る";
+        });
 
         function resetTutorForNewCard() {
             tutorRequestId++;
@@ -1428,6 +1648,7 @@
 
             wordElement.textContent = item.word;
             hideAnswer();
+            resetExampleHintForNewCard();
 
             answerRevealed = false;
             answerShownAsFeedback = false;

@@ -531,12 +531,16 @@ def _run_add_ai_job(job_id, operation, data):
         elif operation == "suggest":
             result = _build_vocabulary_suggestions(data["word"], mark_response_received)
             complete_label = "代替候補を確認しました"
-        elif operation == "enrich-example":
+        elif operation in ("enrich-example", "hint-example"):
             result = _build_example_result(
                 data["word"], data.get("reading", ""), data.get("meaning", ""),
                 mark_response_received,
             )
-            complete_label = "例文と英訳を作成しました"
+            complete_label = (
+                "例文ヒントを生成しました"
+                if operation == "hint-example"
+                else "例文と英訳を作成しました"
+            )
         else:
             raise ValueError("Unsupported AI operation.")
 
@@ -641,6 +645,20 @@ def start_enrich_vocabulary_example():
     bounded = {key: str(data.get(key, "")).strip()[:1500]
                for key in ("word", "reading", "meaning")}
     return _start_add_ai_job("enrich-example", bounded)
+
+
+@app.route("/api/vocabulary/hint/start", methods=["POST"])
+def start_vocabulary_hint():
+    """Generate an example sentence only when the learner explicitly asks for a hint."""
+    data = request.get_json(silent=True) or {}
+    word = str(data.get("word", "")).strip()
+    if not word:
+        return jsonify({"error": "A word is required."}), 400
+    bounded = {
+        key: str(data.get(key, "")).strip()[:1500]
+        for key in ("word", "reading", "meaning")
+    }
+    return _start_add_ai_job("hint-example", bounded)
 
 
 @app.route("/api/vocabulary/ai-jobs/<job_id>", methods=["GET"])
