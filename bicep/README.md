@@ -88,6 +88,18 @@ $subId = az account show --query id --output tsv; $suffix = $subId.Substring($su
 az webapp log tail --name tangoapp-d3c0 --resource-group tango-d3c0
 ```
 
+## Change to free tier
+
+```powershell
+$p=(az webapp show -n tangoapp-d3c0 -g tango-d3c0 --query serverFarmId -o tsv).Split('/')[-1]; az appservice plan update -n $p -g tango-d3c0 --sku F1
+```
+
+## Change to B1 tier
+
+```powershell
+$p=(az webapp show -n tangoapp-d3c0 -g tango-d3c0 --query serverFarmId -o tsv).Split('/')[-1]; az appservice plan update -n $p -g tango-d3c0 --sku B1
+```
+
 # Azure Test Lab — RDP Client IP
 
 ```
