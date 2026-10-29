@@ -3422,4 +3422,1234 @@
     "example": "この店は駅から遠いけれど、割と人気がある。",
     "translation": "This place is far from the station, but it is fairly popular."
   }
+    {
+    "word": "報道",
+    "reading": "ほうどう",
+    "meaning": "reporting",
+    "example": "各社は現地から最新の状況を報道しています。"
+  },
+  {
+    "word": "速報",
+    "reading": "そくほう",
+    "meaning": "breaking news",
+    "example": "ここで速報をお伝えします。"
+  },
+  {
+    "word": "現地",
+    "reading": "げんち",
+    "meaning": "scene; location",
+    "example": "記者が現地から中継でお伝えします。"
+  },
+  {
+    "word": "中継",
+    "reading": "ちゅうけい",
+    "meaning": "live broadcast",
+    "example": "このあと、現場と中継を結びます。"
+  },
+  {
+    "word": "記者会見",
+    "reading": "きしゃかいけん",
+    "meaning": "press conference",
+    "example": "大臣は午後、記者会見を開きました。"
+  },
+  {
+    "word": "発表",
+    "reading": "はっぴょう",
+    "meaning": "announcement",
+    "example": "警察は捜査の状況を発表しました。"
+  },
+  {
+    "word": "明らかにする",
+    "reading": "あきらかにする",
+    "meaning": "to reveal",
+    "example": "当局は事故の原因を明らかにしていません。"
+  },
+  {
+    "word": "判明する",
+    "reading": "はんめいする",
+    "meaning": "to become clear",
+    "example": "火災の原因は設備の不具合と判明しました。"
+  },
+  {
+    "word": "確認する",
+    "reading": "かくにんする",
+    "meaning": "to confirm",
+    "example": "警察は身元の確認を進めています。"
+  },
+  {
+    "word": "見通し",
+    "reading": "みとおし",
+    "meaning": "outlook; prospect",
+    "example": "復旧の見通しは、まだ立っていません。"
+  },
+  {
+    "word": "可能性",
+    "reading": "かのうせい",
+    "meaning": "possibility",
+    "example": "今後、雨が強まる可能性があります。"
+  },
+  {
+    "word": "おそれ",
+    "reading": "おそれ",
+    "meaning": "risk; possibility of danger",
+    "example": "土砂災害が発生するおそれがあります。"
+  },
+  {
+    "word": "懸念",
+    "reading": "けねん",
+    "meaning": "concern",
+    "example": "感染の再拡大を懸念する声が上がっています。"
+  },
+  {
+    "word": "警戒",
+    "reading": "けいかい",
+    "meaning": "caution; vigilance",
+    "example": "気象庁は土砂災害への警戒を呼びかけています。"
+  },
+  {
+    "word": "呼びかける",
+    "reading": "よびかける",
+    "meaning": "to call on; urge",
+    "example": "警察は情報提供を広く呼びかけています。"
+  },
+  {
+    "word": "避難",
+    "reading": "ひなん",
+    "meaning": "evacuation",
+    "example": "住民に避難が呼びかけられています。"
+  },
+  {
+    "word": "避難指示",
+    "reading": "ひなんしじ",
+    "meaning": "evacuation order",
+    "example": "市は一部地域に避難指示を出しました。"
+  },
+  {
+    "word": "安否",
+    "reading": "あんぴ",
+    "meaning": "safety; well-being",
+    "example": "警察が住民の安否確認を進めています。"
+  },
+  {
+    "word": "行方不明",
+    "reading": "ゆくえふめい",
+    "meaning": "missing",
+    "example": "事故で乗客二人の行方が分からなくなっています。"
+  },
+  {
+    "word": "救助",
+    "reading": "きゅうじょ",
+    "meaning": "rescue",
+    "example": "消防が取り残された人の救助にあたっています。"
+  },
+  {
+    "word": "搬送",
+    "reading": "はんそう",
+    "meaning": "transport to hospital",
+    "example": "けが人は病院に搬送されました。"
+  },
+  {
+    "word": "重体",
+    "reading": "じゅうたい",
+    "meaning": "critical condition",
+    "example": "事故に巻き込まれた一人が重体です。"
+  },
+  {
+    "word": "被害",
+    "reading": "ひがい",
+    "meaning": "damage; harm",
+    "example": "各地で大雨による被害が出ています。"
+  },
+  {
+    "word": "被災地",
+    "reading": "ひさいち",
+    "meaning": "disaster-hit area",
+    "example": "支援物資が被災地に届けられました。"
+  },
+  {
+    "word": "復旧",
+    "reading": "ふっきゅう",
+    "meaning": "restoration",
+    "example": "鉄道の復旧には時間がかかる見通しです。"
+  },
+  {
+    "word": "復興",
+    "reading": "ふっこう",
+    "meaning": "reconstruction",
+    "example": "被災地の復興に向けた取り組みが続いています。"
+  },
+  {
+    "word": "停電",
+    "reading": "ていでん",
+    "meaning": "power outage",
+    "example": "強風の影響で広い範囲で停電しています。"
+  },
+  {
+    "word": "断水",
+    "reading": "だんすい",
+    "meaning": "water outage",
+    "example": "一部地域で断水が続いています。"
+  },
+  {
+    "word": "交通規制",
+    "reading": "こうつうきせい",
+    "meaning": "traffic restrictions",
+    "example": "事故の影響で周辺では交通規制が行われています。"
+  },
+  {
+    "word": "運転見合わせ",
+    "reading": "うんてんみあわせ",
+    "meaning": "suspension of train service",
+    "example": "上下線とも運転を見合わせています。"
+  },
+  {
+    "word": "影響",
+    "reading": "えいきょう",
+    "meaning": "impact; effect",
+    "example": "強風が交通機関に影響を及ぼしています。"
+  },
+  {
+    "word": "相次ぐ",
+    "reading": "あいつぐ",
+    "meaning": "to occur one after another",
+    "example": "各地で浸水被害が相次いでいます。"
+  },
+  {
+    "word": "急きょ",
+    "reading": "きゅうきょ",
+    "meaning": "urgently; at short notice",
+    "example": "会議は急きょオンラインで開かれました。"
+  },
+  {
+    "word": "速やかに",
+    "reading": "すみやかに",
+    "meaning": "promptly",
+    "example": "当局は原因の究明を速やかに進めるとしています。"
+  },
+  {
+    "word": "引き続き",
+    "reading": "ひきつづき",
+    "meaning": "continuously; going forward",
+    "example": "気象庁は引き続き警戒を呼びかけています。"
+  },
+  {
+    "word": "現時点",
+    "reading": "げんじてん",
+    "meaning": "at this point",
+    "example": "現時点で、けが人の情報は入っていません。"
+  },
+  {
+    "word": "一方",
+    "reading": "いっぽう",
+    "meaning": "meanwhile; on the other hand",
+    "example": "一方、野党側は政府の対応を批判しています。"
+  },
+  {
+    "word": "これを受けて",
+    "reading": "これをうけて",
+    "meaning": "in response to this",
+    "example": "これを受けて、政府は対策本部を設置しました。"
+  },
+  {
+    "word": "〜によりますと",
+    "reading": "〜によりますと",
+    "meaning": "according to",
+    "example": "警察によりますと、事故当時、路面はぬれていたということです。"
+  },
+  {
+    "word": "〜とみられます",
+    "reading": "〜とみられます",
+    "meaning": "is believed to",
+    "example": "火は台所付近から出たとみられます。"
+  },
+  {
+    "word": "〜としています",
+    "reading": "〜としています",
+    "meaning": "says; states",
+    "example": "会社側は原因を調査しているとしています。"
+  },
+  {
+    "word": "〜に上る",
+    "reading": "〜にのぼる",
+    "meaning": "to reach; amount to",
+    "example": "被害額は数億円に上る可能性があります。"
+  },
+  {
+    "word": "〜をめぐる",
+    "reading": "〜をめぐる",
+    "meaning": "concerning; surrounding",
+    "example": "新制度をめぐって議論が続いています。"
+  },
+  {
+    "word": "方針",
+    "reading": "ほうしん",
+    "meaning": "policy; course of action",
+    "example": "政府は制度を段階的に改める方針です。"
+  },
+  {
+    "word": "対策",
+    "reading": "たいさく",
+    "meaning": "countermeasure",
+    "example": "政府は物価高への対策を検討しています。"
+  },
+  {
+    "word": "実態",
+    "reading": "じったい",
+    "meaning": "actual state; reality",
+    "example": "調査で問題の実態が明らかになりました。"
+  },
+  {
+    "word": "全容",
+    "reading": "ぜんよう",
+    "meaning": "full picture",
+    "example": "警察は事件の全容解明を進めています。"
+  },
+  {
+    "word": "経緯",
+    "reading": "けいい",
+    "meaning": "sequence of events",
+    "example": "会社は問題が発生した経緯を説明しました。"
+  },
+  {
+    "word": "原因究明",
+    "reading": "げんいんきゅうめい",
+    "meaning": "investigation into the cause",
+    "example": "事故の原因究明が進められています。"
+  },
+  {
+    "word": "再発防止",
+    "reading": "さいはつぼうし",
+    "meaning": "prevention of recurrence",
+    "example": "委員会は再発防止に向けた提言をまとめました。"
+  },
+  {
+    "word": "批判",
+    "reading": "ひはん",
+    "meaning": "criticism",
+    "example": "対応の遅れをめぐり、批判が高まっています。"
+  },
+  {
+    "word": "反発",
+    "reading": "はんぱつ",
+    "meaning": "backlash; opposition",
+    "example": "新たな負担に対し、住民から反発が出ています。"
+  },
+  {
+    "word": "見解",
+    "reading": "けんかい",
+    "meaning": "view; opinion",
+    "example": "大臣は異なる見解を示しました。"
+  },
+  {
+    "word": "強調",
+    "reading": "きょうちょう",
+    "meaning": "emphasis",
+    "example": "知事は早期の避難が重要だと強調しました。"
+  },
+  {
+    "word": "明言を避ける",
+    "reading": "めいげんをさける",
+    "meaning": "to avoid stating explicitly",
+    "example": "大臣は具体的な時期について明言を避けました。"
+  },
+  {
+    "word": "慎重",
+    "reading": "しんちょう",
+    "meaning": "cautious",
+    "example": "政府は影響を見極めながら慎重に判断するとしています。"
+  },
+  {
+    "word": "異例",
+    "reading": "いれい",
+    "meaning": "unusual; exceptional",
+    "example": "異例の対応として、会議は夜遅くまで続きました。"
+  },
+  {
+    "word": "急増",
+    "reading": "きゅうぞう",
+    "meaning": "rapid increase",
+    "example": "感染者数が急増し、医療機関の負担が増えています。"
+  },
+  {
+    "word": "急落",
+    "reading": "きゅうらく",
+    "meaning": "sharp fall",
+    "example": "株価は取引開始直後に急落しました。"
+  },
+  {
+    "word": "上昇",
+    "reading": "じょうしょう",
+    "meaning": "rise; increase",
+    "example": "平均気温は長期的に上昇しています。"
+  },
+  {
+    "word": "下落",
+    "reading": "げらく",
+    "meaning": "fall; decline",
+    "example": "原油価格が下落しました。"
+  },
+  {
+    "word": "横ばい",
+    "reading": "よこばい",
+    "meaning": "flat; unchanged",
+    "example": "今月の売り上げは前月と比べて横ばいでした。"
+  },
+  {
+    "word": "過去最高",
+    "reading": "かこさいこう",
+    "meaning": "record high",
+    "example": "訪日客数は過去最高を更新しました。"
+  },
+  {
+    "word": "過去最低",
+    "reading": "かこさいてい",
+    "meaning": "record low",
+    "example": "今年の出生数は過去最低となる見通しです。"
+  },
+  {
+    "word": "大幅",
+    "reading": "おおはば",
+    "meaning": "substantial; significant",
+    "example": "企業の利益は前年から大幅に増加しました。"
+  },
+  {
+    "word": "低迷",
+    "reading": "ていめい",
+    "meaning": "slump; stagnation",
+    "example": "個人消費の低迷が続いています。"
+  },
+  {
+    "word": "回復",
+    "reading": "かいふく",
+    "meaning": "recovery",
+    "example": "観光需要は徐々に回復しています。"
+  },
+  {
+    "word": "悪化",
+    "reading": "あっか",
+    "meaning": "deterioration",
+    "example": "天候が悪化するおそれがあります。"
+  },
+  {
+    "word": "上回る",
+    "reading": "うわまわる",
+    "meaning": "to exceed",
+    "example": "今年の利用者数は前年を上回りました。"
+  },
+  {
+    "word": "下回る",
+    "reading": "したまわる",
+    "meaning": "to fall below",
+    "example": "平均気温は平年を下回っています。"
+  },
+  {
+    "word": "見込む",
+    "reading": "みこむ",
+    "meaning": "to expect; estimate",
+    "example": "会社は売上高が増加すると見込んでいます。"
+  },
+  {
+    "word": "踏まえる",
+    "reading": "ふまえる",
+    "meaning": "to take into account",
+    "example": "専門家の意見を踏まえて、対策を見直します。"
+  },
+  {
+    "word": "受け止める",
+    "reading": "うけとめる",
+    "meaning": "to take; interpret",
+    "example": "市長は住民の意見を受け止めると述べました。"
+  },
+  {
+    "word": "乗り出す",
+    "reading": "のりだす",
+    "meaning": "to step in; launch an effort",
+    "example": "政府が価格高騰への対策に乗り出しました。"
+  },
+  {
+    "word": "打ち出す",
+    "reading": "うちだす",
+    "meaning": "to announce; unveil",
+    "example": "企業は新たな経営方針を打ち出しました。"
+  },
+  {
+    "word": "取りまとめる",
+    "reading": "とりまとめる",
+    "meaning": "to compile; consolidate",
+    "example": "委員会は議論の結果を報告書に取りまとめました。"
+  },
+  {
+    "word": "発生する",
+    "reading": "はっせいする",
+    "meaning": "to occur; arise",
+    "example": "山間部で土砂崩れが発生しました。"
+  },
+  {
+    "word": "立ち入り禁止",
+    "reading": "たちいりきんし",
+    "meaning": "no entry; off-limits",
+    "example": "現場周辺は立ち入り禁止となっています。"
+  },
+  {
+    "word": "警報",
+    "reading": "けいほう",
+    "meaning": "warning; alert",
+    "example": "気象庁は大雨警報を発表しました。"
+  },
+  {
+    "word": "注意報",
+    "reading": "ちゅういほう",
+    "meaning": "advisory",
+    "example": "沿岸部には強風注意報が出ています。"
+  },
+  {
+    "word": "震度",
+    "reading": "しんど",
+    "meaning": "seismic intensity",
+    "example": "地域で震度五強を観測しました。"
+  },
+  {
+    "word": "震源",
+    "reading": "しんげん",
+    "meaning": "earthquake hypocenter",
+    "example": "震源は沿岸近くの海底と推定されています。"
+  },
+  {
+    "word": "津波",
+    "reading": "つなみ",
+    "meaning": "tsunami",
+    "example": "沿岸では津波への警戒が続いています。"
+  },
+  {
+    "word": "氾濫",
+    "reading": "はんらん",
+    "meaning": "overflow; flooding",
+    "example": "川の水位が上がり、氾濫のおそれがあります。"
+  },
+  {
+    "word": "浸水",
+    "reading": "しんすい",
+    "meaning": "inundation; flooding",
+    "example": "住宅や店舗で浸水被害が確認されています。"
+  },
+  {
+    "word": "猛暑日",
+    "reading": "もうしょび",
+    "meaning": "extremely hot day",
+    "example": "東京都心では今年初めての猛暑日となりました。"
+  },
+  {
+    "word": "熱中症",
+    "reading": "ねっちゅうしょう",
+    "meaning": "heatstroke",
+    "example": "こまめに水分を取り、熱中症を防いでください。"
+  },
+  {
+    "word": "台風",
+    "reading": "たいふう",
+    "meaning": "typhoon",
+    "example": "台風は今夜、九州に接近する見込みです。"
+  },
+  {
+    "word": "進路",
+    "reading": "しんろ",
+    "meaning": "course; path",
+    "example": "台風の進路によっては交通に影響が出る可能性があります。"
+  },
+  {
+    "word": "株価",
+    "reading": "かぶか",
+    "meaning": "stock price",
+    "example": "東京市場では株価が上昇しました。"
+  },
+  {
+    "word": "円高",
+    "reading": "えんだか",
+    "meaning": "yen appreciation",
+    "example": "円高が進み、輸入品の価格に影響する可能性があります。"
+  },
+  {
+    "word": "円安",
+    "reading": "えんやす",
+    "meaning": "yen depreciation",
+    "example": "円安を背景に輸入コストが増加しています。"
+  },
+  {
+    "word": "金利",
+    "reading": "きんり",
+    "meaning": "interest rate",
+    "example": "中央銀行は政策金利を据え置きました。"
+  },
+  {
+    "word": "金融政策",
+    "reading": "きんゆうせいさく",
+    "meaning": "monetary policy",
+    "example": "金融政策の変更が市場に与える影響が注目されています。"
+  },
+  {
+    "word": "賃上げ",
+    "reading": "ちんあげ",
+    "meaning": "wage increase",
+    "example": "幅広い企業で賃上げが進みました。"
+  },
+  {
+    "word": "実質賃金",
+    "reading": "じっしつちんぎん",
+    "meaning": "real wages",
+    "example": "実質賃金の動向が注目されています。"
+  },
+  {
+    "word": "消費者物価指数",
+    "reading": "しょうひしゃぶっかしすう",
+    "meaning": "consumer price index",
+    "example": "消費者物価指数は前年同月を上回りました。"
+  },
+  {
+    "word": "設備投資",
+    "reading": "せつびとうし",
+    "meaning": "capital investment",
+    "example": "企業の設備投資は前年度から増加しました。"
+  },
+  {
+    "word": "雇用",
+    "reading": "こよう",
+    "meaning": "employment",
+    "example": "雇用環境の改善が続いています。"
+  },
+  {
+    "word": "人手不足",
+    "reading": "ひとでぶそく",
+    "meaning": "labor shortage",
+    "example": "物流業界では人手不足への対応が課題です。"
+  },
+  {
+    "word": "家計",
+    "reading": "かけい",
+    "meaning": "household finances",
+    "example": "食料品の値上げが家計を圧迫しています。"
+  },
+  {
+    "word": "補助金",
+    "reading": "ほじょきん",
+    "meaning": "subsidy",
+    "example": "政府は自治体を通じて補助金を支給する方針です。"
+  },
+  {
+    "word": "財源",
+    "reading": "ざいげん",
+    "meaning": "source of funds",
+    "example": "新たな政策の財源をどう確保するかが課題です。"
+  },
+  {
+    "word": "予算案",
+    "reading": "よさんあん",
+    "meaning": "budget proposal",
+    "example": "政府は来年度の予算案を閣議決定しました。"
+  },
+  {
+    "word": "可決",
+    "reading": "かけつ",
+    "meaning": "passage by vote",
+    "example": "法案は賛成多数で可決されました。"
+  },
+  {
+    "word": "否決",
+    "reading": "ひけつ",
+    "meaning": "rejection by vote",
+    "example": "提出された案は委員会で否決されました。"
+  },
+  {
+    "word": "与党",
+    "reading": "よとう",
+    "meaning": "ruling party",
+    "example": "与党は法案の早期成立を目指しています。"
+  },
+  {
+    "word": "野党",
+    "reading": "やとう",
+    "meaning": "opposition party",
+    "example": "野党は政府に説明責任を果たすよう求めています。"
+  },
+  {
+    "word": "閣議決定",
+    "reading": "かくぎけってい",
+    "meaning": "Cabinet decision",
+    "example": "政府は新たな基本計画を閣議決定しました。"
+  },
+  {
+    "word": "審議",
+    "reading": "しんぎ",
+    "meaning": "deliberation; debate",
+    "example": "委員会では予算案の審議が行われています。"
+  },
+  {
+    "word": "施行",
+    "reading": "しこう",
+    "meaning": "enforcement; coming into effect",
+    "example": "改正法は来年四月に施行される予定です。"
+  },
+  {
+    "word": "外交",
+    "reading": "がいこう",
+    "meaning": "diplomacy",
+    "example": "両国は外交ルートを通じて協議を続けています。"
+  },
+  {
+    "word": "制裁",
+    "reading": "せいさい",
+    "meaning": "sanctions",
+    "example": "各国は追加制裁を検討しています。"
+  },
+  {
+    "word": "停戦",
+    "reading": "ていせん",
+    "meaning": "ceasefire",
+    "example": "双方は停戦に向けた協議を続けています。"
+  },
+  {
+    "word": "人道支援",
+    "reading": "じんどうしえん",
+    "meaning": "humanitarian aid",
+    "example": "国際機関は被災者への人道支援を続けています。"
+  },
+  {
+    "word": "国際社会",
+    "reading": "こくさいしゃかい",
+    "meaning": "international community",
+    "example": "国際社会は平和的な解決を求めています。"
+  },
+  {
+    "word": "合意",
+    "reading": "ごうい",
+    "meaning": "agreement; consensus",
+    "example": "両者は協議の末、基本合意に達しました。"
+  },
+  {
+    "word": "声明",
+    "reading": "せいめい",
+    "meaning": "statement; declaration",
+    "example": "政府は事態を受けて声明を発表しました。"
+  },
+  {
+    "word": "専門家",
+    "reading": "せんもんか",
+    "meaning": "expert",
+    "example": "専門家は引き続き状況を注視する必要があるとしています。"
+  },
+  {
+    "word": "注視する",
+    "reading": "ちゅうしする",
+    "meaning": "to watch closely",
+    "example": "政府は今後の物価動向を注視するとしています。"
+  },
+  {
+    "word": "焦点",
+    "reading": "しょうてん",
+    "meaning": "focus; key point",
+    "example": "今回の会談では経済協力が焦点となりました。"
+  },
+  {
+    "word": "争点",
+    "reading": "そうてん",
+    "meaning": "point of contention",
+    "example": "選挙では社会保障のあり方が大きな争点となっています。"
+  },
+  {
+    "word": "波紋",
+    "reading": "はもん",
+    "meaning": "repercussions; controversy",
+    "example": "発言は政界に波紋を広げています。"
+  },
+  {
+    "word": "長期化",
+    "reading": "ちょうきか",
+    "meaning": "prolongation",
+    "example": "紛争の長期化が懸念されています。"
+  },
+  {
+    "word": "推進",
+    "reading": "すいしん",
+    "meaning": "promotion; advancement",
+    "example": "政府は再生可能エネルギーの導入を推進しています。"
+  },
+  {
+    "word": "緩和",
+    "reading": "かんわ",
+    "meaning": "easing; relaxation",
+    "example": "政府は規制を段階的に緩和する方針を示しました。"
+  },
+  {
+    "word": "見直し",
+    "reading": "みなおし",
+    "meaning": "review; revision",
+    "example": "政府は支援制度の見直しを進めています。"
+  },
+  {
+    "word": "未明",
+    "reading": "みめい",
+    "meaning": "early hours before dawn",
+    "example": "火事はきょう未明に発生しました。"
+  },
+  {
+    "word": "周辺",
+    "reading": "しゅうへん",
+    "meaning": "surroundings; vicinity",
+    "example": "現場周辺では一時通行が規制されました。"
+  },
+  {
+    "word": "自治体",
+    "reading": "じちたい",
+    "meaning": "local government",
+    "example": "自治体は避難所の開設を進めています。"
+  },
+  {
+    "word": "当局",
+    "reading": "とうきょく",
+    "meaning": "authorities",
+    "example": "当局は原因について詳しく調べています。"
+  },
+  {
+    "word": "容疑者",
+    "reading": "ようぎしゃ",
+    "meaning": "suspect",
+    "example": "警察は容疑者の行方を追っています。"
+  },
+  {
+    "word": "逮捕",
+    "reading": "たいほ",
+    "meaning": "arrest",
+    "example": "警察は詐欺の疑いで男を逮捕しました。"
+  },
+  {
+    "word": "捜査",
+    "reading": "そうさ",
+    "meaning": "investigation",
+    "example": "警察は事件の詳しい経緯を捜査しています。"
+  },
+  {
+    "word": "起訴",
+    "reading": "きそ",
+    "meaning": "indictment; prosecution",
+    "example": "検察は容疑者を起訴しました。"
+  },
+  {
+    "word": "判決",
+    "reading": "はんけつ",
+    "meaning": "court judgment; verdict",
+    "example": "裁判所は被告に有罪判決を言い渡しました。"
+  },
+  {
+    "word": "有罪",
+    "reading": "ゆうざい",
+    "meaning": "guilty",
+    "example": "被告は一審で有罪と判断されました。"
+  },
+  {
+    "word": "無罪",
+    "reading": "むざい",
+    "meaning": "not guilty; acquittal",
+    "example": "裁判所は被告に無罪を言い渡しました。"
+  },
+  {
+    "word": "供述",
+    "reading": "きょうじゅつ",
+    "meaning": "statement; testimony",
+    "example": "警察は関係者の供述を慎重に調べています。"
+  },
+  {
+    "word": "証言",
+    "reading": "しょうげん",
+    "meaning": "testimony",
+    "example": "裁判では複数の証人が証言しました。"
+  },
+  {
+    "word": "身元",
+    "reading": "みもと",
+    "meaning": "identity",
+    "example": "警察は遺体の身元確認を進めています。"
+  },
+  {
+    "word": "不正",
+    "reading": "ふせい",
+    "meaning": "impropriety; misconduct",
+    "example": "第三者委員会は不正があったか調べています。"
+  },
+  {
+    "word": "不祥事",
+    "reading": "ふしょうじ",
+    "meaning": "scandal; misconduct incident",
+    "example": "企業の不祥事を受け、社長が辞任しました。"
+  },
+  {
+    "word": "流出",
+    "reading": "りゅうしゅつ",
+    "meaning": "leak; outflow",
+    "example": "個人情報が外部に流出した可能性があります。"
+  },
+  {
+    "word": "サイバー攻撃",
+    "reading": "さいばーこうげき",
+    "meaning": "cyberattack",
+    "example": "企業がサイバー攻撃を受け、システムが停止しました。"
+  },
+  {
+    "word": "取材",
+    "reading": "しゅざい",
+    "meaning": "reporting; gathering information",
+    "example": "記者が関係者への取材を続けています。"
+  },
+  {
+    "word": "報じる",
+    "reading": "ほうじる",
+    "meaning": "to report",
+    "example": "複数のメディアが同じ問題を報じています。"
+  },
+  {
+    "word": "情報が入り次第",
+    "reading": "じょうほうがはいりしだい",
+    "meaning": "as soon as information comes in",
+    "example": "新たな情報が入り次第、お伝えします。"
+  },
+  {
+    "word": "続いて",
+    "reading": "つづいて",
+    "meaning": "next; moving on",
+    "example": "続いて、経済関連のニュースです。"
+  },
+  {
+    "word": "最新情報",
+    "reading": "さいしんじょうほう",
+    "meaning": "latest information",
+    "example": "最新情報が入りましたら、改めてお伝えします。"
+  },
+  {
+    "word": "過去最多",
+    "reading": "かこさいた",
+    "meaning": "highest number on record",
+    "example": "参加者は過去最多となりました。"
+  },
+  {
+    "word": "延期",
+    "reading": "えんき",
+    "meaning": "postponement",
+    "example": "悪天候のため、イベントは来週に延期されました。"
+  },
+  {
+    "word": "中止",
+    "reading": "ちゅうし",
+    "meaning": "cancellation",
+    "example": "強風のため、屋外の催しは中止となりました。"
+  },
+  {
+    "word": "開催",
+    "reading": "かいさい",
+    "meaning": "holding an event",
+    "example": "国際会議が東京で開催されました。"
+  },
+  {
+    "word": "優勝",
+    "reading": "ゆうしょう",
+    "meaning": "championship; victory",
+    "example": "日本の選手が大会で優勝しました。"
+  },
+  {
+    "word": "逆転",
+    "reading": "ぎゃくてん",
+    "meaning": "comeback; reversal",
+    "example": "終盤に逆転し、試合を制しました。"
+  },
+  {
+    "word": "受賞",
+    "reading": "じゅしょう",
+    "meaning": "winning an award",
+    "example": "監督の作品が国際映画祭で受賞しました。"
+  },
+  {
+    "word": "話題",
+    "reading": "わだい",
+    "meaning": "topic; subject of attention",
+    "example": "新しいサービスが若者の間で話題となっています。"
+  },
+  {
+    "word": "反響",
+    "reading": "はんきょう",
+    "meaning": "response; reaction",
+    "example": "発表後、利用者から大きな反響が寄せられました。"
+  },
+  {
+    "word": "賛否",
+    "reading": "さんぴ",
+    "meaning": "pros and cons",
+    "example": "新制度をめぐって、賛否が分かれています。"
+  },
+  {
+    "word": "解説",
+    "reading": "かいせつ",
+    "meaning": "explanation; commentary",
+    "example": "このあと専門家の解説を交えてお伝えします。"
+  },
+  {
+    "word": "事実関係",
+    "reading": "じじつかんけい",
+    "meaning": "facts of the matter",
+    "example": "警察は事実関係を慎重に確認しています。"
+  },
+  {
+    "word": "目撃者",
+    "reading": "もくげきしゃ",
+    "meaning": "eyewitness",
+    "example": "目撃者は突然大きな音がしたと話しています。"
+  },
+  {
+    "word": "踏み切る",
+    "reading": "ふみきる",
+    "meaning": "to take the step; go ahead",
+    "example": "会社は不採算事業からの撤退に踏み切りました。"
+  },
+  {
+    "word": "高騰",
+    "reading": "こうとう",
+    "meaning": "surge; sharp rise",
+    "example": "原油価格の高騰が続いています。"
+  },
+  {
+    "word": "難航",
+    "reading": "なんこう",
+    "meaning": "difficulty; running into trouble",
+    "example": "予算をめぐる協議は難航しています。"
+  },
+  {
+    "word": "対立",
+    "reading": "たいりつ",
+    "meaning": "conflict; opposition",
+    "example": "政策をめぐり与野党の対立が続いています。"
+  },
+  {
+    "word": "先行き",
+    "reading": "さきゆき",
+    "meaning": "future outlook",
+    "example": "景気の先行きに不安が広がっています。"
+  },
+  {
+    "word": "依然として",
+    "reading": "いぜんとして",
+    "meaning": "still; as before",
+    "example": "原因は依然として明らかになっていません。"
+  },
+  {
+    "word": "不確実性",
+    "reading": "ふかくじつせい",
+    "meaning": "uncertainty",
+    "example": "世界経済をめぐる不確実性が高まっています。"
+  },
+  {
+    "word": "持ち直す",
+    "reading": "もちなおす",
+    "meaning": "to recover; pick up",
+    "example": "個人消費は緩やかに持ち直しています。"
+  },
+  {
+    "word": "鈍化",
+    "reading": "どんか",
+    "meaning": "slowing; deceleration",
+    "example": "物価の上昇率は鈍化しています。"
+  },
+  {
+    "word": "一段と",
+    "reading": "いちだんと",
+    "meaning": "further; even more",
+    "example": "円安が一段と進んでいます。"
+  },
+  {
+    "word": "従来",
+    "reading": "じゅうらい",
+    "meaning": "conventional; until now",
+    "example": "従来の方法では対応が難しいと判断しました。"
+  },
+  {
+    "word": "説明責任",
+    "reading": "せつめいせきにん",
+    "meaning": "accountability",
+    "example": "行政には判断の根拠を示す説明責任があります。"
+  },
+  {
+    "word": "透明性",
+    "reading": "とうめいせい",
+    "meaning": "transparency",
+    "example": "政策決定の透明性を高める必要があります。"
+  },
+  {
+    "word": "コメントを控える",
+    "reading": "こめんとをひかえる",
+    "meaning": "to refrain from comment",
+    "example": "捜査中であることを理由に、警察はコメントを控えています。"
+  },
+  {
+    "word": "誤情報",
+    "reading": "ごじょうほう",
+    "meaning": "misinformation",
+    "example": "SNS上の誤情報に注意するよう呼びかけています。"
+  },
+  {
+    "word": "訂正",
+    "reading": "ていせい",
+    "meaning": "correction",
+    "example": "報道機関は誤りを認め、記事を訂正しました。"
+  },
+  {
+    "word": "遺憾",
+    "reading": "いかん",
+    "meaning": "regrettable; deplorable",
+    "example": "大臣は情報管理に不備があったことは遺憾だと述べました。"
+  },
+  {
+    "word": "抗議",
+    "reading": "こうぎ",
+    "meaning": "protest; objection",
+    "example": "政府は相手国に抗議しました。"
+  },
+  {
+    "word": "沈静化",
+    "reading": "ちんせいか",
+    "meaning": "calming; subsiding",
+    "example": "市場の混乱は徐々に沈静化しています。"
+  },
+  {
+    "word": "鎮火",
+    "reading": "ちんか",
+    "meaning": "fire extinguishment",
+    "example": "火災は発生からおよそ三時間後に鎮火しました。"
+  },
+  {
+    "word": "高波",
+    "reading": "たかなみ",
+    "meaning": "high waves",
+    "example": "海上では高波に注意してください。"
+  },
+  {
+    "word": "冠水",
+    "reading": "かんすい",
+    "meaning": "flooding of roads",
+    "example": "道路が冠水し、車が立ち往生しています。"
+  },
+  {
+    "word": "孤立",
+    "reading": "こりつ",
+    "meaning": "isolation; cut off",
+    "example": "道路が寸断され、集落が一時孤立しました。"
+  },
+  {
+    "word": "仮設住宅",
+    "reading": "かせつじゅうたく",
+    "meaning": "temporary housing",
+    "example": "被災者向けの仮設住宅の建設が始まりました。"
+  },
+  {
+    "word": "迅速な対応",
+    "reading": "じんそくなたいおう",
+    "meaning": "prompt response",
+    "example": "迅速な対応が被害の拡大を防ぎました。"
+  },
+  {
+    "word": "早急に",
+    "reading": "さっきゅうに",
+    "meaning": "urgently; as soon as possible",
+    "example": "政府は再発防止策を早急にまとめる方針です。"
+  },
+  {
+    "word": "裏取り",
+    "reading": "うらどり",
+    "meaning": "fact-checking; corroboration",
+    "example": "報道する前に、関係者への取材で裏取りを行いました。"
+  },
+  {
+    "word": "推定",
+    "reading": "すいてい",
+    "meaning": "estimate; inference",
+    "example": "被害額は数十億円と推定されています。"
+  },
+  {
+    "word": "推計",
+    "reading": "すいけい",
+    "meaning": "estimate; statistical projection",
+    "example": "人口は将来、減少すると推計されています。"
+  },
+  {
+    "word": "概算",
+    "reading": "がいさん",
+    "meaning": "rough estimate",
+    "example": "復旧費用は概算で数百億円とされています。"
+  },
+  {
+    "word": "相関関係",
+    "reading": "そうかんかんけい",
+    "meaning": "correlation",
+    "example": "二つの指標には相関関係が見られました。"
+  },
+  {
+    "word": "因果関係",
+    "reading": "いんがかんけい",
+    "meaning": "causal relationship",
+    "example": "相関があるだけでは、因果関係があるとは限りません。"
+  },
+  {
+    "word": "伸び率",
+    "reading": "のびりつ",
+    "meaning": "growth rate",
+    "example": "売上高の伸び率は前年度を下回りました。"
+  },
+  {
+    "word": "変動",
+    "reading": "へんどう",
+    "meaning": "fluctuation; change",
+    "example": "為替の変動が輸入価格に影響しています。"
+  },
+  {
+    "word": "在庫",
+    "reading": "ざいこ",
+    "meaning": "inventory; stock",
+    "example": "需要の減少で、製品の在庫が増えています。"
+  },
+  {
+    "word": "物流",
+    "reading": "ぶつりゅう",
+    "meaning": "logistics; distribution",
+    "example": "物流の停滞によって、商品の配送に遅れが出ています。"
+  },
+  {
+    "word": "貿易赤字",
+    "reading": "ぼうえきあかじ",
+    "meaning": "trade deficit",
+    "example": "エネルギーの輸入額が増え、貿易赤字が拡大しました。"
+  },
+  {
+    "word": "純利益",
+    "reading": "じゅんりえき",
+    "meaning": "net profit",
+    "example": "純利益は前の年度から増加しました。"
+  },
+  {
+    "word": "業績予想",
+    "reading": "ぎょうせきよそう",
+    "meaning": "earnings forecast",
+    "example": "会社は業績予想を下方修正しました。"
+  },
+  {
+    "word": "半導体",
+    "reading": "はんどうたい",
+    "meaning": "semiconductor",
+    "example": "半導体の需要が増え、関連企業の投資が活発になっています。"
+  },
+  {
+    "word": "生成AI",
+    "reading": "せいせいえーあい",
+    "meaning": "generative AI",
+    "example": "生成AIの活用をめぐり、企業の対応が進んでいます。"
+  },
+  {
+    "word": "気候変動",
+    "reading": "きこうへんどう",
+    "meaning": "climate change",
+    "example": "気候変動の影響が農業や防災にも及んでいます。"
+  }
 ]
