@@ -154,6 +154,13 @@
     "translation": "When I look at old photos on rainy days, I can't help feeling sentimental."
   },
   {
+    "word": "おとぎ話",
+    "reading": "おとぎばなし",
+    "meaning": "fairy tale; folktale; legend",
+    "example": "子どもたちはおとぎ話を聞いてワクワクした。",
+    "translation": "The children were excited listening to a fairy tale."
+  },
+  {
     "word": "お見それ",
     "reading": "おみそれ",
     "meaning": "humble expression meaning to feel embarrassed or self-conscious when seen by someone",
@@ -166,13 +173,6 @@
     "meaning": "finding something amusing; taking an interest in",
     "example": "子どもたちは珍しい鳥を面白がって見ていた。",
     "translation": "The children watched the unusual bird with interest."
-  },
-  {
-    "word": "担いでいる",
-    "reading": "かついでいる",
-    "meaning": "carrying on one's shoulder; in the act of carrying something up or on the shoulder",
-    "example": "彼は重い荷物を肩に担いでいる。",
-    "translation": "He is carrying a heavy load on his shoulder."
   },
   {
     "word": "解読",
@@ -229,6 +229,13 @@
     "meaning": "lump; mass; chunk",
     "example": "その土の塊は、雨で流されてしまった。",
     "translation": "That lump of earth was washed away by the rain."
+  },
+  {
+    "word": "担いでいる",
+    "reading": "かついでいる",
+    "meaning": "carrying on one's shoulder; in the act of carrying something up or on the shoulder",
+    "example": "彼は重い荷物を肩に担いでいる。",
+    "translation": "He is carrying a heavy load on his shoulder."
   },
   {
     "word": "かつて",
