@@ -4652,4 +4652,460 @@
     "meaning": "climate change",
     "example": "気候変動の影響が農業や防災にも及んでいます。"
   }
+  {
+    "word": "物価高",
+    "reading": "ぶっかだか",
+    "meaning": "rising prices; high cost of living",
+    "example": "物価高の影響で、食料品の値上げが続いている。"
+  },
+  {
+    "word": "値上げ",
+    "reading": "ねあげ",
+    "meaning": "price increase",
+    "example": "原材料費の上昇を受けて、メーカー各社が値上げを発表した。"
+  },
+  {
+    "word": "円安",
+    "reading": "えんやす",
+    "meaning": "weak yen; depreciation of the yen",
+    "example": "円安が進み、輸入品の価格が上がっている。"
+  },
+  {
+    "word": "関税",
+    "reading": "かんぜい",
+    "meaning": "tariff; customs duty",
+    "example": "新たな関税が世界経済に与える影響が注目されている。"
+  },
+  {
+    "word": "トランプ関税",
+    "reading": "トランプかんぜい",
+    "meaning": "Trump tariffs",
+    "example": "トランプ関税をめぐり、各国が対応を迫られている。"
+  },
+  {
+    "word": "賃上げ",
+    "reading": "ちんあげ",
+    "meaning": "wage increase",
+    "example": "今年の春闘では大幅な賃上げを求める声が上がった。"
+  },
+  {
+    "word": "実質賃金",
+    "reading": "じっしつちんぎん",
+    "meaning": "real wages adjusted for inflation",
+    "example": "物価の上昇に賃金が追いつかず、実質賃金が伸び悩んでいる。"
+  },
+  {
+    "word": "少子化",
+    "reading": "しょうしか",
+    "meaning": "declining birth rate",
+    "example": "少子化への対策として、子育て支援の拡充が議論されている。"
+  },
+  {
+    "word": "人手不足",
+    "reading": "ひとでぶそく",
+    "meaning": "labor shortage",
+    "example": "人手不足を背景に、営業時間を短縮する店が増えている。"
+  },
+  {
+    "word": "オーバーツーリズム",
+    "reading": "オーバーツーリズム",
+    "meaning": "overtourism; excessive tourism",
+    "example": "オーバーツーリズム対策として、観光客の分散が検討されている。"
+  },
+  {
+    "word": "インバウンド",
+    "reading": "インバウンド",
+    "meaning": "inbound tourism; visitors coming into a country",
+    "example": "インバウンド需要の回復が地域経済を支えている。"
+  },
+  {
+    "word": "生成AI",
+    "reading": "せいせいエーアイ",
+    "meaning": "generative AI",
+    "example": "生成AIの利用が広がる一方、著作権をめぐる議論も続いている。"
+  },
+  {
+    "word": "偽情報",
+    "reading": "にせじょうほう",
+    "meaning": "false information; disinformation",
+    "example": "災害時には偽情報が拡散するおそれがある。"
+  },
+  {
+    "word": "フェイクニュース",
+    "reading": "フェイクニュース",
+    "meaning": "fake news",
+    "example": "フェイクニュースに惑わされないよう、情報源を確認する必要がある。"
+  },
+  {
+    "word": "炎上",
+    "reading": "えんじょう",
+    "meaning": "online backlash; a controversy attracting intense criticism",
+    "example": "企業の投稿が批判を集め、SNSで炎上した。"
+  },
+  {
+    "word": "誹謗中傷",
+    "reading": "ひぼうちゅうしょう",
+    "meaning": "slanderous or abusive remarks",
+    "example": "有名人への誹謗中傷が社会問題になっている。"
+  },
+  {
+    "word": "サイバー攻撃",
+    "reading": "サイバーこうげき",
+    "meaning": "cyberattack",
+    "example": "大規模なサイバー攻撃により、一部のサービスが停止した。"
+  },
+  {
+    "word": "物議を醸す",
+    "reading": "ぶつぎをかもす",
+    "meaning": "to cause controversy",
+    "example": "その発言は差別的だとして物議を醸している。"
+  },
+  {
+    "word": "波紋が広がる",
+    "reading": "はもんがひろがる",
+    "meaning": "to cause repercussions; to spark wider controversy",
+    "example": "突然の方針転換に、関係者の間で波紋が広がっている。"
+  },
+  {
+    "word": "猛暑日",
+    "reading": "もうしょび",
+    "meaning": "extremely hot day (35°C or above)",
+    "example": "各地で猛暑日となり、熱中症への警戒が呼びかけられた。"
+  },
+  {
+    "word": "線状降水帯",
+    "reading": "せんじょうこうすいたい",
+    "meaning": "linear rainband causing prolonged heavy rain",
+    "example": "線状降水帯が発生し、記録的な大雨となった。"
+  },
+  {
+    "word": "避難指示",
+    "reading": "ひなんしじ",
+    "meaning": "evacuation order under Japan's current warning system",
+    "example": "自治体は土砂災害のおそれがある地域に避難指示を出した。"
+  },
+  {
+    "word": "クマ被害",
+    "reading": "クマひがい",
+    "meaning": "harm or damage caused by bears; bear incidents",
+    "example": "クマ被害が相次ぎ、自治体が住民に注意を呼びかけている。"
+  },
+  {
+    "word": "緊急銃猟",
+    "reading": "きんきゅうじゅうりょう",
+    "meaning": "emergency shooting of wildlife in specified urgent situations",
+    "example": "市街地に出没したクマへの対応として、緊急銃猟が実施された。"
+  },
+  {
+    "word": "備蓄米",
+    "reading": "びちくまい",
+    "meaning": "rice held in government reserves",
+    "example": "政府は米の価格高騰を受け、備蓄米を放出した。"
+  },
+  {
+    "word": "首脳会談",
+    "reading": "しゅのうかいだん",
+    "meaning": "summit meeting between national leaders",
+    "example": "両国の首脳会談では、安全保障や貿易について話し合われた。"
+  },
+  {
+    "word": "停戦",
+    "reading": "ていせん",
+    "meaning": "ceasefire",
+    "example": "国際社会は双方に停戦を求めている。"
+  },
+  {
+    "word": "制裁",
+    "reading": "せいさい",
+    "meaning": "sanctions",
+    "example": "政府は国際情勢を受け、新たな制裁を発表した。"
+  },
+  {
+    "word": "選挙公約",
+    "reading": "せんきょこうやく",
+    "meaning": "campaign promise; election pledge",
+    "example": "各党は選挙公約を発表し、政策の違いを訴えた。"
+  },
+  {
+    "word": "支持率",
+    "reading": "しじりつ",
+    "meaning": "approval rating",
+    "example": "内閣の支持率が前回の調査から低下した。"
+  },
+  {
+    "word": "ナフサ不足",
+    "reading": "ナフサぶそく",
+    "meaning": "naphtha shortage",
+    "example": "ナフサ不足がプラスチック製品などの供給に与える影響が懸念されている。"
+  },
+  {
+    "word": "闇バイト",
+    "reading": "やみバイト",
+    "meaning": "criminal recruitment disguised as a part-time job",
+    "example": "高額報酬をうたう闇バイトに応募しないよう、警察が注意を呼びかけている。"
+  },
+  {
+    "word": "特殊詐欺",
+    "reading": "とくしゅさぎ",
+    "meaning": "specialized fraud, such as impersonation scams",
+    "example": "警察は特殊詐欺の被害を防ぐため、注意を呼びかけている。"
+  },
+  {
+    "word": "リスキリング",
+    "reading": "リスキリング",
+    "meaning": "reskilling; learning new skills for changing work needs",
+    "example": "企業は人材育成の一環として、社員のリスキリングを支援している。"
+  },
+  {
+    "word": "ルッキズム",
+    "reading": "ルッキズム",
+    "meaning": "lookism; bias or discrimination based on appearance",
+    "example": "SNSでの発信をきっかけに、ルッキズムについて議論が広がった。"
+  },
+  {
+    "word": "オールドメディア",
+    "reading": "オールドメディア",
+    "meaning": "traditional media, often used critically",
+    "example": "オールドメディアの報道姿勢をめぐって、SNS上で議論が起きた。"
+  },
+  {
+    "word": "メロい",
+    "reading": "メロい",
+    "meaning": "so charming or attractive that one feels smitten; internet slang",
+    "example": "あの俳優の笑顔、メロいよね。"
+  },
+  {
+    "word": "ドパガキ",
+    "reading": "ドパガキ",
+    "meaning": "internet slang for someone drawn to highly stimulating digital content",
+    "example": "短い動画ばかり見てしまう自分を、冗談でドパガキと呼ぶ人もいる。"
+  },
+  {
+    "word": "フレネミー",
+    "reading": "フレネミー",
+    "meaning": "frenemy; someone who acts like a friend but may be hostile",
+    "example": "親しそうに見えても、陰で悪口を言うフレネミーには気をつけて。"
+  },
+  {
+    "word": "滅",
+    "reading": "めつ",
+    "meaning": "slang intensifier for being overwhelmed, often in 「好きすぎて滅」",
+    "example": "推しがかっこよすぎて滅。"
+  },
+  {
+    "word": "〇〇で滅",
+    "reading": "〇〇でめつ",
+    "meaning": "meme-like phrase for being overwhelmed by something",
+    "example": "かわいすぎて滅、という言い方がSNSで使われている。"
+  },
+  {
+    "word": "ネ申",
+    "reading": "かみ",
+    "meaning": "stylized internet slang meaning godlike or amazing",
+    "example": "このタイミングで助けてくれるなんて、ネ申すぎる。"
+  },
+  {
+    "word": "シャバい",
+    "reading": "シャバい",
+    "meaning": "lame, weak, or unimpressive; slang",
+    "example": "その言い訳はちょっとシャバいと思う。"
+  },
+  {
+    "word": "冷笑",
+    "reading": "れいしょう",
+    "meaning": "cynical or mocking laughter; sneering cynicism",
+    "example": "何でも冷笑するのではなく、まず相手の意見を聞くことも大切だ。"
+  },
+  {
+    "word": "アツい",
+    "reading": "アツい",
+    "meaning": "exciting, compelling, or emotionally intense; slang usage",
+    "example": "最後に逆転する展開がアツい。"
+  },
+  {
+    "word": "顔ない",
+    "reading": "かおない",
+    "meaning": "slang for feeling too embarrassed or mortified to face people",
+    "example": "テストの点数が悪すぎて顔ない。"
+  },
+  {
+    "word": "ボンドロ",
+    "reading": "ボンドロ",
+    "meaning": "short for ボンボンドロップシール, a popular puffy sticker product",
+    "example": "ボンドロが人気で、文房具店に売り切れの表示が出ていた。"
+  },
+  {
+    "word": "めじるしチャーム",
+    "reading": "めじるしチャーム",
+    "meaning": "small charm attached to an item to help identify it",
+    "example": "傘につけためじるしチャームのおかげで、自分の傘を見つけやすい。"
+  },
+  {
+    "word": "ぬい活",
+    "reading": "ぬいかつ",
+    "meaning": "taking plush toys along, photographing them, or dressing them up",
+    "example": "旅行先でぬい活をして、ぬいぐるみと一緒に写真を撮った。"
+  },
+  {
+    "word": "推し活",
+    "reading": "おしかつ",
+    "meaning": "activities supporting a favorite celebrity, character, artist, or team",
+    "example": "週末はライブに行って推し活を楽しんだ。"
+  },
+  {
+    "word": "平成女児",
+    "reading": "へいせいじょじ",
+    "meaning": "nostalgic trend around girls' culture and products from the Heisei era",
+    "example": "平成女児向けのおもちゃや文房具が、懐かしいと話題になっている。"
+  },
+  {
+    "word": "ラブブ",
+    "reading": "ラブブ",
+    "meaning": "Labubu, a collectible character plush toy",
+    "example": "人気のラブブを買うために、店の前に行列ができた。"
+  },
+  {
+    "word": "麻辣湯",
+    "reading": "マーラータン",
+    "meaning": "mala tang; a spicy, numbing Chinese soup dish",
+    "example": "好きな具材を選べる麻辣湯の店が若者の間で人気だ。"
+  },
+  {
+    "word": "チャッピー",
+    "reading": "チャッピー",
+    "meaning": "nickname for ChatGPT used by some Japanese speakers",
+    "example": "わからない言葉をチャッピーに聞いてみた。"
+  },
+  {
+    "word": "ビジュ",
+    "reading": "ビジュ",
+    "meaning": "appearance or visual impression; shortened form of ビジュアル",
+    "example": "今日のビジュ、最高じゃない？"
+  },
+  {
+    "word": "エッホエッホ",
+    "reading": "えっほえっほ",
+    "meaning": "meme-like phrase imitating hurried effort",
+    "example": "忘れ物を取りに戻らなきゃ、エッホエッホ。"
+  },
+  {
+    "word": "ミャクミャク",
+    "reading": "ミャクミャク",
+    "meaning": "Myaku-Myaku, official character of Expo 2025 Osaka, Kansai, Japan",
+    "example": "ミャクミャクのグッズが観光客の注目を集めた。"
+  },
+  {
+    "word": "国宝",
+    "reading": "こくほう",
+    "meaning": "national treasure; also the title of a widely discussed Japanese film",
+    "example": "映画『国宝』をきっかけに、歌舞伎に興味を持つ人が増えた。"
+  },
+  {
+    "word": "オンカジ",
+    "reading": "オンカジ",
+    "meaning": "short for online casino",
+    "example": "違法なオンカジへの関与をめぐり、注意喚起が行われている。"
+  },
+  {
+    "word": "リカバリーウェア",
+    "reading": "リカバリーウェア",
+    "meaning": "recovery wear; clothing marketed for rest and recovery",
+    "example": "疲労回復をうたうリカバリーウェアが話題になっている。"
+  },
+  {
+    "word": "タイパ",
+    "reading": "タイパ",
+    "meaning": "time performance; perceived value relative to time spent",
+    "example": "タイパを重視して、動画を倍速で見る人もいる。"
+  },
+  {
+    "word": "コスパ",
+    "reading": "コスパ",
+    "meaning": "cost performance; value for money",
+    "example": "この店は量が多くて安いので、コスパがいい。"
+  },
+  {
+    "word": "界隈",
+    "reading": "かいわい",
+    "meaning": "community or scene of people with a shared interest; common online usage",
+    "example": "最近は自炊界隈の投稿を見るのにはまっている。"
+  },
+  {
+    "word": "沼る",
+    "reading": "ぬまる",
+    "meaning": "to become deeply absorbed in or obsessed with something",
+    "example": "最初は一話だけのつもりだったのに、作品に沼ってしまった。"
+  },
+  {
+    "word": "尊い",
+    "reading": "とうとい",
+    "meaning": "precious; overwhelmingly wonderful, especially about a beloved character or person",
+    "example": "二人のやり取りが尊すぎて、何度も見返した。"
+  },
+  {
+    "word": "秒で",
+    "reading": "びょうで",
+    "meaning": "in seconds; very quickly, in casual speech",
+    "example": "その動画は面白くて、秒で友達に共有した。"
+  },
+  {
+    "word": "それな",
+    "reading": "それな",
+    "meaning": "exactly; I know, right?",
+    "example": "「月曜日って眠いよね」「それな。」"
+  },
+  {
+    "word": "ぴえん",
+    "reading": "ぴえん",
+    "meaning": "cute or exaggerated expression of sadness or disappointment",
+    "example": "楽しみにしていたイベントが中止になって、ぴえん。"
+  },
+  {
+    "word": "草",
+    "reading": "くさ",
+    "meaning": "internet slang for laughter, similar to “lol”",
+    "example": "その動画、面白すぎて草。"
+  },
+  {
+    "word": "バズる",
+    "reading": "バズる",
+    "meaning": "to go viral",
+    "example": "投稿した動画が突然バズって、再生回数が急増した。"
+  },
+  {
+    "word": "案件",
+    "reading": "あんけん",
+    "meaning": "sponsored collaboration or promotional deal in influencer contexts",
+    "example": "この動画は企業案件なので、広告であることが表示されている。"
+  },
+  {
+    "word": "ステマ",
+    "reading": "ステマ",
+    "meaning": "stealth marketing; advertising disguised as ordinary opinion",
+    "example": "広告であることを隠したステマが問題になった。"
+  },
+  {
+    "word": "推し",
+    "reading": "おし",
+    "meaning": "one's favorite person, character, artist, or team to support",
+    "example": "私の推しが新しいアルバムを発表した。"
+  },
+  {
+    "word": "ガチ勢",
+    "reading": "ガチぜい",
+    "meaning": "serious or highly dedicated fans or participants",
+    "example": "このゲームには全国大会を目指すガチ勢も多い。"
+  },
+  {
+    "word": "エモい",
+    "reading": "エモい",
+    "meaning": "evocative, moving, nostalgic, or emotionally resonant",
+    "example": "夕焼けと古い街並みの組み合わせがエモい。"
+  },
+  {
+    "word": "詰んだ",
+    "reading": "つんだ",
+    "meaning": "I'm done for; I'm stuck with no apparent way out",
+    "example": "財布を忘れて家を出た。詰んだ。"
+  }
 ]
