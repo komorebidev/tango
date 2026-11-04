@@ -49,6 +49,7 @@ GITHUB_DB_PATH = os.getenv("GITHUB_DB_PATH", "db.json")
 # Read-only alternative study deck. Keep vocabulary saving pointed at GITHUB_DB_PATH.
 GITHUB_COMMON_DB_PATH = os.getenv("GITHUB_COMMON_DB_PATH", "common.json")
 GITHUB_SCHOOL_DB_PATH = os.getenv("GITHUB_SCHOOL_DB_PATH", "school.json")
+GITHUB_STATIONS_DB_PATH = os.getenv("GITHUB_STATIONS_DB_PATH", "stations.json")
 GITHUB_CONFIGURED = bool(GITHUB_TOKEN and GITHUB_REPOSITORY)
 
 JISHO_API_URL = "https://jisho.org/api/v1/search/words"
@@ -241,13 +242,14 @@ def github_file_url(path=None):
 
 def read_vocabulary(deck="main"):
     """Read the editable main deck or a read-only alternative deck."""
-    if deck not in ("main", "common", "school"):
+    if deck not in ("main", "common", "school", "stations"):
         raise ValueError("Unknown vocabulary deck.")
 
     selected_paths = {
         "main": GITHUB_DB_PATH,
         "common": GITHUB_COMMON_DB_PATH,
         "school": GITHUB_SCHOOL_DB_PATH,
+        "stations": GITHUB_STATIONS_DB_PATH,
     }
     selected_path = selected_paths[deck]
 
@@ -260,7 +262,7 @@ def read_vocabulary(deck="main"):
                 local_file = BASE_DIR / local_file
 
         if not local_file.exists():
-            if deck in ("common", "school"):
+            if deck in ("common", "school", "stations"):
                 raise FileNotFoundError(
                     f"{deck.title()} deck JSON file was not found: {selected_path}"
                 )
@@ -371,10 +373,15 @@ def add_vocabulary_page():
     return render_template("add_vocabulary.html")
 
 
+@app.route("/jisho-search")
+def jisho_search_page():
+    return render_template("jisho_search.html", initial_word=request.args.get("word", ""))
+
+
 @app.route("/api/vocabulary", methods=["GET"])
 def api_vocabulary():
     deck = (request.args.get("deck") or "main").strip().lower()
-    if deck not in ("main", "common", "school"):
+    if deck not in ("main", "common", "school", "stations"):
         return jsonify({"error": "Unknown vocabulary deck."}), 400
 
     try:
@@ -733,6 +740,8 @@ def jisho_vocabulary():
         senses = item.get("senses", [])
         spellings = []
         readings = []
+        exact_spellings = []
+        exact_readings = []
 
         for form in japanese_forms:
             spelling = form.get("word")
@@ -741,6 +750,18 @@ def jisho_vocabulary():
                 spellings.append(spelling)
             if reading and reading not in readings:
                 readings.append(reading)
+
+            # Prefer a Jisho reading tied to the exact spelling or exact kana query.
+            if spelling == word:
+                if spelling and spelling not in exact_spellings:
+                    exact_spellings.append(spelling)
+                if reading and reading not in exact_readings:
+                    exact_readings.append(reading)
+            elif reading == word:
+                if spelling and spelling not in exact_spellings:
+                    exact_spellings.append(spelling)
+                if reading and reading not in exact_readings:
+                    exact_readings.append(reading)
 
         definitions = []
         for sense in senses:
@@ -756,6 +777,9 @@ def jisho_vocabulary():
             {
                 "word": "、".join(spellings),
                 "reading": "、".join(readings),
+                "exact_match": bool(exact_readings),
+                "exact_word": "、".join(exact_spellings) if exact_spellings else (spellings[0] if spellings else word),
+                "exact_reading": "、".join(exact_readings),
                 "meaning": "; ".join(definitions),
                 "parts_of_speech": list(
                     dict.fromkeys(

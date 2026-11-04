@@ -314,6 +314,11 @@
             text-align: center;
         }
 
+        .card-lookup-controls {
+            margin-top: 12px;
+            text-align: center;
+        }
+
         .example-hint-panel {
             margin-top: 14px;
             padding: 18px;
@@ -709,6 +714,7 @@
                         <button type="button" class="deck-menu-item" role="menuitem" data-deck="main">My vocabulary</button>
                         <button type="button" class="deck-menu-item" role="menuitem" data-deck="common">Common</button>
                         <button type="button" class="deck-menu-item" role="menuitem" data-deck="school">School</button>
+                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="stations">駅名</button>
                     </div>
                 </div>
             </div>
@@ -789,6 +795,12 @@
                         <div class="example-japanese" id="example-japanese"></div>
                         <div class="example-english" id="example-english"></div>
                     </div>
+                </div>
+
+                <div class="card-lookup-controls">
+                    <button type="button" class="secondary-button" id="jisho-search-button">
+                        🔎 Jishoで検索
+                    </button>
                 </div>
 
                 <div class="example-hint-controls" id="example-hint-controls">
@@ -913,6 +925,7 @@
         const errorMessage = document.getElementById("error-message");
         const cardArea = document.getElementById("card-area");
         const flashcard = document.getElementById("flashcard");
+        const jishoSearchButton = document.getElementById("jisho-search-button");
 
         const wordElement = document.getElementById("word");
         const readingElement = document.getElementById("reading");
@@ -1240,11 +1253,13 @@
             exampleHintTranslation.classList.add("hidden");
             exampleHintTranslationButton.classList.add("hidden");
             exampleHintStatus.textContent = "";
-            renderExampleHintProgress("sending", 0);
             exampleHintButton.disabled = true;
             exampleHintButton.textContent = "例文ヒントを生成中…";
 
             try {
+                // Use the reading stored in the active deck; Jisho is only used by explicit search/add flows.
+                renderExampleHintProgress("sending", 0);
+
                 const response = await fetch("/api/vocabulary/hint/start", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1350,11 +1365,13 @@
             tutorExplanation.classList.remove("hidden");
             tutorExplanationContent.textContent = "";
             tutorRetryButton.classList.add("hidden");
-            renderTutorProgress("sending");
+            tutorStatus.textContent = "";
             tutorHelpButton.disabled = true;
             tutorHelpButton.textContent = "解説をリクエスト中…";
 
             try {
+                // Tutor context uses the reading stored in the active deck JSON.
+                renderTutorProgress("sending");
                 const response = await fetch("/api/vocabulary/explain", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1461,7 +1478,8 @@
         const deckNames = {
             main: "My vocabulary",
             common: "Common",
-            school: "School"
+            school: "School",
+            stations: "駅名"
         };
 
         function getShuffleBagKey() {
@@ -1587,6 +1605,7 @@
         }
 
         function showAnswer(item, asMissedFeedback = false) {
+            // Flashcards always use the reading stored in the selected deck JSON.
             readingElement.textContent = item.reading || "";
             meaningElement.textContent = item.meaning || "";
 
@@ -2007,6 +2026,14 @@
         }
 
         exitSessionButton.addEventListener("click", exitSessionEarly);
+
+        jishoSearchButton.addEventListener("click", event => {
+            event.stopPropagation();
+            const item = currentDeck[currentIndex];
+            if (!item || !item.word) return;
+            const searchUrl = `/jisho-search?word=${encodeURIComponent(item.word)}`;
+            window.open(searchUrl, "_blank", "noopener,noreferrer");
+        });
 
         otherDeckButton.addEventListener("click", () => {
             const willOpen = otherDeckMenu.classList.contains("hidden");

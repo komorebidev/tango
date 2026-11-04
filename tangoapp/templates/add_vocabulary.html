@@ -344,6 +344,29 @@
     suggestSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  async function preferJishoReading(entry) {
+    try {
+      setStatus(generateStatus, 'Jishoで正確な読み方を確認しています…');
+      const response = await fetch('/api/vocabulary/jisho', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ word: entry.word })
+      });
+      const data = await readResponse(response);
+      const exact = Array.isArray(data.results)
+        ? data.results.find(result => result.exact_match && result.exact_reading)
+        : null;
+      if (exact) {
+        entry.reading = exact.exact_reading;
+        return '読み方はJishoの情報を使用しました。';
+      }
+      return 'Jishoに完全一致する読み方がなかったため、AIの読み方を残しました。';
+    } catch (error) {
+      console.warn('Jisho reading lookup failed during draft generation:', error);
+      return 'Jishoから読み方を取得できなかったため、AIの読み方を残しました。';
+    }
+  }
+
   async function requestAlternativeSuggestions(inputWord, reason) {
     suggestSection.classList.remove('hidden');
     suggestResults.replaceChildren();
@@ -395,11 +418,12 @@
         return;
       }
 
+      const readingNotice = await preferJishoReading(entry);
       for (const key of Object.keys(fields)) fields[key].value = entry[key] || '';
       rawSection.classList.toggle('hidden', !data.raw_output);
       previewSection.classList.remove('hidden');
       renderAiProgress('単語データの生成', 'completed', lastAiJobElapsed);
-      setStatus(generateStatus, '下書きを作成しました。保存前に内容を確認してください。', 'success');
+      setStatus(generateStatus, `下書きを作成しました。${readingNotice} 保存前に内容を確認してください。`, 'success');
       setStatus(saveStatus);
       previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
@@ -580,6 +604,38 @@
     setStatus(saveStatus);
     setStatus(generateStatus);
   });
+
+  function applyJishoPrefill() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('source') !== 'jisho') return;
+
+    let entry;
+    try {
+      const stored = sessionStorage.getItem('tango-jisho-prefill-v1');
+      if (!stored) return;
+      entry = JSON.parse(stored);
+      sessionStorage.removeItem('tango-jisho-prefill-v1');
+    } catch (error) {
+      setStatus(generateStatus, 'Jishoからの単語データを読み込めませんでした。', 'error');
+      return;
+    }
+
+    if (!entry || typeof entry !== 'object' || !entry.word) return;
+
+    for (const key of Object.keys(fields)) {
+      fields[key].value = typeof entry[key] === 'string' ? entry[key] : '';
+    }
+    wordInput.value = entry.word;
+    previewSection.classList.remove('hidden');
+    rawSection.classList.add('hidden');
+    suggestSection.classList.add('hidden');
+    jishoSection.classList.add('hidden');
+    setStatus(generateStatus, 'Jisho検索ページから単語情報を読み込みました。保存前に内容を確認してください。', 'success');
+    setStatus(saveStatus, '必要に応じて内容を編集してから保存してください。');
+    previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  applyJishoPrefill();
 </script>
 </body>
 </html>
