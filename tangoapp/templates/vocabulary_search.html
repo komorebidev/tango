@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>単語を検索 | Tango</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5ef;
+      --panel: #fffefa;
+      --text: #24332c;
+      --muted: #68766e;
+      --line: #e1e5dc;
+      --accent: #315b45;
+      --accent-hover: #244735;
+      --danger: #a33e36;
+      --success: #2d704e;
+      --soft-green: #edf4ed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 12% 0%, rgba(222,232,216,.55), transparent 34rem), var(--bg); color: var(--text); font: 16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width: min(820px, calc(100% - 32px)); margin: 34px auto 72px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .back-link { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 18px; }
+    .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.9rem,5vw,2.55rem); line-height: 1.2; }
+    h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px,4vw,28px); margin-top: 18px; box-shadow: 0 8px 28px rgba(40,58,44,.045); }
+    label { display: block; font-weight: 700; margin-bottom: 7px; }
+    input { width: 100%; border: 1px solid #d5ddd2; border-radius: 12px; background: #fff; color: var(--text); padding: 12px 14px; font: inherit; }
+    input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49,91,69,.13); }
+    .field { margin: 16px 0; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    button { border: 1px solid #d7dfd4; border-radius: 999px; padding: 10px 17px; font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer; background: #fff; color: var(--text); }
+    button:hover:not(:disabled) { border-color: #a9bba9; background: #f6f8f3; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button:disabled { opacity: .55; cursor: wait; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #93b99b; outline-offset: 3px; }
+    .hidden { display: none !important; }
+    .status { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
+    .status.error { color: var(--danger); }
+    .status.success { color: var(--success); }
+    .result-card { border: 1px solid var(--line); border-radius: 15px; padding: 17px; margin-top: 12px; background: #fff; }
+    .result-card.selected { border-color: var(--accent); background: #f6faf5; box-shadow: 0 0 0 2px rgba(49,91,69,.1); }
+    .result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .word { font-size: 1.25rem; font-weight: 800; overflow-wrap: anywhere; }
+    .reading { color: var(--muted); margin-top: 3px; }
+    .meaning { margin: 10px 0; overflow-wrap: anywhere; }
+    .tag { display: inline-block; border: 1px solid #dce5d9; background: var(--soft-green); color: #486650; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
+    .progress { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 14px; margin-top: 14px; }
+    .progress h3 { margin: 0 0 8px; font-size: 1rem; }
+    .progress ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .progress li { display: flex; gap: 8px; }
+    .progress .done { color: var(--success); }
+    .progress .active { font-weight: 750; }
+    .progress .pending { color: var(--muted); }
+    .elapsed { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+    .example { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 15px; }
+    .example-ja { font-size: 1.12rem; line-height: 1.8; }
+    .example-en { color: var(--muted); margin-top: 7px; }
+    @media (max-width: 600px) { main { margin-top: 22px; } .panel { border-radius: 16px; } .actions button { flex: 1 1 auto; } }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="/">← 復習に戻る</a>
+  <p class="eyebrow">TANGO / VOCABULARY SEARCH</p>
+  <h1>単語を検索</h1>
+  <p class="muted">My vocabularyを先に検索します。登録されていない場合はJishoで検索し、見つからなければAIに調べてもらえます。</p>
+
+  <section class="panel">
+    <form id="search-form">
+      <div class="field">
+        <label for="search-word">検索する単語</label>
+        <input id="search-word" type="text" value="{{ initial_word }}" autocomplete="off" required>
+      </div>
+      <div class="actions">
+        <button class="primary" id="search-button" type="submit">検索</button>
+      </div>
+    </form>
+    <p class="status" id="search-status" role="status" aria-live="polite"></p>
+    <div id="results"></div>
+  </section>
+
+  <section class="panel hidden" id="ai-fallback-section" aria-labelledby="ai-fallback-heading">
+    <h2 id="ai-fallback-heading">辞書で見つかりませんでした</h2>
+    <p id="ai-fallback-message" class="muted">Jishoで一致する結果がありませんでした。AIに調べてもらうことができます。</p>
+    <div class="actions">
+      <button class="primary" id="ai-lookup-button" type="button">AIに調べてもらう</button>
+    </div>
+    <p class="status" id="ai-lookup-status" role="status" aria-live="polite"></p>
+    <div id="ai-results"></div>
+  </section>
+
+  <section class="panel hidden" id="selected-section">
+    <h2>選択した単語</h2>
+    <div id="selected-summary"></div>
+    <div class="actions">
+      <button class="primary" id="generate-example-button" type="button">AIで例文を生成</button>
+    </div>
+    <div class="progress hidden" id="ai-progress" aria-live="polite">
+      <h3 id="progress-title">AI処理の進捗</h3>
+      <ol id="progress-steps"></ol>
+      <div class="elapsed" id="progress-elapsed"></div>
+    </div>
+    <p class="status" id="example-status" role="status" aria-live="polite"></p>
+    <div class="example hidden" id="example-result">
+      <p class="example-ja" id="example-japanese"></p>
+      <p class="example-en" id="example-english"></p>
+    </div>
+    <div class="actions">
+      <button class="primary hidden" id="send-to-add-button" type="button">この単語を追加ページに送る</button>
+    </div>
+  </section>
+</main>
+<script>
+  const initialWord = {{ initial_word|tojson }};
+  const searchForm = document.getElementById('search-form');
+  const searchWord = document.getElementById('search-word');
+  const searchButton = document.getElementById('search-button');
+  const searchStatus = document.getElementById('search-status');
+  const resultsElement = document.getElementById('results');
+  const aiFallbackSection = document.getElementById('ai-fallback-section');
+  const aiFallbackMessage = document.getElementById('ai-fallback-message');
+  const aiLookupButton = document.getElementById('ai-lookup-button');
+  const aiLookupStatus = document.getElementById('ai-lookup-status');
+  const aiResults = document.getElementById('ai-results');
+  const selectedSection = document.getElementById('selected-section');
+  const selectedSummary = document.getElementById('selected-summary');
+  const generateExampleButton = document.getElementById('generate-example-button');
+  const aiProgress = document.getElementById('ai-progress');
+  const progressTitle = document.getElementById('progress-title');
+  const progressSteps = document.getElementById('progress-steps');
+  const progressElapsed = document.getElementById('progress-elapsed');
+  const exampleStatus = document.getElementById('example-status');
+  const exampleResult = document.getElementById('example-result');
+  const exampleJapanese = document.getElementById('example-japanese');
+  const exampleEnglish = document.getElementById('example-english');
+  const sendToAddButton = document.getElementById('send-to-add-button');
+
+  const stageOrder = ['request', 'accepted', 'inference', 'response_received', 'completed'];
+  const stageLabels = {
+    request: 'ブラウザーからリクエストを送信',
+    accepted: 'サーバーでリクエストを受付',
+    inference: 'AI推論を実行中',
+    response_received: 'AI応答を受信',
+    completed: '結果を画面に表示'
+  };
+  let selectedEntry = null;
+  let searchRequestId = 0;
+
+  function setStatus(element, message = '', type = '') {
+    element.textContent = message;
+    element.className = 'status' + (type ? ` ${type}` : '');
+  }
+
+  async function readResponse(response) {
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    return data;
+  }
+
+  function renderProgress(stage, elapsed, title, failed = false, failedAtStage = null) {
+    aiProgress.classList.remove('hidden');
+    progressTitle.textContent = failed ? `${title} — 失敗` : `${title}の進捗`;
+    progressSteps.replaceChildren();
+    const shownStage = failed ? (failedAtStage || 'request') : stage;
+    const currentIndex = stageOrder.indexOf(shownStage);
+    stageOrder.forEach((key, index) => {
+      const item = document.createElement('li');
+      const icon = document.createElement('span');
+      const label = document.createElement('span');
+      const done = index < currentIndex;
+      const isFailed = failed && key === shownStage;
+      const active = !failed && key === shownStage;
+      icon.textContent = done ? '✓' : isFailed ? '✕' : active ? '●' : '○';
+      label.textContent = stageLabels[key];
+      item.className = done ? 'done' : (active || isFailed ? 'active' : 'pending');
+      item.append(icon, label);
+      progressSteps.appendChild(item);
+    });
+    progressElapsed.textContent = `経過時間：${Number(elapsed || 0).toFixed(1)}秒`;
+  }
+
+  async function runAiJob(endpoint, payload, title) {
+    const startedAt = Date.now();
+    let lastStage = 'request';
+    renderProgress(lastStage, 0, title);
+    const startedResponse = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const started = await readResponse(startedResponse);
+    if (!started.job_id || !started.status_url) throw new Error('AIジョブ情報が返されませんでした。');
+    lastStage = 'accepted';
+    renderProgress(lastStage, (Date.now() - startedAt) / 1000, title);
+
+    while (true) {
+      await new Promise(resolve => setTimeout(resolve, 700));
+      const statusResponse = await fetch(started.status_url, { cache: 'no-store' });
+      const status = await readResponse(statusResponse);
+      const elapsed = status.elapsed_seconds ?? ((Date.now() - startedAt) / 1000);
+      if (status.status === 'failed') {
+        renderProgress('failed', elapsed, title, true, status.failed_at_stage || 'inference');
+        throw new Error(status.error || 'AI処理に失敗しました。');
+      }
+      lastStage = status.stage || 'accepted';
+      renderProgress(lastStage, elapsed, title);
+      if (status.status === 'completed') return { result: status.result, elapsed };
+    }
+  }
+
+  function showEntry(entry, originLabel, options = {}) {
+    selectedEntry = {
+      word: String(entry.word || '').trim(),
+      reading: String(entry.reading || '').trim(),
+      meaning: String(entry.meaning || '').trim(),
+      example: String(entry.example || '').trim(),
+      translation: String(entry.translation || '').trim()
+    };
+    selectedSummary.replaceChildren();
+    const heading = document.createElement('p');
+    heading.className = 'word';
+    heading.textContent = `${selectedEntry.word}${selectedEntry.reading ? `（${selectedEntry.reading}）` : ''}`;
+    const meaning = document.createElement('p');
+    meaning.className = 'meaning';
+    meaning.textContent = selectedEntry.meaning || '意味の情報がありません。';
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = originLabel;
+    selectedSummary.append(heading, meaning, tag);
+    selectedSection.classList.remove('hidden');
+    exampleResult.classList.add('hidden');
+    sendToAddButton.classList.add('hidden');
+
+    const hasExample = selectedEntry.example && selectedEntry.translation;
+    if (hasExample && options.useExistingExample) {
+      exampleJapanese.textContent = selectedEntry.example;
+      exampleEnglish.textContent = selectedEntry.translation;
+      exampleResult.classList.remove('hidden');
+      sendToAddButton.classList.remove('hidden');
+      generateExampleButton.textContent = '別の例文を生成';
+      setStatus(exampleStatus, '例文も用意されています。必要なら別の例文を生成できます。', 'success');
+    } else {
+      generateExampleButton.textContent = 'AIで例文を生成';
+      setStatus(exampleStatus, 'AIで例文を作成してから、単語追加ページに送れます。');
+    }
+    aiProgress.classList.add('hidden');
+    selectedSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderJishoResults(word, results) {
+    resultsElement.replaceChildren();
+    results.forEach((result, index) => {
+      const card = document.createElement('article');
+      card.className = 'result-card';
+      const head = document.createElement('div');
+      head.className = 'result-head';
+      const title = document.createElement('div');
+      title.className = 'word';
+      title.textContent = `${index + 1}. ${result.exact_word || result.word || word}`;
+      head.appendChild(title);
+      if (result.is_common) {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = 'よく使われる単語';
+        head.appendChild(tag);
+      }
+      card.appendChild(head);
+      const reading = document.createElement('p');
+      reading.className = 'reading';
+      reading.textContent = `読み方：${result.exact_reading || result.reading || '登録なし'}`;
+      card.appendChild(reading);
+      if (result.parts_of_speech?.length) {
+        const tags = document.createElement('div');
+        result.parts_of_speech.forEach(part => {
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = part;
+          tags.appendChild(tag);
+        });
+        card.appendChild(tags);
+      }
+      const meaning = document.createElement('p');
+      meaning.className = 'meaning';
+      meaning.textContent = result.meaning || '意味の登録がありません。';
+      card.appendChild(meaning);
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      const choose = document.createElement('button');
+      choose.type = 'button';
+      choose.className = 'primary';
+      choose.textContent = 'この候補を選択';
+      choose.addEventListener('click', () => {
+        document.querySelectorAll('.result-card.selected').forEach(node => node.classList.remove('selected'));
+        card.classList.add('selected');
+        showEntry({
+          word: result.exact_word || (result.word || word).split('、')[0],
+          reading: (result.exact_reading || result.reading || '').split('、')[0],
+          meaning: result.meaning || ''
+        }, 'Jisho', { useExistingExample: false });
+      });
+      actions.appendChild(choose);
+      const externalLink = document.createElement('a');
+      externalLink.href = result.url || `https://jisho.org/search/${encodeURIComponent(word)}`;
+      externalLink.target = '_blank';
+      externalLink.rel = 'noopener noreferrer';
+      externalLink.textContent = 'Jishoで開く ↗';
+      actions.appendChild(externalLink);
+      card.appendChild(actions);
+      resultsElement.appendChild(card);
+    });
+  }
+
+  function renderAiAlternatives(alternatives) {
+    aiResults.replaceChildren();
+    if (!Array.isArray(alternatives) || alternatives.length === 0) {
+      setStatus(aiLookupStatus, 'AIも候補を特定できませんでした。入力を確認してください。', 'error');
+      return;
+    }
+    setStatus(aiLookupStatus, `AIが${alternatives.length}件の候補を提案しました。正しいと思うものを選択してください。`, 'success');
+    alternatives.forEach((entry, index) => {
+      const card = document.createElement('article');
+      card.className = 'result-card';
+      const title = document.createElement('div');
+      title.className = 'word';
+      title.textContent = `${index + 1}. ${entry.word}`;
+      const reading = document.createElement('p');
+      reading.className = 'reading';
+      reading.textContent = `読み方：${entry.reading || '不明'}`;
+      const meaning = document.createElement('p');
+      meaning.className = 'meaning';
+      meaning.textContent = entry.meaning || '意味の情報がありません。';
+      const choose = document.createElement('button');
+      choose.type = 'button';
+      choose.className = 'primary';
+      choose.textContent = 'この候補を選択';
+      choose.addEventListener('click', () => {
+        showEntry(entry, 'AIの候補', { useExistingExample: false });
+      });
+      card.append(title, reading, meaning, choose);
+      aiResults.appendChild(card);
+    });
+  }
+
+  async function performSearch() {
+    const word = searchWordInputValue();
+    if (!word) return;
+    const requestId = ++searchRequestId;
+    searchButton.disabled = true;
+    resultsElement.replaceChildren();
+    aiResults.replaceChildren();
+    aiFallbackSection.classList.add('hidden');
+    selectedSection.classList.add('hidden');
+    aiProgress.classList.add('hidden');
+    setStatus(searchStatus, 'My vocabularyを確認しています…');
+    setStatus(aiLookupStatus);
+    try {
+      const response = await fetch('/api/vocabulary/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ word })
+      });
+      const data = await readResponse(response);
+      if (requestId !== searchRequestId) return;
+
+      if (data.source === 'database') {
+        setStatus(searchStatus, 'この単語はMy vocabularyに登録済みです。', 'success');
+        const card = document.createElement('article');
+        card.className = 'result-card';
+        const title = document.createElement('div');
+        title.className = 'word';
+        title.textContent = data.entry.word || word;
+        const reading = document.createElement('p');
+        reading.className = 'reading';
+        reading.textContent = `読み方：${data.entry.reading || '登録なし'}`;
+        const meaning = document.createElement('p');
+        meaning.className = 'meaning';
+        meaning.textContent = data.entry.meaning || '意味の情報がありません。';
+        card.append(title, reading, meaning);
+        if (data.entry.example) {
+          const example = document.createElement('p');
+          example.className = 'example-ja';
+          example.textContent = data.entry.example;
+          card.appendChild(example);
+        }
+        resultsElement.appendChild(card);
+        return;
+      }
+
+      if (data.source === 'jisho' && Array.isArray(data.results) && data.results.length) {
+        setStatus(searchStatus, `My vocabularyにはありませんでした。Jishoで${data.results.length}件見つかりました。`, 'success');
+        renderJishoResults(word, data.results);
+        return;
+      }
+
+      const reason = data.source === 'jisho_error'
+        ? (data.error || 'Jishoの検索に失敗しました。')
+        : `「${word}」はMy vocabularyにもJishoにも見つかりませんでした。`;
+      setStatus(searchStatus, reason, 'error');
+      aiFallbackMessage.textContent = '辞書で見つからなかったため、AIに読み方と意味を調べてもらえます。';
+      aiFallbackSection.classList.remove('hidden');
+    } catch (error) {
+      if (requestId !== searchRequestId) return;
+      setStatus(searchStatus, error.message || '単語の検索に失敗しました。', 'error');
+      // If the database could not be checked, do not assume the word is absent.
+    } finally {
+      if (requestId === searchRequestId) searchButton.disabled = false;
+    }
+  }
+
+  async function lookupWithAi() {
+    const word = searchWord.value.trim();
+    if (!word) return;
+    aiLookupButton.disabled = true;
+    aiResults.replaceChildren();
+    setStatus(aiLookupStatus, 'AIに読み方と意味を確認しています…');
+    try {
+      const { result, elapsed } = await runAiJob('/api/vocabulary/generate/start', { word }, 'AI単語検索');
+      if (result?.matched) {
+        const entry = result.entry || {};
+        showEntry(entry, 'AI検索', { useExistingExample: true });
+        if (selectedEntry.example && selectedEntry.translation) {
+          renderProgress('completed', elapsed, 'AI単語検索');
+        }
+        setStatus(aiLookupStatus, 'AIが単語情報を作成しました。内容を確認してください。', 'success');
+      } else {
+        renderAiAlternatives(result?.alternatives || []);
+      }
+    } catch (error) {
+      setStatus(aiLookupStatus, error.message || 'AI検索に失敗しました。', 'error');
+    } finally {
+      aiLookupButton.disabled = false;
+    }
+  }
+
+  async function generateExample() {
+    if (!selectedEntry) return;
+    generateExampleButton.disabled = true;
+    sendToAddButton.classList.add('hidden');
+    exampleResult.classList.add('hidden');
+    setStatus(exampleStatus, 'AIに例文を依頼しています…');
+    try {
+      const { result, elapsed } = await runAiJob('/api/vocabulary/hint/start', selectedEntry, 'AI例文生成');
+      selectedEntry.example = result?.example || '';
+      selectedEntry.translation = result?.translation || '';
+      if (!selectedEntry.example || !selectedEntry.translation) {
+        throw new Error('AIから例文または英訳が返されませんでした。');
+      }
+      exampleJapanese.textContent = selectedEntry.example;
+      exampleEnglish.textContent = selectedEntry.translation;
+      exampleResult.classList.remove('hidden');
+      sendToAddButton.classList.remove('hidden');
+      renderProgress('completed', elapsed, 'AI例文生成');
+      setStatus(exampleStatus, '例文を作成しました。内容を確認して単語追加ページに送れます。', 'success');
+    } catch (error) {
+      setStatus(exampleStatus, error.message || 'AI例文の生成に失敗しました。', 'error');
+    } finally {
+      generateExampleButton.disabled = false;
+    }
+  }
+
+  function searchWordInputValue() { return searchWord.value.trim(); }
+
+  function sendToAddVocabulary() {
+    if (!selectedEntry) return;
+    try {
+      sessionStorage.setItem('tango-jisho-prefill-v1', JSON.stringify(selectedEntry));
+    } catch (error) {
+      setStatus(exampleStatus, '単語データを次のページに渡せませんでした。ブラウザーのストレージ設定を確認してください。', 'error');
+      return;
+    }
+    window.location.href = '/add-vocabulary?source=jisho';
+  }
+
+  searchForm.addEventListener('submit', event => { event.preventDefault(); performSearch(); });
+  aiLookupButton.addEventListener('click', lookupWithAi);
+  generateExampleButton.addEventListener('click', generateExample);
+  sendToAddButton.addEventListener('click', sendToAddVocabulary);
+
+  if (initialWord) { searchWord.value = initialWord; performSearch(); }
+</script>
+</body>
+</html>

@@ -616,7 +616,7 @@
       entry = JSON.parse(stored);
       sessionStorage.removeItem('tango-jisho-prefill-v1');
     } catch (error) {
-      setStatus(generateStatus, 'Jishoからの単語データを読み込めませんでした。', 'error');
+      setStatus(generateStatus, '検索ページからの単語データを読み込めませんでした。', 'error');
       return;
     }
 
@@ -630,7 +630,7 @@
     rawSection.classList.add('hidden');
     suggestSection.classList.add('hidden');
     jishoSection.classList.add('hidden');
-    setStatus(generateStatus, 'Jisho検索ページから単語情報を読み込みました。保存前に内容を確認してください。', 'success');
+    setStatus(generateStatus, '検索ページから単語情報を読み込みました。保存前に内容を確認してください。', 'success');
     setStatus(saveStatus, '必要に応じて内容を編集してから保存してください。');
     previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

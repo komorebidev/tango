@@ -48,6 +48,24 @@
             opacity: 0.88;
         }
 
+        .search-vocabulary-link {
+            display: inline-block;
+            flex-shrink: 0;
+            padding: 10px 14px;
+            border: 1px solid #e1dbd0;
+            border-radius: 999px;
+            background: #eee9df;
+            color: #373832;
+            text-decoration: none;
+            font-weight: 650;
+            font-size: 0.92rem;
+            white-space: nowrap;
+        }
+
+        .search-vocabulary-link:hover {
+            opacity: 0.88;
+        }
+
         .header-actions {
             display: flex;
             align-items: center;
@@ -311,11 +329,6 @@
 
         .example-hint-controls {
             margin-top: 14px;
-            text-align: center;
-        }
-
-        .card-lookup-controls {
-            margin-top: 12px;
             text-align: center;
         }
 
@@ -699,6 +712,7 @@
             </div>
             <div class="header-actions">
                 <a class="add-vocabulary-link" href="/add-vocabulary">＋ 単語を追加</a>
+                <a class="search-vocabulary-link" href="/vocabulary-search">🔎 単語を検索</a>
                 <div class="deck-switcher" id="deck-switcher">
                     <button
                         type="button"
@@ -727,6 +741,7 @@
         <div class="session-header hidden" id="session-header" aria-label="学習中の操作">
             <button type="button" class="session-end-button" id="exit-session-button">終了</button>
             <a class="add-vocabulary-link" href="/add-vocabulary" target="_blank" rel="noopener">＋ 単語を追加</a>
+            <a class="search-vocabulary-link" href="/vocabulary-search" target="_blank" rel="noopener">🔎 単語を検索</a>
         </div>
 
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
@@ -795,12 +810,6 @@
                         <div class="example-japanese" id="example-japanese"></div>
                         <div class="example-english" id="example-english"></div>
                     </div>
-                </div>
-
-                <div class="card-lookup-controls">
-                    <button type="button" class="secondary-button" id="jisho-search-button">
-                        🔎 Jishoで検索
-                    </button>
                 </div>
 
                 <div class="example-hint-controls" id="example-hint-controls">
@@ -925,7 +934,6 @@
         const errorMessage = document.getElementById("error-message");
         const cardArea = document.getElementById("card-area");
         const flashcard = document.getElementById("flashcard");
-        const jishoSearchButton = document.getElementById("jisho-search-button");
 
         const wordElement = document.getElementById("word");
         const readingElement = document.getElementById("reading");
@@ -1253,13 +1261,11 @@
             exampleHintTranslation.classList.add("hidden");
             exampleHintTranslationButton.classList.add("hidden");
             exampleHintStatus.textContent = "";
+            renderExampleHintProgress("sending", 0);
             exampleHintButton.disabled = true;
             exampleHintButton.textContent = "例文ヒントを生成中…";
 
             try {
-                // Use the reading stored in the active deck; Jisho is only used by explicit search/add flows.
-                renderExampleHintProgress("sending", 0);
-
                 const response = await fetch("/api/vocabulary/hint/start", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1365,13 +1371,11 @@
             tutorExplanation.classList.remove("hidden");
             tutorExplanationContent.textContent = "";
             tutorRetryButton.classList.add("hidden");
-            tutorStatus.textContent = "";
+            renderTutorProgress("sending");
             tutorHelpButton.disabled = true;
             tutorHelpButton.textContent = "解説をリクエスト中…";
 
             try {
-                // Tutor context uses the reading stored in the active deck JSON.
-                renderTutorProgress("sending");
                 const response = await fetch("/api/vocabulary/explain", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1605,7 +1609,6 @@
         }
 
         function showAnswer(item, asMissedFeedback = false) {
-            // Flashcards always use the reading stored in the selected deck JSON.
             readingElement.textContent = item.reading || "";
             meaningElement.textContent = item.meaning || "";
 
@@ -2026,14 +2029,6 @@
         }
 
         exitSessionButton.addEventListener("click", exitSessionEarly);
-
-        jishoSearchButton.addEventListener("click", event => {
-            event.stopPropagation();
-            const item = currentDeck[currentIndex];
-            if (!item || !item.word) return;
-            const searchUrl = `/jisho-search?word=${encodeURIComponent(item.word)}`;
-            window.open(searchUrl, "_blank", "noopener,noreferrer");
-        });
 
         otherDeckButton.addEventListener("click", () => {
             const willOpen = otherDeckMenu.classList.contains("hidden");

@@ -373,9 +373,10 @@ def add_vocabulary_page():
     return render_template("add_vocabulary.html")
 
 
-@app.route("/jisho-search")
-def jisho_search_page():
-    return render_template("jisho_search.html", initial_word=request.args.get("word", ""))
+@app.route("/vocabulary-search")
+@app.route("/jisho-search")  # Keep the older URL working for existing bookmarks.
+def vocabulary_search_page():
+    return render_template("vocabulary_search.html", initial_word=request.args.get("word", ""))
 
 
 @app.route("/api/vocabulary", methods=["GET"])
@@ -708,31 +709,15 @@ def start_vocabulary_suggestions():
     return _start_add_ai_job("suggest", {"word": word[:1500]})
 
 
-@app.route("/api/vocabulary/jisho", methods=["POST"])
-def jisho_vocabulary():
-    data = request.get_json(silent=True) or {}
-    word = str(data.get("word", "")).strip()
-    if not word:
-        return jsonify({"error": "Enter a Japanese word to search Jisho."}), 400
-
-    try:
-        response = requests.get(
-            JISHO_API_URL,
-            params={"keyword": word},
-            headers={"User-Agent": "TangoJapaneseVocabularyApp/1.0"},
-            timeout=15,
-        )
-        response.raise_for_status()
-        payload = response.json()
-    except requests.Timeout:
-        return jsonify(
-            {"error": "Jisho took too long to respond. Please try again."}
-        ), 504
-    except (requests.RequestException, ValueError) as exc:
-        app.logger.exception("Jisho lookup failed")
-        return jsonify(
-            {"error": f"Could not look up this word on Jisho: {exc}"}
-        ), 502
+def _lookup_jisho_results(word):
+    response = requests.get(
+        JISHO_API_URL,
+        params={"keyword": word},
+        headers={"User-Agent": "TangoJapaneseVocabularyApp/1.0"},
+        timeout=15,
+    )
+    response.raise_for_status()
+    payload = response.json()
 
     results = []
     for item in payload.get("data", []):
@@ -773,31 +758,96 @@ def jisho_vocabulary():
             continue
 
         slug = item.get("slug")
-        results.append(
-            {
-                "word": "、".join(spellings),
-                "reading": "、".join(readings),
-                "exact_match": bool(exact_readings),
-                "exact_word": "、".join(exact_spellings) if exact_spellings else (spellings[0] if spellings else word),
-                "exact_reading": "、".join(exact_readings),
-                "meaning": "; ".join(definitions),
-                "parts_of_speech": list(
-                    dict.fromkeys(
-                        part
-                        for sense in senses
-                        for part in sense.get("parts_of_speech", [])
-                    )
-                ),
-                "is_common": bool(item.get("is_common")),
-                "url": (
-                    f"https://jisho.org/word/{quote(slug, safe='')}"
-                    if slug
-                    else "https://jisho.org/search/" + quote(word, safe="")
-                ),
-            }
-        )
+        results.append({
+            "word": "、".join(spellings),
+            "reading": "、".join(readings),
+            "exact_match": bool(exact_readings),
+            "exact_word": "、".join(exact_spellings) if exact_spellings else (spellings[0] if spellings else word),
+            "exact_reading": "、".join(exact_readings),
+            "meaning": "; ".join(definitions),
+            "parts_of_speech": list(dict.fromkeys(
+                part
+                for sense in senses
+                for part in sense.get("parts_of_speech", [])
+            )),
+            "is_common": bool(item.get("is_common")),
+            "url": (
+                f"https://jisho.org/word/{quote(slug, safe='')}"
+                if slug
+                else "https://jisho.org/search/" + quote(word, safe="")
+            ),
+        })
 
-    return jsonify({"word": word, "results": results})
+    return results
+
+
+@app.route("/api/vocabulary/jisho", methods=["POST"])
+def jisho_vocabulary():
+    """Jisho lookup used by Add Vocabulary; this does not alter flashcard data."""
+    data = request.get_json(silent=True) or {}
+    word = str(data.get("word", "")).strip()
+    if not word:
+        return jsonify({"error": "Enter a Japanese word to search Jisho."}), 400
+
+    try:
+        return jsonify({"word": word, "results": _lookup_jisho_results(word)})
+    except requests.Timeout:
+        return jsonify({"error": "Jisho took too long to respond. Please try again."}), 504
+    except (requests.RequestException, ValueError) as exc:
+        app.logger.exception("Jisho lookup failed")
+        return jsonify({"error": f"Could not look up this word on Jisho: {exc}"}), 502
+
+
+@app.route("/api/vocabulary/search", methods=["POST"])
+def search_vocabulary_database_first():
+    """Search db.json first, then Jisho. AI lookup is deliberately user-triggered."""
+    data = request.get_json(silent=True) or {}
+    word = str(data.get("word", "")).strip()
+    if not word:
+        return jsonify({"error": "検索する単語を入力してください。"}), 400
+
+    try:
+        vocabulary = read_vocabulary("main")
+    except (requests.RequestException, ValueError, OSError, KeyError) as exc:
+        app.logger.exception("Could not check the main vocabulary database")
+        return jsonify({
+            "error": "My vocabularyを確認できませんでした。データベースへの接続を確認して、もう一度お試しください。",
+            "detail": str(exc),
+        }), 502
+
+    normalized_word = word.casefold()
+    existing = next((
+        item for item in vocabulary
+        if isinstance(item, dict)
+        and str(item.get("word", "")).strip().casefold() == normalized_word
+    ), None)
+    if existing is not None:
+        return jsonify({"source": "database", "entry": existing})
+
+    try:
+        results = _lookup_jisho_results(word)
+    except requests.Timeout:
+        return jsonify({
+            "source": "jisho_error",
+            "error": "Jishoへの接続がタイムアウトしました。",
+            "ai_fallback_available": True,
+        })
+    except (requests.RequestException, ValueError) as exc:
+        app.logger.exception("Jisho failed during vocabulary search")
+        return jsonify({
+            "source": "jisho_error",
+            "error": f"Jishoを検索できませんでした: {exc}",
+            "ai_fallback_available": True,
+        })
+
+    if not results:
+        return jsonify({
+            "source": "not_found",
+            "results": [],
+            "ai_fallback_available": True,
+        })
+
+    return jsonify({"source": "jisho", "word": word, "results": results})
 
 
 def _set_tutor_job(job_id, **updates):
