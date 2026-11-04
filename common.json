@@ -3435,12 +3435,6 @@
     "example": "ここで速報をお伝えします。"
   },
   {
-    "word": "現地",
-    "reading": "げんち",
-    "meaning": "scene; location",
-    "example": "記者が現地から中継でお伝えします。"
-  },
-  {
     "word": "中継",
     "reading": "ちゅうけい",
     "meaning": "live broadcast",
@@ -3451,12 +3445,6 @@
     "reading": "きしゃかいけん",
     "meaning": "press conference",
     "example": "大臣は午後、記者会見を開きました。"
-  },
-  {
-    "word": "発表",
-    "reading": "はっぴょう",
-    "meaning": "announcement",
-    "example": "警察は捜査の状況を発表しました。"
   },
   {
     "word": "明らかにする",
@@ -3603,12 +3591,6 @@
     "example": "上下線とも運転を見合わせています。"
   },
   {
-    "word": "影響",
-    "reading": "えいきょう",
-    "meaning": "impact; effect",
-    "example": "強風が交通機関に影響を及ぼしています。"
-  },
-  {
     "word": "相次ぐ",
     "reading": "あいつぐ",
     "meaning": "to occur one after another",
@@ -3679,18 +3661,6 @@
     "reading": "〜をめぐる",
     "meaning": "concerning; surrounding",
     "example": "新制度をめぐって議論が続いています。"
-  },
-  {
-    "word": "方針",
-    "reading": "ほうしん",
-    "meaning": "policy; course of action",
-    "example": "政府は制度を段階的に改める方針です。"
-  },
-  {
-    "word": "対策",
-    "reading": "たいさく",
-    "meaning": "countermeasure",
-    "example": "政府は物価高への対策を検討しています。"
   },
   {
     "word": "実態",
@@ -3949,12 +3919,6 @@
     "reading": "たいふう",
     "meaning": "typhoon",
     "example": "台風は今夜、九州に接近する見込みです。"
-  },
-  {
-    "word": "進路",
-    "reading": "しんろ",
-    "meaning": "course; path",
-    "example": "台風の進路によっては交通に影響が出る可能性があります。"
   },
   {
     "word": "株価",
@@ -4293,12 +4257,6 @@
     "example": "企業がサイバー攻撃を受け、システムが停止しました。"
   },
   {
-    "word": "取材",
-    "reading": "しゅざい",
-    "meaning": "reporting; gathering information",
-    "example": "記者が関係者への取材を続けています。"
-  },
-  {
     "word": "報じる",
     "reading": "ほうじる",
     "meaning": "to report",
@@ -4335,18 +4293,6 @@
     "example": "悪天候のため、イベントは来週に延期されました。"
   },
   {
-    "word": "中止",
-    "reading": "ちゅうし",
-    "meaning": "cancellation",
-    "example": "強風のため、屋外の催しは中止となりました。"
-  },
-  {
-    "word": "開催",
-    "reading": "かいさい",
-    "meaning": "holding an event",
-    "example": "国際会議が東京で開催されました。"
-  },
-  {
     "word": "優勝",
     "reading": "ゆうしょう",
     "meaning": "championship; victory",
@@ -4363,12 +4309,6 @@
     "reading": "じゅしょう",
     "meaning": "winning an award",
     "example": "監督の作品が国際映画祭で受賞しました。"
-  },
-  {
-    "word": "話題",
-    "reading": "わだい",
-    "meaning": "topic; subject of attention",
-    "example": "新しいサービスが若者の間で話題となっています。"
   },
   {
     "word": "反響",
@@ -4665,12 +4605,6 @@
     "example": "原材料費の上昇を受けて、メーカー各社が値上げを発表した。"
   },
   {
-    "word": "円安",
-    "reading": "えんやす",
-    "meaning": "weak yen; depreciation of the yen",
-    "example": "円安が進み、輸入品の価格が上がっている。"
-  },
-  {
     "word": "関税",
     "reading": "かんぜい",
     "meaning": "tariff; customs duty",
@@ -4683,28 +4617,10 @@
     "example": "トランプ関税をめぐり、各国が対応を迫られている。"
   },
   {
-    "word": "賃上げ",
-    "reading": "ちんあげ",
-    "meaning": "wage increase",
-    "example": "今年の春闘では大幅な賃上げを求める声が上がった。"
-  },
-  {
-    "word": "実質賃金",
-    "reading": "じっしつちんぎん",
-    "meaning": "real wages adjusted for inflation",
-    "example": "物価の上昇に賃金が追いつかず、実質賃金が伸び悩んでいる。"
-  },
-  {
     "word": "少子化",
     "reading": "しょうしか",
     "meaning": "declining birth rate",
     "example": "少子化への対策として、子育て支援の拡充が議論されている。"
-  },
-  {
-    "word": "人手不足",
-    "reading": "ひとでぶそく",
-    "meaning": "labor shortage",
-    "example": "人手不足を背景に、営業時間を短縮する店が増えている。"
   },
   {
     "word": "オーバーツーリズム",
@@ -4717,12 +4633,6 @@
     "reading": "インバウンド",
     "meaning": "inbound tourism; visitors coming into a country",
     "example": "インバウンド需要の回復が地域経済を支えている。"
-  },
-  {
-    "word": "生成AI",
-    "reading": "せいせいエーアイ",
-    "meaning": "generative AI",
-    "example": "生成AIの利用が広がる一方、著作権をめぐる議論も続いている。"
   },
   {
     "word": "偽情報",
@@ -4749,12 +4659,6 @@
     "example": "有名人への誹謗中傷が社会問題になっている。"
   },
   {
-    "word": "サイバー攻撃",
-    "reading": "サイバーこうげき",
-    "meaning": "cyberattack",
-    "example": "大規模なサイバー攻撃により、一部のサービスが停止した。"
-  },
-  {
     "word": "物議を醸す",
     "reading": "ぶつぎをかもす",
     "meaning": "to cause controversy",
@@ -4767,22 +4671,10 @@
     "example": "突然の方針転換に、関係者の間で波紋が広がっている。"
   },
   {
-    "word": "猛暑日",
-    "reading": "もうしょび",
-    "meaning": "extremely hot day (35°C or above)",
-    "example": "各地で猛暑日となり、熱中症への警戒が呼びかけられた。"
-  },
-  {
     "word": "線状降水帯",
     "reading": "せんじょうこうすいたい",
     "meaning": "linear rainband causing prolonged heavy rain",
     "example": "線状降水帯が発生し、記録的な大雨となった。"
-  },
-  {
-    "word": "避難指示",
-    "reading": "ひなんしじ",
-    "meaning": "evacuation order under Japan's current warning system",
-    "example": "自治体は土砂災害のおそれがある地域に避難指示を出した。"
   },
   {
     "word": "クマ被害",
@@ -4807,18 +4699,6 @@
     "reading": "しゅのうかいだん",
     "meaning": "summit meeting between national leaders",
     "example": "両国の首脳会談では、安全保障や貿易について話し合われた。"
-  },
-  {
-    "word": "停戦",
-    "reading": "ていせん",
-    "meaning": "ceasefire",
-    "example": "国際社会は双方に停戦を求めている。"
-  },
-  {
-    "word": "制裁",
-    "reading": "せいさい",
-    "meaning": "sanctions",
-    "example": "政府は国際情勢を受け、新たな制裁を発表した。"
   },
   {
     "word": "選挙公約",
