@@ -1,44 +1,50 @@
 # Tango
 
-A private Japanese vocabulary flashcard app built with Flask, vanilla JavaScript, Cloudflare Workers AI, and Jisho.
+Japanese vocabulary flashcards built with Flask, vanilla JavaScript, Cloudflare Workers AI, Jisho, GitHub-hosted JSON, and Azure App Service.
 
 ## Features
 
-Tango combines focused study sessions, on-demand AI explanations, and a reviewable workflow for adding vocabulary.
+### Study decks
 
-### Flashcard study
+Choose one of four session sizes; each deck keeps its own shuffled rotation in browser storage.
 
-- Four session sizes: **10, 20, 40, or 80 words**.
-- Randomized sessions use a browser `localStorage` shuffle bag to reduce repeats before the current word pool cycles.
-- Tap/click a card to reveal the reading, meaning, and example; answer with buttons, left/right arrow keys, or horizontal swipe.
-- Missed words enter review rounds until the current review round has no misses.
-- The completion summary shows first-round accuracy, words corrected during review, and completed rounds.
-- The “unique vocabulary studied” statistic has been removed; the separate completed-session counter remains.
+- **My vocabulary** — `db.json` (the editable deck).
+- **Common** — `common.json` (read-only).
+- **School** — `school.json` (read-only).
+- **Stations** — `stations.json` (read-only; Tokyo 23-ward stations and the Den-en-toshi Line).
+- Four study levels: **10, 20, 40, or 80 words**.
+- Cards reveal reading, meaning, and example; answer by button, keyboard arrow, tap, or swipe.
+- Missed words repeat in review rounds; completed-session count increments only when a session is completed, not when ended early.
+- During study, the compact controls provide **終了**, **＋ 単語を追加**, and **🔎 単語を検索**.
 
-### AI tutor
+### AI study tools
 
-The Help button requests a live explanation for the current vocabulary card; explanations are not written to `db.json`.
+AI work is requested only when the learner clicks a relevant button; progress displays actual request stages and elapsed time.
 
-- Shows request lifecycle stages and elapsed time rather than invented percentages.
-- Displays headings, bold text, lists, and other Markdown using Marked, with generated HTML sanitized by DOMPurify.
-- Marked and DOMPurify are loaded from jsDelivr, so formatted output requires browser access to that CDN.
+- **AI tutor:** creates an explanation for the current card; Markdown is rendered with Marked and sanitized with DOMPurify.
+- **Example hint:** creates a Japanese example sentence on demand; its English translation is revealed separately.
+- Tutor explanations and generated hints are not written to the vocabulary JSON files.
 
-### Add Vocabulary
+### Add vocabulary
 
-The Add Vocabulary page builds an editable AI draft and lets you verify it before saving.
+Create an AI draft, check Jisho data, edit the fields, and explicitly save the entry.
 
-- Generates `word`, `reading`, `meaning`, `example`, and `translation` with Cloudflare Workers AI.
-- Shows actual request stages and elapsed time for AI vocabulary generation and example/translation generation.
-- Searches Jisho and lets you choose a result or copy its reading and/or meaning into the draft without overwriting the other fields.
-- Can generate an example sentence and English translation based on a selected Jisho result.
-- Shows raw AI output for troubleshooting; changes are only saved after you submit the form.
-- Prevents adding a duplicate word and sorts saved entries by reading, then word.
+- AI generates word, reading, meaning, example, and translation with progress tracking.
+- Jisho results can supply the preferred reading and meaning; Jisho lookup is used on the Add Vocabulary flow, not to overwrite readings during normal flashcard review.
+- When the input cannot be identified confidently, AI can suggest up to three likely alternatives.
+- Generate or enrich an example sentence and English translation on demand.
+- Duplicate words are rejected; saved entries are sorted by reading, then word.
 
-### Vocabulary data
+### Vocabulary search
 
-The database remains a JSON array and is not changed by tutor requests.
+The separate **🔎 単語を検索** page checks the main deck first, then Jisho, and only offers AI lookup when Jisho has no usable result or fails.
 
-Each entry should use these fields:
+- Select a database or Jisho result, generate an example with AI, then send the draft to Add Vocabulary for review.
+- Searching does not save anything by itself; saving still writes only to `db.json`.
+
+## Data format
+
+Each vocabulary file is a JSON array of entries using the same basic fields.
 
 ```json
 {
@@ -50,114 +56,78 @@ Each entry should use these fields:
 }
 ```
 
-- Local development reads and writes the project-root `db.json` when GitHub storage is not configured.
-- When GitHub settings are configured, the app reads and updates the selected JSON file through the GitHub Contents API.
-- The app can read older card fields `example_japanese` and `example_english` on the study page, but newly saved entries use `example` and `translation`.
+- `db.json` is the main writable deck; `common.json`, `school.json`, and `stations.json` are read-only in the app.
+- The study page also reads legacy `example_japanese` and `example_english` fields.
+- AI jobs and browser shuffle state are temporary/client-side state; tutor output is not persisted.
 
-### Session counter
+## Project layout
 
-The counter records completed study sessions, not the number of unique words learned.
-
-- Locally, the count is stored in `visits.json`.
-- When Azure Blob settings are present, the count is stored in a `visits.json` blob and uses `DefaultAzureCredential` for authentication.
-
-## Project files
-
-Keep the Flask entry point, AI helper, templates, and vocabulary JSON at the paths shown below.
+Run the app from the project root so the JSON paths and templates resolve correctly.
 
 ```text
 .
 ├── app.py
 ├── cloudflare_ai.py
 ├── db.json
-├── visits.json                 # created locally as needed
+├── common.json
+├── school.json
+├── stations.json
+├── visits.json                 # local session counter; created as needed
 └── templates/
     ├── index.html
-    └── add_vocabulary.html
+    ├── add_vocabulary.html
+    └── vocabulary_search.html
 ```
 
-## Requirements
+## Development and deployment
 
-Use Python 3.10 or later and install the packages imported by the app.
-
-```bash
-python -m pip install Flask requests azure-core azure-identity azure-storage-blob
-```
-
-## Configuration
-
-Set the environment variables for the services you use; never commit API tokens to the repository.
-
-| Variable                        | Required            | Purpose                                                                                                  |
-| ------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
-| `CLOUDFLARE_ACCOUNT_ID`         | Yes for AI features | Cloudflare account ID used by Workers AI.                                                                |
-| `CLOUDFLARE_API_TOKEN`          | Yes for AI features | API token authorized to call Workers AI.                                                                 |
-| `CLOUDFLARE_AI_CONNECT_TIMEOUT` | No                  | Connection timeout in seconds; defaults to `10`.                                                         |
-| `CLOUDFLARE_AI_READ_TIMEOUT`    | No                  | AI response read timeout in seconds; defaults to `75`.                                                   |
-| `GITHUB_TOKEN`                  | Optional            | Token with access to read and update the vocabulary file.                                                |
-| `GITHUB_REPOSITORY`             | Optional            | Repository in `owner/repo` form; enables GitHub-backed vocabulary storage when used with `GITHUB_TOKEN`. |
-| `GITHUB_BRANCH`                 | No                  | Branch used for the vocabulary file; defaults to `main`.                                                 |
-| `GITHUB_DB_PATH`                | No                  | Path to the vocabulary JSON file in the repository; defaults to `db.json`.                               |
-| `AZURE_STORAGE_ACCOUNT_URL`     | Optional            | Azure Storage account URL; enables Blob-backed session counter when used with the container setting.     |
-| `AZURE_STORAGE_CONTAINER_NAME`  | Optional            | Existing Blob container for `visits.json`; the app identity needs blob read/write access.                |
-
-If both GitHub settings are not configured, vocabulary is stored in the local `db.json`; if Azure Blob settings are absent, the counter uses local `visits.json`.
-
-## Run locally
-
-Run the app from the project root so that `db.json` and the `templates/` directory are found.
+Use the same `app.py`, helper module, and templates together so frontend requests match the backend routes.
 
 ```bash
+python -m pip install Flask requests azure-core azure-identity azure-storage-blob gunicorn
 python app.py
 ```
 
-Open `http://127.0.0.1:5000/` for study and `http://127.0.0.1:5000/add-vocabulary` to add an entry.
+- Local app: `http://127.0.0.1:5000/`.
+- Add page: `/add-vocabulary`.
+- Search page: `/vocabulary-search` (the older `/jisho-search` URL remains an alias).
+- Production Linux App Service starts the Flask app with Gunicorn; keep secrets in App Service settings, not source control.
 
-## API endpoints
+## Configuration
 
-These endpoints serve the browser pages and their AI, dictionary, and save requests.
+GitHub-backed JSON and Azure Blob counter storage are optional; without them, local JSON files are used for development.
 
-| Method | Endpoint                               | Purpose                                                         |
-| ------ | -------------------------------------- | --------------------------------------------------------------- |
-| `GET`  | `/api/vocabulary`                      | Load the vocabulary list.                                       |
-| `POST` | `/api/study-session/complete`          | Increment the completed-session counter.                        |
-| `POST` | `/api/vocabulary/explain`              | Start an asynchronous tutor explanation job.                    |
-| `GET`  | `/api/vocabulary/explain/<job_id>`     | Poll tutor job status and retrieve the explanation.             |
-| `POST` | `/api/vocabulary/generate/start`       | Start progress-tracked AI vocabulary generation.                |
-| `POST` | `/api/vocabulary/enrich-example/start` | Start progress-tracked example and translation generation.      |
-| `GET`  | `/api/vocabulary/ai-jobs/<job_id>`     | Poll Add Vocabulary AI job status.                              |
-| `POST` | `/api/vocabulary/generate`             | Backward-compatible synchronous vocabulary generation endpoint. |
-| `POST` | `/api/vocabulary/enrich-example`       | Backward-compatible synchronous example generation endpoint.    |
-| `POST` | `/api/vocabulary/jisho`                | Search Jisho.                                                   |
-| `POST` | `/api/vocabulary/save`                 | Validate and save an entry.                                     |
-| `GET`  | `/api/health`                          | Return a simple health status.                                  |
-| `GET`  | `/api/stats`                           | Return the current vocabulary count.                            |
+| Setting | Purpose |
+|---|---|
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account for Workers AI. |
+| `CLOUDFLARE_API_TOKEN` | Workers AI API token. |
+| `CLOUDFLARE_AI_CONNECT_TIMEOUT` / `CLOUDFLARE_AI_READ_TIMEOUT` | Optional AI request timeouts (defaults: 10 / 75 seconds). |
+| `GITHUB_TOKEN` | GitHub Contents API access token. |
+| `GITHUB_REPOSITORY` | Repository in `owner/repo` format. |
+| `GITHUB_BRANCH` | Branch for JSON files (default: `main`). |
+| `GITHUB_DB_PATH` | Main deck path (default: `db.json`). |
+| `GITHUB_COMMON_DB_PATH` / `GITHUB_SCHOOL_DB_PATH` / `GITHUB_STATIONS_DB_PATH` | Optional paths for read-only decks. |
+| `AZURE_STORAGE_ACCOUNT_URL` | Enables Blob-backed session counter when used with the container setting. |
+| `AZURE_STORAGE_CONTAINER_NAME` | Existing container for `visits.json`; app identity needs Blob read/write access. |
 
-AI job status is held in process memory for a short time; this state is temporary and is not persisted to `db.json`.
+## Main API routes
 
-## Deployment notes
+The browser uses these Flask routes for decks, search, progress-tracked AI jobs, and saving.
 
-Deploy `app.py`, `cloudflare_ai.py`, `templates/index.html`, and `templates/add_vocabulary.html` together so their routes and response formats match.
+- `GET /api/vocabulary?deck=main|common|school|stations` — load a deck.
+- `POST /api/vocabulary/search` — check `db.json`, then Jisho.
+- `POST /api/vocabulary/jisho` — Jisho lookup; `POST /api/vocabulary/save` — save to main deck.
+- `POST /api/vocabulary/generate/start`, `/api/vocabulary/suggest/start`, `/api/vocabulary/enrich-example/start`, `/api/vocabulary/hint/start` — start Add Vocabulary AI jobs.
+- `POST /api/vocabulary/explain` and `GET /api/vocabulary/explain/<job_id>` — tutor job and status.
+- `GET /api/vocabulary/ai-jobs/<job_id>` — poll Add Vocabulary AI job status.
+- `POST /api/study-session/complete` — increment completed sessions; `GET /api/health` — health check.
 
-- Configure the Cloudflare environment variables in the hosting service before using AI features.
-- For GitHub-backed storage, grant the token permission to read and update repository contents and set `GITHUB_DB_PATH` to the correct file.
-- For Azure Blob counter storage, enable the app's managed identity and grant it the required Blob data permissions on the target container.
-- The Markdown renderer depends on Marked and DOMPurify from a CDN; without those scripts, tutor output falls back to plain text.
-- Back up the existing files and `db.json` before deployment, then test vocabulary generation, Jisho selection, save, a complete study session, and tutor output.
+## Safety and troubleshooting
 
-## Troubleshooting
+Back up the current files and JSON decks before deployment; test each deck, search, AI actions, and saving after updates.
 
-Use the browser status messages and application logs to find the failing stage before changing working code.
-
-- **AI request fails:** check Cloudflare account/token settings, token permissions, timeout logs, and provider errors.
-- **Tutor stays in progress:** inspect the app logs and ensure the deployed `app.py` includes both tutor routes.
-- **Add Vocabulary progress fails:** ensure the deployed page uses the `/start` endpoints and the app provides the matching AI job status endpoint.
-- **Jisho search fails:** check outbound connectivity to `jisho.org` and try the search again.
-- **Save fails:** verify the local `db.json` is writable or that the GitHub token, repository, branch, and path are correct.
-- **Tutor Markdown appears as plain text:** check that the browser can load both jsDelivr scripts and that no content-security policy blocks them.
-
-## Data and security
-
-AI explanations and transient progress are not saved in the vocabulary JSON; only an explicitly saved vocabulary entry changes the database.
-
-Keep `CLOUDFLARE_API_TOKEN` and `GITHUB_TOKEN` in environment settings or a secret store, not in source control. The application code shown here does not add authentication to the pages or API routes by itself.
+- If AI fails, check Cloudflare credentials, model availability, timeouts, and App Service logs.
+- If GitHub reads or saves fail, check token permissions, repository, branch, and JSON paths.
+- If alternative decks fail to load, confirm their JSON files exist at the configured paths and contain arrays.
+- Tutor Markdown depends on browser access to the pinned Marked and DOMPurify scripts on jsDelivr.
+- The app code does not add authentication by itself; secure the app and API if it should not be publicly accessible.
