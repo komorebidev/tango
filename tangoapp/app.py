@@ -993,7 +993,6 @@ def save_vocabulary_entry():
         ), 500
 
 
-
 @app.route("/api/health")
 def api_health():
     return jsonify({"status": "ok"})
