@@ -4,19 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>単語を検索 | Tango</title>
+  <meta name="theme-color" content="#FFF5F5">
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="manifest" href="/static/site.webmanifest">
   <style>
     :root {
       color-scheme: light;
-      --bg: #f7f5ef;
-      --panel: #fffefa;
-      --text: #24332c;
-      --muted: #68766e;
-      --line: #e1e5dc;
-      --accent: #315b45;
-      --accent-hover: #244735;
-      --danger: #a33e36;
-      --success: #2d704e;
-      --soft-green: #edf4ed;
+      --bg: #FFF5F5;
+      --panel: #FFFCFC;
+      --text: #503C40;
+      --muted: #8C7378;
+      --line: #EBD5D9;
+      --accent: #C87985;
+      --accent-hover: #B86A78;
+      --danger: #A84D5B;
+      --success: #8E5964;
+      --soft-green: #FBECEF;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: radial-gradient(ellipse at 12% 0%, rgba(222,232,216,.55), transparent 34rem), var(--bg); color: var(--text); font: 16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
@@ -30,27 +34,27 @@
     .muted { color: var(--muted); }
     .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px,4vw,28px); margin-top: 18px; box-shadow: 0 8px 28px rgba(40,58,44,.045); }
     label { display: block; font-weight: 700; margin-bottom: 7px; }
-    input { width: 100%; border: 1px solid #d5ddd2; border-radius: 12px; background: #fff; color: var(--text); padding: 12px 14px; font: inherit; }
+    input { width: 100%; border: 1px solid #E6BFC6; border-radius: 12px; background: #fff; color: var(--text); padding: 12px 14px; font: inherit; }
     input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49,91,69,.13); }
     .field { margin: 16px 0; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
-    button { border: 1px solid #d7dfd4; border-radius: 999px; padding: 10px 17px; font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer; background: #fff; color: var(--text); }
-    button:hover:not(:disabled) { border-color: #a9bba9; background: #f6f8f3; }
+    button { border: 1px solid #EBD5D9; border-radius: 999px; padding: 10px 17px; font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer; background: #fff; color: var(--text); }
+    button:hover:not(:disabled) { border-color: #D9AAB2; background: #FFF5F5; }
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.primary:hover:not(:disabled) { background: var(--accent-hover); }
     button:disabled { opacity: .55; cursor: wait; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #93b99b; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #D9AAB2; outline-offset: 3px; }
     .hidden { display: none !important; }
     .status { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
     .status.error { color: var(--danger); }
     .status.success { color: var(--success); }
     .result-card { border: 1px solid var(--line); border-radius: 15px; padding: 17px; margin-top: 12px; background: #fff; }
-    .result-card.selected { border-color: var(--accent); background: #f6faf5; box-shadow: 0 0 0 2px rgba(49,91,69,.1); }
+    .result-card.selected { border-color: var(--accent); background: #FBECEF; box-shadow: 0 0 0 2px rgba(49,91,69,.1); }
     .result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .word { font-size: 1.25rem; font-weight: 800; overflow-wrap: anywhere; }
     .reading { color: var(--muted); margin-top: 3px; }
     .meaning { margin: 10px 0; overflow-wrap: anywhere; }
-    .tag { display: inline-block; border: 1px solid #dce5d9; background: var(--soft-green); color: #486650; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
+    .tag { display: inline-block; border: 1px solid #EBD5D9; background: var(--soft-green); color: #8C5964; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
     .progress { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 14px; margin-top: 14px; }
     .progress h3 { margin: 0 0 8px; font-size: 1rem; }
     .progress ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
@@ -62,7 +66,9 @@
     .example { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 15px; }
     .example-ja { font-size: 1.12rem; line-height: 1.8; }
     .example-en { color: var(--muted); margin-top: 7px; }
-    @media (max-width: 600px) { main { margin-top: 22px; } .panel { border-radius: 16px; } .actions button { flex: 1 1 auto; } }
+    button { min-height: 48px; touch-action: manipulation; transition: background-color .15s ease, border-color .15s ease, transform .12s ease; }
+    button:active { transform: scale(.98); }
+    @media (max-width: 600px) { main { margin-top: 22px; } .panel { border-radius: 16px; } .actions button { flex: 1 1 auto; } input { min-height: 48px; font-size: 16px; } }
   </style>
 </head>
 <body>

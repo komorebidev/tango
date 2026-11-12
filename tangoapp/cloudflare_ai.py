@@ -4,6 +4,8 @@ import time
 
 import requests
 
+from ai_credits import record_ai_usage
+
 DEFAULT_MODEL = "@cf/qwen/qwen3.8-27b"
 CLOUDFLARE_API_URL = (
     "https://api.cloudflare.com/client/v4/accounts/"
@@ -13,6 +15,25 @@ CLOUDFLARE_API_URL = (
 logger = logging.getLogger(__name__)
 CONNECT_TIMEOUT_SECONDS = float(os.getenv("CLOUDFLARE_AI_CONNECT_TIMEOUT", "10"))
 READ_TIMEOUT_SECONDS = float(os.getenv("CLOUDFLARE_AI_READ_TIMEOUT", "75"))
+
+
+def _reported_neuron_usage(response, payload, ai_result):
+    """Read Cloudflare's per-request usage when the response provides it.
+
+    `cf-ai-neurons` and `usage.neurons` are currently observed response
+    fields, not a documented quota API. Do not estimate a value if absent.
+    """
+    header_value = response.headers.get("cf-ai-neurons")
+    if header_value not in (None, ""):
+        return header_value
+
+    for container in (payload, ai_result):
+        if not isinstance(container, dict):
+            continue
+        usage = container.get("usage")
+        if isinstance(usage, dict) and usage.get("neurons") is not None:
+            return usage["neurons"]
+    return None
 
 
 def run_ai(messages: list[dict]) -> dict:
@@ -84,8 +105,16 @@ def run_ai(messages: list[dict]) -> dict:
         raise RuntimeError(f"Cloudflare AI request failed: {errors}")
 
     ai_result = result.get("result", {})
+    usage = _reported_neuron_usage(response, result, ai_result)
+    try:
+        record_ai_usage(usage)
+    except Exception:
+        # Credit bookkeeping must never turn a successful inference into a failed request.
+        logger.exception("[cloudflare-ai] could_not_record_usage usage=%r", usage)
+
     logger.info(
-        "[cloudflare-ai] request_succeeded elapsed_seconds=%.2f",
+        "[cloudflare-ai] request_succeeded elapsed_seconds=%.2f reported_usage=%s",
         time.perf_counter() - started,
+        usage if usage is not None else "unavailable",
     )
     return ai_result
