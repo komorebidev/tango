@@ -10,42 +10,33 @@
 
   <title>追加 | 単語</title>
 
-  <meta name="theme-color" content="#fff5f5">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Tango">
-  <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/static/manifest.json">
-
   <style>
 
     :root {
 
       color-scheme: light;
 
-      --bg: #fff5f5;
+      --bg: #f7f5ef;
 
-      --panel: #fffdfd;
+      --panel: #fffefa;
 
-      --text: #503c40;
+      --text: #24332c;
 
-      --muted: #8b7378;
+      --muted: #68766e;
 
-      --line: #f0dfe2;
+      --line: #e1e5dc;
 
-      --accent: #c87985;
+      --accent: #315b45;
 
-      --accent-hover: #ad626f;
+      --accent-hover: #244735;
 
-      --danger: #a83f50;
+      --danger: #a33e36;
 
-      --success: #8c5362;
+      --success: #2d704e;
 
-      --soft-green: #f2dde0;
+      --soft-green: #edf4ed;
 
-      --soft-rose: #fff0f2;
+      --soft-rose: #fbefec;
 
     }
 
@@ -59,7 +50,7 @@
 
       background:
 
-        radial-gradient(ellipse at 12% 0%, rgba(242, 221, 224, .72), transparent 34rem),
+        radial-gradient(ellipse at 12% 0%, rgba(222, 232, 216, .55), transparent 34rem),
 
         var(--bg);
 
@@ -103,7 +94,7 @@
 
       margin-top: 18px;
 
-      box-shadow: 0 8px 28px rgba(128, 77, 89, .055);
+      box-shadow: 0 8px 28px rgba(40, 58, 44, .045);
 
     }
 
@@ -113,7 +104,7 @@
 
     input, textarea {
 
-      width: 100%; border: 1px solid #e8cfd4; border-radius: 12px;
+      width: 100%; border: 1px solid #d5ddd2; border-radius: 12px;
 
       background: #fff; color: var(--text); padding: 12px 14px; font: inherit;
 
@@ -121,7 +112,7 @@
 
     }
 
-    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 121, 133, .18); }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49, 91, 69, .13); }
 
     input::placeholder, textarea::placeholder { color: #9aa59b; }
 
@@ -135,29 +126,23 @@
 
     button {
 
-      border: 1px solid #ead5d9; border-radius: 14px; padding: 12px 18px;
+      border: 1px solid #d7dfd4; border-radius: 999px; padding: 10px 17px;
 
-      min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: rgba(200, 121, 133, .16);
-
-      font: inherit; font-size: 1rem; font-weight: 750; cursor: pointer;
+      font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer;
 
       background: #fff; color: var(--text); transition: transform .15s, background .15s, border-color .15s;
 
     }
 
-    button:hover:not(:disabled) { transform: translateY(-1px); border-color: #d9a2ac; background: #fff5f6; }
+    button:hover:not(:disabled) { transform: translateY(-1px); border-color: #a9bba9; background: #f6f8f3; }
 
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
 
-    button:focus-visible, a:focus-visible { outline: 3px solid #e3a8b2; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #93b99b; outline-offset: 3px; }
 
     button:disabled { opacity: .55; cursor: wait; transform: none; }
-
-    .credits { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-    .credits strong { color: var(--accent); }
-    .credits span { color: var(--muted); font-size: .82rem; }
     .status { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
 
     .status.error { color: var(--danger); }
@@ -180,7 +165,7 @@
 
     .japanese { font-size: 1.12rem; font-weight: 800; }
 
-    .tag { display: inline-block; border: 1px solid #ecd0d6; background: var(--soft-green); color: #8c5362; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
+    .tag { display: inline-block; border: 1px solid #dce5d9; background: var(--soft-green); color: #486650; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
 
     .meaning-text { margin: 10px 0; overflow-wrap: anywhere; }
 
@@ -214,13 +199,7 @@
 
       .panel { border-radius: 16px; }
 
-      .actions { gap: 10px; }
-
-      .actions button { flex: 1 1 100%; width: 100%; min-height: 52px; }
-
-      button { min-height: 52px; padding: 13px 16px; }
-
-      input, textarea { font-size: 16px; min-height: 48px; }
+      .actions button { flex: 1 1 auto; }
 
     }
 
@@ -239,15 +218,7 @@
   <h1>単語を追加</h1>
 
   <p class="muted intro">AI、Jisho、または手動入力で単語カードを作成できます。</p>
-
-  <div class="credits" role="status" aria-live="polite">
-    <strong id="credits-value">Credits remaining: 読み込み中…</strong>
-    <span id="credits-note">AIを使った処理の後に更新します。</span>
-  </div>
-
-
-
-  <section class="panel" aria-labelledby="generate-heading">
+<section class="panel" aria-labelledby="generate-heading">
 
     <span class="section-kicker">STEP 1 · CREATE A DRAFT</span>
 
@@ -417,8 +388,6 @@
 
   const jishoButton = document.getElementById('jisho-button');
   const manualButton = document.getElementById('manual-button');
-  const creditsValue = document.getElementById('credits-value');
-  const creditsNote = document.getElementById('credits-note');
   const jishoExampleButton = document.getElementById('generate-jisho-example-button');
 
   const generateStatus = document.getElementById('generate-status');
@@ -482,22 +451,6 @@
     return data;
 
   }
-
-
-  async function refreshCredits() {
-    try {
-      const response = await fetch('/api/vocabulary/credits', { cache: 'no-store' });
-      const data = await readResponse(response);
-      const remaining = Math.max(0, Number(data.remaining) || 0);
-      currentCreditsRemaining = remaining;
-      creditsValue.textContent = `Credits remaining: ${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(remaining)}`;
-      creditsNote.textContent = data.tracked
-        ? 'TangoのAI使用量を反映 · 毎日09:00 JSTにリセット'
-        : '一部のAI使用量を取得できませんでした。残高は実際より多い可能性があります。';
-      generateButton.disabled = remaining <= 0 || aiRequestInProgress;
-      if (remaining <= 0) {
-        generateStatus.textContent = '本日のCreditsを使い切りました。Jisho検索または手動入力を利用してください。';
-      }
     } catch (error) {
       creditsValue.textContent = 'Credits remaining: unavailable';
       creditsNote.textContent = '残高を取得できません。AI検索は利用可能な場合があります。';
@@ -518,8 +471,6 @@
   const stageOrder = ['request', 'accepted', 'inference', 'response_received', 'completed'];
 
   let lastAiJobElapsed = 0;
-  let currentCreditsRemaining = null;
-  let aiRequestInProgress = false;
 
   const stageLabels = {
 
@@ -631,8 +582,6 @@
 
         if (status.status === 'failed') {
 
-          await refreshCredits();
-
           renderAiProgress(title, 'failed', elapsed, true, status.failed_at_stage || 'inference');
 
           const error = new Error(status.error || 'AI処理に失敗しました。');
@@ -648,8 +597,6 @@
         if (status.status === 'completed') {
 
           lastAiJobElapsed = elapsed;
-
-          await refreshCredits();
 
           return status.result || {};
 
@@ -796,12 +743,7 @@
 
 
   async function requestAlternativeSuggestions(inputWord, reason) {
-    if (currentCreditsRemaining !== null && currentCreditsRemaining <= 0) {
-      setStatus(suggestStatus, '本日のCreditsを使い切りました。Jisho検索または手動入力を利用してください。');
-      return;
-    }
-
-    suggestSection.classList.remove('hidden');
+suggestSection.classList.remove('hidden');
 
     suggestResults.replaceChildren();
 
@@ -851,7 +793,6 @@
 
 
 
-    aiRequestInProgress = true;
 
     generateButton.disabled = true;
 
@@ -939,9 +880,7 @@
 
     } finally {
 
-      aiRequestInProgress = false;
-
-      generateButton.disabled = currentCreditsRemaining !== null && currentCreditsRemaining <= 0;
+      generateButton.disabled = false;
 
     }
 
@@ -1203,8 +1142,6 @@
 
       jishoButton.disabled = false;
 
-      await refreshCredits();
-
     }
 
   });
@@ -1228,11 +1165,7 @@
   });
 
   jishoExampleButton.addEventListener('click', async () => {
-    if (currentCreditsRemaining !== null && currentCreditsRemaining <= 0) {
-      setStatus(saveStatus, '本日のCreditsを使い切りました。例文は手動で入力してください。', 'error');
-      return;
-    }
-    const word = fields.word.value.trim();
+const word = fields.word.value.trim();
     if (!word) {
       setStatus(saveStatus, '先に単語を入力してください。', 'error');
       return;
@@ -1245,7 +1178,6 @@
       });
     } finally {
       jishoExampleButton.disabled = false;
-      await refreshCredits();
     }
   });
 
@@ -1384,7 +1316,6 @@
 
 
   applyJishoPrefill();
-  refreshCredits();
 
 </script>
 

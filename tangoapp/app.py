@@ -20,7 +20,6 @@ from azure.storage.blob import BlobClient
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from cloudflare_ai import run_ai
-from ai_credits import get_credit_balance
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
@@ -993,23 +992,6 @@ def save_vocabulary_entry():
             {"error": f"Could not save vocabulary: {exc}"}
         ), 500
 
-
-@app.route("/api/vocabulary/credits", methods=["GET"])
-def api_vocabulary_credits():
-    """Return the current daily Tango credit balance."""
-    try:
-        balance = get_credit_balance()
-        response = jsonify({
-            "remaining": balance["remaining"],
-            "date": balance["date"],
-            "tracked": balance.get("tracked", True),
-            "source": "successful_tango_ai_calls",
-        })
-        response.headers["Cache-Control"] = "no-store"
-        return response
-    except Exception:
-        app.logger.exception("Could not read daily AI credit balance")
-        return jsonify({"error": "Could not load the credit balance."}), 503
 
 
 @app.route("/api/health")
