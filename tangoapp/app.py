@@ -17,13 +17,23 @@ from azure.core.exceptions import (
 )
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobClient
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from cloudflare_ai import run_ai
 from ai_credits import get_credit_balance
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
+
+# Serve the favicon from the conventional root URL used by browsers.
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(
+        app.static_folder,
+        "favicon.ico",
+        mimetype="image/vnd.microsoft.icon",
+    )
+
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "db.json"
