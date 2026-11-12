@@ -10,33 +10,42 @@
 
   <title>追加 | 単語</title>
 
+  <meta name="theme-color" content="#fff5f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Tango">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/static/manifest.json">
+
   <style>
 
     :root {
 
       color-scheme: light;
 
-      --bg: #f7f5ef;
+      --bg: #fff5f5;
 
-      --panel: #fffefa;
+      --panel: #fffdfd;
 
-      --text: #24332c;
+      --text: #503c40;
 
-      --muted: #68766e;
+      --muted: #8b7378;
 
-      --line: #e1e5dc;
+      --line: #f0dfe2;
 
-      --accent: #315b45;
+      --accent: #c87985;
 
-      --accent-hover: #244735;
+      --accent-hover: #ad626f;
 
-      --danger: #a33e36;
+      --danger: #a83f50;
 
-      --success: #2d704e;
+      --success: #8c5362;
 
-      --soft-green: #edf4ed;
+      --soft-green: #f2dde0;
 
-      --soft-rose: #fbefec;
+      --soft-rose: #fff0f2;
 
     }
 
@@ -50,7 +59,7 @@
 
       background:
 
-        radial-gradient(ellipse at 12% 0%, rgba(222, 232, 216, .55), transparent 34rem),
+        radial-gradient(ellipse at 12% 0%, rgba(242, 221, 224, .72), transparent 34rem),
 
         var(--bg);
 
@@ -94,7 +103,7 @@
 
       margin-top: 18px;
 
-      box-shadow: 0 8px 28px rgba(40, 58, 44, .045);
+      box-shadow: 0 8px 28px rgba(128, 77, 89, .055);
 
     }
 
@@ -104,7 +113,7 @@
 
     input, textarea {
 
-      width: 100%; border: 1px solid #d5ddd2; border-radius: 12px;
+      width: 100%; border: 1px solid #e8cfd4; border-radius: 12px;
 
       background: #fff; color: var(--text); padding: 12px 14px; font: inherit;
 
@@ -112,7 +121,7 @@
 
     }
 
-    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49, 91, 69, .13); }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 121, 133, .18); }
 
     input::placeholder, textarea::placeholder { color: #9aa59b; }
 
@@ -126,23 +135,26 @@
 
     button {
 
-      border: 1px solid #d7dfd4; border-radius: 999px; padding: 10px 17px;
+      border: 1px solid #ead5d9; border-radius: 14px; padding: 12px 18px;
 
-      font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer;
+      min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: rgba(200, 121, 133, .16);
+
+      font: inherit; font-size: 1rem; font-weight: 750; cursor: pointer;
 
       background: #fff; color: var(--text); transition: transform .15s, background .15s, border-color .15s;
 
     }
 
-    button:hover:not(:disabled) { transform: translateY(-1px); border-color: #a9bba9; background: #f6f8f3; }
+    button:hover:not(:disabled) { transform: translateY(-1px); border-color: #d9a2ac; background: #fff5f6; }
 
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
 
-    button:focus-visible, a:focus-visible { outline: 3px solid #93b99b; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #e3a8b2; outline-offset: 3px; }
 
     button:disabled { opacity: .55; cursor: wait; transform: none; }
+
     .status { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
 
     .status.error { color: var(--danger); }
@@ -165,7 +177,7 @@
 
     .japanese { font-size: 1.12rem; font-weight: 800; }
 
-    .tag { display: inline-block; border: 1px solid #dce5d9; background: var(--soft-green); color: #486650; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
+    .tag { display: inline-block; border: 1px solid #ecd0d6; background: var(--soft-green); color: #8c5362; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
 
     .meaning-text { margin: 10px 0; overflow-wrap: anywhere; }
 
@@ -199,7 +211,13 @@
 
       .panel { border-radius: 16px; }
 
-      .actions button { flex: 1 1 auto; }
+      .actions { gap: 10px; }
+
+      .actions button { flex: 1 1 100%; width: 100%; min-height: 52px; }
+
+      button { min-height: 52px; padding: 13px 16px; }
+
+      input, textarea { font-size: 16px; min-height: 48px; }
 
     }
 
@@ -218,7 +236,10 @@
   <h1>単語を追加</h1>
 
   <p class="muted intro">AI、Jisho、または手動入力で単語カードを作成できます。</p>
-<section class="panel" aria-labelledby="generate-heading">
+
+
+
+  <section class="panel" aria-labelledby="generate-heading">
 
     <span class="section-kicker">STEP 1 · CREATE A DRAFT</span>
 
@@ -451,12 +472,8 @@
     return data;
 
   }
-    } catch (error) {
-      creditsValue.textContent = 'Credits remaining: unavailable';
-      creditsNote.textContent = '残高を取得できません。AI検索は利用可能な場合があります。';
-      console.warn('Could not refresh AI credits:', error);
-    }
-  }
+
+
 
 
 
@@ -743,7 +760,8 @@
 
 
   async function requestAlternativeSuggestions(inputWord, reason) {
-suggestSection.classList.remove('hidden');
+
+    suggestSection.classList.remove('hidden');
 
     suggestResults.replaceChildren();
 
@@ -790,9 +808,6 @@ suggestSection.classList.remove('hidden');
     const word = wordInput.value.trim();
 
     if (!word) return;
-
-
-
 
     generateButton.disabled = true;
 
@@ -879,7 +894,6 @@ suggestSection.classList.remove('hidden');
       }
 
     } finally {
-
       generateButton.disabled = false;
 
     }
@@ -1165,7 +1179,7 @@ suggestSection.classList.remove('hidden');
   });
 
   jishoExampleButton.addEventListener('click', async () => {
-const word = fields.word.value.trim();
+    const word = fields.word.value.trim();
     if (!word) {
       setStatus(saveStatus, '先に単語を入力してください。', 'error');
       return;
