@@ -2387,6 +2387,13 @@
     "translation": "He is irresponsible."
   },
   {
+    "word": "弾道予測",
+    "reading": "だんどうよそく",
+    "meaning": "ballistic trajectory prediction",
+    "example": "弾道予測は気流の影響を考慮しなければならない。",
+    "translation": "Ballistic trajectory prediction must take the influence of airflow into account."
+  },
+  {
     "word": "断念",
     "reading": "だんねん",
     "meaning": "giving up; abandoning a plan",
