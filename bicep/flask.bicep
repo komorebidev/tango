@@ -5,6 +5,10 @@ param location string
 param suffix string
 @description('Resource ID of the App Service Plan.')
 param appServicePlanId string
+@description('Azure AI Services resource name.')
+param aiServiceName string
+@description('Azure model deployment name.')
+param modelDeploymentName string
 // @description('Application (client) ID of the Entra app registration.')
 // param entraClientId string
 // @description('Tenant ID of the Entra directory.')
@@ -36,11 +40,11 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
         {
           name: 'GITHUB_BRANCH'
           value: 'main'
-        }
+          }
         {
           name: 'GITHUB_DB_PATH'
           value: 'db.json'
-        }
+          }
         {
           name: 'SCM_DO_BUILD_DURING_DEPLOYMENT'
           value: 'true'
@@ -60,6 +64,14 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
         {
           name: 'CLOUDFLARE_API_TOKEN'
           value: ''
+        }
+        {
+          name: 'AZURE_AI_ENDPOINT'
+          value: 'https://${aiServiceName}.cognitiveservices.azure.com/'
+        }
+        {
+          name: 'AZURE_AI_DEPLOYMENT'
+          value: modelDeploymentName
         }
         {
           name: 'AZURE_STORAGE_ACCOUNT_URL'

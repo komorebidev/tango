@@ -20,6 +20,7 @@ from azure.storage.blob import BlobClient
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from cloudflare_ai import run_ai
+from ai_fallback import run_ai_with_fallback
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
@@ -452,7 +453,7 @@ def _build_vocabulary_result(word, on_response=None):
         )},
         {"role": "user", "content": f"Create a vocabulary entry for this Japanese input: {word}"}
     ]
-    ai_result = run_ai(messages)
+    ai_result = run_ai_with_fallback(messages)
     if on_response:
         on_response()
     entry, raw_output = extract_ai_json(ai_result)
@@ -492,7 +493,7 @@ def _build_vocabulary_suggestions(word, on_response=None):
         )},
         {"role": "user", "content": f"Suggest up to three likely intended Japanese words for this input: {word}"}
     ]
-    ai_result = run_ai(messages)
+    ai_result = run_ai_with_fallback(messages)
     if on_response:
         on_response()
     entry, raw_output = extract_ai_json(ai_result)
@@ -516,7 +517,7 @@ def _build_example_result(word, reading, meaning, on_response=None):
             "Create a natural example sentence and its English translation."
         )}
     ]
-    ai_result = run_ai(messages)
+    ai_result = run_ai_with_fallback(messages)
     if on_response:
         on_response()
     entry, raw_output = extract_ai_json(ai_result)

@@ -1,0 +1,18 @@
+import logging
+import requests
+from cloudflare_ai import run_ai
+from azure_ai import run_azure_ai
+logger = logging.getLogger(__name__)
+
+def run_ai_with_fallback(messages: list[dict]) -> dict:
+    """Use Azure only for Cloudflare timeouts, rate limits, and server errors."""
+    try:
+        return run_ai(messages)
+    except requests.Timeout:
+        logger.warning("[ai-fallback] Cloudflare timed out; trying Azure")
+    except requests.HTTPError as exc:
+        status = exc.response.status_code if exc.response is not None else None
+        if status != 429 and (status is None or status < 500):
+            raise
+        logger.warning("[ai-fallback] Cloudflare returned HTTP %s; trying Azure", status)
+    return run_azure_ai(messages)
