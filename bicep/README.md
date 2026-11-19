@@ -99,19 +99,6 @@ $p=(az webapp show -n tangoapp-d3c0 -g tango-d3c0 --query serverFarmId -o tsv).S
 ```powershell
 $p=(az webapp show -n tangoapp-d3c0 -g tango-d3c0 --query serverFarmId -o tsv).Split('/')[-1]; az appservice plan update -n $p -g tango-d3c0 --sku B1
 ```
-
-# Azure Test Lab — RDP Client IP
-
-```
-
-## Check service plan tier
-
-* Make sure it is free tier
-
-```powershell
-az appservice plan list --query "[].{Name:name, ResourceGroup:resourceGroup, Location:location, Tier:sku.tier, SKU:sku.name, Capacity:sku.capacity}" -o table
-```
-
 ## Cleanup
 
 ```powershell
