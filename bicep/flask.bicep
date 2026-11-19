@@ -1,23 +1,16 @@
 targetScope = 'resourceGroup'
-
 @description('Azure region for the web app.')
 param location string
-
 @description('Suffix derived from the subscription ID.')
 param suffix string
-
 @description('Resource ID of the App Service Plan.')
 param appServicePlanId string
-
-//@description('Application (client) ID of the Entra app registration.')
-//param entraClientId string
-
-//@description('Tenant ID of the Entra directory.')
-//param entraTenantId string
-
+// @description('Application (client) ID of the Entra app registration.')
+// param entraClientId string
+// @description('Tenant ID of the Entra directory.')
+// param entraTenantId string
 var webAppName = 'tangoapp-${suffix}'
 var storageAccountName = 'tangodata${suffix}'
-
 resource webApp 'Microsoft.Web/sites@2024-04-01' = {
   name: webAppName
   location: location
@@ -36,18 +29,18 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
       appSettings: [
-        { 
+        {
           name: 'GITHUB_REPOSITORY'
-          value: 'komorebidev/tango' 
+          value: 'komorebidev/tango'
         }
-        { 
+        {
           name: 'GITHUB_BRANCH'
           value: 'main'
-          }
-        { 
+        }
+        {
           name: 'GITHUB_DB_PATH'
           value: 'db.json'
-          }
+        }
         {
           name: 'SCM_DO_BUILD_DURING_DEPLOYMENT'
           value: 'true'
@@ -80,7 +73,6 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
     }
   }
 }
-
 resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
   parent: webApp
   name: 'authsettingsV2'
@@ -105,10 +97,10 @@ resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
           allowedAudiences: [
             entraClientId
           ]
-    */
         }
       }
     }
+    */
     login: {
       tokenStore: {
         enabled: false
@@ -116,7 +108,6 @@ resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
     }
   }
 }
-
 output webAppName string = webApp.name
 output webAppUrl string = 'https://${webApp.properties.defaultHostName}'
 output webAppHostName string = webApp.properties.defaultHostName
