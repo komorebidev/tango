@@ -9,11 +9,11 @@ param suffix string
 @description('Resource ID of the App Service Plan.')
 param appServicePlanId string
 
-@description('Application (client) ID of the Entra app registration.')
-param entraClientId string
+//@description('Application (client) ID of the Entra app registration.')
+//param entraClientId string
 
-@description('Tenant ID of the Entra directory.')
-param entraTenantId string
+//@description('Tenant ID of the Entra directory.')
+//param entraTenantId string
 
 var webAppName = 'tangoapp-${suffix}'
 var storageAccountName = 'tangodata${suffix}'
@@ -93,6 +93,7 @@ resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
       requireAuthentication: false
       unauthenticatedClientAction: 'AllowAnonymous'
     }
+    /*
     identityProviders: {
       azureActiveDirectory: {
         enabled: true
@@ -104,6 +105,7 @@ resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
           allowedAudiences: [
             entraClientId
           ]
+    */
         }
       }
     }

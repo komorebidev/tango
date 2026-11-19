@@ -32,6 +32,8 @@ module flask './flask.bicep' = {
   scope: rg
   name: 'flask-deployment'
   params: {
+    //entraClientId: entraClientId
+    //entraTenantId: entraTenantId
     location: location
     suffix: suffix
     appServicePlanId: servicePlan.outputs.appServicePlanId
