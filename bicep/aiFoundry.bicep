@@ -6,7 +6,7 @@ param location string
 @description('Name of the Azure AI Services resource, defined in main.bicep.')
 param aiServiceName string
 
-@description('Name of the Qwen model deployment, defined in main.bicep.')
+@description('Name of the GPT model deployment, defined in main.bicep.')
 param modelDeploymentName string
 
 resource aiService 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
@@ -22,7 +22,7 @@ resource aiService 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
   }
 }
 
-resource qwenDeployment 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
+resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
   parent: aiService
   name: modelDeploymentName
   sku: {
@@ -31,13 +31,13 @@ resource qwenDeployment 'Microsoft.CognitiveServices/accounts/deployments@2024-1
   }
   properties: {
     model: {
-      format: 'Alibaba'
-      name: 'qwen3-32b'
-      version: '1'
+      format: 'OpenAI'
+      name: 'gpt-5.6-luna'
+      version: '2026-07-09'
     }
   }
 }
 
 output aiServiceName string = aiService.name
 output aiEndpoint string = aiService.properties.endpoint
-output modelDeploymentName string = qwenDeployment.name
+output modelDeploymentName string = gptDeployment.name

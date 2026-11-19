@@ -12,7 +12,7 @@ param location string = 'japaneast'
 var suffix = substring(subscription().id, length(subscription().id) - 4, 4)
 var resourceGroupName = 'tango-${suffix}'
 var aiServiceName = 'tangoai-${suffix}'
-var modelDeploymentName = 'qwen3-32b'
+var modelDeploymentName = 'gpt-5.6-luna'
 
 resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
