@@ -27,13 +27,13 @@ resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2024-10
   name: modelDeploymentName
   sku: {
     name: 'GlobalStandard'
-    capacity: 50
+    capacity: 1
   }
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-5.6-luna'
-      version: '2026-07-09'
+      name: 'gpt-4.1-mini'
+      version: '2025-04-14'
     }
   }
 }
