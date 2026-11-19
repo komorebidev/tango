@@ -1,5 +1,8 @@
 targetScope = 'resourceGroup'
 
+@description('Principal ID of the Flask App Service managed identity.')
+param webAppPrincipalId string
+
 @description('Azure region for the AI Services resource.')
 param location string
 
