@@ -11,6 +11,8 @@ param entraTenantId string
 
 var suffix = substring(subscription().id, length(subscription().id) - 4, 4)
 var resourceGroupName = 'tango-${suffix}'
+var aiServiceName = 'tangoai-${suffix}'
+var modelDeploymentName = 'qwen3-32b'
 
 resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
@@ -38,6 +40,16 @@ module flask './flask.bicep' = {
   }
 }
 
+module aiFoundry './aiFoundry.bicep' = {
+  scope: rg
+  name: 'ai-foundry-deployment'
+  params: {
+    location: location
+    aiServiceName: aiServiceName
+    modelDeploymentName: modelDeploymentName
+  }
+}
+
 module blob './blob.bicep' = {
   scope: rg
   name: 'blob-deployment'
@@ -54,3 +66,6 @@ output webAppUrl string = flask.outputs.webAppUrl
 output storageAccountName string = blob.outputs.storageAccountName
 output storageAccountUrl string = blob.outputs.storageAccountUrl
 output storageContainerName string = blob.outputs.containerName
+output aiServiceName string = aiFoundry.outputs.aiServiceName
+output aiEndpoint string = aiFoundry.outputs.aiEndpoint
+output aiModelDeploymentName string = aiFoundry.outputs.modelDeploymentName
