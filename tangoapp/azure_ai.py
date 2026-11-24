@@ -5,7 +5,7 @@ from azure.identity import DefaultAzureCredential
 logger = logging.getLogger(__name__)
 AZURE_AI_API_VERSION = "2024-10-21"
 
-def run_azure_ai(messages: list[dict]) -> dict:
+def run_azure_ai(messages: list[dict], json_mode: bool = False) -> dict:
     """Return an Azure OpenAI chat-completions response matching Cloudflare's shape."""
     endpoint = os.getenv("AZURE_AI_ENDPOINT", "").rstrip("/")
     deployment = os.getenv("AZURE_AI_DEPLOYMENT", "")
@@ -14,12 +14,15 @@ def run_azure_ai(messages: list[dict]) -> dict:
     credential = DefaultAzureCredential()
     token = credential.get_token("https://cognitiveservices.azure.com/.default").token
     url = f"{endpoint}/openai/deployments/{deployment}/chat/completions"
+    payload = {"messages": messages, "max_completion_tokens": 2000}
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
     try:
         response = requests.post(
             url,
             params={"api-version": AZURE_AI_API_VERSION},
             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-            json={"messages": messages, "max_completion_tokens": 1000},
+            json=payload,
             timeout=(20, 60),
         )
         response.raise_for_status()
@@ -29,5 +32,11 @@ def run_azure_ai(messages: list[dict]) -> dict:
         raise
     if not result.get("choices"):
         raise RuntimeError("Azure AI returned no choices.")
+    choice = result["choices"][0]
+    if choice.get("finish_reason") == "length":
+        raise RuntimeError("Azure AI response exceeded the completion token limit.")
+    content = choice.get("message", {}).get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise RuntimeError("Azure AI returned empty response content.")
     logger.info("[azure-ai] request_succeeded deployment=%s", deployment)
     return result
