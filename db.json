@@ -2940,6 +2940,13 @@
     "translation": "Traffic accidents are frequently occurring in this area."
   },
   {
+    "word": "保って",
+    "reading": "たもって",
+    "meaning": "to keep; to maintain; to preserve (て-form of 保つ)",
+    "example": "この温度を一定に保ってください。",
+    "translation": "Please keep this temperature constant."
+  },
+  {
     "word": "多様化",
     "reading": "たようか",
     "meaning": "diversification; diversity",
