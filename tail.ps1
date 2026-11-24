@@ -1,0 +1,1 @@
+az webapp log tail --name tangoapp-d3c0 --resource-group tango-d3c0
