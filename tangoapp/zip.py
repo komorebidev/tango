@@ -1,0 +1,1 @@
+python -c "import os, zipfile; zip_path = '../app.zip'; zipf = zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED); [zipf.write(os.path.relpath(os.path.join(r, f), '.')) for r, d, fs in os.walk('.') for f in fs if os.path.relpath(os.path.join(r, f), '.') != '../app.zip']; zipf.close(); print(f'Successfully created zip at: {os.path.abspath(zip_path)}')"
