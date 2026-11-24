@@ -17,7 +17,7 @@ def run_ai_with_fallback(
         logger.warning("[ai-fallback] Cloudflare timed out; trying Azure")
     except requests.HTTPError as exc:
         status = exc.response.status_code if exc.response is not None else None
-        if status != 429 and (status is None or status < 500):
+        if status not in (408, 429) and (status is None or status < 500):
             raise
         logger.warning("[ai-fallback] Cloudflare returned HTTP %s; trying Azure", status)
 
