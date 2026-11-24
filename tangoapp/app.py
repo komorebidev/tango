@@ -21,6 +21,7 @@ from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from cloudflare_ai import run_ai
 from ai_fallback import run_ai_with_fallback
+from azure_ai import run_azure_ai
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
@@ -1031,7 +1032,7 @@ def _generate_reading(job_id, level, length):
             {"role": "user", "content": f"Level: {level}; approximate Japanese character count: {target_chars}.\nVocabulary to incorporate naturally: {json.dumps(words, ensure_ascii=False)}"}
         ]
         _set_reading_stage(job_id, "inference", "Cloudflare AIで文章を生成中（必要に応じてAzureへ切替）")
-        result = run_ai_with_fallback(messages, read_timeout=180, max_completion_tokens=12000)
+        result = run_azure_ai(messages, json_mode=True, read_timeout=180, max_completion_tokens=12000)
         _set_reading_stage(job_id, "validating", "AI応答と単語候補を確認中")
         parsed, _ = extract_ai_json(result)
         title = str(parsed.get("title", "")).strip()
