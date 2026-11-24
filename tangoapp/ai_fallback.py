@@ -15,4 +15,8 @@ def run_ai_with_fallback(messages: list[dict]) -> dict:
         if status != 429 and (status is None or status < 500):
             raise
         logger.warning("[ai-fallback] Cloudflare returned HTTP %s; trying Azure", status)
-    return run_azure_ai(messages)
+    json_mode = any(
+        message.get("role") == "system" and "JSON object" in str(message.get("content", ""))
+        for message in messages
+    )
+    return run_azure_ai(messages, json_mode=json_mode)
