@@ -4291,6 +4291,13 @@
     "translation": "In single-parent families headed by a mother, the mother often raises the children alone."
   },
   {
+    "word": "母数",
+    "reading": "ぼすう",
+    "meaning": "statistical parameter; (size of) a population (in statistics)",
+    "example": "母数を推定するために標本を採取した。",
+    "translation": "We took a sample to estimate the population parameter."
+  },
+  {
     "word": "埋葬",
     "reading": "まいそう",
     "meaning": "burial",
