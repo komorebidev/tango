@@ -5,7 +5,7 @@ from azure.identity import DefaultAzureCredential
 logger = logging.getLogger(__name__)
 AZURE_AI_API_VERSION = "2024-10-21"
 
-def run_azure_ai(messages: list[dict], json_mode: bool = False) -> dict:
+def run_azure_ai(messages: list[dict], json_mode: bool = False, max_completion_tokens: int = 2000, read_timeout: int = 60) -> dict:
     """Return an Azure OpenAI chat-completions response matching Cloudflare's shape."""
     endpoint = os.getenv("AZURE_AI_ENDPOINT", "").rstrip("/")
     deployment = os.getenv("AZURE_AI_DEPLOYMENT", "")
@@ -14,7 +14,7 @@ def run_azure_ai(messages: list[dict], json_mode: bool = False) -> dict:
     credential = DefaultAzureCredential()
     token = credential.get_token("https://cognitiveservices.azure.com/.default").token
     url = f"{endpoint}/openai/deployments/{deployment}/chat/completions"
-    payload = {"messages": messages, "max_completion_tokens": 2000}
+    payload = {"messages": messages, "max_completion_tokens": max_completion_tokens}
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
     try:
@@ -23,7 +23,7 @@ def run_azure_ai(messages: list[dict], json_mode: bool = False) -> dict:
             params={"api-version": AZURE_AI_API_VERSION},
             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
             json=payload,
-            timeout=(20, 60),
+            timeout=(20, read_timeout),
         )
         response.raise_for_status()
         result = response.json()

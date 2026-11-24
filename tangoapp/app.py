@@ -1002,8 +1002,14 @@ reading_jobs_lock = threading.Lock()
 def reading_page():
     return render_template("reading.html")
 
+def _set_reading_stage(job_id, stage, label):
+    with reading_jobs_lock:
+        if job_id in reading_jobs:
+            reading_jobs[job_id].update(stage=stage, stage_label=label)
+
 def _generate_reading(job_id, level, length):
     try:
+        _set_reading_stage(job_id, "vocabulary", "単語データベースを読み込み中")
         vocabulary = [item for item in read_vocabulary("main") if isinstance(item, dict) and str(item.get("word", "")).strip()]
         if not vocabulary:
             raise ValueError("My vocabulary has no words available for reading practice.")
@@ -1024,7 +1030,9 @@ def _generate_reading(job_id, level, length):
             )},
             {"role": "user", "content": f"Level: {level}; approximate Japanese character count: {target_chars}.\nVocabulary to incorporate naturally: {json.dumps(words, ensure_ascii=False)}"}
         ]
-        result = run_ai_with_fallback(messages)
+        _set_reading_stage(job_id, "inference", "Cloudflare AIで文章を生成中（必要に応じてAzureへ切替）")
+        result = run_ai_with_fallback(messages, read_timeout=180, max_completion_tokens=12000)
+        _set_reading_stage(job_id, "validating", "AI応答と単語候補を確認中")
         parsed, _ = extract_ai_json(result)
         title = str(parsed.get("title", "")).strip()
         passage = str(parsed.get("passage", "")).strip()
@@ -1043,11 +1051,11 @@ def _generate_reading(job_id, level, length):
             seen.add(word)
             candidates.append({"word": word, "reading": str(item.get("reading", "")).strip()[:100], "meaning": str(item.get("meaning", "")).strip()[:300]})
         with reading_jobs_lock:
-            reading_jobs[job_id].update(status="completed", result={"title": title, "passage": passage, "candidates": candidates}, finished_at=time.time())
+            reading_jobs[job_id].update(status="completed", stage="completed", stage_label="読解文章の準備完了", result={"title": title, "passage": passage, "candidates": candidates}, finished_at=time.time())
     except Exception as exc:
         app.logger.exception("Reading practice generation failed")
         with reading_jobs_lock:
-            reading_jobs[job_id].update(status="failed", error=str(exc), finished_at=time.time())
+            reading_jobs[job_id].update(status="failed", stage="failed", stage_label="生成に失敗しました", error=str(exc), finished_at=time.time())
 
 @app.route("/api/reading/start", methods=["POST"])
 def start_reading():
@@ -1061,7 +1069,7 @@ def start_reading():
         for old_id, job in list(reading_jobs.items()):
             if job.get("finished_at", time.time()) < time.time() - 900:
                 reading_jobs.pop(old_id, None)
-        reading_jobs[job_id] = {"status": "running", "created_at": time.time()}
+        reading_jobs[job_id] = {"status": "running", "stage": "accepted", "stage_label": "リクエストを受け付けました", "created_at": time.time()}
     threading.Thread(target=_generate_reading, args=(job_id, level, length), daemon=True).start()
     return jsonify({"job_id": job_id, "status_url": f"/api/reading/{job_id}"}), 202
 
@@ -1071,7 +1079,7 @@ def reading_status(job_id):
         job = reading_jobs.get(job_id)
         if job is None:
             return jsonify({"error": "Reading request not found or expired."}), 404
-        return jsonify({key: value for key, value in job.items() if key not in ("created_at", "finished_at")})
+        return jsonify({**{key: value for key, value in job.items() if key not in ("created_at", "finished_at")}, "elapsed_seconds": round(time.time() - job["created_at"], 1)})
 
 @app.route("/api/health")
 def api_health():
