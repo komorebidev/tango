@@ -994,6 +994,85 @@ def save_vocabulary_entry():
         ), 500
 
 
+# Reading practice jobs are temporary; generated passages are never saved.
+reading_jobs = {}
+reading_jobs_lock = threading.Lock()
+
+@app.route("/reading")
+def reading_page():
+    return render_template("reading.html")
+
+def _generate_reading(job_id, level, length):
+    try:
+        vocabulary = [item for item in read_vocabulary("main") if isinstance(item, dict) and str(item.get("word", "")).strip()]
+        if not vocabulary:
+            raise ValueError("My vocabulary has no words available for reading practice.")
+        import random
+        target_chars = {"short": 300, "medium": 600, "long": 1000}[length]
+        count = min(len(vocabulary), {"short": 4, "medium": 7, "long": 10}[length])
+        selected = random.sample(vocabulary, count)
+        words = [{"word": str(item["word"]), "reading": str(item.get("reading", "")), "meaning": str(item.get("meaning", ""))} for item in selected]
+        messages = [
+            {"role": "system", "content": (
+                "You are an expert Japanese reading-comprehension author. Return one JSON object, no Markdown, "
+                "with fields title (Japanese string), passage (Japanese string), and candidates (array of objects "
+                "with word, reading, meaning as strings). Write a coherent, natural Japanese passage around the "
+                "requested length and JLPT level. Incorporate the supplied vocabulary naturally where possible, "
+                "but use any other natural Japanese words needed. candidates should contain meaningful dictionary-form "
+                "Japanese words actually used in the passage, including naturally introduced words; exclude particles, "
+                "auxiliaries and basic grammar. Do not invent words or definitions. Do not include comprehension questions."
+            )},
+            {"role": "user", "content": f"Level: {level}; approximate Japanese character count: {target_chars}.\nVocabulary to incorporate naturally: {json.dumps(words, ensure_ascii=False)}"}
+        ]
+        result = run_ai_with_fallback(messages)
+        parsed, _ = extract_ai_json(result)
+        title = str(parsed.get("title", "")).strip()
+        passage = str(parsed.get("passage", "")).strip()
+        if not passage or len(passage) < target_chars // 3:
+            raise ValueError("AI returned an incomplete reading passage.")
+        known = {str(item.get("word", "")).strip() for item in vocabulary}
+        candidates = []
+        seen = set()
+        for item in parsed.get("candidates", []):
+            if not isinstance(item, dict):
+                continue
+            word = str(item.get("word", "")).strip()[:100]
+            if not word or word in known or word in seen:
+                continue
+            # Inflected forms may appear instead of the dictionary form; users can add missing words manually.
+            seen.add(word)
+            candidates.append({"word": word, "reading": str(item.get("reading", "")).strip()[:100], "meaning": str(item.get("meaning", "")).strip()[:300]})
+        with reading_jobs_lock:
+            reading_jobs[job_id].update(status="completed", result={"title": title, "passage": passage, "candidates": candidates}, finished_at=time.time())
+    except Exception as exc:
+        app.logger.exception("Reading practice generation failed")
+        with reading_jobs_lock:
+            reading_jobs[job_id].update(status="failed", error=str(exc), finished_at=time.time())
+
+@app.route("/api/reading/start", methods=["POST"])
+def start_reading():
+    data = request.get_json(silent=True) or {}
+    level = str(data.get("level", "N3"))
+    length = str(data.get("length", "medium"))
+    if level not in ("N3", "N2", "N1") or length not in ("short", "medium", "long"):
+        return jsonify({"error": "Invalid reading settings."}), 400
+    job_id = uuid.uuid4().hex
+    with reading_jobs_lock:
+        for old_id, job in list(reading_jobs.items()):
+            if job.get("finished_at", time.time()) < time.time() - 900:
+                reading_jobs.pop(old_id, None)
+        reading_jobs[job_id] = {"status": "running", "created_at": time.time()}
+    threading.Thread(target=_generate_reading, args=(job_id, level, length), daemon=True).start()
+    return jsonify({"job_id": job_id, "status_url": f"/api/reading/{job_id}"}), 202
+
+@app.route("/api/reading/<job_id>")
+def reading_status(job_id):
+    with reading_jobs_lock:
+        job = reading_jobs.get(job_id)
+        if job is None:
+            return jsonify({"error": "Reading request not found or expired."}), 404
+        return jsonify({key: value for key, value in job.items() if key not in ("created_at", "finished_at")})
+
 @app.route("/api/health")
 def api_health():
     return jsonify({"status": "ok"})

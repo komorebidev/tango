@@ -1,15 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="ja">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>追加 | 単語</title>
-
   <meta name="theme-color" content="#fff5f5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -18,1152 +12,549 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
   <link rel="manifest" href="/static/manifest.json">
-
   <style>
-
     :root {
-
       color-scheme: light;
-
       --bg: #fff5f5;
-
       --panel: #fffdfd;
-
       --text: #503c40;
-
       --muted: #8b7378;
-
       --line: #f0dfe2;
-
       --accent: #c87985;
-
       --accent-hover: #ad626f;
-
       --danger: #a83f50;
-
       --success: #8c5362;
-
       --soft-green: #f2dde0;
-
       --soft-rose: #fff0f2;
-
     }
-
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
-
       margin: 0;
-
       background:
-
         radial-gradient(ellipse at 12% 0%, rgba(242, 221, 224, .72), transparent 34rem),
-
         var(--bg);
-
       color: var(--text);
-
       font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-
     }
-
     main { width: min(820px, calc(100% - 32px)); margin: 34px auto 72px; }
-
     a { color: var(--accent); text-underline-offset: 3px; }
-
     a:hover { color: var(--accent-hover); }
-
     .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: .94rem; margin-bottom: 18px; }
-
     .back-link:hover { color: var(--accent); }
-
     .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
-
     h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 5vw, 2.55rem); line-height: 1.2; letter-spacing: -.04em; }
-
     h2 { margin: 0 0 8px; font-size: 1.22rem; line-height: 1.35; letter-spacing: -.02em; }
-
     p { margin: 0 0 14px; }
-
     .muted { color: var(--muted); }
-
     .intro { max-width: 620px; margin-bottom: 26px; }
-
     .panel {
-
       background: var(--panel);
-
       border: 1px solid var(--line);
-
       border-radius: 20px;
-
       padding: clamp(18px, 4vw, 28px);
-
       margin-top: 18px;
-
       box-shadow: 0 8px 28px rgba(128, 77, 89, .055);
-
     }
-
     .section-kicker { display: inline-block; margin-bottom: 8px; color: var(--muted); font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-
     label { display: block; font-weight: 700; margin: 0 0 7px; }
-
     input, textarea {
-
       width: 100%; border: 1px solid #e8cfd4; border-radius: 12px;
-
       background: #fff; color: var(--text); padding: 12px 14px; font: inherit;
-
       transition: border-color .15s, box-shadow .15s;
-
     }
-
     input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 121, 133, .18); }
-
     input::placeholder, textarea::placeholder { color: #9aa59b; }
-
     textarea { min-height: 92px; resize: vertical; }
-
     .field { margin: 16px 0; }
-
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
-
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
-
     button {
-
       border: 1px solid #ead5d9; border-radius: 14px; padding: 12px 18px;
-
       min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: rgba(200, 121, 133, .16);
-
       font: inherit; font-size: 1rem; font-weight: 750; cursor: pointer;
-
       background: #fff; color: var(--text); transition: transform .15s, background .15s, border-color .15s;
-
     }
-
     button:hover:not(:disabled) { transform: translateY(-1px); border-color: #d9a2ac; background: #fff5f6; }
-
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-
     button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-
     button:focus-visible, a:focus-visible { outline: 3px solid #e3a8b2; outline-offset: 3px; }
-
     button:disabled { opacity: .55; cursor: wait; transform: none; }
-
     .status { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
-
     .status.error { color: var(--danger); }
-
     .status.success { color: var(--success); }
-
     .hidden { display: none !important; }
-
     .raw-output { min-height: 130px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9rem; }
-
     .jisho-result { border: 1px solid var(--line); border-radius: 15px; padding: 18px; margin-top: 12px; background: #fff; }
-
     .suggestion-card { border: 1px solid var(--line); border-radius: 15px; padding: 16px; margin-top: 12px; background: #fff; }
-
     .suggestion-title { font-size: 1.08rem; font-weight: 800; overflow-wrap: anywhere; }
-
     .suggestion-card .meaning-text { margin: 8px 0 12px; }
-
     .result-heading { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-
     .japanese { font-size: 1.12rem; font-weight: 800; }
-
     .tag { display: inline-block; border: 1px solid #ecd0d6; background: var(--soft-green); color: #8c5362; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
-
     .meaning-text { margin: 10px 0; overflow-wrap: anywhere; }
-
     .field-preview { border-radius: 10px; background: var(--soft-green); padding: 10px 12px; margin: 10px 0; }
-
     .ai-progress { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 12px; background: #fff; }
-
     .ai-progress h3 { margin: 0 0 8px; font-size: 1rem; }
-
     .ai-progress ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-
     .ai-progress li { display: flex; gap: 9px; align-items: flex-start; }
-
     .ai-progress .stage-icon { width: 1.35rem; flex: 0 0 1.35rem; text-align: center; }
-
     .ai-progress .stage-active { font-weight: 750; }
-
     .ai-progress .stage-done { color: var(--success); }
-
     .ai-progress .stage-pending { color: var(--muted); }
-
     .ai-progress .elapsed { margin-top: 10px; color: var(--muted); font-size: .85rem; }
-
     .step-number { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; margin-right: 7px; background: var(--soft-green); color: var(--accent); font-size: .82rem; }
-
     @media (max-width: 650px) {
-
       main { margin-top: 22px; }
-
       .grid { grid-template-columns: 1fr; }
-
       .panel { border-radius: 16px; }
-
       .actions { gap: 10px; }
-
       .actions button { flex: 1 1 100%; width: 100%; min-height: 52px; }
-
       button { min-height: 52px; padding: 13px 16px; }
-
       input, textarea { font-size: 16px; min-height: 48px; }
-
     }
-
   </style>
-
 </head>
-
 <body>
-
 <main>
-
   <a class="back-link" href="/">← 単語カードに戻る</a>
-
   <p class="eyebrow">TANGO / VOCABULARY</p>
-
   <h1>単語を追加</h1>
-
   <p class="muted intro">AI、Jisho、または手動入力で単語カードを作成できます。</p>
-
-
-
   <section class="panel" aria-labelledby="generate-heading">
-
     <span class="section-kicker">STEP 1 · CREATE A DRAFT</span>
-
     <h2 id="generate-heading">AIで単語を作成</h2>
-
     <form id="generate-form">
-
       <div class="field">
-
         <label for="word-input">日本語の単語</label>
-
         <input id="word-input" name="word" type="text" required autocomplete="off" placeholder="例：意思表示">
-
       </div>
-
       <div class="actions">
-
         <button id="generate-button" class="primary" type="submit">AIで下書きを作成</button>
-
         <button id="jisho-button" type="button">Jishoのみで検索</button>
         <button id="manual-button" type="button">手動で入力</button>
-
       </div>
-
       <div id="generate-status" class="status" role="status" aria-live="polite"></div>
-
       <section id="ai-progress" class="ai-progress hidden" aria-live="polite">
-
         <h3 id="ai-progress-title">AI処理の進捗</h3>
-
         <ol id="ai-progress-steps"></ol>
-
         <div id="ai-progress-elapsed" class="elapsed"></div>
-
       </section>
-
     </form>
-
   </section>
-
-
-
   <section id="suggest-section" class="panel hidden" aria-labelledby="suggest-heading">
-
     <span class="section-kicker">ALTERNATIVE WORDS</span>
-
     <h2 id="suggest-heading">もしかして、この単語ですか？</h2>
-
     <p class="muted">入力された単語を特定できない場合、AIが考えられる候補を最大3件提案します。候補を選ぶと、その単語で下書きを作成します。</p>
-
     <div id="suggest-status" class="status" role="status" aria-live="polite"></div>
-
     <div id="suggest-results"></div>
-
   </section>
-
-
-
   <section id="jisho-section" class="panel hidden" aria-labelledby="jisho-heading">
-
     <span class="section-kicker">DICTIONARY REFERENCE</span>
-
     <h2 id="jisho-heading">Jishoの検索結果</h2>
-
     <p class="muted">入力欄に入力した文字列をそのままJishoで検索します。候補を選ぶと読み方と意味を反映します。この検索ではAIを呼び出しません。</p>
-
     <div id="jisho-status" class="status" role="status" aria-live="polite"></div>
-
     <div id="jisho-results"></div>
-
   </section>
-
-
-
   <section id="preview-section" class="panel hidden" aria-labelledby="preview-heading">
-
     <span class="section-kicker">STEP 2 · REVIEW</span>
-
     <h2 id="preview-heading">内容を確認・編集</h2>
-
     <p class="muted">以下の内容が保存されます。単語・読み方・意味は必須です。AIが利用できない場合、例文と英訳は空欄でも構いません。</p>
-
     <form id="save-form">
-
       <div class="grid">
-
         <div class="field">
-
           <label for="entry-word">単語</label>
-
           <input id="entry-word" name="word" required>
-
         </div>
-
         <div class="field">
-
           <label for="entry-reading">読み方</label>
-
           <input id="entry-reading" name="reading" required>
-
         </div>
-
       </div>
-
       <div class="field">
-
         <label for="entry-meaning">意味（英語）</label>
-
         <textarea id="entry-meaning" name="meaning" required></textarea>
-
       </div>
-
       <div class="field">
-
         <label for="entry-example">例文（日本語）</label>
-
         <textarea id="entry-example" name="example"></textarea>
-
       </div>
-
       <div class="field">
-
         <label for="entry-translation">例文の英訳</label>
-
         <textarea id="entry-translation" name="translation"></textarea>
-
       </div>
-
       <div class="actions">
-
         <button class="primary" id="save-button" type="submit">確認して保存</button>
         <button id="generate-jisho-example-button" type="button">AIで例文・英訳を作成</button>
-
         <button id="discard-button" type="button">下書きを破棄</button>
-
       </div>
-
       <div id="save-status" class="status" role="status" aria-live="polite"></div>
-
     </form>
-
   </section>
-
-
-
   <section id="raw-section" class="panel hidden" aria-labelledby="raw-heading">
-
     <h2 id="raw-heading">AIの元の出力</h2>
-
     <p class="muted">AIモデルの回答を、入力欄に分割する前の状態で表示します。</p>
-
     <textarea id="raw-output" class="raw-output" readonly spellcheck="false"></textarea>
-
   </section>
-
 </main>
-
-
-
 <script>
-
   const generateForm = document.getElementById('generate-form');
-
   const wordInput = document.getElementById('word-input');
-
   const generateButton = document.getElementById('generate-button');
-
   const jishoButton = document.getElementById('jisho-button');
   const manualButton = document.getElementById('manual-button');
   const jishoExampleButton = document.getElementById('generate-jisho-example-button');
-
   const generateStatus = document.getElementById('generate-status');
-
   const jishoSection = document.getElementById('jisho-section');
-
   const jishoStatus = document.getElementById('jisho-status');
-
   const jishoResults = document.getElementById('jisho-results');
-
   const suggestSection = document.getElementById('suggest-section');
-
   const suggestStatus = document.getElementById('suggest-status');
-
   const suggestResults = document.getElementById('suggest-results');
-
   const previewSection = document.getElementById('preview-section');
-
   const rawSection = document.getElementById('raw-section');
-
   const saveForm = document.getElementById('save-form');
-
   const saveButton = document.getElementById('save-button');
-
   const saveStatus = document.getElementById('save-status');
-
-
-
   const fields = {
-
     word: document.getElementById('entry-word'),
-
     reading: document.getElementById('entry-reading'),
-
     meaning: document.getElementById('entry-meaning'),
-
     example: document.getElementById('entry-example'),
-
     translation: document.getElementById('entry-translation')
-
   };
-
-
-
   function setStatus(element, message = '', type = '') {
-
     element.textContent = message;
-
     element.className = 'status' + (type ? ` ${type}` : '');
-
   }
-
-
-
   async function readResponse(response) {
-
     const data = await response.json().catch(() => ({}));
-
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
-
     return data;
-
   }
-
-
-
-
-
   const aiProgress = document.getElementById('ai-progress');
-
   const aiProgressTitle = document.getElementById('ai-progress-title');
-
   const aiProgressSteps = document.getElementById('ai-progress-steps');
-
   const aiProgressElapsed = document.getElementById('ai-progress-elapsed');
-
   const stageOrder = ['request', 'accepted', 'inference', 'response_received', 'completed'];
-
   let lastAiJobElapsed = 0;
-
   const stageLabels = {
-
     request: 'ブラウザーからリクエストを送信',
-
     accepted: 'サーバーでリクエストを受付',
-
     inference: 'AI推論を実行中',
-
     response_received: 'AI応答を受信',
-
     completed: '結果を画面に反映'
-
   };
-
-
-
   function renderAiProgress(title, currentStage, elapsed, failed = false, failedAtStage = null) {
-
     aiProgress.classList.remove('hidden');
-
     aiProgressTitle.textContent = failed ? `${title} — 失敗` : `${title}の進捗`;
-
     aiProgressSteps.replaceChildren();
-
     const displayStage = failed ? (failedAtStage || 'request') : currentStage;
-
     const currentIndex = stageOrder.indexOf(displayStage);
-
     stageOrder.forEach((stage, index) => {
-
       const item = document.createElement('li');
-
       const icon = document.createElement('span');
-
       icon.className = 'stage-icon';
-
       const label = document.createElement('span');
-
       const isDone = failed ? index < currentIndex : currentIndex > index;
-
       const isFailed = failed && stage === displayStage;
-
       const isActive = !failed && currentIndex === index;
-
       icon.textContent = isDone ? '✓' : isFailed ? '✕' : isActive ? '●' : '○';
-
       label.textContent = stageLabels[stage];
-
       item.className = isDone ? 'stage-done' : isActive || isFailed ? 'stage-active' : 'stage-pending';
-
       item.append(icon, label);
-
       aiProgressSteps.appendChild(item);
-
     });
-
     aiProgressElapsed.textContent = `経過時間：${Number(elapsed || 0).toFixed(1)}秒`;
-
   }
-
-
-
   async function runTrackedAiJob(endpoint, payload, title) {
-
     aiProgress.classList.remove('hidden');
-
     const clientStartedAt = Date.now();
-
     let lastStage = 'request';
-
     renderAiProgress(title, lastStage, 0);
-
     try {
-
       const response = await fetch(endpoint, {
-
         method: 'POST',
-
         headers: { 'Content-Type': 'application/json' },
-
         body: JSON.stringify(payload)
-
       });
-
       const started = await readResponse(response);
-
       if (!started.job_id || !started.status_url) {
-
         throw new Error('サーバーから進捗ジョブ情報が返されませんでした。');
-
       }
-
       lastStage = 'accepted';
-
       renderAiProgress(title, lastStage, (Date.now() - clientStartedAt) / 1000);
-
-
-
       while (true) {
-
         await new Promise(resolve => setTimeout(resolve, 700));
-
         const statusResponse = await fetch(started.status_url, { cache: 'no-store' });
-
         const status = await readResponse(statusResponse);
-
         const elapsed = status.elapsed_seconds ?? ((Date.now() - clientStartedAt) / 1000);
-
         if (status.status === 'failed') {
-
           renderAiProgress(title, 'failed', elapsed, true, status.failed_at_stage || 'inference');
-
           const error = new Error(status.error || 'AI処理に失敗しました。');
-
           error.suggestAvailable = Boolean(status.suggest_available);
-
           throw error;
-
         }
-
         lastStage = status.stage || 'accepted';
-
         if (status.status === 'completed') {
-
           lastAiJobElapsed = elapsed;
-
           return status.result || {};
-
         }
-
         renderAiProgress(title, lastStage, elapsed);
-
       }
-
     } catch (error) {
-
       if (!aiProgressTitle.textContent.endsWith('失敗')) {
-
         renderAiProgress(title, lastStage, (Date.now() - clientStartedAt) / 1000, true, lastStage);
-
       }
-
       throw error;
-
     }
-
   }
-
-
-
   function renderSuggestionResults(inputWord, alternatives) {
-
     suggestSection.classList.remove('hidden');
-
     suggestResults.replaceChildren();
-
     const safeAlternatives = Array.isArray(alternatives)
-
       ? alternatives.filter(item => item && typeof item.word === 'string' && item.word.trim()).slice(0, 3)
-
       : [];
-
-
-
     if (safeAlternatives.length === 0) {
-
       setStatus(suggestStatus, `「${inputWord}」に近い候補を確信をもって見つけられませんでした。入力を確認するか、Jishoで検索してください。`);
-
       suggestSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
       return;
-
     }
-
-
-
     setStatus(suggestStatus, `「${inputWord}」の候補を${safeAlternatives.length}件表示しています。正しいと思うものを選んでください。`);
-
     safeAlternatives.forEach((item, index) => {
-
       const card = document.createElement('article');
-
       card.className = 'suggestion-card';
-
       const heading = document.createElement('div');
-
       heading.className = 'suggestion-title';
-
       heading.textContent = `${index + 1}. ${item.word}${item.reading ? `（${item.reading}）` : ''}`;
-
       const meaning = document.createElement('p');
-
       meaning.className = 'meaning-text';
-
       meaning.textContent = item.meaning || '意味の候補はありません。';
-
       const choose = document.createElement('button');
-
       choose.type = 'button';
-
       choose.className = 'primary';
-
       choose.textContent = 'この候補で下書きを作成';
-
       choose.addEventListener('click', () => {
-
         wordInput.value = item.word;
-
         generateForm.requestSubmit();
-
       });
-
       card.append(heading, meaning, choose);
-
       suggestResults.appendChild(card);
-
     });
-
     suggestSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
   }
-
-
-
   async function preferJishoReading(entry) {
-
     try {
-
       setStatus(generateStatus, 'Jishoで正確な読み方を確認しています…');
-
       const response = await fetch('/api/vocabulary/jisho', {
-
         method: 'POST',
-
         headers: { 'Content-Type': 'application/json' },
-
         body: JSON.stringify({ word: entry.word })
-
       });
-
       const data = await readResponse(response);
-
       const exact = Array.isArray(data.results)
-
         ? data.results.find(result => result.exact_match && result.exact_reading)
-
         : null;
-
       if (exact) {
-
         entry.reading = exact.exact_reading;
-
         return '読み方はJishoの情報を使用しました。';
-
       }
-
       return 'Jishoに完全一致する読み方がなかったため、AIの読み方を残しました。';
-
     } catch (error) {
-
       console.warn('Jisho reading lookup failed during draft generation:', error);
-
       return 'Jishoから読み方を取得できなかったため、AIの読み方を残しました。';
-
     }
-
   }
-
-
-
   async function requestAlternativeSuggestions(inputWord, reason) {
-
     suggestSection.classList.remove('hidden');
-
     suggestResults.replaceChildren();
-
     setStatus(suggestStatus, `${reason} AIに代替候補を確認しています…`);
-
     try {
-
       const data = await runTrackedAiJob(
-
         '/api/vocabulary/suggest/start',
-
         { word: inputWord },
-
         '代替候補の提案'
-
       );
-
       renderAiProgress('代替候補の提案', 'completed', lastAiJobElapsed);
-
       renderSuggestionResults(inputWord, data.alternatives || []);
-
     } catch (error) {
-
       setStatus(
-
         suggestStatus,
-
         `代替候補も取得できませんでした（${error.message || 'AI処理に失敗しました'}）。入力を確認するか、Jishoで検索してください。`,
-
         'error'
-
       );
-
     }
-
   }
-
-
-
   generateForm.addEventListener('submit', async (event) => {
-
     event.preventDefault();
-
     const word = wordInput.value.trim();
-
     if (!word) return;
-
     generateButton.disabled = true;
-
     suggestSection.classList.add('hidden');
-
     suggestResults.replaceChildren();
-
     setStatus(generateStatus, '単語データを生成しています…');
-
     setStatus(saveStatus);
-
     previewSection.classList.add('hidden');
-
     rawSection.classList.add('hidden');
-
     try {
-
       const data = await runTrackedAiJob('/api/vocabulary/generate/start', { word }, '単語データの生成');
-
       document.getElementById('raw-output').value = data.raw_output || '';
-
       const entry = data.entry || null;
-
       const hasUsableEntry = entry && entry.word && entry.reading && entry.meaning;
-
-
-
       if (data.matched === false || !hasUsableEntry) {
-
         setStatus(generateStatus, `「${word}」に一致する単語を特定できませんでした。候補を確認してください。`);
-
         if (data.raw_output) rawSection.classList.remove('hidden');
-
         const alternatives = Array.isArray(data.alternatives) ? data.alternatives : [];
-
         if (alternatives.length) {
-
           renderSuggestionResults(word, alternatives);
-
         } else {
-
           await requestAlternativeSuggestions(word, '単語を特定できませんでした。');
-
         }
-
         return;
-
       }
-
-
-
       const readingNotice = await preferJishoReading(entry);
-
       for (const key of Object.keys(fields)) fields[key].value = entry[key] || '';
-
       rawSection.classList.toggle('hidden', !data.raw_output);
-
       previewSection.classList.remove('hidden');
-
       renderAiProgress('単語データの生成', 'completed', lastAiJobElapsed);
-
       setStatus(generateStatus, `下書きを作成しました。${readingNotice} 保存前に内容を確認してください。`, 'success');
-
       setStatus(saveStatus);
-
       previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
     } catch (error) {
-
       setStatus(generateStatus, error.message || '下書きを作成できませんでした。', 'error');
-
       if (!aiProgress.classList.contains('hidden')) {
-
         aiProgressTitle.textContent = '単語データの生成 — 失敗';
-
       }
-
       // If the model returned an unusable response, try a separate candidate search.
-
       if (error.suggestAvailable) {
-
         await requestAlternativeSuggestions(word, 'AIが下書きを作成できませんでした。');
-
       }
-
     } finally {
       generateButton.disabled = false;
-
     }
-
   });
-
-
-
   async function tryGenerateJishoExample(result) {
-
     const word = fields.word.value.trim() || wordInput.value.trim();
-
     const reading = fields.reading.value.trim() || result.reading || '';
-
     const meaning = fields.meaning.value.trim() || result.meaning || '';
-
     setStatus(saveStatus, 'Jishoの情報を反映しました。AIに例文を依頼しています…');
-
-
-
     try {
-
       const data = await runTrackedAiJob('/api/vocabulary/enrich-example/start', { word, reading, meaning }, '例文・英訳の生成');
-
       fields.example.value = data.example || '';
-
       fields.translation.value = data.translation || '';
-
       renderAiProgress('例文・英訳の生成', 'completed', lastAiJobElapsed);
-
       setStatus(saveStatus, 'Jishoの情報とAI生成の例文を反映しました。保存前に内容を確認してください。', 'success');
-
     } catch (error) {
-
       // Keep the selected Jisho values; AI example generation is best-effort.
-
       setStatus(saveStatus, `Jishoの値は反映済みですが、AI例文を作成できませんでした（${error.message || 'リクエストに失敗しました'}）。例文と英訳を確認してください。`, 'error');
-
     }
-
   }
-
-
-
   jishoButton.addEventListener('click', async () => {
-
     const word = wordInput.value.trim();
-
     if (!word) {
-
       setStatus(jishoStatus, '先に日本語の単語を入力してください。', 'error');
-
       jishoSection.classList.remove('hidden');
-
       return;
-
     }
-
-
-
     jishoButton.disabled = true;
-
     jishoSection.classList.remove('hidden');
-
     jishoResults.replaceChildren();
-
     setStatus(jishoStatus, 'Jishoを検索しています…');
-
     try {
-
       const response = await fetch('/api/vocabulary/jisho', {
-
         method: 'POST',
-
         headers: { 'Content-Type': 'application/json' },
-
         body: JSON.stringify({ word })
-
       });
-
       const data = await readResponse(response);
-
       if (!data.results || data.results.length === 0) {
-
         setStatus(jishoStatus, `「${word}」の辞書候補が見つかりませんでした。手動入力でカードを作成できます。`);
-
         return;
-
       }
-
       setStatus(jishoStatus, `${data.results.length}件の候補が見つかりました。最も適切なものを選んでください。`);
-
       data.results.forEach((result, index) => {
-
         const card = document.createElement('article');
-
         card.className = 'jisho-result';
-
-
-
         const heading = document.createElement('div');
-
         heading.className = 'result-heading';
-
         const title = document.createElement('div');
-
         title.className = 'japanese';
-
         title.textContent = `${index + 1}. ${result.word || word}　${result.reading ? `【${result.reading}】` : ''}`;
-
         heading.appendChild(title);
-
         if (result.is_common) {
-
           const common = document.createElement('span');
-
           common.className = 'tag';
-
           common.textContent = 'よく使われる単語';
-
           heading.appendChild(common);
-
         }
-
         card.appendChild(heading);
-
-
-
         if (result.parts_of_speech && result.parts_of_speech.length) {
-
           const tags = document.createElement('div');
-
           result.parts_of_speech.forEach((part) => {
-
             const tag = document.createElement('span');
-
             tag.className = 'tag';
-
             tag.textContent = part;
-
             tags.appendChild(tag);
-
           });
-
           card.appendChild(tags);
-
         }
-
-
-
         const meaning = document.createElement('p');
-
         meaning.className = 'meaning-text';
-
         meaning.textContent = result.meaning || '英語の意味は登録されていません。';
-
         card.appendChild(meaning);
-
-
-
         const actions = document.createElement('div');
-
         actions.className = 'actions';
-
         const useReading = document.createElement('button');
-
         useReading.type = 'button';
-
         useReading.textContent = '読み方を使う';
-
         useReading.disabled = !result.reading;
-
         useReading.addEventListener('click', () => {
-
           fields.word.value = result.exact_word || result.word || word;
-
           fields.reading.value = result.exact_reading || result.reading || fields.reading.value;
-
           previewSection.classList.remove('hidden');
-
           setStatus(saveStatus, 'Jishoの読み方を反映しました。AIは呼び出していません。');
-
           previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
         });
-
         const useMeaning = document.createElement('button');
-
         useMeaning.type = 'button';
-
         useMeaning.textContent = '意味を使う';
-
         useMeaning.disabled = !result.meaning;
-
         useMeaning.addEventListener('click', () => {
-
           fields.word.value = result.exact_word || result.word || word;
-
           fields.meaning.value = result.meaning || fields.meaning.value;
-
           previewSection.classList.remove('hidden');
-
           setStatus(saveStatus, 'Jishoの意味を反映しました。AIは呼び出していません。');
-
           previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
         });
-
         const useBoth = document.createElement('button');
-
         useBoth.type = 'button';
-
         useBoth.className = 'primary';
-
         useBoth.textContent = '両方を使う';
-
         useBoth.disabled = !result.reading && !result.meaning;
-
         useBoth.addEventListener('click', () => {
-
           fields.word.value = result.exact_word || result.word || word;
-
           if (result.exact_reading || result.reading) fields.reading.value = result.exact_reading || result.reading;
-
           if (result.meaning) fields.meaning.value = result.meaning;
-
           previewSection.classList.remove('hidden');
-
           setStatus(saveStatus, 'Jishoの読み方と意味を反映しました。AIは呼び出していません。');
-
           previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
         });
-
         const link = document.createElement('a');
-
-        link.href = result.url || `https://jisho.org/search/${encodeURIComponent(word)}`;
-
+        link.href = result.url || `https\://jisho.org/search/${encodeURIComponent(word)}`;
         link.target = '_blank';
-
         link.rel = 'noopener noreferrer';
-
         link.textContent = 'Jishoで開く ↗';
-
         link.style.alignSelf = 'center';
-
         actions.append(useReading, useMeaning, useBoth, link);
-
         card.appendChild(actions);
-
         jishoResults.appendChild(card);
-
       });
-
     } catch (error) {
-
       setStatus(jishoStatus, error.message || 'Jishoの検索に失敗しました。', 'error');
-
     } finally {
-
       jishoButton.disabled = false;
-
     }
-
   });
-
-
-
-
-
   manualButton.addEventListener('click', () => {
     for (const element of Object.values(fields)) element.value = '';
     fields.word.value = wordInput.value.trim();
@@ -1177,7 +568,6 @@
     setStatus(saveStatus, '手動入力モードです。読み方と意味を入力して保存してください。AIもJishoも呼び出していません。');
     previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-
   jishoExampleButton.addEventListener('click', async () => {
     const word = fields.word.value.trim();
     if (!word) {
@@ -1194,145 +584,90 @@
       jishoExampleButton.disabled = false;
     }
   });
-
   saveForm.addEventListener('submit', async (event) => {
-
     event.preventDefault();
-
     const entry = Object.fromEntries(
-
       Object.entries(fields).map(([key, element]) => [key, element.value.trim()])
-
     );
-
     saveButton.disabled = true;
-
     setStatus(saveStatus, '単語を保存しています…');
-
     try {
-
       const response = await fetch('/api/vocabulary/save', {
-
         method: 'POST',
-
         headers: { 'Content-Type': 'application/json' },
-
         body: JSON.stringify(entry)
-
       });
-
       const data = await readResponse(response);
-
       const destination = data.destination === 'github' ? 'GitHub' : 'ローカルデータベース';
-
       const hasExample = Boolean(entry.example && entry.translation);
-
       setStatus(saveStatus, `${destination}に保存しました。${hasExample ? '' : ' 例文または英訳が入力されていません。'}`, 'success');
-
+      if (new URLSearchParams(location.search).get('source') === 'reading') {
+        const queue = JSON.parse(sessionStorage.getItem('tango-reading-queue-v1') || '[]');
+        if (queue.length && queue[0].word === entry.word) queue.shift();
+        sessionStorage.setItem('tango-reading-queue-v1', JSON.stringify(queue));
+        let next = document.getElementById('reading-next-button');
+        if (!next) { next = document.createElement('button'); next.type = 'button'; next.id = 'reading-next-button'; next.className = 'primary'; saveForm.querySelector('.actions').append(next); }
+        next.textContent = queue.length ? `次の単語を確認（残り${queue.length}語）` : '読解練習に戻る';
+        next.onclick = () => { location.href = queue.length ? '/add-vocabulary?source=reading' : '/reading'; };
+      }
     } catch (error) {
-
       setStatus(saveStatus, error.message || '単語を保存できませんでした。', 'error');
-
     } finally {
-
       saveButton.disabled = false;
-
     }
-
   });
-
-
-
   document.getElementById('discard-button').addEventListener('click', () => {
-
     if (!confirm('この下書きを破棄しますか？')) return;
-
     for (const element of Object.values(fields)) element.value = '';
-
     document.getElementById('raw-output').value = '';
-
     previewSection.classList.add('hidden');
-
     rawSection.classList.add('hidden');
-
     suggestSection.classList.add('hidden');
-
     suggestResults.replaceChildren();
-
     setStatus(suggestStatus);
-
     setStatus(saveStatus);
-
     setStatus(generateStatus);
-
   });
-
-
-
   function applyJishoPrefill() {
-
     const params = new URLSearchParams(window.location.search);
-
     if (params.get('source') !== 'jisho') return;
-
-
-
     let entry;
-
     try {
-
       const stored = sessionStorage.getItem('tango-jisho-prefill-v1');
-
       if (!stored) return;
-
       entry = JSON.parse(stored);
-
       sessionStorage.removeItem('tango-jisho-prefill-v1');
-
     } catch (error) {
-
       setStatus(generateStatus, '検索ページからの単語データを読み込めませんでした。', 'error');
-
       return;
-
     }
-
-
-
     if (!entry || typeof entry !== 'object' || !entry.word) return;
-
-
-
     for (const key of Object.keys(fields)) {
-
       fields[key].value = typeof entry[key] === 'string' ? entry[key] : '';
-
     }
-
     wordInput.value = entry.word;
-
     previewSection.classList.remove('hidden');
-
     rawSection.classList.add('hidden');
-
     suggestSection.classList.add('hidden');
-
     jishoSection.classList.add('hidden');
-
     setStatus(generateStatus, '検索ページから単語情報を読み込みました。保存前に内容を確認してください。', 'success');
-
     setStatus(saveStatus, '必要に応じて内容を編集してから保存してください。');
-
     previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
   }
-
-
-
+  function applyReadingPrefill() {
+    if (new URLSearchParams(location.search).get('source') !== 'reading') return;
+    let queue;
+    try { queue = JSON.parse(sessionStorage.getItem('tango-reading-queue-v1') || '[]'); } catch (_) { queue = []; }
+    if (!queue.length) { location.href = '/reading'; return; }
+    const item = queue[0];
+    wordInput.value = item.word || '';
+    for (const key of Object.keys(fields)) fields[key].value = typeof item[key] === 'string' ? item[key] : '';
+    previewSection.classList.remove('hidden');
+    setStatus(generateStatus, '読解練習で選んだ単語です。Jishoで読み方と意味を確認し、保存前に編集してください。', 'success');
+    setStatus(saveStatus, '必要に応じてAIで下書きを作成するか、Jishoで検索してください。');
+  }
   applyJishoPrefill();
-
+  applyReadingPrefill();
 </script>
-
 </body>
-
 </html>
