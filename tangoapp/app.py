@@ -828,13 +828,31 @@ def search_vocabulary_database_first():
         }), 502
 
     normalized_word = word.casefold()
-    existing = next((
+    matches = [
         item for item in vocabulary
-        if isinstance(item, dict)
-        and str(item.get("word", "")).strip().casefold() == normalized_word
-    ), None)
-    if existing is not None:
-        return jsonify({"source": "database", "entry": existing})
+        if isinstance(item, dict) and any(
+            normalized_word in str(item.get(field, "")).casefold()
+            for field in ("word", "reading", "meaning")
+        )
+    ]
+    if matches:
+        def match_rank(item):
+            japanese = str(item.get("word", "")).strip().casefold()
+            reading = str(item.get("reading", "")).strip().casefold()
+            meaning = str(item.get("meaning", "")).strip().casefold()
+            if japanese == normalized_word:
+                return 0
+            if reading == normalized_word:
+                return 1
+            if normalized_word in japanese:
+                return 2
+            if normalized_word in reading:
+                return 3
+            if meaning == normalized_word:
+                return 4
+            return 5
+        matches.sort(key=lambda item: (match_rank(item), str(item.get("word", ""))))
+        return jsonify({"source": "database", "results": matches})
 
     try:
         results = _lookup_jisho_results(word)
@@ -1024,7 +1042,10 @@ def _generate_reading(job_id, level, length):
                 "You are an expert Japanese reading-comprehension author. Return one JSON object, no Markdown, "
                 "with fields title (Japanese string), passage (Japanese string), and candidates (array of objects "
                 "with word, reading, meaning as strings). Write a coherent, natural Japanese passage around the "
-                "requested length and JLPT level. Incorporate the supplied vocabulary naturally where possible, "
+                "requested length and JLPT level. Write a textbook-style reading passage with a clear title "
+                "and 3 to 7 coherent paragraphs separated by two newline characters (\\n\\n in JSON). "
+                "Use natural paragraph breaks at changes in topic or time, not after every sentence. "
+                "Incorporate the supplied vocabulary naturally where possible, "
                 "but use any other natural Japanese words needed. candidates should contain meaningful dictionary-form "
                 "Japanese words actually used in the passage, including naturally introduced words; exclude particles, "
                 "auxiliaries and basic grammar. Do not invent words or definitions. Do not include comprehension questions."

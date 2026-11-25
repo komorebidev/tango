@@ -81,7 +81,7 @@
   <section class="panel">
     <form id="search-form">
       <div class="field">
-        <label for="search-word">検索する単語</label>
+        <label for="search-word">検索する単語・読み方・英語の意味</label>
         <input id="search-word" type="text" value="{{ initial_word }}" autocomplete="off" required>
       </div>
       <div class="actions">
@@ -376,26 +376,35 @@
       if (requestId !== searchRequestId) return;
 
       if (data.source === 'database') {
-        setStatus(searchStatus, 'この単語はMy vocabularyに登録済みです。', 'success');
-        const card = document.createElement('article');
-        card.className = 'result-card';
-        const title = document.createElement('div');
-        title.className = 'word';
-        title.textContent = data.entry.word || word;
-        const reading = document.createElement('p');
-        reading.className = 'reading';
-        reading.textContent = `読み方：${data.entry.reading || '登録なし'}`;
-        const meaning = document.createElement('p');
-        meaning.className = 'meaning';
-        meaning.textContent = data.entry.meaning || '意味の情報がありません。';
-        card.append(title, reading, meaning);
-        if (data.entry.example) {
-          const example = document.createElement('p');
-          example.className = 'example-ja';
-          example.textContent = data.entry.example;
-          card.appendChild(example);
-        }
-        resultsElement.appendChild(card);
+        const matches = Array.isArray(data.results) ? data.results : (data.entry ? [data.entry] : []);
+        setStatus(searchStatus, `My vocabularyで${matches.length}件見つかりました。`, 'success');
+        matches.forEach(entry => {
+          const card = document.createElement('article');
+          card.className = 'result-card';
+          const title = document.createElement('div');
+          title.className = 'word';
+          title.textContent = entry.word || word;
+          const reading = document.createElement('p');
+          reading.className = 'reading';
+          reading.textContent = `読み方：${entry.reading || '登録なし'}`;
+          const meaning = document.createElement('p');
+          meaning.className = 'meaning';
+          meaning.textContent = entry.meaning || '意味の情報がありません。';
+          card.append(title, reading, meaning);
+          if (entry.example) {
+            const example = document.createElement('p');
+            example.className = 'example-ja';
+            example.textContent = entry.example;
+            card.appendChild(example);
+          }
+          if (entry.translation) {
+            const translation = document.createElement('p');
+            translation.className = 'example-en';
+            translation.textContent = entry.translation;
+            card.appendChild(translation);
+          }
+          resultsElement.appendChild(card);
+        });
         return;
       }
 

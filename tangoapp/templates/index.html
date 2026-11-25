@@ -923,6 +923,8 @@
                     間違えた単語をもう一度復習
                 </button>
 
+                <button type="button" class="remembered-button" id="repeat-level-button">同じレベルでもう一度</button>
+
                 <button
                     type="button"
                     class="remembered-button"
@@ -1483,6 +1485,7 @@
         const rememberedButton = document.getElementById("remembered-button");
         const reviewButton = document.getElementById("review-button");
         const restartButton = document.getElementById("restart-button");
+        const repeatLevelButton = document.getElementById("repeat-level-button");
         const otherDeckButton = document.getElementById("other-deck-button");
         const otherDeckMenu = document.getElementById("other-deck-menu");
         const activeDeckLabel = document.getElementById("active-deck-label");
@@ -1497,6 +1500,7 @@
         let nextBagIndex = 0;
         let sessionStartIndex = 0;
         let selectedSessionSize = 20;
+        let selectedLevelSize = 20;
         let shuffleCycle = 1;
         let activeDeckId = "main";
         const SHUFFLE_BAG_KEY_PREFIX = "tango-study-shuffle-bag-v1";
@@ -1896,6 +1900,13 @@
             renderCard();
         }
 
+        function repeatSameLevel() {
+            if (!sessionFinished || !sessionDeck.length) return;
+            // The shuffle bag has already advanced in finishSession(), so the next
+            // session prefers unseen words until the current cycle is exhausted.
+            startSession(selectedLevelSize);
+        }
+
         function returnToLevelSelection() {
             setSessionChrome(false);
             summarySection.classList.add("hidden");
@@ -1925,6 +1936,7 @@
         }
 
         function startSession(size) {
+            selectedLevelSize = size;
             currentDeck = getNextSessionWords(size);
             sessionDeck = [...currentDeck];
             selectedSessionSize = currentDeck.length;
@@ -2082,6 +2094,7 @@
         rememberedButton.addEventListener("click", markRemembered);
         reviewButton.addEventListener("click", startReviewAgain);
         restartButton.addEventListener("click", returnToLevelSelection);
+        repeatLevelButton.addEventListener("click", repeatSameLevel);
 
         document.querySelectorAll(".level-button").forEach(button => {
             button.addEventListener("click", () => {
