@@ -127,6 +127,11 @@
             box-shadow: var(--shadow-card);
         }
 
+        .back-button {
+            margin: calc(-1 * var(--space-2)) 0 var(--space-3) calc(-1 * var(--space-3));
+            color: var(--ink-muted);
+        }
+
         .active-deck-label {
             margin: 0 0 var(--space-2);
             color: var(--sakura-ink);
@@ -716,14 +721,13 @@
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
             <h2 class="section-label" id="deck-heading">デッキ</h2>
             <div class="tg-deck-stack" id="deck-stack">
-                <button type="button" class="tg-deck tg-deck-sakura" data-deck="main" aria-current="true">
+                <button type="button" class="tg-deck tg-deck-sakura" data-deck="main">
                     <div class="tg-deck-head">
                         <h3 class="tg-deck-title">My vocabulary</h3>
                         <span class="tg-deck-pct" data-role="percent"></span>
                     </div>
                     <div class="tg-deck-foot">
                         <span class="tg-chip" data-role="count">—</span>
-                        <span class="tg-chip tg-chip-solid" data-role="active">学習中</span>
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
@@ -734,7 +738,6 @@
                     </div>
                     <div class="tg-deck-foot">
                         <span class="tg-chip" data-role="count">—</span>
-                        <span class="tg-chip tg-chip-solid hidden" data-role="active">学習中</span>
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
@@ -745,7 +748,6 @@
                     </div>
                     <div class="tg-deck-foot">
                         <span class="tg-chip" data-role="count">—</span>
-                        <span class="tg-chip tg-chip-solid hidden" data-role="active">学習中</span>
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
@@ -756,7 +758,6 @@
                     </div>
                     <div class="tg-deck-foot">
                         <span class="tg-chip" data-role="count">—</span>
-                        <span class="tg-chip tg-chip-solid hidden" data-role="active">学習中</span>
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
@@ -764,6 +765,7 @@
         </section>
 
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
+            <button type="button" class="tg-btn tg-btn-ghost tg-btn-sm back-button" id="back-to-decks">← デッキ一覧</button>
             <p class="active-deck-label" id="active-deck-label">デッキ：My vocabulary</p>
             <h2 id="level-heading">学習レベルを選択</h2>
             <p class="level-description">今回学習する単語数を選んでください。データベースの全単語を一度に学習する必要はありません。</p>
@@ -1544,8 +1546,6 @@
                 const percentElement = card.querySelector('[data-role="percent"]');
                 const countElement = card.querySelector('[data-role="count"]');
 
-                card.setAttribute("aria-current", String(isActive));
-                card.querySelector('[data-role="active"]').classList.toggle("hidden", !isActive);
                 countElement.textContent = total ? `${total}語` : "未学習";
 
                 if (saved && saved.total) {
@@ -1950,13 +1950,32 @@
             startSession(selectedLevelSize);
         }
 
-        function returnToLevelSelection() {
+        // Two screens outside a session: home (the deck list) and a deck's level
+        // picker. Tapping a deck card opens its level picker; 学習を始める from a
+        // level starts the session.
+        function showHome() {
             setSessionChrome(false);
             summarySection.classList.add("hidden");
             studySection.classList.add("hidden");
-            levelSection.classList.remove("hidden");
+            levelSection.classList.add("hidden");
             errorMessage.classList.add("hidden");
+            deckSection.classList.remove("hidden");
             resetTutorForNewCard();
+        }
+
+        function showLevels() {
+            setSessionChrome(false);
+            summarySection.classList.add("hidden");
+            studySection.classList.add("hidden");
+            errorMessage.classList.add("hidden");
+            deckSection.classList.add("hidden");
+            levelSection.classList.remove("hidden");
+            resetTutorForNewCard();
+            window.scrollTo({ top: 0 });
+        }
+
+        function returnToLevelSelection() {
+            showHome();
         }
 
         function exitSessionEarly() {
@@ -2015,16 +2034,18 @@
             renderCard();
         }
 
-        async function loadVocabulary(deckId = activeDeckId) {
+        async function loadVocabulary(deckId = activeDeckId, { openDeck = false } = {}) {
             setSessionChrome(false);
             const loadRequestId = ++vocabularyLoadRequestId;
             loading.textContent = `${deckNames[deckId] || "単語"}を読み込んでいます…`;
-            loading.classList.remove("hidden");
+            // On first page load the deck is fetched quietly behind the deck list.
+            loading.classList.toggle("hidden", !openDeck);
             errorMessage.classList.add("hidden");
             cardArea.classList.add("hidden");
             summarySection.classList.add("hidden");
             levelSection.classList.add("hidden");
-            studySection.classList.remove("hidden");
+            deckSection.classList.toggle("hidden", openDeck);
+            studySection.classList.toggle("hidden", !openDeck);
             resetTutorForNewCard();
 
             try {
@@ -2059,8 +2080,11 @@
                 activeDeckLabel.textContent = `デッキ：${deckNames[deckId] || deckId}`;
                 renderDeckCards();
                 loading.classList.add("hidden");
-                studySection.classList.add("hidden");
-                levelSection.classList.remove("hidden");
+                if (openDeck) {
+                    showLevels();
+                } else {
+                    studySection.classList.add("hidden");
+                }
             } catch (error) {
                 if (loadRequestId !== vocabularyLoadRequestId) return;
                 loading.classList.add("hidden");
@@ -2068,14 +2092,16 @@
                 cardArea.classList.add("hidden");
                 errorMessage.textContent =
                     `単語を読み込めませんでした：${error.message}`;
+                // Bring the deck list back (the error shows below it) so another deck can be picked.
+                deckSection.classList.remove("hidden");
                 errorMessage.classList.remove("hidden");
             }
         }
 
         async function switchVocabularyDeck(deckId) {
             if (!Object.prototype.hasOwnProperty.call(deckNames, deckId)) return;
-            if (deckId === activeDeckId) {
-                levelSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (deckId === activeDeckId && originalDeck.length) {
+                showLevels();
                 return;
             }
 
@@ -2099,13 +2125,11 @@
             completedRounds = 0;
             sessionFinished = false;
             sessionCounted = false;
-            await loadVocabulary(deckId);
-            if (!levelSection.classList.contains("hidden")) {
-                levelSection.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+            await loadVocabulary(deckId, { openDeck: true });
         }
 
         exitSessionButton.addEventListener("click", exitSessionEarly);
+        document.getElementById("back-to-decks").addEventListener("click", showHome);
 
         deckStack.querySelectorAll("[data-deck]").forEach(card => {
             card.addEventListener("click", () => {
