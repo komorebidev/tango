@@ -213,15 +213,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     justify-content: space-around;
     gap: var(--space-1);
     padding: var(--space-2);
+    border: 1px solid var(--line);
     border-radius: var(--radius-pill);
-    background: var(--inverse);
+    background: var(--surface);
     box-shadow: var(--shadow-float);
 }
 .tg-tab {
     flex: 1;
     min-height: 52px;
-    color: var(--on-inverse);
-    opacity: .6;
+    color: var(--ink-muted);
     text-decoration: none;
     font-size: 11px;
     line-height: 14px;
@@ -233,8 +233,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     gap: 3px;
     border-radius: var(--radius-pill);
 }
-.tg-tab[aria-current="page"] { opacity: 1; }
-.tg-tab:focus-visible { outline: 3px solid var(--sakura); outline-offset: -3px; }
+.tg-tab[aria-current="page"] { color: var(--ink); background: var(--sakura-soft); }
+.tg-tab:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 
 @media (max-width: 720px) {
     :root { --tabbar-space: 104px; }
