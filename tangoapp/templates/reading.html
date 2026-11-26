@@ -1,17 +1,70 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff5f5"><title>読解練習 | Tango</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>読解練習 | Tango</title>
+<meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/tango.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff5f5;color:#503c40;font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(100% - 28px,800px);margin:30px auto 70px}a{color:#b86a78}h1{margin:12px 0 4px}h2{margin:0 0 14px}.panel{background:#fffdfd;border:1px solid #ebd5d9;border-radius:20px;padding:clamp(18px,4vw,28px);margin:20px 0;box-shadow:0 8px 28px #804d590e}.muted{color:#8b7378}.controls{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}.controls label{display:block;font-weight:650}.controls select{display:block;margin-top:5px;padding:10px;border:1px solid #ebd5d9;border-radius:10px;background:white;color:inherit;font:inherit}button{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font:inherit;font-weight:650;cursor:pointer;background:#f2dde0;color:#503c40}button.primary{background:#c87985;color:white}button:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.passage{font-size:var(--reading-font-size,18px);line-height:2.1;overflow-wrap:anywhere}.passage p{margin:0 0 1.5em;text-indent:1em}.passage p:last-child{margin-bottom:0}.reading-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}.reading-toolbar button{min-height:40px;padding:7px 14px}.reading-size-controls{display:flex;align-items:center;gap:9px}.reading-size-controls output{min-width:44px;text-align:center;color:#8b7378}.word-row{display:flex;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid #f0dfe2}.word-row input{margin-top:8px;accent-color:#c87985;width:19px;height:19px}.word-row small{display:block;color:#8b7378}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.status{color:#8b7378;white-space:pre-wrap}.error{color:#a83f50}input[type=text]{padding:10px;border:1px solid #ebd5d9;border-radius:10px;font:inherit;max-width:100%}
-.generation-progress{margin-top:16px;padding:16px;border:1px solid #ebd5d9;border-radius:14px;background:#fff5f5}.generation-track{height:7px;overflow:hidden;border-radius:99px;background:#ebd5d9;margin:12px 0}.generation-indicator{width:35%;height:100%;border-radius:99px;background:#c87985;animation:reading-progress 1.8s ease-in-out infinite alternate}@keyframes reading-progress{from{transform:translateX(-30%)}to{transform:translateX(215%)}}.generation-progress ol{margin:12px 0 0;padding-left:23px}.generation-progress li{margin:5px 0;color:#8b7378}.generation-progress li.active{color:#503c40;font-weight:700}.generation-progress li.done{color:#b86a78}
+/* Reading page. Shared tokens and components live in /static/tango.css. */
+body{font:16px/1.75 var(--font-sans)}
+main{width:min(100% - 32px,800px);margin:32px auto 72px}
+a{color:var(--sakura-ink)}
+.back-link{color:var(--ink-muted);text-decoration:none}
+h1{margin:12px 0 4px;font-size:clamp(2.25rem,7vw,3rem);line-height:1.05;font-weight:600;letter-spacing:-.03em}
+h2{margin:0 0 14px;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(18px,4vw,28px);margin:20px 0;box-shadow:var(--shadow-card)}
+.muted{color:var(--ink-muted)}
+.controls{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+.controls label{display:block;font-weight:600}
+.controls select{display:block;margin-top:5px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:inherit;font:inherit}
+button{border:1px solid transparent;border-radius:var(--radius-pill);padding:12px 22px;min-height:48px;font:inherit;font-weight:600;cursor:pointer;background:var(--sakura-soft);color:var(--ink);transition:transform .12s,opacity .15s}
+button:hover:not(:disabled){opacity:.9}
+button:active:not(:disabled){transform:scale(.98)}
+button.primary{background:var(--inverse);color:var(--on-inverse)}
+button:disabled{opacity:.5;cursor:wait}
+.passage{font-family:var(--font-jp);font-size:var(--reading-font-size,18px);line-height:2.1;overflow-wrap:anywhere}
+.passage p{margin:0 0 1.5em;text-indent:1em}.passage p:last-child{margin-bottom:0}
+#title{font-family:var(--font-jp)}
+.reading-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.reading-toolbar button{min-height:40px;padding:7px 14px;background:var(--surface);border-color:var(--line)}
+.reading-size-controls{display:flex;align-items:center;gap:9px}
+.reading-size-controls output{min-width:44px;text-align:center;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.word-row{display:flex;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.word-row strong{font-family:var(--font-jp);font-weight:600}
+.word-row input{margin-top:8px;accent-color:var(--inverse);width:19px;height:19px}
+.word-row small{display:block;color:var(--ink-muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.status{color:var(--ink-muted);white-space:pre-wrap}
+.error{color:var(--error)}
+input[type=text]{padding:10px 14px;min-height:48px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font:inherit;max-width:100%}
+.generation-progress{margin-top:16px;padding:16px;border-radius:var(--radius-sm);background:var(--surface-sunken)}
+.generation-track{height:8px;overflow:hidden;border-radius:var(--radius-pill);background:var(--line);margin:12px 0}
+.generation-indicator{width:35%;height:100%;border-radius:var(--radius-pill);background:var(--inverse);animation:reading-progress 1.8s ease-in-out infinite alternate}
+@keyframes reading-progress{from{transform:translateX(-30%)}to{transform:translateX(215%)}}
+.generation-progress ol{margin:12px 0 0;padding-left:23px}
+.generation-progress li{margin:5px 0;color:var(--ink-muted)}
+.generation-progress li.active{color:var(--ink);font-weight:600}
+.generation-progress li.done{color:var(--ink-muted)}
 </style>
 </head>
-<body><main><a href="/">← 単語カードに戻る</a><h1>読解練習</h1><p class="muted">My vocabulary の単語を自然な文章で復習します。</p>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+</defs></svg><main><a class="back-link" href="/">← 単語カードに戻る</a><h1>読解練習</h1><p class="muted">My vocabulary の単語を自然な文章で復習します。</p>
 <section class="panel" id="settings"><h2>読解練習を作成</h2><div class="controls"><label>JLPT レベル<select id="level"><option>N3</option><option>N2</option><option>N1</option></select></label><label>文章の長さ<select id="length"><option value="short">短い（約300字）</option><option value="medium" selected>普通（約600字）</option><option value="long">長い（約1,000字）</option></select></label></div><p class="muted">使う単語数は自動で決まります。文章には自然な日本語の表現も含まれます。</p><button class="primary" id="generate">文章を生成する</button><p id="status" class="status" role="status"></p><div id="generation-progress" class="generation-progress hidden" role="status" aria-live="polite"><strong id="generation-label">準備中…</strong><div class="generation-track"><div class="generation-indicator"></div></div><span id="generation-elapsed" class="muted">経過時間：0秒</span><ol id="generation-stages"></ol></div></section>
 <section class="panel hidden" id="reading"><div class="reading-toolbar"><span class="muted">読解練習</span><div class="reading-size-controls" aria-label="文字サイズ"><button type="button" id="font-smaller" aria-label="文字を小さく">A−</button><output id="font-size-label">18px</output><button type="button" id="font-larger" aria-label="文字を大きく">A＋</button></div></div><h2 id="title" style="text-align:center;margin-bottom:24px"></h2><div class="passage" id="passage"></div><div class="actions"><button class="primary" id="finish">読解完了 — 分からなかった単語を選ぶ</button></div></section>
 <section class="panel hidden" id="words"><h2>新しい単語を追加</h2><p class="muted">分からなかった単語にチェックしてください。すでに My vocabulary にある単語は除外しています。候補にない単語も追加できます。</p><div id="candidates"></div><div class="actions"><input id="extra" type="text" placeholder="候補にない単語を入力"><button id="add-extra">候補に追加</button></div><div class="actions"><button class="primary" id="review">選択した単語を確認・追加</button><button id="again">別の文章を読む</button></div><p id="word-status" class="status"></p></section>
-</main><script>
+</main>
+<nav class="tg-tabbar" aria-label="メインメニュー">
+<a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
+<a class="tg-tab" href="/reading" aria-current="page"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
+<a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+<a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+</nav><script>
 const $=id=>document.getElementById(id);let candidates=[];let busy=false;
 let readingFontSize=18;
 try{const saved=Number(localStorage.getItem('tango-reading-font-size'));if(Number.isFinite(saved)&&saved>=14&&saved<=32)readingFontSize=saved}catch(e){}

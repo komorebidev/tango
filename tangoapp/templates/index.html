@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>単語 | Tango</title>
-    <meta name="theme-color" content="#FFF5F5">
+    <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
 
     <!-- Sakura Soft icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -13,273 +14,257 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
     <link rel="manifest" href="/static/manifest.json">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/static/tango.css">
+
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-            background: #FFF5F5;
-            color: #503C40;
-        }
-
+        /* Study page. Shared tokens and components live in /static/tango.css. */
         .container {
-            width: min(100% - 32px, 760px);
+            width: min(100% - 2 * var(--space-4), 760px);
             margin: 0 auto;
-            padding: 32px 0 48px;
+            padding: var(--space-8) 0 var(--space-12);
         }
 
+        /* ----- Header ----- */
         header {
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 8px;
+            gap: var(--space-4);
+            margin-bottom: var(--space-2);
         }
 
-        .add-vocabulary-link {
-            display: inline-block;
-            flex-shrink: 0;
-            padding: 10px 14px;
-            border-radius: 999px;
-            background: #C87985;
-            color: #fff;
-            text-decoration: none;
-            font-weight: 650;
-            font-size: 0.92rem;
+        h1 {
+            margin: 0;
+            font-size: 48px;
+            line-height: 48px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
         }
 
-        .add-vocabulary-link:hover {
-            opacity: 0.88;
-        }
-
-        .search-vocabulary-link {
-            display: inline-block;
-            flex-shrink: 0;
-            padding: 10px 14px;
-            border: 1px solid #e1dbd0;
-            border-radius: 999px;
-            background: #F2DDE0;
-            color: #503C40;
-            text-decoration: none;
-            font-weight: 650;
-            font-size: 0.92rem;
-            white-space: nowrap;
-        }
-
-        .search-vocabulary-link:hover {
-            opacity: 0.88;
+        .subtitle {
+            margin-top: var(--space-2);
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .deck-switcher {
-            position: relative;
-        }
-
-        .deck-switch-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 14px;
-            border-radius: 999px;
-            background: #F2DDE0;
-            color: #503C40;
-            font-size: 0.92rem;
-            font-weight: 650;
-            white-space: nowrap;
-        }
-
-        .deck-switch-button[aria-expanded="true"] {
-            outline: 2px solid #D9AAB2;
-            outline-offset: 2px;
-        }
-
-        .deck-menu {
-            position: absolute;
-            z-index: 30;
-            top: calc(100% + 8px);
-            right: 0;
-            min-width: 210px;
-            padding: 6px;
-            border: 1px solid #EBD5D9;
-            border-radius: 14px;
-            background: #FFFCFC;
-            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.14);
-        }
-
-        .deck-menu-item {
-            display: block;
-            width: 100%;
-            padding: 12px 13px;
-            border-radius: 9px;
-            background: transparent;
-            color: #503C40;
-            text-align: left;
-            font-size: 0.95rem;
-            font-weight: 550;
-        }
-
-        .deck-menu-item:hover,
-        .deck-menu-item:focus-visible {
-            background: #FBECEF;
-        }
-
-        .active-deck-label {
-            margin: 0 0 8px;
-            color: #B86A78;
-            font-size: 0.84rem;
-            font-weight: 650;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 2rem;
-        }
-
-        .subtitle {
-            color: #777;
-            margin-top: 4px;
+            flex-wrap: wrap;
+            gap: var(--space-2);
         }
 
         .visit-counter {
+            margin: 0 0 var(--space-6);
+            color: var(--ink-muted);
+            font-size: 13px;
+            line-height: 16px;
             text-align: right;
-            color: #888;
-            font-size: 0.8rem;
-            margin: 0 0 24px;
+            font-variant-numeric: tabular-nums;
         }
 
         .session-header {
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 10px;
-            margin-bottom: 18px;
+            gap: var(--space-2);
+            margin-bottom: var(--space-5);
         }
 
-        .session-end-button {
-            background: #F2DDE0;
-            color: #503C40;
-            padding: 10px 16px;
-            border-radius: 999px;
-            font-size: 0.92rem;
-            font-weight: 650;
-            white-space: nowrap;
+        .session-header .session-end-button {
+            margin-right: auto;
         }
 
-        .session-header .add-vocabulary-link {
-            white-space: nowrap;
+        /* ----- Decks ----- */
+        .deck-section {
+            margin-bottom: var(--space-6);
         }
 
+        .section-label {
+            margin: 0 0 var(--space-3);
+            color: var(--ink-muted);
+            font-size: 13px;
+            line-height: 16px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* ----- Level picker ----- */
         .level-picker {
-            margin: 20px 0;
-            padding: 28px 24px;
-            background: #FFFCFC;
-            border: 1px solid #EBD5D9;
-            border-radius: 24px;
-            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.07);
+            padding: var(--space-6);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        .active-deck-label {
+            margin: 0 0 var(--space-2);
+            color: var(--sakura-ink);
+            font-size: 13px;
+            line-height: 16px;
+            font-weight: 600;
         }
 
         .level-picker h2 {
-            margin: 0 0 8px;
+            margin: 0 0 var(--space-2);
+            font-size: 32px;
+            line-height: 36px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
         }
 
         .level-description {
             margin: 0;
-            color: #666;
-            line-height: 1.7;
+            color: var(--ink-muted);
+            font-size: 16px;
+            line-height: 24px;
         }
 
         .level-options {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 20px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--space-3);
+            margin-top: var(--space-6);
         }
 
         .level-button {
+            position: relative;
             display: flex;
             min-height: 96px;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 16px 12px;
-            border: 1px solid #EBD5D9;
-            border-radius: 16px;
-            background: #FFF5F5;
-            color: #503C40;
+            gap: var(--space-1);
+            padding: var(--space-4) var(--space-3);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--ink);
+        }
+
+        .level-button:hover {
+            background: var(--surface-sunken);
         }
 
         .level-button strong {
-            font-size: 1.15rem;
+            font-size: 18px;
+            line-height: 24px;
+            font-weight: 600;
         }
 
         .level-button span {
-            color: #777;
-            font-size: 0.9rem;
-            font-weight: 500;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 400;
         }
 
         .level-button.recommended {
-            border-color: #E6BFC6;
-            background: #FBECEF;
-            color: #C87985;
+            background: var(--surface-sunken);
+        }
+
+        .level-button.recommended::before {
+            content: "おすすめ";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 20px;
+            padding: 0 var(--space-2);
+            border-radius: var(--radius-pill);
+            background: var(--sakura);
+            color: var(--on-deck);
+            font-size: 11px;
+            line-height: 20px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .level-note {
-            margin: 16px 0 0;
-            color: #888;
-            font-size: 0.85rem;
-            line-height: 1.6;
+            margin: var(--space-4) 0 0;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
         }
 
+        /* ----- Progress ----- */
         .progress-section {
-            margin-bottom: 20px;
+            margin-bottom: var(--space-2);
         }
 
         .progress-labels {
             display: flex;
             justify-content: space-between;
-            gap: 12px;
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 8px;
+            gap: var(--space-3);
+            margin-bottom: var(--space-2);
+            color: var(--ink-muted);
+            font-size: 13px;
+            line-height: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
         }
 
         .progress-track {
             width: 100%;
             height: 8px;
-            background: #EBD5D9;
-            border-radius: 999px;
+            background: var(--line);
+            border-radius: var(--radius-pill);
             overflow: hidden;
         }
 
         .progress-bar {
             width: 0;
             height: 100%;
-            background: #B86A78;
-            border-radius: 999px;
-            transition: width 0.2s ease;
+            background: var(--inverse);
+            border-radius: var(--radius-pill);
+            transition: width 0.3s ease;
+        }
+
+        /* ----- Flashcard (with two faded cards behind it) ----- */
+        .card-stack {
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .card-stack::before,
+        .card-stack::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--line);
+        }
+
+        .card-stack::before {
+            top: 0;
+            opacity: 0.5;
+            transform: scaleX(0.88);
+        }
+
+        .card-stack::after {
+            top: 10px;
+            opacity: 0.8;
+            transform: scaleX(0.94);
         }
 
         .card {
-            min-height: 300px;
-            background: #FFFCFC;
-            border: 1px solid #EBD5D9;
-            border-radius: 24px;
-            padding: 36px 28px;
-            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.07);
+            position: relative;
+            z-index: 1;
+            min-height: 320px;
+            padding: var(--space-8) var(--space-6);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -291,155 +276,145 @@
         }
 
         .card-label {
-            color: #888;
-            font-size: 0.85rem;
-            margin-bottom: 16px;
+            margin-bottom: var(--space-4);
+            color: var(--ink-muted);
+            font-size: 13px;
+            line-height: 16px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
         }
 
         .word {
-            font-size: clamp(2.4rem, 9vw, 4rem);
-            font-weight: 700;
-            line-height: 1.4;
+            font-family: var(--font-jp);
+            font-size: clamp(2.75rem, 13vw, 4.5rem);
+            line-height: 1.15;
+            font-weight: 500;
+            letter-spacing: 0.015em;
             overflow-wrap: anywhere;
         }
 
         .reading {
-            font-size: 1.2rem;
-            color: #666;
-            margin-top: 12px;
+            margin-top: var(--space-2);
+            font-family: var(--font-jp);
+            font-size: 18px;
+            line-height: 26px;
+            color: var(--ink-muted);
         }
 
         .meaning {
-            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            margin-top: var(--space-4);
+            font-size: 22px;
+            line-height: 28px;
             font-weight: 600;
-            margin-top: 12px;
         }
 
         .example {
             width: 100%;
-            margin-top: 28px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
+            margin-top: var(--space-6);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--line);
             text-align: left;
         }
 
         .example-japanese {
-            font-size: 1.05rem;
-            line-height: 1.8;
+            font-family: var(--font-jp);
+            font-size: 17px;
+            line-height: 28px;
         }
 
         .example-english {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-top: 8px;
+            margin-top: var(--space-1);
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
         }
 
-        .example-hint-controls {
-            margin-top: 14px;
+        /* ----- AI hint + explanation ----- */
+        .example-hint-controls,
+        .tutor-controls {
+            margin-top: var(--space-4);
             text-align: center;
         }
 
-        .example-hint-panel {
-            margin-top: 14px;
-            padding: 18px;
-            border: 1px solid #F2DDE0;
-            border-radius: 16px;
-            background: #FFF5F5;
+        .ai-button::before {
+            content: "";
+            width: 18px;
+            height: 18px;
+            flex: none;
+            background: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17h6M10 20h4'/%3E%3Cpath d='M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5h5c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 3.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17h6M10 20h4'/%3E%3Cpath d='M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5h5c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 3.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+        .example-hint-panel,
+        .tutor-explanation {
+            margin-top: var(--space-4);
+            padding: var(--space-4) var(--space-4) var(--space-5);
+            border-radius: var(--radius-sm);
+            background: var(--surface-sunken);
             text-align: left;
             user-select: text;
         }
 
-        .example-hint-panel h2 {
-            margin: 0 0 10px;
-            font-size: 1.05rem;
+        .example-hint-panel h2,
+        .tutor-explanation h2 {
+            margin: 0 0 var(--space-2);
+            font-size: 15px;
+            line-height: 20px;
+            font-weight: 600;
         }
 
         .example-hint-sentence {
-            margin: 12px 0 8px;
-            font-size: 1.08rem;
-            line-height: 1.8;
+            margin: var(--space-3) 0 var(--space-2);
+            font-family: var(--font-jp);
+            font-size: 17px;
+            line-height: 28px;
             overflow-wrap: anywhere;
         }
 
         .example-hint-translation {
-            margin: 0 0 12px;
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.7;
+            margin: 0 0 var(--space-3);
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
         }
 
         .example-hint-actions {
             display: flex;
-            gap: 8px;
+            gap: var(--space-2);
             flex-wrap: wrap;
-        }
-
-        .tutor-controls {
-            margin-top: 14px;
-            text-align: center;
-        }
-
-        .tutor-explanation {
-            margin-top: 16px;
-            padding: 18px;
-            border: 1px solid #EBD5D9;
-            border-radius: 16px;
-            background: #FFFCFC;
-            text-align: left;
-            user-select: text;
-        }
-
-        .tutor-explanation h2 {
-            margin: 0 0 10px;
-            font-size: 1.1rem;
         }
 
         .tutor-progress {
             padding-left: 1.4rem;
-            margin: 10px 0;
+            margin: var(--space-2) 0;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
         }
 
-        .tutor-progress li {
-            margin: 7px 0;
-        }
-
-        .tutor-progress li.done {
-            color: #C87985;
-        }
-
-        .tutor-progress li.active {
-            font-weight: 700;
-        }
-
-        .tutor-progress li.failed {
-            color: #A84D5B;
-            font-weight: 700;
-        }
+        .tutor-progress li { margin: 6px 0; }
+        .tutor-progress li.done { color: var(--ink-muted); }
+        .tutor-progress li.active { color: var(--ink); font-weight: 600; }
+        .tutor-progress li.failed { color: var(--error); font-weight: 600; }
 
         .tutor-status {
-            color: #666;
-            font-size: 0.9rem;
-            margin: 10px 0;
+            margin: var(--space-2) 0;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
         }
 
         .tutor-content {
             white-space: normal;
             overflow-wrap: anywhere;
+            font-size: 16px;
             line-height: 1.8;
         }
 
-        .tutor-content.tutor-content-plain {
-            white-space: pre-wrap;
-        }
-
-        .tutor-content > :first-child {
-            margin-top: 0;
-        }
-
-        .tutor-content > :last-child {
-            margin-bottom: 0;
-        }
+        .tutor-content.tutor-content-plain { white-space: pre-wrap; }
+        .tutor-content > :first-child { margin-top: 0; }
+        .tutor-content > :last-child { margin-bottom: 0; }
 
         .tutor-content h1,
         .tutor-content h2,
@@ -453,10 +428,7 @@
         .tutor-content h2 { font-size: 1.18rem; }
         .tutor-content h3 { font-size: 1.08rem; }
         .tutor-content h4 { font-size: 1rem; }
-
-        .tutor-content p {
-            margin: 0 0 0.9em;
-        }
+        .tutor-content p { margin: 0 0 0.9em; }
 
         .tutor-content ul,
         .tutor-content ol {
@@ -464,13 +436,11 @@
             margin: 0.45em 0 1em;
         }
 
-        .tutor-content li + li {
-            margin-top: 0.25em;
-        }
+        .tutor-content li + li { margin-top: 0.25em; }
 
         .tutor-content code {
             font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-            background: #F2DDE0;
+            background: var(--sakura-soft);
             border-radius: 4px;
             padding: 0.12em 0.35em;
             font-size: 0.92em;
@@ -478,9 +448,9 @@
         }
 
         .tutor-content pre {
-            background: #F2DDE0;
-            border-radius: 9px;
-            padding: 12px;
+            background: var(--sakura-soft);
+            border-radius: var(--radius-sm);
+            padding: var(--space-3);
             overflow-x: auto;
             max-width: 100%;
         }
@@ -494,18 +464,18 @@
         .tutor-content blockquote {
             margin: 0.8em 0;
             padding-left: 1em;
-            border-left: 3px solid #E6BFC6;
-            color: #666;
+            border-left: 3px solid var(--line);
+            color: var(--ink-muted);
         }
 
         .tutor-content hr {
             border: 0;
-            border-top: 1px solid #EBD5D9;
+            border-top: 1px solid var(--line);
             margin: 1em 0;
         }
 
         .tutor-content a {
-            color: #C87985;
+            color: var(--sakura-ink);
             text-decoration: underline;
             overflow-wrap: anywhere;
         }
@@ -519,240 +489,178 @@
 
         .tutor-content th,
         .tutor-content td {
-            border: 1px solid #EBD5D9;
+            border: 1px solid var(--line);
             padding: 6px 9px;
             text-align: left;
         }
 
-        .tutor-explanation .tutor-retry {
-            margin-top: 12px;
-        }
+        .tutor-explanation .tutor-retry { margin-top: var(--space-3); }
 
+        /* ----- Answer buttons ----- */
         .button-row {
             display: flex;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        button {
-            border: none;
-            border-radius: 12px;
-            padding: 14px 20px;
-            font: inherit;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.15s, transform 0.15s;
-        }
-
-        button:hover {
-            opacity: 0.9;
-        }
-
-        button:focus-visible, a:focus-visible, .card:focus-visible {
-            outline: 3px solid #D9AAB2;
-            outline-offset: 3px;
-        }
-
-        h1, h2, .word {
-            letter-spacing: 0.015em;
-        }
-
-        button:active {
-            transform: scale(0.98);
-        }
-
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
+            gap: var(--space-3);
+            margin-top: var(--space-5);
         }
 
         .action-button {
             flex: 1;
-            min-height: 52px;
+            min-height: 56px;
+            padding: 0 var(--space-3);
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform .12s ease, opacity .15s ease;
         }
 
+        .action-button:active { transform: scale(.98); }
+
         .missed-button {
-            background: #FBECEF;
-            color: #A84D5B;
+            background: var(--surface);
+            border-color: var(--line);
+            color: var(--sakura-ink);
         }
 
         .remembered-button {
-            background: #FBECEF;
-            color: #C87985;
-        }
-
-        .secondary-button {
-            background: #F2DDE0;
-            color: #503C40;
+            background: var(--deck-lime);
+            color: var(--on-deck);
         }
 
         .hint {
-            color: #888;
-            font-size: 0.85rem;
+            margin-top: var(--space-3);
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
             text-align: center;
-            margin-top: 14px;
         }
 
         .message {
-            padding: 18px;
-            border-radius: 12px;
-            background: white;
+            margin: var(--space-5) 0;
+            padding: var(--space-5);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            color: var(--ink-muted);
             text-align: center;
-            color: #555;
-            margin: 20px 0;
         }
 
-        .error {
-            color: #A84D5B;
-        }
+        .error { color: var(--error); }
 
+        /* ----- Summary ----- */
         .summary {
-            background: #FFFCFC;
-            border: 1px solid #EBD5D9;
-            border-radius: 24px;
-            padding: 28px 24px;
-            box-shadow: 0 14px 40px rgba(61, 52, 39, 0.07);
+            padding: var(--space-8) var(--space-6);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
         }
 
         .summary h2 {
-            margin-top: 0;
+            margin: 0 0 var(--space-2);
+            font-size: 48px;
+            line-height: 52px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+
+        #summary-message {
+            margin: 0;
+            color: var(--ink-muted);
+            line-height: 24px;
         }
 
         .summary-stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin: 20px 0;
+            gap: var(--space-3);
+            margin-top: var(--space-6);
         }
 
         .stat {
-            background: #FFF5F5;
-            border-radius: 12px;
-            padding: 16px;
+            padding: var(--space-4);
+            border-radius: var(--radius-sm);
+            background: var(--surface-sunken);
         }
 
         .stat-value {
-            font-size: 1.7rem;
-            font-weight: 700;
+            font-size: 40px;
+            line-height: 44px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
         }
 
         .stat-label {
-            color: #777;
-            font-size: 0.85rem;
-            margin-top: 4px;
+            margin-top: var(--space-1);
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
         }
+
+        .stat.hero {
+            background: var(--deck-lime);
+            color: var(--on-deck);
+        }
+
+        .stat.hero .stat-label { color: var(--on-deck); }
 
         .summary-actions {
             display: flex;
-            gap: 12px;
-            margin-top: 24px;
+            gap: var(--space-3);
+            margin-top: var(--space-6);
         }
 
-        .summary-actions button {
-            flex: 1;
-        }
+        .summary-actions .tg-btn { flex: 1; }
 
-        .hidden {
-            display: none !important;
+        /* ----- Small screens ----- */
+        @media (max-width: 720px) {
+            .container { padding-top: var(--space-5); }
+            .level-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .summary-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .summary-stats .stat.hero { grid-column: 1 / -1; }
+            .summary-actions { flex-direction: column; }
         }
 
         @media (max-width: 480px) {
-            .container {
-                width: min(100% - 20px, 720px);
-                padding-top: 20px;
-            }
-
-            .card {
-                min-height: 280px;
-                padding: 28px 18px;
-            }
-
-            .button-row {
-                gap: 8px;
-            }
-
-            .action-button {
-                padding: 13px 10px;
-                font-size: 0.92rem;
-            }
-
-            .summary-actions {
-                flex-direction: column;
-            }
-
-            header {
-                align-items: flex-start;
-                gap: 10px;
-            }
-
-            .header-actions {
-                flex-direction: column;
-                align-items: stretch;
-                min-width: 118px;
-            }
-
-            .summary-stats {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .level-picker {
-                padding: 22px 16px;
-            }
-
-            .level-options {
-                gap: 8px;
-            }
-
-            .level-button {
-                min-height: 84px;
-                padding: 12px 8px;
-            }
-        }
-        /* Sakura Soft: comfortable tap targets and gentle focus states. */
-        button, .add-vocabulary-link, .search-vocabulary-link {
-            min-height: 48px;
-            touch-action: manipulation;
-            transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
-        }
-        button:active, .add-vocabulary-link:active, .search-vocabulary-link:active { transform: scale(.98); }
-        button:focus-visible, a:focus-visible { outline: 3px solid #D9AAB2; outline-offset: 3px; }
-        @media (max-width: 480px) {
-            .container { width: min(100% - 24px, 760px); padding-top: 20px; }
-            .header-actions { gap: 6px; }
-            .add-vocabulary-link, .search-vocabulary-link { padding: 10px 12px; font-size: .88rem; }
+            h1 { font-size: 40px; line-height: 40px; }
+            .level-picker { padding: var(--space-5) var(--space-4); }
+            .card { min-height: 280px; padding: var(--space-6) var(--space-4); }
+            .button-row { gap: var(--space-2); }
+            .action-button { font-size: 15px; padding: 0 var(--space-2); }
+            .summary { padding: var(--space-6) var(--space-4); }
+            .summary h2 { font-size: 40px; line-height: 44px; }
+            .session-header .tg-btn { padding: 0 12px; }
         }
     </style>
 </head>
 
 <body>
+    <!-- Line icons from the Tango design system (24px, 1.75 stroke). -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+            <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+        </defs>
+    </svg>
+
     <main class="container">
         <header id="page-header">
             <div>
                 <h1>Tango</h1>
                 <div class="subtitle">復習アプリ</div>
             </div>
-            <div class="header-actions">
-                <a class="search-vocabulary-link" href="/reading">📖 読解練習</a>
-                <a class="add-vocabulary-link" href="/add-vocabulary">＋ 単語を追加</a>
-                <a class="search-vocabulary-link" href="/vocabulary-search">🔎 単語を検索</a>
-                <div class="deck-switcher" id="deck-switcher">
-                    <button
-                        type="button"
-                        class="deck-switch-button"
-                        id="other-deck-button"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        aria-controls="other-deck-menu"
-                    >
-                        別のデッキ <span aria-hidden="true">▾</span>
-                    </button>
-                    <div class="deck-menu hidden" id="other-deck-menu" role="menu" aria-label="語彙デッキを選択">
-                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="main">My vocabulary</button>
-                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="common">Common</button>
-                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="school">School</button>
-                        <button type="button" class="deck-menu-item" role="menuitem" data-deck="stations">駅名</button>
-                    </div>
-                </div>
+
+            <div class="header-actions tg-desktop-only">
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解練習</a>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>単語を検索</a>
+                <a class="tg-btn tg-btn-primary tg-btn-sm" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>単語を追加</a>
             </div>
         </header>
 
@@ -761,13 +669,63 @@
         </p>
 
         <div class="session-header hidden" id="session-header" aria-label="学習中の操作">
-            <button type="button" class="session-end-button" id="exit-session-button">終了</button>
-            <a class="add-vocabulary-link" href="/add-vocabulary" target="_blank" rel="noopener">＋ 単語を追加</a>
-            <a class="search-vocabulary-link" href="/vocabulary-search" target="_blank" rel="noopener">🔎 単語を検索</a>
+            <button type="button" class="tg-btn tg-btn-secondary tg-btn-sm session-end-button" id="exit-session-button">終了</button>
+            <a class="tg-btn tg-btn-outline tg-btn-sm" href="/vocabulary-search" target="_blank" rel="noopener"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+            <a class="tg-btn tg-btn-outline tg-btn-sm" href="/add-vocabulary" target="_blank" rel="noopener"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
         </div>
 
+        <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
+            <h2 class="section-label" id="deck-heading">デッキ</h2>
+            <div class="tg-deck-stack" id="deck-stack">
+                <button type="button" class="tg-deck tg-deck-sakura" data-deck="main" aria-current="true">
+                    <div class="tg-deck-head">
+                        <h3 class="tg-deck-title">My vocabulary</h3>
+                        <span class="tg-deck-pct" data-role="percent"></span>
+                    </div>
+                    <div class="tg-deck-foot">
+                        <span class="tg-chip" data-role="count">—</span>
+                        <span class="tg-chip tg-chip-solid" data-role="active">学習中</span>
+                        <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
+                    </div>
+                </button>
+                <button type="button" class="tg-deck tg-deck-lilac" data-deck="common">
+                    <div class="tg-deck-head">
+                        <h3 class="tg-deck-title">Common</h3>
+                        <span class="tg-deck-pct" data-role="percent"></span>
+                    </div>
+                    <div class="tg-deck-foot">
+                        <span class="tg-chip" data-role="count">—</span>
+                        <span class="tg-chip tg-chip-solid hidden" data-role="active">学習中</span>
+                        <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
+                    </div>
+                </button>
+                <button type="button" class="tg-deck tg-deck-lime" data-deck="school">
+                    <div class="tg-deck-head">
+                        <h3 class="tg-deck-title">School</h3>
+                        <span class="tg-deck-pct" data-role="percent"></span>
+                    </div>
+                    <div class="tg-deck-foot">
+                        <span class="tg-chip" data-role="count">—</span>
+                        <span class="tg-chip tg-chip-solid hidden" data-role="active">学習中</span>
+                        <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
+                    </div>
+                </button>
+                <button type="button" class="tg-deck tg-deck-cobalt" data-deck="stations">
+                    <div class="tg-deck-head">
+                        <h3 class="tg-deck-title">駅名</h3>
+                        <span class="tg-deck-pct" data-role="percent"></span>
+                    </div>
+                    <div class="tg-deck-foot">
+                        <span class="tg-chip" data-role="count">—</span>
+                        <span class="tg-chip tg-chip-solid hidden" data-role="active">学習中</span>
+                        <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
-            <p class="active-deck-label" id="active-deck-label">Deck: My vocabulary</p>
+            <p class="active-deck-label" id="active-deck-label">デッキ：My vocabulary</p>
             <h2 id="level-heading">学習レベルを選択</h2>
             <p class="level-description">今回学習する単語数を選んでください。データベースの全単語を一度に学習する必要はありません。</p>
 
@@ -819,52 +777,52 @@
             <div id="error-message" class="message error hidden"></div>
 
             <div id="card-area" class="hidden">
-                <div class="card" id="flashcard">
-                    <div class="card-label" id="card-label">
-                        この単語の意味は？
-                    </div>
-
-                    <div class="word" id="word"></div>
-                    <div class="reading hidden" id="reading"></div>
-                    <div class="meaning hidden" id="meaning"></div>
-
-                    <div class="example hidden" id="example">
-                        <div class="example-japanese" id="example-japanese"></div>
-                        <div class="example-english" id="example-english"></div>
+                <div class="card-stack">
+                    <div class="card" id="flashcard" tabindex="0" role="button" aria-label="カードをめくる">
+                        <div class="card-label" id="card-label">
+                            この単語の意味は？
+                        </div>
+                        <div class="word" id="word" lang="ja"></div>
+                        <div class="reading hidden" id="reading" lang="ja"></div>
+                        <div class="meaning hidden" id="meaning"></div>
+                        <div class="example hidden" id="example">
+                            <div class="example-japanese" id="example-japanese" lang="ja"></div>
+                            <div class="example-english" id="example-english"></div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="example-hint-controls" id="example-hint-controls">
-                    <button type="button" class="secondary-button" id="example-hint-button">
-                        💡 AIで例文ヒントを生成
+                    <button type="button" class="tg-btn tg-btn-secondary ai-button" id="example-hint-button">
+                        AIで例文ヒントを生成
                     </button>
                 </div>
 
                 <section class="example-hint-panel hidden" id="example-hint-panel" aria-live="polite">
-                    <h2>💡 例文ヒント</h2>
+                    <h2>例文ヒント</h2>
                     <ol class="tutor-progress" id="example-hint-progress"></ol>
                     <p class="tutor-status" id="example-hint-status" role="status"></p>
-                    <p class="example-hint-sentence" id="example-hint-sentence"></p>
+                    <p class="example-hint-sentence" id="example-hint-sentence" lang="ja"></p>
                     <p class="example-hint-translation hidden" id="example-hint-translation"></p>
                     <div class="example-hint-actions">
-                        <button type="button" class="secondary-button hidden" id="example-hint-translation-button">
+                        <button type="button" class="tg-btn tg-btn-outline tg-btn-sm hidden" id="example-hint-translation-button">
                             英訳を見る
                         </button>
                     </div>
                 </section>
 
                 <div class="tutor-controls hidden" id="tutor-controls">
-                    <button type="button" class="secondary-button" id="tutor-help-button">
-                        💡 AIに解説してもらう
+                    <button type="button" class="tg-btn tg-btn-secondary ai-button" id="tutor-help-button">
+                        AIに解説してもらう
                     </button>
                 </div>
 
                 <section class="tutor-explanation hidden" id="tutor-explanation" aria-live="polite">
-                    <h2>💡 単語の解説</h2>
+                    <h2>単語の解説</h2>
                     <ol class="tutor-progress" id="tutor-progress"></ol>
                     <p class="tutor-status" id="tutor-status" role="status"></p>
                     <div class="tutor-content" id="tutor-explanation-content"></div>
-                    <button type="button" class="secondary-button tutor-retry hidden" id="tutor-retry-button">
+                    <button type="button" class="tg-btn tg-btn-outline tg-btn-sm tutor-retry hidden" id="tutor-retry-button">
                         再試行
                     </button>
                 </section>
@@ -898,7 +856,7 @@
             <p id="summary-message"></p>
 
             <div class="summary-stats">
-                <div class="stat">
+                <div class="stat hero">
                     <div class="stat-value" id="stat-accuracy">0%</div>
                     <div class="stat-label">初回の正答率</div>
                 </div>
@@ -915,26 +873,25 @@
             </div>
 
             <div class="summary-actions">
-                <button
-                    type="button"
-                    class="secondary-button"
-                    id="review-button"
-                >
+                <button type="button" class="tg-btn tg-btn-secondary" id="review-button">
                     間違えた単語をもう一度復習
                 </button>
 
-                <button type="button" class="remembered-button" id="repeat-level-button">同じレベルでもう一度</button>
+                <button type="button" class="tg-btn tg-btn-primary" id="repeat-level-button">同じレベルでもう一度</button>
 
-                <button
-                    type="button"
-                    class="remembered-button"
-                    id="restart-button"
-                >
+                <button type="button" class="tg-btn tg-btn-outline" id="restart-button">
                     別の学習を始める
                 </button>
             </div>
         </section>
     </main>
+
+    <nav class="tg-tabbar" aria-label="メインメニュー">
+        <a class="tg-tab" href="/" aria-current="page"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
+        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
+        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    </nav>
 
     <!-- Pinned browser builds loaded from jsDelivr; no files are added to the repository. -->
     <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js" crossorigin="anonymous"></script>
@@ -947,11 +904,14 @@
         const studySection = document.getElementById("study-section");
         const summarySection = document.getElementById("summary-section");
         const levelSection = document.getElementById("level-section");
+        const deckSection = document.getElementById("deck-section");
 
         function setSessionChrome(sessionActive) {
             pageHeader.classList.toggle("hidden", sessionActive);
             visitCounter.classList.toggle("hidden", sessionActive);
             sessionHeader.classList.toggle("hidden", !sessionActive);
+            deckSection.classList.toggle("hidden", sessionActive);
+            document.body.classList.toggle("in-session", sessionActive);
         }
 
         const loading = document.getElementById("loading");
@@ -1269,7 +1229,7 @@
             exampleHintTranslationButton.classList.add("hidden");
             exampleHintTranslationButton.textContent = "英訳を見る";
             exampleHintButton.disabled = false;
-            exampleHintButton.textContent = "💡 AIで例文ヒントを生成";
+            exampleHintButton.textContent = "AIで例文ヒントを生成";
             lastObservedExampleHintStage = "sending";
         }
 
@@ -1335,7 +1295,7 @@
                             exampleHintTranslationButton.classList.remove("hidden");
                         }
                         renderExampleHintProgress("completed", status.elapsed_seconds);
-                        exampleHintButton.textContent = "🔄 別の例文を生成";
+                        exampleHintButton.textContent = "別の例文を生成";
                         break;
                     }
                     if (status.status === "failed" || status.stage === "failed") {
@@ -1382,7 +1342,7 @@
             tutorStatus.textContent = "";
             tutorRetryButton.classList.add("hidden");
             tutorHelpButton.disabled = false;
-            tutorHelpButton.textContent = "💡 AIに解説してもらう";
+            tutorHelpButton.textContent = "AIに解説してもらう";
             lastObservedTutorStage = "sending";
         }
 
@@ -1440,7 +1400,7 @@
                     if (status.status === "completed") {
                         renderTutorMarkdown(status.explanation || "解説が空でした。もう一度お試しください。");
                         renderTutorProgress("completed", status.elapsed_seconds);
-                        tutorHelpButton.textContent = "💡 もう一度解説してもらう";
+                        tutorHelpButton.textContent = "もう一度解説してもらう";
                         break;
                     }
                     if (status.status === "failed" || status.stage === "failed") {
@@ -1460,7 +1420,7 @@
                 if (requestId === tutorRequestId) {
                     tutorHelpButton.disabled = false;
                     if (tutorHelpButton.textContent === "解説をリクエスト中…") {
-                        tutorHelpButton.textContent = "💡 AIに解説してもらう";
+                        tutorHelpButton.textContent = "AIに解説してもらう";
                     }
                 }
             }
@@ -1486,8 +1446,7 @@
         const reviewButton = document.getElementById("review-button");
         const restartButton = document.getElementById("restart-button");
         const repeatLevelButton = document.getElementById("repeat-level-button");
-        const otherDeckButton = document.getElementById("other-deck-button");
-        const otherDeckMenu = document.getElementById("other-deck-menu");
+        const deckStack = document.getElementById("deck-stack");
         const activeDeckLabel = document.getElementById("active-deck-label");
 
         let originalDeck = [];
@@ -1517,6 +1476,48 @@
             return activeDeckId === "main"
                 ? SHUFFLE_BAG_KEY_PREFIX
                 : `${SHUFFLE_BAG_KEY_PREFIX}:${activeDeckId}`;
+        }
+
+        // Deck cards on the home screen show each deck's word count and how far the
+        // current rotation has got. Both come from the progress this browser already saves.
+        function readSavedDeckProgress(deckId) {
+            const key = deckId === "main"
+                ? SHUFFLE_BAG_KEY_PREFIX
+                : `${SHUFFLE_BAG_KEY_PREFIX}:${deckId}`;
+            try {
+                const saved = JSON.parse(localStorage.getItem(key) || "null");
+                if (saved && Array.isArray(saved.shuffledWords) && saved.shuffledWords.length > 0 &&
+                    Number.isInteger(saved.nextIndex)) {
+                    return { total: saved.shuffledWords.length, done: saved.nextIndex };
+                }
+            } catch (_) {
+                // Ignore unreadable saved progress; the card just shows no numbers.
+            }
+            return null;
+        }
+
+        function renderDeckCards() {
+            deckStack.querySelectorAll("[data-deck]").forEach(card => {
+                const deckId = card.dataset.deck;
+                const isActive = deckId === activeDeckId;
+                const saved = readSavedDeckProgress(deckId);
+                const total = isActive && originalDeck.length ? originalDeck.length : saved && saved.total;
+                const percentElement = card.querySelector('[data-role="percent"]');
+                const countElement = card.querySelector('[data-role="count"]');
+
+                card.setAttribute("aria-current", String(isActive));
+                card.querySelector('[data-role="active"]').classList.toggle("hidden", !isActive);
+                countElement.textContent = total ? `${total}語` : "未学習";
+
+                if (saved && saved.total) {
+                    const percent = Math.min(100, Math.round((saved.done / saved.total) * 100));
+                    percentElement.textContent = `${percent}%`;
+                    percentElement.title = "今の周回で学習済みの割合";
+                } else {
+                    percentElement.textContent = "";
+                }
+                card.setAttribute("aria-label", `${deckNames[deckId] || deckId}を開く${total ? `（${total}語）` : ""}`);
+            });
         }
 
         let missedThisRound = [];
@@ -1560,6 +1561,7 @@
             } catch (error) {
                 console.warn("学習順序を保存できませんでした：", error);
             }
+            renderDeckCards();
         }
 
         function loadShuffleProgress() {
@@ -1823,6 +1825,8 @@
 
             sessionFinished = true;
             setSessionChrome(false);
+            // Keep the results in view: the deck list comes back with 別の学習を始める.
+            deckSection.classList.add("hidden");
 
             // Advance the vocabulary cycle only after this session and its missed-word review finish.
             // If the page is closed before completion, this batch will be offered again.
@@ -2013,7 +2017,8 @@
                 }
 
                 loadShuffleProgress();
-                activeDeckLabel.textContent = `Deck: ${deckNames[deckId] || deckId}`;
+                activeDeckLabel.textContent = `デッキ：${deckNames[deckId] || deckId}`;
+                renderDeckCards();
                 loading.classList.add("hidden");
                 studySection.classList.add("hidden");
                 levelSection.classList.remove("hidden");
@@ -2031,8 +2036,7 @@
         async function switchVocabularyDeck(deckId) {
             if (!Object.prototype.hasOwnProperty.call(deckNames, deckId)) return;
             if (deckId === activeDeckId) {
-                otherDeckMenu.classList.add("hidden");
-                otherDeckButton.setAttribute("aria-expanded", "false");
+                levelSection.scrollIntoView({ behavior: "smooth", block: "start" });
                 return;
             }
 
@@ -2041,14 +2045,11 @@
                 !sessionFinished && currentDeck.length > 0;
             if (inActiveStudy &&
                 !window.confirm("デッキを切り替えると、現在のセッションは終了します。切り替えますか？")) {
-                otherDeckMenu.classList.add("hidden");
-                otherDeckButton.setAttribute("aria-expanded", "false");
                 return;
             }
 
             activeDeckId = deckId;
-            otherDeckMenu.classList.add("hidden");
-            otherDeckButton.setAttribute("aria-expanded", "false");
+            renderDeckCards();
             currentDeck = [];
             sessionDeck = [];
             currentIndex = 0;
@@ -2060,34 +2061,17 @@
             sessionFinished = false;
             sessionCounted = false;
             await loadVocabulary(deckId);
+            if (!levelSection.classList.contains("hidden")) {
+                levelSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
         }
 
         exitSessionButton.addEventListener("click", exitSessionEarly);
 
-        otherDeckButton.addEventListener("click", () => {
-            const willOpen = otherDeckMenu.classList.contains("hidden");
-            otherDeckMenu.classList.toggle("hidden", !willOpen);
-            otherDeckButton.setAttribute("aria-expanded", String(willOpen));
-        });
-
-        otherDeckMenu.querySelectorAll("[data-deck]").forEach(button => {
-            button.addEventListener("click", () => {
-                switchVocabularyDeck(button.dataset.deck);
+        deckStack.querySelectorAll("[data-deck]").forEach(card => {
+            card.addEventListener("click", () => {
+                switchVocabularyDeck(card.dataset.deck);
             });
-        });
-
-        document.addEventListener("click", event => {
-            if (!event.target.closest("#deck-switcher")) {
-                otherDeckMenu.classList.add("hidden");
-                otherDeckButton.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
-                otherDeckMenu.classList.add("hidden");
-                otherDeckButton.setAttribute("aria-expanded", "false");
-            }
         });
 
         missedButton.addEventListener("click", markMissed);
@@ -2108,7 +2092,7 @@
                 event.target instanceof HTMLTextAreaElement ||
                 event.target instanceof HTMLSelectElement ||
                 event.target.isContentEditable ||
-                event.target.closest("#deck-switcher")
+                event.target.closest("#deck-stack")
             ) {
                 return;
             }
@@ -2187,6 +2171,7 @@
             }
         }, { passive: true });
 
+        renderDeckCards();
         loadVocabulary();
     </script>
 </body>

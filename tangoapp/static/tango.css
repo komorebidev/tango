@@ -1,0 +1,250 @@
+/*
+ * Tango design system — shared tokens and components.
+ * Source of truth: the "Tango" design system (tokens.json). Every page links this file
+ * before its own <style>, so pages use var(--token) instead of raw colours.
+ */
+
+/* ---------- Tokens: light (default) ---------- */
+:root {
+    color-scheme: light dark;
+
+    --bg: #FFF5F5;
+    --surface: #FFFFFF;
+    --surface-sunken: #FBECEF;
+    --line: #EBD5D9;
+    --ink: #1F1A1C;
+    --ink-muted: #6B5A5E;
+    --inverse: #1F1A1C;
+    --on-inverse: #FFFFFF;
+    --sakura: #C87985;
+    --sakura-soft: #F2DDE0;
+    --sakura-ink: #A84D5B;
+    --focus-ring: var(--sakura-ink);
+    --error: var(--sakura-ink);
+
+    --deck-lilac: #D9B8F5;
+    --deck-lime: #DDF26B;
+    --deck-cobalt: #3D4FD1;
+    --deck-tangerine: #F0603A;
+    --on-deck: #1F1A1C;
+    --on-deck-cobalt: #FFFFFF;
+
+    --shadow-card: 0 14px 40px rgba(61, 52, 39, 0.07);
+    --shadow-float: 0 14px 40px rgba(61, 52, 39, 0.16);
+
+    --font-sans: "Inter Tight", "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+    --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 28px;
+    --radius-xl: 36px;
+    --radius-pill: 999px;
+
+    --tabbar-space: 0px;
+}
+
+/* ---------- Tokens: dark (follows the phone / computer setting) ---------- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #161214;
+        --surface: #221C1F;
+        --surface-sunken: #2B2326;
+        --line: #3A3034;
+        --ink: #F6EEF0;
+        --ink-muted: #B8A8AC;
+        --inverse: #F6EEF0;
+        --on-inverse: #161214;
+        --sakura-soft: #3E2A30;
+        --sakura-ink: #E8A3AF;
+        --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.35);
+        --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: var(--tabbar-space);
+}
+
+[lang="ja"], .jp { font-family: var(--font-jp); }
+
+a { color: var(--sakura-ink); text-underline-offset: 3px; }
+
+button, a, [tabindex] { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Icons ---------- */
+.tg-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* ---------- Buttons ---------- */
+.tg-btn {
+    font: inherit;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color .15s ease, transform .12s ease, opacity .15s ease;
+}
+.tg-btn:active { transform: scale(.98); }
+.tg-btn:disabled { opacity: .4; cursor: not-allowed; }
+.tg-btn-primary { background: var(--inverse); color: var(--on-inverse); }
+.tg-btn-secondary { background: var(--sakura-soft); color: var(--ink); }
+.tg-btn-outline { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.tg-btn-ghost { background: transparent; color: var(--ink); }
+.tg-btn-ghost:hover, .tg-btn-outline:hover { background: var(--surface-sunken); }
+.tg-btn-primary:hover, .tg-btn-secondary:hover { opacity: .9; }
+.tg-btn-sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+
+/* ---------- Chips ---------- */
+.tg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.tg-chip-solid { background: var(--inverse); border-color: var(--inverse); color: var(--on-inverse); font-weight: 600; }
+
+/* ---------- Deck cards (overlapping stack) ---------- */
+.tg-deck-stack { display: flex; flex-direction: column; }
+.tg-deck {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    padding: var(--space-6) var(--space-6) calc(var(--space-6) + 4px);
+    border-radius: var(--radius-xl);
+    color: var(--on-deck);
+    transition: transform .15s ease;
+}
+.tg-deck-stack > .tg-deck + .tg-deck { margin-top: calc(-1 * var(--space-6)); }
+.tg-deck:active { transform: scale(.99); }
+.tg-deck:focus-visible { z-index: 10; }
+.tg-deck-sakura { background: var(--sakura); }
+.tg-deck-lilac { background: var(--deck-lilac); }
+.tg-deck-lime { background: var(--deck-lime); }
+.tg-deck-tangerine { background: var(--deck-tangerine); }
+.tg-deck-cobalt { background: var(--deck-cobalt); color: var(--on-deck-cobalt); }
+.tg-deck-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
+.tg-deck-title { margin: 0; font-size: 32px; line-height: 36px; font-weight: 500; letter-spacing: -.02em; }
+.tg-deck-pct { font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; padding-top: 4px; white-space: nowrap; }
+.tg-deck-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.tg-deck-arrow {
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background: var(--inverse);
+    color: var(--on-inverse);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.tg-deck-arrow .tg-icon { width: 18px; height: 18px; }
+/* Deck colours stay the same in dark mode, so the arrow disc stays dark too. */
+@media (prefers-color-scheme: dark) {
+    .tg-deck-arrow { background: #1F1A1C; color: #FFFFFF; }
+}
+@media (max-width: 480px) {
+    .tg-deck { padding: var(--space-5) var(--space-5) calc(var(--space-5) + 4px); }
+    .tg-deck-title { font-size: 26px; line-height: 30px; }
+}
+
+/* ---------- Bottom tab bar (phones) ---------- */
+.tg-tabbar {
+    position: fixed;
+    z-index: 40;
+    left: 50%;
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: min(100% - 2 * var(--space-4), 420px);
+    display: none;
+    justify-content: space-around;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--inverse);
+    box-shadow: var(--shadow-float);
+}
+.tg-tab {
+    flex: 1;
+    min-height: 52px;
+    color: var(--on-inverse);
+    opacity: .6;
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: var(--radius-pill);
+}
+.tg-tab[aria-current="page"] { opacity: 1; }
+.tg-tab:focus-visible { outline: 3px solid var(--sakura); outline-offset: -3px; }
+
+@media (max-width: 720px) {
+    :root { --tabbar-space: 104px; }
+    .tg-tabbar { display: flex; }
+    .tg-desktop-only { display: none !important; }
+    /* The tab bar steps aside during a study session so nothing covers the answer buttons. */
+    body.in-session { --tabbar-space: 0px; }
+    body.in-session .tg-tabbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}

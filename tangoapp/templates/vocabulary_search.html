@@ -4,74 +4,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>単語を検索 | Tango</title>
-  <meta name="theme-color" content="#FFF5F5">
+  <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/tango.css">
   <link rel="icon" type="image/png" href="/static/favicon.png">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <link rel="manifest" href="/static/site.webmanifest">
   <style>
     :root {
-      color-scheme: light;
-      --bg: #FFF5F5;
-      --panel: #FFFCFC;
-      --text: #503C40;
-      --muted: #8C7378;
-      --line: #EBD5D9;
-      --accent: #C87985;
-      --accent-hover: #B86A78;
-      --danger: #A84D5B;
-      --success: #8E5964;
-      --soft-green: #FBECEF;
+      /* Page variables mapped onto the Tango design-system tokens (see /static/tango.css). */
+      --panel: var(--surface);
+      --text: var(--ink);
+      --muted: var(--ink-muted);
+      --accent: var(--sakura-ink);
+      --accent-hover: var(--ink);
+      --danger: var(--error);
+      --success: var(--ink);
+      --soft-green: var(--sakura-soft);
+      --soft-rose: var(--surface-sunken);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: radial-gradient(ellipse at 12% 0%, rgba(222,232,216,.55), transparent 34rem), var(--bg); color: var(--text); font: 16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--font-sans); }
     main { width: min(820px, calc(100% - 32px)); margin: 34px auto 72px; }
     a { color: var(--accent); text-underline-offset: 3px; }
     .back-link { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 18px; }
-    .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.9rem,5vw,2.55rem); line-height: 1.2; }
-    h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .eyebrow { margin: 0 0 6px; color: var(--sakura-ink); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .08em; }
+    h1 { margin: 0 0 8px; font-size: clamp(2.25rem,7vw,3rem); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
+    h2 { margin: 0 0 8px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
     p { margin: 0 0 12px; }
     .muted { color: var(--muted); }
-    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px,4vw,28px); margin-top: 18px; box-shadow: 0 8px 28px rgba(40,58,44,.045); }
-    label { display: block; font-weight: 700; margin-bottom: 7px; }
-    input { width: 100%; border: 1px solid #E6BFC6; border-radius: 12px; background: #fff; color: var(--text); padding: 12px 14px; font: inherit; }
-    input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49,91,69,.13); }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(18px,4vw,28px); margin-top: 18px; box-shadow: var(--shadow-card); }
+    label { display: block; font-weight: 600; margin-bottom: 7px; }
+    input { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); padding: 12px 14px; font: inherit; }
+    input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--sakura-soft); }
     .field { margin: 16px 0; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
-    button { border: 1px solid #EBD5D9; border-radius: 999px; padding: 10px 17px; font: inherit; font-size: .94rem; font-weight: 750; cursor: pointer; background: #fff; color: var(--text); }
-    button:hover:not(:disabled) { border-color: #D9AAB2; background: #FFF5F5; }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 10px 20px; font: inherit; font-size: .94rem; font-weight: 600; cursor: pointer; background: var(--surface); color: var(--text); }
+    button:hover:not(:disabled) { background: var(--surface-sunken); }
+    button.primary { background: var(--inverse); border-color: var(--inverse); color: var(--on-inverse); }
+    button.primary:hover:not(:disabled) { background: var(--inverse); opacity: .9; }
     button:disabled { opacity: .55; cursor: wait; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #D9AAB2; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
     .hidden { display: none !important; }
     .status { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
     .status.error { color: var(--danger); }
     .status.success { color: var(--success); }
-    .result-card { border: 1px solid var(--line); border-radius: 15px; padding: 17px; margin-top: 12px; background: #fff; }
-    .result-card.selected { border-color: var(--accent); background: #FBECEF; box-shadow: 0 0 0 2px rgba(49,91,69,.1); }
+    .result-card { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 17px; margin-top: 12px; background: var(--surface-sunken); }
+    .result-card.selected { border-color: var(--ink); background: var(--surface); box-shadow: 0 0 0 2px var(--ink); }
     .result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-    .word { font-size: 1.25rem; font-weight: 800; overflow-wrap: anywhere; }
-    .reading { color: var(--muted); margin-top: 3px; }
+    .word { font-family: var(--font-jp); font-size: 1.5rem; font-weight: 500; overflow-wrap: anywhere; }
+    .reading { font-family: var(--font-jp); color: var(--muted); margin-top: 3px; }
     .meaning { margin: 10px 0; overflow-wrap: anywhere; }
-    .tag { display: inline-block; border: 1px solid #EBD5D9; background: var(--soft-green); color: #8C5964; border-radius: 99px; padding: 3px 9px; font-size: .78rem; margin: 3px 4px 0 0; }
-    .progress { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 14px; margin-top: 14px; }
+    .tag { display: inline-block; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: var(--radius-pill); padding: 3px 10px; font-size: 13px; font-weight: 500; margin: 3px 4px 0 0; }
+    .progress { border-radius: var(--radius-sm); background: var(--surface-sunken); padding: 16px; margin-top: 14px; }
     .progress h3 { margin: 0 0 8px; font-size: 1rem; }
     .progress ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
     .progress li { display: flex; gap: 8px; }
-    .progress .done { color: var(--success); }
-    .progress .active { font-weight: 750; }
+    .progress .done { color: var(--muted); }
+    .progress .active { font-weight: 600; }
     .progress .pending { color: var(--muted); }
     .elapsed { color: var(--muted); font-size: .85rem; margin-top: 8px; }
     .example { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 15px; }
-    .example-ja { font-size: 1.12rem; line-height: 1.8; }
+    .example-ja { font-family: var(--font-jp); font-size: 17px; line-height: 28px; }
     .example-en { color: var(--muted); margin-top: 7px; }
     button { min-height: 48px; touch-action: manipulation; transition: background-color .15s ease, border-color .15s ease, transform .12s ease; }
     button:active { transform: scale(.98); }
-    @media (max-width: 600px) { main { margin-top: 22px; } .panel { border-radius: 16px; } .actions button { flex: 1 1 auto; } input { min-height: 48px; font-size: 16px; } }
+    @media (max-width: 600px) { main { margin-top: 22px; } .panel { border-radius: var(--radius-lg); } .actions button { flex: 1 1 auto; } input { min-height: 48px; font-size: 16px; } }
   </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+</defs></svg>
 <main>
   <a class="back-link" href="/">← 復習に戻る</a>
   <p class="eyebrow">TANGO / VOCABULARY SEARCH</p>
@@ -123,6 +133,12 @@
     </div>
   </section>
 </main>
+<nav class="tg-tabbar" aria-label="メインメニュー">
+  <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
+  <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
+  <a class="tg-tab" href="/vocabulary-search" aria-current="page"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+  <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+</nav>
 <script>
   const initialWord = {{ initial_word|tojson }};
   const searchForm = document.getElementById('search-form');
