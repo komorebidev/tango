@@ -241,6 +241,36 @@
     element.textContent = message;
     element.className = 'status' + (type ? ` ${type}` : '');
   }
+  // Ask the server whether the word is already in any deck.
+  // Returns the existing entry, or null. If the check itself fails we don't
+  // block: saving checks again on the server.
+  async function findExistingWord(word) {
+    try {
+      const response = await fetch(`/api/vocabulary/exists?word=${encodeURIComponent(word)}`, { cache: 'no-store' });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return data.exists ? { ...data.entry, message: data.message } : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function existingWordMessage(entry) {
+    // The server names the deck the word is in (My vocabulary, Common, School, 駅名).
+    if (entry.message) return entry.message;
+    const details = [entry.reading, entry.meaning].filter(Boolean).join('：');
+    return `「${entry.word}」はすでに登録されています${details ? `（${details}）` : ''}。`;
+  }
+  // Stop before any AI or Jisho work if the word is already saved.
+  async function stopIfAlreadySaved(word, statusElement) {
+    setStatus(statusElement, '登録済みかどうか確認しています…');
+    const existing = await findExistingWord(word);
+    if (existing) {
+      setStatus(statusElement, existingWordMessage(existing), 'error');
+      return true;
+    }
+    setStatus(statusElement);
+    return false;
+  }
   async function readResponse(response) {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
@@ -405,6 +435,11 @@
     const word = wordInput.value.trim();
     if (!word) return;
     generateButton.disabled = true;
+    if (await stopIfAlreadySaved(word, generateStatus)) {
+      generateButton.disabled = false;
+      previewSection.classList.add('hidden');
+      return;
+    }
     suggestSection.classList.add('hidden');
     suggestResults.replaceChildren();
     setStatus(generateStatus, '単語データを生成しています…');
@@ -472,6 +507,10 @@
       return;
     }
     jishoButton.disabled = true;
+    if (await stopIfAlreadySaved(word, generateStatus)) {
+      jishoButton.disabled = false;
+      return;
+    }
     jishoSection.classList.remove('hidden');
     jishoResults.replaceChildren();
     setStatus(jishoStatus, 'Jishoを検索しています…');
@@ -570,12 +609,16 @@
       jishoButton.disabled = false;
     }
   });
-  manualButton.addEventListener('click', () => {
+  manualButton.addEventListener('click', async () => {
     for (const element of Object.values(fields)) element.value = '';
     fields.word.value = wordInput.value.trim();
     if (!fields.word.value) {
       setStatus(generateStatus, '先に日本語の単語を入力してください。', 'error');
       wordInput.focus();
+      return;
+    }
+    if (await stopIfAlreadySaved(fields.word.value, generateStatus)) {
+      previewSection.classList.add('hidden');
       return;
     }
     previewSection.classList.remove('hidden');
@@ -616,15 +659,7 @@
       const destination = data.destination === 'github' ? 'GitHub' : 'ローカルデータベース';
       const hasExample = Boolean(entry.example && entry.translation);
       setStatus(saveStatus, `${destination}に保存しました。${hasExample ? '' : ' 例文または英訳が入力されていません。'}`, 'success');
-      if (new URLSearchParams(location.search).get('source') === 'reading') {
-        const queue = JSON.parse(sessionStorage.getItem('tango-reading-queue-v1') || '[]');
-        if (queue.length && queue[0].word === entry.word) queue.shift();
-        sessionStorage.setItem('tango-reading-queue-v1', JSON.stringify(queue));
-        let next = document.getElementById('reading-next-button');
-        if (!next) { next = document.createElement('button'); next.type = 'button'; next.id = 'reading-next-button'; next.className = 'primary'; saveForm.querySelector('.actions').append(next); }
-        next.textContent = queue.length ? `次の単語を確認（残り${queue.length}語）` : '読解練習に戻る';
-        next.onclick = () => { location.href = queue.length ? '/add-vocabulary?source=reading' : '/reading'; };
-      }
+      if (new URLSearchParams(location.search).get('source') === 'reading') advanceReadingQueue(entry.word);
     } catch (error) {
       setStatus(saveStatus, error.message || '単語を保存できませんでした。', 'error');
     } finally {
@@ -668,6 +703,20 @@
     setStatus(generateStatus, '検索ページから単語情報を読み込みました。保存前に内容を確認してください。', 'success');
     setStatus(saveStatus, '必要に応じて内容を編集してから保存してください。');
     previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    findExistingWord(entry.word).then(existing => {
+      if (existing) setStatus(generateStatus, existingWordMessage(existing), 'error');
+    });
+  }
+  // Reading practice sends a queue of words; move past this one and offer the next.
+  function advanceReadingQueue(word) {
+    let queue;
+    try { queue = JSON.parse(sessionStorage.getItem('tango-reading-queue-v1') || '[]'); } catch (_) { queue = []; }
+    if (queue.length && queue[0].word === word) queue.shift();
+    sessionStorage.setItem('tango-reading-queue-v1', JSON.stringify(queue));
+    let next = document.getElementById('reading-next-button');
+    if (!next) { next = document.createElement('button'); next.type = 'button'; next.id = 'reading-next-button'; next.className = 'primary'; saveForm.querySelector('.actions').append(next); }
+    next.textContent = queue.length ? `次の単語を確認（残り${queue.length}語）` : '読解練習に戻る';
+    next.onclick = () => { location.href = queue.length ? '/add-vocabulary?source=reading' : '/reading'; };
   }
   function applyReadingPrefill() {
     if (new URLSearchParams(location.search).get('source') !== 'reading') return;
@@ -680,6 +729,11 @@
     previewSection.classList.remove('hidden');
     setStatus(generateStatus, '読解練習で選んだ単語です。Jishoで読み方と意味を確認し、保存前に編集してください。', 'success');
     setStatus(saveStatus, '必要に応じてAIで下書きを作成するか、Jishoで検索してください。');
+    findExistingWord(item.word || '').then(existing => {
+      if (!existing) return;
+      setStatus(generateStatus, `${existingWordMessage(existing)}保存せずに次の単語へ進めます。`, 'error');
+      advanceReadingQueue(item.word);
+    });
   }
   applyJishoPrefill();
   applyReadingPrefill();
