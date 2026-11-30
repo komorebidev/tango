@@ -4,6 +4,7 @@ import os
 import re
 import threading
 import time
+import unicodedata
 import uuid
 from pathlib import Path
 from urllib.parse import quote
@@ -402,6 +403,36 @@ def api_vocabulary():
     except (requests.RequestException, ValueError, OSError, KeyError) as exc:
         app.logger.exception("Could not read %s vocabulary deck", deck)
         return jsonify({"error": f"Could not load the {deck} vocabulary deck: {exc}"}), 502
+
+
+def normalize_word(word):
+    """Compare words the way a person would: ignore full-/half-width
+    differences and spaces, e.g. "ＡＩ 技術" matches "AI技術"."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(word or "")))
+
+
+def find_existing_word(word, vocabulary):
+    target = normalize_word(word)
+    if not target:
+        return None
+    for item in vocabulary:
+        if isinstance(item, dict) and normalize_word(item.get("word")) == target:
+            return item
+    return None
+
+
+@app.route("/api/vocabulary/exists", methods=["GET"])
+def api_vocabulary_exists():
+    """Tell the add page whether a word is already in My vocabulary."""
+    word = (request.args.get("word") or "").strip()
+    if not word:
+        return jsonify({"error": "word is required."}), 400
+    try:
+        existing = find_existing_word(word, read_vocabulary())
+    except (requests.RequestException, ValueError, OSError, KeyError) as exc:
+        app.logger.exception("Could not check for an existing word")
+        return jsonify({"error": f"Could not check the vocabulary database: {exc}"}), 502
+    return jsonify({"exists": existing is not None, "entry": existing})
 
 
 def _set_add_ai_job(job_id, **updates):
@@ -970,18 +1001,15 @@ def save_vocabulary_entry():
     try:
         with vocabulary_lock:
             vocabulary = read_vocabulary()
-            existing_words = {
-                str(item.get("word", "")).strip()
-                for item in vocabulary
-                if isinstance(item, dict)
-            }
-            if entry["word"] in existing_words:
+            existing = find_existing_word(entry["word"], vocabulary)
+            if existing is not None:
                 return jsonify(
                     {
                         "error": (
-                            f'"{entry["word"]}" already exists '
-                            "in the vocabulary database."
-                        )
+                            f'「{existing.get("word", entry["word"])}」はすでに登録されています'
+                            f'（{existing.get("reading", "")}：{existing.get("meaning", "")}）。'
+                        ),
+                        "existing": existing,
                     }
                 ), 409
 
