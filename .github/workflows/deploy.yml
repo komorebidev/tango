@@ -46,10 +46,10 @@ jobs:
         id: app
         run: |
           set -euo pipefail
+          # (az can't combine --tag with --resource-type, so filter the type in the query)
           apps=$(az resource list \
-            --resource-type Microsoft.Web/sites \
             --tag "github-repo=${GITHUB_REPOSITORY}" \
-            --query "[].{name:name, rg:resourceGroup, dir:tags.\"github-app-dir\"}" -o json)
+            --query "[?type=='Microsoft.Web/sites'].{name:name, rg:resourceGroup, dir:tags.\"github-app-dir\"}" -o json)
           count=$(echo "$apps" | jq length)
           if [ "$count" -ne 1 ]; then
             echo "::error::Expected exactly 1 web app tagged github-repo=${GITHUB_REPOSITORY}, found $count. Run setup-github-deploy.ps1 for this repo."
