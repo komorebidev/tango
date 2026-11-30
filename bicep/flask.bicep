@@ -18,6 +18,11 @@ var storageAccountName = 'tangodata${suffix}'
 resource webApp 'Microsoft.Web/sites@2024-04-01' = {
   name: webAppName
   location: location
+  // Lets .github/workflows/deploy.yml find this app, whatever its name or resource group.
+  tags: {
+    'github-repo': 'komorebidev/tango'
+    'github-app-dir': 'tangoapp'
+  }
   kind: 'app,linux'
   identity: {
     type: 'SystemAssigned'
