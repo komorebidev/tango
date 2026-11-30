@@ -39,21 +39,35 @@ if ($hasRole -eq "0") {
   Write-Host "Allowed github-deploy to deploy web apps in this subscription."
 }
 
-# 2. Trust this repo's main branch
-$credName = ("gh-" + $Repo.Replace("/", "-")).ToLower()
-$existing = az ad app federated-credential list --id $appId --query "[?name=='$credName'] | length(@)" --output tsv
-if ($existing -eq "0") {
-  $cred = @{
-    name      = $credName
-    issuer    = "https://token.actions.githubusercontent.com"
-    subject   = "repo:${Repo}:ref:refs/heads/main"
-    audiences = @("api://AzureADTokenExchange")
-  } | ConvertTo-Json
-  $credFile = New-TemporaryFile
-  Set-Content -Path $credFile -Value $cred
-  az ad app federated-credential create --id $appId --parameters "@$credFile" | Out-Null
-  Remove-Item $credFile
-  Write-Host "Trusted $Repo (main branch)."
+# 2. Trust this repo's main branch.
+# GitHub identifies a workflow either by name (repo:owner/repo:...) or, for repos
+# created after July 15 2026 or that opted in, by name plus permanent IDs
+# (repo:owner@123/repo@456:...). Trust both so either format works.
+if (Get-Command gh -ErrorAction SilentlyContinue) {
+  $info = gh api "repos/$Repo" | ConvertFrom-Json
+} else {
+  $info = Invoke-RestMethod "https://api.github.com/repos/$Repo"
+}
+$owner, $name = $Repo.Split("/")
+$subjects = @{
+  ("gh-" + $Repo.Replace("/", "-")).ToLower()                 = "repo:${Repo}:ref:refs/heads/main"
+  ("gh-" + $Repo.Replace("/", "-") + "-immutable").ToLower()  = "repo:${owner}@$($info.owner.id)/${name}@$($info.id):ref:refs/heads/main"
+}
+foreach ($credName in $subjects.Keys) {
+  $existing = az ad app federated-credential list --id $appId --query "[?name=='$credName'] | length(@)" --output tsv
+  if ($existing -eq "0") {
+    $cred = @{
+      name      = $credName
+      issuer    = "https://token.actions.githubusercontent.com"
+      subject   = $subjects[$credName]
+      audiences = @("api://AzureADTokenExchange")
+    } | ConvertTo-Json
+    $credFile = New-TemporaryFile
+    Set-Content -Path $credFile -Value $cred
+    az ad app federated-credential create --id $appId --parameters "@$credFile" | Out-Null
+    Remove-Item $credFile
+    Write-Host "Trusted $($subjects[$credName])"
+  }
 }
 
 # 3. Tag the web app so the workflow can find it
