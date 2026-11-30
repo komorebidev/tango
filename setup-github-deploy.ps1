@@ -64,12 +64,19 @@ az tag update --resource-id $webId --operation Merge --tags $tags | Out-Null
 Write-Host "Tagged $WebApp with $($tags -join ', ')."
 
 # 4. Repo secrets
+$saved = $false
 if (Get-Command gh -ErrorAction SilentlyContinue) {
-  gh secret set AZURE_CLIENT_ID       --repo $Repo --body $appId
-  gh secret set AZURE_TENANT_ID       --repo $Repo --body $tenant
-  gh secret set AZURE_SUBSCRIPTION_ID --repo $Repo --body $subId
+  $saved = $true
+  gh secret set AZURE_CLIENT_ID       --repo $Repo --body $appId;  if ($LASTEXITCODE -ne 0) { $saved = $false }
+  gh secret set AZURE_TENANT_ID       --repo $Repo --body $tenant; if ($LASTEXITCODE -ne 0) { $saved = $false }
+  gh secret set AZURE_SUBSCRIPTION_ID --repo $Repo --body $subId;  if ($LASTEXITCODE -ne 0) { $saved = $false }
+}
+if ($saved) {
   Write-Host "Saved the AZURE_* secrets in $Repo."
 } else {
+  if (Get-Command gh -ErrorAction SilentlyContinue) {
+    Write-Host "The GitHub CLI could not save the secrets (its sign-in may not be allowed to manage secrets)."
+  }
   Write-Host ""
   Write-Host "Add these in GitHub: $Repo > Settings > Secrets and variables > Actions > New repository secret"
   Write-Host "  AZURE_CLIENT_ID       = $appId"
