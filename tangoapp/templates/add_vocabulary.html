@@ -146,7 +146,7 @@
       <section id="ai-progress" class="ai-progress hidden" aria-live="polite">
         <h3 id="ai-progress-title">AI処理の進捗</h3>
         <ol id="ai-progress-steps"></ol>
-        <div id="ai-progress-elapsed" class="elapsed"></div>
+        <div class="tg-dots" id="ai-progress-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </section>
     </form>
   </section>
@@ -249,7 +249,7 @@
   const aiProgress = document.getElementById('ai-progress');
   const aiProgressTitle = document.getElementById('ai-progress-title');
   const aiProgressSteps = document.getElementById('ai-progress-steps');
-  const aiProgressElapsed = document.getElementById('ai-progress-elapsed');
+  const aiProgressDots = document.getElementById('ai-progress-dots');
   const stageOrder = ['request', 'accepted', 'inference', 'response_received', 'completed'];
   let lastAiJobElapsed = 0;
   const stageLabels = {
@@ -279,7 +279,8 @@
       item.append(icon, label);
       aiProgressSteps.appendChild(item);
     });
-    aiProgressElapsed.textContent = `経過時間：${Number(elapsed || 0).toFixed(1)}秒`;
+    // Deck-colour dots replace the elapsed-time counter while the AI works.
+    aiProgressDots.classList.toggle('hidden', failed || currentStage === 'completed');
   }
   async function runTrackedAiJob(endpoint, payload, title) {
     aiProgress.classList.remove('hidden');

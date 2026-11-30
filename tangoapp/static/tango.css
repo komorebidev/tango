@@ -245,6 +245,32 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     body.in-session .tg-tabbar { display: none; }
 }
 
+/* ---------- Waiting dots (deck colours) ----------
+   Shown while the AI works. Decorative: the text status next to it is what
+   screen readers announce. With reduced motion the dots simply stay still. */
+.tg-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: var(--space-4) 0 var(--space-2);
+}
+.tg-dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    /* Hairline ring so lime and lilac stay visible on the pale backgrounds. */
+    box-shadow: 0 0 0 1px rgba(31, 26, 28, .18);
+    animation: tg-dots-bob 1.2s ease-in-out infinite;
+}
+.tg-dots span:nth-child(1) { background: var(--sakura); }
+.tg-dots span:nth-child(2) { background: var(--deck-lilac); animation-delay: .15s; }
+.tg-dots span:nth-child(3) { background: var(--deck-lime); animation-delay: .3s; }
+.tg-dots span:nth-child(4) { background: var(--deck-cobalt); animation-delay: .45s; }
+@keyframes tg-dots-bob {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-10px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }

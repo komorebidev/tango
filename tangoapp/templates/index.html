@@ -842,6 +842,7 @@
                 <section class="example-hint-panel hidden" id="example-hint-panel" aria-live="polite">
                     <h2>例文ヒント</h2>
                     <ol class="tutor-progress" id="example-hint-progress"></ol>
+                    <div class="tg-dots hidden" id="example-hint-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                     <p class="tutor-status" id="example-hint-status" role="status"></p>
                     <p class="example-hint-sentence" id="example-hint-sentence" lang="ja"></p>
                     <p class="example-hint-translation hidden" id="example-hint-translation"></p>
@@ -861,6 +862,7 @@
                 <section class="tutor-explanation hidden" id="tutor-explanation" aria-live="polite">
                     <h2>単語の解説</h2>
                     <ol class="tutor-progress" id="tutor-progress"></ol>
+                    <div class="tg-dots hidden" id="tutor-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                     <p class="tutor-status" id="tutor-status" role="status"></p>
                     <div class="tutor-content" id="tutor-explanation-content"></div>
                     <button type="button" class="tg-btn tg-btn-outline tg-btn-sm tutor-retry hidden" id="tutor-retry-button">
@@ -975,6 +977,7 @@
         const tutorExplanation = document.getElementById("tutor-explanation");
         const tutorProgress = document.getElementById("tutor-progress");
         const tutorStatus = document.getElementById("tutor-status");
+        const tutorDots = document.getElementById("tutor-dots");
         const tutorExplanationContent = document.getElementById("tutor-explanation-content");
         const tutorRetryButton = document.getElementById("tutor-retry-button");
 
@@ -983,6 +986,7 @@
         const exampleHintPanel = document.getElementById("example-hint-panel");
         const exampleHintProgress = document.getElementById("example-hint-progress");
         const exampleHintStatus = document.getElementById("example-hint-status");
+        const exampleHintDots = document.getElementById("example-hint-dots");
         const exampleHintSentence = document.getElementById("example-hint-sentence");
         const exampleHintTranslation = document.getElementById("example-hint-translation");
         const exampleHintTranslationButton = document.getElementById("example-hint-translation-button");
@@ -1227,9 +1231,9 @@
                 tutorProgress.appendChild(failure);
             }
 
-            tutorStatus.textContent = Number.isFinite(elapsedSeconds)
-                ? `サーバーでの経過時間：${elapsedSeconds} 秒`
-                : "";
+            // Deck-colour dots replace the elapsed-time counter while the AI works.
+            tutorStatus.textContent = "";
+            tutorDots.classList.toggle("hidden", stage === "completed" || isFailed);
         }
 
         function renderExampleHintProgress(stage, elapsedSeconds) {
@@ -1254,9 +1258,9 @@
                 failure.textContent = "! 例文ヒントの生成に失敗しました";
                 exampleHintProgress.appendChild(failure);
             }
-            exampleHintStatus.textContent = Number.isFinite(elapsedSeconds)
-                ? `AI処理の経過時間：${elapsedSeconds} 秒`
-                : "";
+            // Deck-colour dots replace the elapsed-time counter while the AI works.
+            exampleHintStatus.textContent = "";
+            exampleHintDots.classList.toggle("hidden", stage === "completed" || failed);
         }
 
         function resetExampleHintForNewCard() {
@@ -1264,6 +1268,7 @@
             exampleHintPanel.classList.add("hidden");
             exampleHintProgress.replaceChildren();
             exampleHintStatus.textContent = "";
+            exampleHintDots.classList.add("hidden");
             exampleHintSentence.textContent = "";
             exampleHintTranslation.textContent = "";
             exampleHintTranslation.classList.add("hidden");
@@ -1381,6 +1386,7 @@
             tutorExplanationContent.textContent = "";
             tutorProgress.replaceChildren();
             tutorStatus.textContent = "";
+            tutorDots.classList.add("hidden");
             tutorRetryButton.classList.add("hidden");
             tutorHelpButton.disabled = false;
             tutorHelpButton.textContent = "AIに解説してもらう";
