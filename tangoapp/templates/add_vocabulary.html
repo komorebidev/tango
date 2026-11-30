@@ -241,7 +241,7 @@
     element.textContent = message;
     element.className = 'status' + (type ? ` ${type}` : '');
   }
-  // Ask the server whether the word is already in My vocabulary.
+  // Ask the server whether the word is already in any deck.
   // Returns the existing entry, or null. If the check itself fails we don't
   // block: saving checks again on the server.
   async function findExistingWord(word) {
@@ -249,12 +249,14 @@
       const response = await fetch(`/api/vocabulary/exists?word=${encodeURIComponent(word)}`, { cache: 'no-store' });
       if (!response.ok) return null;
       const data = await response.json();
-      return data.exists ? data.entry : null;
+      return data.exists ? { ...data.entry, message: data.message } : null;
     } catch (_) {
       return null;
     }
   }
   function existingWordMessage(entry) {
+    // The server names the deck the word is in (My vocabulary, Common, School, 駅名).
+    if (entry.message) return entry.message;
     const details = [entry.reading, entry.meaning].filter(Boolean).join('：');
     return `「${entry.word}」はすでに登録されています${details ? `（${details}）` : ''}。`;
   }

@@ -421,18 +421,65 @@ def find_existing_word(word, vocabulary):
     return None
 
 
+DECK_NAMES = {
+    "main": "My vocabulary",
+    "common": "Common",
+    "school": "School",
+    "stations": "駅名",
+}
+
+
+def find_word_in_all_decks(word, main_vocabulary=None):
+    """Look the word up in every deck. Returns the first match as
+    (deck_id, entry), or (None, None). My vocabulary is checked first; a deck
+    that can't be read is skipped (and logged) so one missing file doesn't
+    stop words being added."""
+    for deck in DECK_NAMES:
+        if deck == "main" and main_vocabulary is not None:
+            vocabulary = main_vocabulary
+        else:
+            try:
+                vocabulary = read_vocabulary(deck)
+            except (requests.RequestException, ValueError, OSError, KeyError):
+                if deck == "main":
+                    raise
+                app.logger.warning("Skipped the %s deck in the duplicate check", deck, exc_info=True)
+                continue
+        existing = find_existing_word(word, vocabulary)
+        if existing is not None:
+            return deck, existing
+    return None, None
+
+
+def existing_word_message(deck, existing, fallback_word=""):
+    details = "：".join(
+        part for part in (existing.get("reading", ""), existing.get("meaning", "")) if part
+    )
+    return (
+        f'「{existing.get("word", fallback_word)}」はすでに「{DECK_NAMES[deck]}」に登録されています'
+        + (f"（{details}）" if details else "")
+        + "。"
+    )
+
+
 @app.route("/api/vocabulary/exists", methods=["GET"])
 def api_vocabulary_exists():
-    """Tell the add page whether a word is already in My vocabulary."""
+    """Tell the add page whether a word is already in any deck."""
     word = (request.args.get("word") or "").strip()
     if not word:
         return jsonify({"error": "word is required."}), 400
     try:
-        existing = find_existing_word(word, read_vocabulary())
+        deck, existing = find_word_in_all_decks(word)
     except (requests.RequestException, ValueError, OSError, KeyError) as exc:
         app.logger.exception("Could not check for an existing word")
         return jsonify({"error": f"Could not check the vocabulary database: {exc}"}), 502
-    return jsonify({"exists": existing is not None, "entry": existing})
+    return jsonify({
+        "exists": existing is not None,
+        "deck": deck,
+        "deck_name": DECK_NAMES.get(deck),
+        "entry": existing,
+        "message": existing_word_message(deck, existing, word) if existing else None,
+    })
 
 
 def _set_add_ai_job(job_id, **updates):
@@ -1001,14 +1048,12 @@ def save_vocabulary_entry():
     try:
         with vocabulary_lock:
             vocabulary = read_vocabulary()
-            existing = find_existing_word(entry["word"], vocabulary)
+            deck, existing = find_word_in_all_decks(entry["word"], vocabulary)
             if existing is not None:
                 return jsonify(
                     {
-                        "error": (
-                            f'「{existing.get("word", entry["word"])}」はすでに登録されています'
-                            f'（{existing.get("reading", "")}：{existing.get("meaning", "")}）。'
-                        ),
+                        "error": existing_word_message(deck, existing, entry["word"]),
+                        "deck": deck,
                         "existing": existing,
                     }
                 ), 409
