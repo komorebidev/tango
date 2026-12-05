@@ -910,8 +910,11 @@
 
         /* ----- Mascot + この単語、覚えてる？ (home) ----- */
         .home-word { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-5); }
-        .home-mascot { flex: none; display: block; width: 104px; height: 104px; border-radius: var(--radius-lg); }
-        .home-mascot:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .home-mascot { flex: none; display: block; width: 104px; height: 104px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .summary-mascot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        /* The mascot stays still and hops when tapped. */
+        .mascot-hop { animation: mascot-hop .5s cubic-bezier(.3,.7,.4,1); transform-origin: 50% 100%; }
+        @keyframes mascot-hop { 0%, 100% { transform: translateY(0) scale(1); } 35% { transform: translateY(-16px) scale(.96, 1.04); } 70% { transform: translateY(0) scale(1.05, .95); } }
         .home-mascot svg, .summary-mascot svg { display: block; width: 100%; height: 100%; }
         .mascot-bob { animation: mascot-bob 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
         .mascot-jump { animation: mascot-jump 1s cubic-bezier(.3,.7,.4,1) 3; transform-origin: 50% 100%; }
@@ -1451,7 +1454,7 @@
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
             <p class="offline-banner" id="offline-banner" role="status"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>オフライン · 保存済みのデッキで学習できます</p>
             <div class="home-word is-loading" id="home-word">
-                <a class="home-mascot" id="home-mascot" href="/mascot" aria-label="マスコットを変える"></a>
+                <div class="home-mascot" id="home-mascot" aria-hidden="true"></div>
                 <div class="word-bubble" role="group" aria-labelledby="bubble-label">
                     <div class="word-bubble-head">
                         <span class="word-bubble-label" id="bubble-label">この単語、覚えてる？</span>
@@ -3149,9 +3152,7 @@
             const id = window.TangoMascot ? TangoMascot.current() : null;
             holder.classList.toggle("hidden", !id);
             holder.innerHTML = id ? TangoMascot.svg(id, expr, 104) : "";
-            if (id) {
-                holder.setAttribute("aria-label", `マスコット（${TangoMascot.info(id).name}）を変える`);
-            }
+
         }
 
         function setHomeWordState(state) {
@@ -3196,6 +3197,16 @@
                 renderHomeMascot("happy");
             }
         }
+
+        function hopMascot(event) {
+            const art = event.currentTarget.querySelector("svg");
+            if (!art) return;
+            art.classList.remove("mascot-hop", "mascot-jump");
+            void art.getBoundingClientRect();
+            art.classList.add("mascot-hop");
+        }
+        document.getElementById("home-mascot").addEventListener("click", hopMascot);
+        document.getElementById("summary-mascot").addEventListener("click", hopMascot);
 
         document.getElementById("bubble-next").addEventListener("click", renderBubbleWord);
         document.getElementById("bubble-speak").addEventListener("click", () => {

@@ -45,7 +45,10 @@
             text-align: center;
         }
         .preview-art { width: 170px; height: 170px; }
-        .preview-art svg { width: 100%; height: 100%; display: block; }
+        .preview-art { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .preview-art svg { width: 100%; height: 100%; display: block; transform-origin: 50% 100%; }
+        .mascot-hop { animation: mascot-hop .5s cubic-bezier(.3,.7,.4,1); }
+        @keyframes mascot-hop { 0%, 100% { transform: translateY(0) scale(1); } 35% { transform: translateY(-16px) scale(.96, 1.04); } 70% { transform: translateY(0) scale(1.05, .95); } }
         @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
         .preview-none {
             width: 120px;
@@ -141,7 +144,7 @@
         <p class="grid-label" id="grid-label">えらぶ</p>
         <div class="grid" role="radiogroup" aria-labelledby="grid-label" id="grid"></div>
 
-        <p class="note">ホーム画面と学習のまとめに登場します。選んだマスコットはこの端末に保存され、いつでも変えられます。</p>
+        <p class="note">ホーム画面と学習のまとめに登場します。タップするとぴょんと跳ねます。選んだマスコットはこの端末に保存され、いつでも変えられます。</p>
     </main>
 
     <nav class="tg-tabbar" aria-label="メインメニュー">
@@ -194,6 +197,14 @@
             button.addEventListener("click", () => select(value));
             grid.appendChild(button);
         }
+
+        document.getElementById("preview-art").addEventListener("click", () => {
+            const art = document.querySelector("#preview-art svg");
+            if (!art) return;
+            art.classList.remove("mascot-hop");
+            void art.getBoundingClientRect();
+            art.classList.add("mascot-hop");
+        });
 
         TangoMascot.LIST.forEach(item => addChoice(item.id, TangoMascot.svg(item.id, "happy", 60), item.name));
         addChoice("random", '<span class="choice-icon"><svg class="tg-icon" aria-hidden="true"><use href="#i-shuffle"/></svg></span>', "ランダム", "毎日かわる", true);

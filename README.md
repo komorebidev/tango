@@ -15,7 +15,7 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **Short-term Repetition** — A missed card comes back 3–5 cards later until you get it right.
 - **Stats, Streaks and 苦手** — A 記録 page with your streak, this week's accuracy, study days and learned words. Words you keep missing collect in a 苦手 deck. All of this is stored only on your device (no server); back it up from the 記録 page.
 - **Offline** — Works without a connection on decks you've opened before. AI, search and adding words need the internet.
-- **Mascots** — Six animal friends (bunny, tanuki, shiba, owl, hamster, cat) cheer you on at home and on the summary. Pick one on the マスコット page, or ランダム (default, a new one each day) or なし.
+- **Mascots** — Six animal friends (bunny, tanuki, shiba, owl, hamster, cat) cheer you on at home and on the summary. Tap one to make it hop. Pick one on the マスコット page (記録 → マスコット), or ランダム (default, a new one each day) or なし.
 - **この単語、覚えてる？** — The home screen shows a random word from My vocabulary every time you open it.
 - **Audio** — Hear the word and example sentence with the phone's built-in Japanese voice.
 - **No Duplicates** — A word already in any deck can't be added again.
