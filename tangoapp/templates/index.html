@@ -940,14 +940,30 @@
             border-bottom: 1px solid var(--line);
             transform: rotate(45deg);
         }
+        /* The bubble keeps the same height while loading, so the decks below never move. */
+        .word-bubble { min-height: 108px; box-sizing: border-box; }
+        .word-bubble-dots { display: none; height: 58px; align-items: center; }
+        .word-bubble-empty { display: none; margin: 0; padding: 18px 0; color: var(--ink-muted); font-size: 14px; }
+        .home-word.is-loading .word-bubble-dots { display: flex; }
+        .home-word.is-empty .word-bubble-empty { display: block; }
+        .home-word.is-loading .word-bubble-main,
+        .home-word.is-loading .word-bubble-meaning,
+        .home-word.is-empty .word-bubble-main,
+        .home-word.is-empty .word-bubble-meaning,
+        .home-word.is-loading .word-bubble-actions,
+        .home-word.is-empty .word-bubble-actions { display: none; }
+        .word-bubble-main { animation: bubble-pop .35s cubic-bezier(.2,.9,.3,1.3); }
+        @keyframes bubble-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
         .word-bubble-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
         .word-bubble-label { color: var(--sakura-ink); font-size: 12px; line-height: 16px; font-weight: 700; }
         .word-bubble-actions { display: flex; margin: -8px 0 -8px; }
         .word-bubble-actions .icon-button { width: 40px; height: 40px; }
-        .word-bubble-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-3); padding-right: var(--space-2); }
+        /* One line each, so every word gives the bubble the same height. */
+        .word-bubble-main { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; padding-right: var(--space-2); white-space: nowrap; overflow: hidden; }
+        .word-bubble-reading { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
         .word-bubble-word { font-family: var(--font-jp); font-size: 30px; line-height: 38px; font-weight: 700; }
         .word-bubble-reading { font-family: var(--font-jp); font-size: 14px; font-weight: 300; letter-spacing: .15em; color: var(--ink-muted); }
-        .word-bubble-meaning { padding-right: var(--space-2); font-size: 14px; line-height: 20px; font-weight: 600; }
+        .word-bubble-meaning { padding-right: var(--space-2); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         /* ----- Streak, offline, 苦手 deck ----- */
         .streak-line {
@@ -1434,7 +1450,7 @@
 
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
             <p class="offline-banner" id="offline-banner" role="status"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>オフライン · 保存済みのデッキで学習できます</p>
-            <div class="home-word hidden" id="home-word">
+            <div class="home-word is-loading" id="home-word">
                 <a class="home-mascot" id="home-mascot" href="/mascot" aria-label="マスコットを変える"></a>
                 <div class="word-bubble" role="group" aria-labelledby="bubble-label">
                     <div class="word-bubble-head">
@@ -1444,6 +1460,8 @@
                             <button type="button" class="icon-button" id="bubble-next" aria-label="別の単語"><svg class="tg-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
                         </span>
                     </div>
+                    <span class="tg-dots word-bubble-dots" role="status" aria-label="単語をえらんでいます"><span></span><span></span><span></span><span></span></span>
+                    <p class="word-bubble-empty">あとでまた見てね</p>
                     <div class="word-bubble-main">
                         <span class="word-bubble-word" id="bubble-word" lang="ja"></span>
                         <span class="word-bubble-reading" id="bubble-reading" lang="ja"></span>
@@ -3090,30 +3108,63 @@
                 return;
             }
             art.innerHTML = TangoMascot.svg(id, expr, 128);
-            art.firstElementChild.classList.add(expr === "cheer" ? "mascot-jump" : "mascot-bob");
+            if (expr === "cheer") art.firstElementChild.classList.add("mascot-jump");
         }
 
         // ----- Home: mascot + この単語、覚えてる？ (a random word from My vocabulary on each load) -----
+        // A few words are kept on this device so the bubble can fill in instantly;
+        // the fresh list replaces them in the background.
+        const HOME_WORDS_KEY = "tango-home-words-v1";
         let mainDeckWords = [];
         let bubbleItem = null;
+        let mainDeckPromise = null;
 
-        function renderHomeMascot() {
+        function getMainDeck() {
+            if (!mainDeckPromise) {
+                mainDeckPromise = fetchDeck("main").catch(error => {
+                    mainDeckPromise = null;
+                    throw error;
+                });
+            }
+            return mainDeckPromise;
+        }
+
+        function readSavedHomeWords() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(HOME_WORDS_KEY) || "[]");
+                return Array.isArray(saved) ? saved.filter(item => item && item.word) : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveHomeWords(words) {
+            const sample = shuffledCopy(words.filter(item => item && item.word)).slice(0, 60)
+                .map(item => ({ word: item.word, reading: item.reading || "", meaning: item.meaning || "" }));
+            try { localStorage.setItem(HOME_WORDS_KEY, JSON.stringify(sample)); } catch (error) {}
+        }
+
+        function renderHomeMascot(expr = "happy") {
             const holder = document.getElementById("home-mascot");
             const id = window.TangoMascot ? TangoMascot.current() : null;
             holder.classList.toggle("hidden", !id);
-            holder.innerHTML = id ? TangoMascot.svg(id, "happy", 104) : "";
+            holder.innerHTML = id ? TangoMascot.svg(id, expr, 104) : "";
             if (id) {
-                holder.firstElementChild.classList.add("mascot-bob");
                 holder.setAttribute("aria-label", `マスコット（${TangoMascot.info(id).name}）を変える`);
             }
         }
 
-        function renderBubbleWord() {
+        function setHomeWordState(state) {
             const box = document.getElementById("home-word");
-            const words = mainDeckWords.filter(item => item && item.word);
+            box.classList.toggle("is-loading", state === "loading");
+            box.classList.toggle("is-empty", state === "empty");
+        }
+
+        function renderBubbleWord() {
+            const words = (mainDeckWords.length ? mainDeckWords : readSavedHomeWords()).filter(item => item && item.word);
             if (!words.length) {
-                box.classList.add("hidden");
-                return;
+                setHomeWordState("empty");
+                return false;
             }
             let next = words[Math.floor(Math.random() * words.length)];
             if (words.length > 1 && bubbleItem && next.word === bubbleItem.word) {
@@ -3123,19 +3174,27 @@
             document.getElementById("bubble-word").textContent = next.word;
             document.getElementById("bubble-reading").textContent = next.reading || "";
             document.getElementById("bubble-meaning").textContent = next.meaning || "";
-            box.classList.remove("hidden");
+            const main = document.querySelector(".word-bubble-main");
+            main.style.animation = "none";
+            void main.offsetWidth;
+            main.style.animation = "";
+            setHomeWordState("ready");
+            return true;
         }
 
         async function setupHomeWord() {
-            renderHomeMascot();
-            if (!mainDeckWords.length) {
-                try {
-                    mainDeckWords = activeDeckId === "main" && originalDeck.length ? originalDeck : await fetchDeck("main");
-                } catch (error) {
-                    mainDeckWords = [];
-                }
+            const shownFromSaved = readSavedHomeWords().length > 0 && renderBubbleWord();
+            renderHomeMascot(shownFromSaved ? "happy" : "encourage");
+            try {
+                mainDeckWords = await getMainDeck();
+                saveHomeWords(mainDeckWords);
+            } catch (error) {
+                mainDeckWords = [];
             }
-            renderBubbleWord();
+            if (!shownFromSaved) {
+                renderBubbleWord();
+                renderHomeMascot("happy");
+            }
         }
 
         document.getElementById("bubble-next").addEventListener("click", renderBubbleWord);
@@ -3412,11 +3471,6 @@
             }
             const response = await fetch(`/api/vocabulary?deck=${encodeURIComponent(deckId)}`);
 
-            if (response.ok && deckId === "main") {
-                const words = await response.clone().json().catch(() => null);
-                if (Array.isArray(words)) mainDeckWords = words;
-            }
-
             if (!response.ok) {
                 let detail = `HTTP ${response.status}`;
                 try {
@@ -3445,7 +3499,7 @@
             resetTutorForNewCard();
 
             try {
-                const vocabulary = await fetchDeck(deckId);
+                const vocabulary = deckId === "main" ? await getMainDeck() : await fetchDeck(deckId);
                 if (loadRequestId !== vocabularyLoadRequestId) return;
 
                 if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
@@ -3951,12 +4005,13 @@
 
         renderDeckCards();
         updateHomeStats();
+        setupHomeWord();
         const startDeck = new URLSearchParams(window.location.search).get("deck");
         if (startDeck && Object.prototype.hasOwnProperty.call(deckNames, startDeck)) {
             history.replaceState(null, "", window.location.pathname);
-            switchVocabularyDeck(startDeck).then(setupHomeWord);
+            switchVocabularyDeck(startDeck);
         } else {
-            loadVocabulary().then(setupHomeWord);
+            loadVocabulary();
         }
     </script>
 </body>
