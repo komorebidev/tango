@@ -374,7 +374,7 @@
             opacity: 0;
             pointer-events: none;
         }
-        .swipe-stamp-right { left: 20px; background: var(--deck-lime); color: var(--on-deck); transform: rotate(-10deg); }
+        .swipe-stamp-right { left: 20px; background: var(--ok); color: var(--on-ok); transform: rotate(-10deg); }
         .swipe-stamp-left { right: 20px; background: var(--sakura-soft); color: var(--sakura-ink); transform: rotate(10deg); }
 
         /* Japanese typography: the word is large and bold, the reading light and airy. */
@@ -404,7 +404,7 @@
             color: var(--sakura-ink);
             font-weight: 500;
             text-decoration: underline;
-            text-decoration-color: var(--deck-tangerine);
+            text-decoration-color: var(--miss);
             text-decoration-thickness: 2px;
             text-underline-offset: 6px;
         }
@@ -691,8 +691,8 @@
             animation: kana-caret 1s steps(1) infinite;
         }
         .kana-tile.is-extra { border-style: dashed; }
-        .kana-tile.is-correct { background: var(--deck-lime); border-color: var(--deck-lime); color: var(--on-deck); animation: kana-pop .35s cubic-bezier(.2,.9,.3,1.4) both; }
-        .kana-tile.is-wrong { background: var(--surface); border-color: var(--deck-tangerine); color: var(--sakura-ink); animation: kana-shake .4s ease both; }
+        .kana-tile.is-correct { background: var(--ok); border-color: var(--ok); color: var(--on-ok); animation: kana-pop .35s cubic-bezier(.2,.9,.3,1.4) both; }
+        .kana-tile.is-wrong { background: var(--surface); border-color: var(--miss); color: var(--sakura-ink); animation: kana-shake .4s ease both; }
         @keyframes kana-caret { 50% { opacity: 0; } }
         @keyframes kana-pop { from { transform: scale(.82); } to { transform: none; } }
         @keyframes kana-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
@@ -757,8 +757,8 @@
         }
 
         .remembered-button {
-            background: var(--deck-lime);
-            color: var(--on-deck);
+            background: var(--ok);
+            color: var(--on-ok);
         }
         .remembered-button.is-next { background: var(--inverse); color: var(--on-inverse); }
 
@@ -808,6 +808,34 @@
             font-weight: 700;
             letter-spacing: -0.02em;
         }
+        .summary-hero { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-top: var(--space-2); }
+        .summary-mascot { flex: none; width: 128px; height: 128px; }
+        .summary-bubble {
+            position: relative;
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            text-align: left;
+            box-shadow: var(--shadow-card);
+        }
+        .summary-bubble::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 28px;
+            width: 12px;
+            height: 12px;
+            background: var(--surface);
+            border-left: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            transform: rotate(45deg);
+        }
+        .summary-hero.no-mascot .summary-bubble { border: 0; box-shadow: none; padding: 0; text-align: center; }
+        .summary-hero.no-mascot .summary-bubble::before { display: none; }
+        .summary .summary-bubble h2 { font-size: 22px; line-height: 28px; margin: 0 0 4px; }
+        .summary .summary-hero.no-mascot .summary-bubble h2 { font-size: 28px; line-height: 34px; }
+        .summary-bubble #summary-message { font-size: 14px; line-height: 20px; }
         #summary-message { margin: 0; color: var(--ink-muted); line-height: 22px; }
         .summary-ring { position: relative; width: 148px; height: 148px; margin: var(--space-5) auto 0; }
         .summary-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -879,6 +907,47 @@
             .summary { padding: var(--space-6) var(--space-4); }
             .summary h2 { font-size: 28px; line-height: 34px; }
         }
+
+        /* ----- Mascot + この単語、覚えてる？ (home) ----- */
+        .home-word { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-5); }
+        .home-mascot { flex: none; display: block; width: 104px; height: 104px; border-radius: var(--radius-lg); }
+        .home-mascot:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .home-mascot svg, .summary-mascot svg { display: block; width: 100%; height: 100%; }
+        .mascot-bob { animation: mascot-bob 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+        .mascot-jump { animation: mascot-jump 1s cubic-bezier(.3,.7,.4,1) 3; transform-origin: 50% 100%; }
+        @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes mascot-jump { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-14px) scale(.96, 1.04); } 60% { transform: translateY(0) scale(1.05, .95); } }
+        .word-bubble {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            margin-bottom: var(--space-4);
+            padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            box-shadow: var(--shadow-card);
+        }
+        .home-mascot:not(.hidden) + .word-bubble::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            bottom: 22px;
+            width: 12px;
+            height: 12px;
+            background: var(--surface);
+            border-left: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            transform: rotate(45deg);
+        }
+        .word-bubble-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+        .word-bubble-label { color: var(--sakura-ink); font-size: 12px; line-height: 16px; font-weight: 700; }
+        .word-bubble-actions { display: flex; margin: -8px 0 -8px; }
+        .word-bubble-actions .icon-button { width: 40px; height: 40px; }
+        .word-bubble-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-3); padding-right: var(--space-2); }
+        .word-bubble-word { font-family: var(--font-jp); font-size: 30px; line-height: 38px; font-weight: 700; }
+        .word-bubble-reading { font-family: var(--font-jp); font-size: 14px; font-weight: 300; letter-spacing: .15em; color: var(--ink-muted); }
+        .word-bubble-meaning { padding-right: var(--space-2); font-size: 14px; line-height: 20px; font-weight: 600; }
 
         /* ----- Streak, offline, 苦手 deck ----- */
         .streak-line {
@@ -1028,8 +1097,8 @@
             border-radius: var(--radius-lg);
             box-shadow: 0 10px 24px rgba(31, 26, 28, .12);
         }
-        .mode-card-left { background: var(--deck-lilac); transform: translateX(-112px) rotate(-6deg) scale(.88); }
-        .mode-card-right { background: var(--deck-lime); transform: translateX(112px) rotate(6deg) scale(.88); }
+        .mode-card-left { background: var(--deck-peach); transform: translateX(-112px) rotate(-6deg) scale(.88); }
+        .mode-card-right { background: var(--deck-sand); transform: translateX(112px) rotate(6deg) scale(.88); }
         .mode-card-front {
             display: flex;
             align-items: center;
@@ -1091,8 +1160,8 @@
             touch-action: manipulation;
         }
         .choice-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-        .choice-button.is-correct { border-color: var(--deck-lime); background: var(--deck-lime); color: var(--on-deck); }
-        .choice-button.is-wrong { border: 2px solid var(--deck-tangerine); color: var(--sakura-ink); }
+        .choice-button.is-correct { border-color: var(--ok); background: var(--ok); color: var(--on-ok); }
+        .choice-button.is-wrong { border: 2px solid var(--miss); color: var(--sakura-ink); }
         .choice-grid.is-done .choice-button:not(.is-correct):not(.is-wrong) { opacity: .45; }
         .choice-area .kana-status { margin-top: var(--space-3); }
 
@@ -1316,6 +1385,7 @@
             <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.4C9.6 9.2 11 9 11 6.5 11 5 11.5 3.5 12 2z"/><path d="M12 22a6 6 0 0 1-6-6c0-2 1-3.5 2-4.5 0 2 1.5 3 3 3 2.5 0 3.5-2 3.5-4 2 1.5 3.5 3.5 3.5 5.5a6 6 0 0 1-6 6z" opacity=".55"/></symbol>
             <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
             <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.5 4.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></symbol>
+            <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
             <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
         </defs>
     </svg>
@@ -1364,6 +1434,23 @@
 
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
             <p class="offline-banner" id="offline-banner" role="status"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>オフライン · 保存済みのデッキで学習できます</p>
+            <div class="home-word hidden" id="home-word">
+                <a class="home-mascot" id="home-mascot" href="/mascot" aria-label="マスコットを変える"></a>
+                <div class="word-bubble" role="group" aria-labelledby="bubble-label">
+                    <div class="word-bubble-head">
+                        <span class="word-bubble-label" id="bubble-label">この単語、覚えてる？</span>
+                        <span class="word-bubble-actions">
+                            <button type="button" class="icon-button" id="bubble-speak" aria-label="発音を聞く"><svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg></button>
+                            <button type="button" class="icon-button" id="bubble-next" aria-label="別の単語"><svg class="tg-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                        </span>
+                    </div>
+                    <div class="word-bubble-main">
+                        <span class="word-bubble-word" id="bubble-word" lang="ja"></span>
+                        <span class="word-bubble-reading" id="bubble-reading" lang="ja"></span>
+                    </div>
+                    <div class="word-bubble-meaning" id="bubble-meaning"></div>
+                </div>
+            </div>
             <button type="button" class="weak-deck hidden" id="weak-deck" data-weak-deck>
                 <span class="weak-deck-text"><strong>苦手</strong><span id="weak-deck-count">よく間違える単語</span></span>
                 <span class="weak-deck-go">練習</span>
@@ -1380,7 +1467,7 @@
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
-                <button type="button" class="tg-deck tg-deck-lilac" data-deck="common">
+                <button type="button" class="tg-deck tg-deck-peach" data-deck="common">
                     <div class="tg-deck-head">
                         <h3 class="tg-deck-title">Common</h3>
                         <span class="tg-deck-pct" data-role="percent"></span>
@@ -1390,7 +1477,7 @@
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
-                <button type="button" class="tg-deck tg-deck-lime" data-deck="school">
+                <button type="button" class="tg-deck tg-deck-sand" data-deck="school">
                     <div class="tg-deck-head">
                         <h3 class="tg-deck-title">School</h3>
                         <span class="tg-deck-pct" data-role="percent"></span>
@@ -1400,7 +1487,7 @@
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
-                <button type="button" class="tg-deck tg-deck-cobalt" data-deck="stations">
+                <button type="button" class="tg-deck tg-deck-cocoa" data-deck="stations">
                     <div class="tg-deck-head">
                         <h3 class="tg-deck-title">駅名</h3>
                         <span class="tg-deck-pct" data-role="percent"></span>
@@ -1628,8 +1715,13 @@
 
         <section id="summary-section" class="summary hidden" aria-labelledby="summary-title">
             <p class="summary-streak hidden" id="summary-streak"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="summary-streak-count">0</span>日連続</p>
-            <h2 id="summary-title">おつかれさま！</h2>
-            <p id="summary-message"></p>
+            <div class="summary-hero" id="summary-hero">
+                <div class="summary-mascot" id="summary-mascot" aria-hidden="true"></div>
+                <div class="summary-bubble">
+                    <h2 id="summary-title">おつかれさま！</h2>
+                    <p id="summary-message"></p>
+                </div>
+            </div>
 
             <div class="summary-ring">
                 <svg viewBox="0 0 136 136" aria-hidden="true">
@@ -1675,6 +1767,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js" crossorigin="anonymous"></script>
     <script src="/static/study-log.js"></script>
+    <script src="/static/mascot.js"></script>
     <script>
         const pageHeader = document.getElementById("page-header");
         const visitCounter = document.getElementById("visit-counter");
@@ -2242,9 +2335,9 @@
         const deckColors = {
             weak: "var(--sakura-ink)",
             main: "var(--sakura)",
-            common: "var(--deck-lilac)",
-            school: "var(--deck-lime)",
-            stations: "var(--deck-cobalt)"
+            common: "var(--deck-peach)",
+            school: "var(--deck-sand)",
+            stations: "var(--deck-cocoa)"
         };
 
         // "unanswered" | "feedback" (graded, waiting for 次へ) | "typed-wrong" (typed a wrong reading)
@@ -2973,6 +3066,85 @@
             renderCard();
         }
 
+        // The mascot reacts to the score; with マスコット「なし」 the title is shown plainly.
+        function renderSummaryMascot(accuracy) {
+            const hero = document.getElementById("summary-hero");
+            const art = document.getElementById("summary-mascot");
+            const id = window.TangoMascot ? TangoMascot.current() : null;
+            hero.classList.toggle("no-mascot", !id);
+            art.classList.toggle("hidden", !id);
+            const title = document.getElementById("summary-title");
+            let expr = "encourage";
+            if (accuracy >= 80) {
+                expr = "cheer";
+                title.textContent = "やったね！";
+            } else if (accuracy >= 50) {
+                expr = "happy";
+                title.textContent = "いい調子！";
+            } else {
+                title.textContent = "つぎは覚えられるよ";
+            }
+            if (!id) {
+                title.textContent = "おつかれさま！";
+                art.innerHTML = "";
+                return;
+            }
+            art.innerHTML = TangoMascot.svg(id, expr, 128);
+            art.firstElementChild.classList.add(expr === "cheer" ? "mascot-jump" : "mascot-bob");
+        }
+
+        // ----- Home: mascot + この単語、覚えてる？ (a random word from My vocabulary on each load) -----
+        let mainDeckWords = [];
+        let bubbleItem = null;
+
+        function renderHomeMascot() {
+            const holder = document.getElementById("home-mascot");
+            const id = window.TangoMascot ? TangoMascot.current() : null;
+            holder.classList.toggle("hidden", !id);
+            holder.innerHTML = id ? TangoMascot.svg(id, "happy", 104) : "";
+            if (id) {
+                holder.firstElementChild.classList.add("mascot-bob");
+                holder.setAttribute("aria-label", `マスコット（${TangoMascot.info(id).name}）を変える`);
+            }
+        }
+
+        function renderBubbleWord() {
+            const box = document.getElementById("home-word");
+            const words = mainDeckWords.filter(item => item && item.word);
+            if (!words.length) {
+                box.classList.add("hidden");
+                return;
+            }
+            let next = words[Math.floor(Math.random() * words.length)];
+            if (words.length > 1 && bubbleItem && next.word === bubbleItem.word) {
+                next = words[(words.indexOf(next) + 1) % words.length];
+            }
+            bubbleItem = next;
+            document.getElementById("bubble-word").textContent = next.word;
+            document.getElementById("bubble-reading").textContent = next.reading || "";
+            document.getElementById("bubble-meaning").textContent = next.meaning || "";
+            box.classList.remove("hidden");
+        }
+
+        async function setupHomeWord() {
+            renderHomeMascot();
+            if (!mainDeckWords.length) {
+                try {
+                    mainDeckWords = activeDeckId === "main" && originalDeck.length ? originalDeck : await fetchDeck("main");
+                } catch (error) {
+                    mainDeckWords = [];
+                }
+            }
+            renderBubbleWord();
+        }
+
+        document.getElementById("bubble-next").addEventListener("click", renderBubbleWord);
+        document.getElementById("bubble-speak").addEventListener("click", () => {
+            if (!bubbleItem) return;
+            const reading = String(bubbleItem.reading || "").split(/[、,，/／・]/)[0].trim();
+            speak(reading || bubbleItem.word);
+        });
+
         function renderSummaryMissed() {
             const wrap = document.getElementById("summary-missed-wrap");
             const list = document.getElementById("summary-missed");
@@ -3073,6 +3245,7 @@
                     ? "すばらしい！1回目で全部正解でした。"
                     : `${total}語中${remembered}語を1回目で正解。間違えた単語も最後には覚えました。`;
 
+            renderSummaryMascot(accuracy);
             reviewButton.textContent = `まちがえた${missedFirstRound.length}語を復習`;
             reviewButton.classList.toggle("hidden", missedFirstRound.length === 0);
 
@@ -3238,6 +3411,11 @@
                 });
             }
             const response = await fetch(`/api/vocabulary?deck=${encodeURIComponent(deckId)}`);
+
+            if (response.ok && deckId === "main") {
+                const words = await response.clone().json().catch(() => null);
+                if (Array.isArray(words)) mainDeckWords = words;
+            }
 
             if (!response.ok) {
                 let detail = `HTTP ${response.status}`;
@@ -3776,9 +3954,9 @@
         const startDeck = new URLSearchParams(window.location.search).get("deck");
         if (startDeck && Object.prototype.hasOwnProperty.call(deckNames, startDeck)) {
             history.replaceState(null, "", window.location.pathname);
-            switchVocabularyDeck(startDeck);
+            switchVocabularyDeck(startDeck).then(setupHomeWord);
         } else {
-            loadVocabulary();
+            loadVocabulary().then(setupHomeWord);
         }
     </script>
 </body>

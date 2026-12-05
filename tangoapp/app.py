@@ -395,6 +395,11 @@ def stats_page():
     return render_template("stats.html")
 
 
+@app.route("/mascot")
+def mascot_page():
+    return render_template("mascot.html")
+
+
 @app.route("/add-vocabulary")
 def add_vocabulary_page():
     return render_template("add_vocabulary.html")

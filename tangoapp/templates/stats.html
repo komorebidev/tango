@@ -100,6 +100,14 @@
         .backup-note { margin: var(--space-3) 0 0; color: var(--ink-muted); font-size: 12px; line-height: 18px; }
         .backup-status { margin: var(--space-2) 0 0; font-size: 13px; font-weight: 600; }
 
+        .mascot-row { display: flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+        .mascot-row:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .mascot-row-art { width: 64px; height: 64px; flex: none; }
+        .mascot-row-art svg { width: 100%; height: 100%; display: block; }
+        .mascot-row-text { display: flex; flex-direction: column; gap: 2px; }
+        .mascot-row-text strong { font-size: 15px; }
+        .mascot-row-text span { color: var(--ink-muted); font-size: 13px; }
+        .mascot-row-go { margin-left: auto; color: var(--sakura-ink); font-size: 14px; font-weight: 700; }
         @media (max-width: 720px) {
             .container { padding-top: var(--space-5); }
             .stats-header h1 { font-size: 32px; line-height: 36px; }
@@ -156,6 +164,12 @@
             <div class="deck-rows" id="deck-rows"></div>
         </section>
 
+        <a class="panel mascot-row" href="/mascot">
+            <span class="mascot-row-art" id="mascot-row-art" aria-hidden="true"></span>
+            <span class="mascot-row-text"><strong>マスコット</strong><span id="mascot-row-name">ランダム</span></span>
+            <span class="mascot-row-go" aria-hidden="true">変更 →</span>
+        </a>
+
         <section class="panel" aria-labelledby="backup-heading">
             <div class="panel-head"><h2 id="backup-heading">バックアップ</h2></div>
             <div class="backup">
@@ -177,12 +191,13 @@
     </nav>
 
     <script src="/static/study-log.js"></script>
+    <script src="/static/mascot.js"></script>
     <script>
         const DECKS = [
             { id: "main", name: "My vocabulary", color: "var(--sakura)" },
-            { id: "common", name: "Common", color: "var(--deck-lilac)" },
-            { id: "school", name: "School", color: "var(--deck-lime)" },
-            { id: "stations", name: "駅名", color: "var(--deck-cobalt)" }
+            { id: "common", name: "Common", color: "var(--deck-peach)" },
+            { id: "school", name: "School", color: "var(--deck-sand)" },
+            { id: "stations", name: "駅名", color: "var(--deck-cocoa)" }
         ];
 
         function renderStreak() {
@@ -335,7 +350,16 @@
             }
         }
 
+        function renderMascotRow() {
+            const choice = TangoMascot.getChoice();
+            const id = TangoMascot.current();
+            document.getElementById("mascot-row-art").innerHTML = id ? TangoMascot.svg(id, "happy", 64) : "";
+            document.getElementById("mascot-row-name").textContent =
+                choice === "none" ? "なし" : choice === "random" ? `ランダム（今日は${TangoMascot.info(id).name}）` : TangoMascot.info(id).name;
+        }
+
         function renderAll() {
+            renderMascotRow();
             renderStreak();
             renderWeek();
             renderHeatmap();

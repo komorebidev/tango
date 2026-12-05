@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マスコット | Tango</title>
+    <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="/static/tango.css">
+    <style>
+        /* Mascot picker. The choice is saved on this device (static/mascot.js). */
+        .container {
+            width: min(100% - 2 * var(--space-4), 560px);
+            margin: 0 auto;
+            padding: var(--space-6) 0 var(--space-12);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--ink-muted);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        h1 { margin: var(--space-1) 0 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; }
+        .preview {
+            margin-top: var(--space-4);
+            min-height: 260px;
+            padding: var(--space-4);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-1);
+            text-align: center;
+        }
+        .preview-art { width: 170px; height: 170px; }
+        .preview-art svg { width: 100%; height: 100%; display: block; animation: mascot-bob 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+        @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .preview-none {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px dashed var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-muted);
+            font-size: 13px;
+        }
+        .preview-name { margin: 0; font-size: 18px; font-weight: 700; }
+        .preview-desc { margin: 0; color: var(--ink-muted); font-size: 13px; line-height: 18px; }
+        .grid-label { margin: var(--space-5) 0 var(--space-2); color: var(--ink-muted); font-size: 13px; font-weight: 600; }
+        .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+        .choice {
+            position: relative;
+            min-height: 96px;
+            padding: var(--space-2) var(--space-1);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+        }
+        .choice svg { width: 60px; height: 60px; display: block; }
+        .choice-name { font-size: 12px; line-height: 16px; font-weight: 600; }
+        .choice-sub { color: var(--ink-muted); font-size: 10px; line-height: 14px; }
+        .choice-special { border-style: dashed; }
+        .choice-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--surface-sunken);
+            color: var(--sakura-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .choice-icon .tg-icon { width: 24px; height: 24px; }
+        .choice[aria-checked="true"] { border: 2px solid var(--sakura-ink); padding: calc(var(--space-2) - 1px) calc(var(--space-1) - 1px); }
+        .choice[aria-checked="true"]::after {
+            content: "✓";
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--sakura-ink);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .choice:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .note { margin: var(--space-4) 0 0; color: var(--ink-muted); font-size: 12px; line-height: 18px; }
+        @media (max-width: 380px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+            <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+            <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+            <symbol id="i-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+        </defs>
+    </svg>
+
+    <main class="container">
+        <a class="back-link" href="/stats">← 記録</a>
+        <h1>マスコット</h1>
+
+        <div class="preview" aria-live="polite">
+            <div class="preview-art" id="preview-art"></div>
+            <p class="preview-name" id="preview-name"></p>
+            <p class="preview-desc" id="preview-desc"></p>
+        </div>
+
+        <p class="grid-label" id="grid-label">えらぶ</p>
+        <div class="grid" role="radiogroup" aria-labelledby="grid-label" id="grid"></div>
+
+        <p class="note">ホーム画面と学習のまとめに登場します。選んだマスコットはこの端末に保存され、いつでも変えられます。</p>
+    </main>
+
+    <nav class="tg-tabbar" aria-label="メインメニュー">
+        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
+        <a class="tg-tab" href="/stats" aria-current="page"><svg class="tg-icon"><use href="#i-chart"/></svg>記録</a>
+        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
+        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    </nav>
+
+    <script src="/static/mascot.js"></script>
+    <script>
+        const grid = document.getElementById("grid");
+
+        function renderPreview() {
+            const choice = TangoMascot.getChoice();
+            const id = TangoMascot.current();
+            const art = document.getElementById("preview-art");
+            if (!id) {
+                art.innerHTML = '<div class="preview-none">表示しない</div>';
+                document.getElementById("preview-name").textContent = "なし";
+                document.getElementById("preview-desc").textContent = "マスコットを表示しません。";
+                return;
+            }
+            const info = TangoMascot.info(id);
+            art.innerHTML = TangoMascot.svg(id, "cheer", 170);
+            document.getElementById("preview-name").textContent =
+                choice === "random" ? `ランダム · 今日は${info.name}` : info.name;
+            document.getElementById("preview-desc").textContent =
+                choice === "random" ? "毎日ちがうマスコットが出てきます。" : info.desc;
+        }
+
+        function select(value) {
+            TangoMascot.setChoice(value);
+            grid.querySelectorAll(".choice").forEach(button => {
+                button.setAttribute("aria-checked", String(button.dataset.value === value));
+            });
+            renderPreview();
+        }
+
+        function addChoice(value, inner, name, sub, special) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "choice" + (special ? " choice-special" : "");
+            button.setAttribute("role", "radio");
+            button.dataset.value = value;
+            button.innerHTML = inner + `<span class="choice-name"></span>` + (sub ? `<span class="choice-sub"></span>` : "");
+            button.querySelector(".choice-name").textContent = name;
+            if (sub) button.querySelector(".choice-sub").textContent = sub;
+            button.addEventListener("click", () => select(value));
+            grid.appendChild(button);
+        }
+
+        TangoMascot.LIST.forEach(item => addChoice(item.id, TangoMascot.svg(item.id, "happy", 60), item.name));
+        addChoice("random", '<span class="choice-icon"><svg class="tg-icon" aria-hidden="true"><use href="#i-shuffle"/></svg></span>', "ランダム", "毎日かわる", true);
+        addChoice("none", '<span class="choice-icon"><svg class="tg-icon" aria-hidden="true"><use href="#i-none"/></svg></span>', "なし", "表示しない", true);
+        select(TangoMascot.getChoice());
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js").catch(() => {});
+        }
+    </script>
+</body>
+</html>

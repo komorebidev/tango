@@ -3,10 +3,12 @@
 // right away) and saved here; with no connection, or a very slow one, the saved
 // copy is used. Fonts and the two CDN scripts rarely change, so they come from
 // the saved copy first.
-const CACHE = "tango-offline-v1";
+const CACHE = "tango-offline-v2";
 const PRECACHE = [
     "/",
     "/stats",
+    "/mascot",
+    "/static/mascot.js",
     "/static/tango.css",
     "/static/study-log.js",
     "/static/manifest.json",

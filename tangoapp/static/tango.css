@@ -22,12 +22,18 @@
     --focus-ring: var(--sakura-ink);
     --error: var(--sakura-ink);
 
-    --deck-lilac: #D9B8F5;
-    --deck-lime: #DDF26B;
-    --deck-cobalt: #3D4FD1;
-    --deck-tangerine: #F0603A;
+    /* Deck colours: terracotta palette, warm earth tones next to sakura.
+       Text on each meets 4.5:1. Neighbouring decks differ in lightness. */
+    --deck-peach: #EDB298;
+    --deck-sand: #E6D5BC;
+    --deck-cocoa: #6E4B3E;
     --on-deck: #1F1A1C;
-    --on-deck-cobalt: #FFFFFF;
+    --on-deck-cocoa: #FFFFFF;
+
+    /* Answer feedback: correct (sage) and wrong (red-brown) also differ in lightness. */
+    --ok: #B7BD8C;
+    --on-ok: #1F1A1C;
+    --miss: #C0573F;
 
     --shadow-card: 0 14px 40px rgba(61, 52, 39, 0.07);
     --shadow-float: 0 14px 40px rgba(61, 52, 39, 0.16);
@@ -172,10 +178,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .tg-deck:active { transform: scale(.99); }
 .tg-deck:focus-visible { z-index: 10; }
 .tg-deck-sakura { background: var(--sakura); }
-.tg-deck-lilac { background: var(--deck-lilac); }
-.tg-deck-lime { background: var(--deck-lime); }
-.tg-deck-tangerine { background: var(--deck-tangerine); }
-.tg-deck-cobalt { background: var(--deck-cobalt); color: var(--on-deck-cobalt); }
+.tg-deck-peach { background: var(--deck-peach); }
+.tg-deck-sand { background: var(--deck-sand); }
+.tg-deck-cocoa { background: var(--deck-cocoa); color: var(--on-deck-cocoa); }
 .tg-deck-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
 .tg-deck-title { margin: 0; font-size: 32px; line-height: 36px; font-weight: 500; letter-spacing: -.02em; }
 .tg-deck-pct { font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; padding-top: 4px; white-space: nowrap; }
@@ -263,9 +268,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     animation: tg-dots-bob 1.2s ease-in-out infinite;
 }
 .tg-dots span:nth-child(1) { background: var(--sakura); }
-.tg-dots span:nth-child(2) { background: var(--deck-lilac); animation-delay: .15s; }
-.tg-dots span:nth-child(3) { background: var(--deck-lime); animation-delay: .3s; }
-.tg-dots span:nth-child(4) { background: var(--deck-cobalt); animation-delay: .45s; }
+.tg-dots span:nth-child(2) { background: var(--deck-peach); animation-delay: .15s; }
+.tg-dots span:nth-child(3) { background: var(--deck-sand); animation-delay: .3s; }
+.tg-dots span:nth-child(4) { background: var(--deck-cocoa); animation-delay: .45s; }
 @keyframes tg-dots-bob {
     0%, 60%, 100% { transform: translateY(0); }
     30% { transform: translateY(-10px); }
