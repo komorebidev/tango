@@ -9,8 +9,11 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **AI Vocabulary Assistance** — Generate example sentences, translations, and vocabulary explanations.
 - **Vocabulary Search** — Search your database by Japanese word, reading, or English meaning, with Jisho integration.
 - **Vocabulary Discovery** — Select unfamiliar words from generated reading passages and add them to your database.
-- **Multiple Decks** — Switch between personal vocabulary and additional study decks.
-- **Sakura Soft UI** — Responsive, mobile-friendly interface with adjustable reading text size.
+- **Multiple Decks** — My vocabulary, Common, School, and 駅名 (all Tokyo Metro and Toei subway stations).
+- **Type the Reading** — Type the kana for each card and tap ⏎ (or 改行) to check. Or just swipe: right = remembered, left = again.
+- **Audio** — Hear the word and example sentence with the phone's built-in Japanese voice.
+- **No Duplicates** — A word already in any deck can't be added again.
+- **Sakura Soft UI** — Responsive, mobile-friendly interface with a splash screen and light/dark mode.
 
 ## AI Integration
 
@@ -38,6 +41,17 @@ Azure authentication uses Microsoft Entra managed identity.
 3. Generate Japanese reading passages based on your vocabulary.
 4. Identify unfamiliar expressions and add them to your collection.
 5. Continue studying with new randomized sessions.
+
+## Design
+
+Colors, fonts and shared components live in `tangoapp/static/tango.css`.
+
+## Deployment
+
+Every push to `main` deploys to Azure automatically (`.github/workflows/deploy.yml`). Changes to only `.json` or `.md` files don't trigger a deploy.
+
+To set up the same for another Flask app, run `setup-github-deploy.ps1` once.
+
 ## License
 
 Personal learning project.
