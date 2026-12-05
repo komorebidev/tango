@@ -959,7 +959,16 @@
         .word-bubble-main { animation: bubble-pop .35s cubic-bezier(.2,.9,.3,1.3); }
         @keyframes bubble-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
         .word-bubble-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
-        .word-bubble-label { color: var(--sakura-ink); font-size: 12px; line-height: 16px; font-weight: 700; }
+        .word-bubble-label { flex: 1; min-width: 0; color: var(--sakura-ink); font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+        /* Narrow phones: a slightly smaller mascot and buttons keep the label on one line. */
+        @media (max-width: 374px) {
+            .home-mascot { width: 80px; height: 80px; }
+            .word-bubble-actions .icon-button { width: 36px; }
+            .word-bubble-head { gap: var(--space-1); }
+        }
+        @media (max-width: 340px) {
+            .home-mascot { width: 64px; height: 64px; }
+        }
         .word-bubble-actions { display: flex; margin: -8px 0 -8px; }
         .word-bubble-actions .icon-button { width: 40px; height: 40px; }
         /* The word line shrinks to fit (never below 20px); the meaning may use two lines.
@@ -3190,6 +3199,8 @@
             document.getElementById("bubble-reading").textContent = next.reading || "";
             document.getElementById("bubble-meaning").textContent = next.meaning || "";
             const main = document.querySelector(".word-bubble-main");
+            // Show it first: text can only be measured once it is visible.
+            setHomeWordState("ready");
             fitBubbleText();
             main.style.animation = "none";
             void main.offsetWidth;
@@ -3204,6 +3215,9 @@
             const word = document.getElementById("bubble-word");
             const reading = document.getElementById("bubble-reading");
             const meaning = document.getElementById("bubble-meaning");
+            const label = document.getElementById("bubble-label");
+            label.style.fontSize = "";
+            if (label.scrollWidth > label.clientWidth + 1) label.style.fontSize = "11px";
             let wordSize = 30;
             let readingSize = 14;
             word.style.fontSize = reading.style.fontSize = "";
@@ -3272,6 +3286,11 @@
         document.getElementById("summary-mascot").addEventListener("click", hopMascot);
 
         document.getElementById("bubble-next").addEventListener("click", renderBubbleWord);
+        // The Japanese font arrives after the first paint and is wider than the fallback: measure again.
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => { if (bubbleItem) fitBubbleText(); });
+        }
+        window.addEventListener("resize", () => { if (bubbleItem) fitBubbleText(); });
         document.getElementById("bubble-speak").addEventListener("click", () => {
             if (!bubbleItem) return;
             const reading = String(bubbleItem.reading || "").split(/[、,，/／・]/)[0].trim();
