@@ -1,0 +1,219 @@
+// Tango study log: every answer and finished session, kept on this device only
+// (localStorage). Powers the summary, streaks, the stats page and 苦手 (struggling words).
+// Nothing is sent to the server. In a private/incognito tab it simply starts empty.
+(function () {
+    "use strict";
+
+    const KEY = "tango-study-log-v1";
+    const MAX_ANSWERS = 20000;
+    const MAX_SESSIONS = 3000;
+
+    function emptyLog() {
+        return { v: 1, answers: [], sessions: [], items: {} };
+    }
+
+    function read() {
+        try {
+            const raw = localStorage.getItem(KEY);
+            if (!raw) return emptyLog();
+            const log = JSON.parse(raw);
+            if (!log || !Array.isArray(log.answers)) return emptyLog();
+            log.sessions = Array.isArray(log.sessions) ? log.sessions : [];
+            log.items = log.items && typeof log.items === "object" ? log.items : {};
+            return log;
+        } catch (error) {
+            return emptyLog();
+        }
+    }
+
+    function write(log) {
+        if (log.answers.length > MAX_ANSWERS) log.answers = log.answers.slice(-MAX_ANSWERS);
+        if (log.sessions.length > MAX_SESSIONS) log.sessions = log.sessions.slice(-MAX_SESSIONS);
+        try {
+            localStorage.setItem(KEY, JSON.stringify(log));
+        } catch (error) {
+            // Storage full or unavailable: studying still works, it just is not recorded.
+        }
+    }
+
+    function dayKey(timestamp) {
+        const d = new Date(timestamp);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function itemKey(deck, word) {
+        return `${deck}|${word}`;
+    }
+
+    // answers: [timestamp, deck, word, ok (1/0), mode]
+    function recordAnswer(deck, item, ok, mode) {
+        if (!item || !item.word) return;
+        const log = read();
+        log.answers.push([Date.now(), deck, item.word, ok ? 1 : 0, mode || "reading"]);
+        if (!ok) {
+            // Keep a copy of missed cards so the 苦手 deck can be studied on its own.
+            log.items[itemKey(deck, item.word)] = {
+                word: item.word,
+                reading: item.reading || "",
+                meaning: item.meaning || "",
+                example: item.example || item.example_japanese || "",
+                translation: item.translation || item.example_english || "",
+                deck
+            };
+        }
+        write(log);
+    }
+
+    // "ほぼ正解": change the latest answer for this word to correct.
+    function amendLastAnswer(deck, word, ok) {
+        const log = read();
+        for (let i = log.answers.length - 1; i >= 0; i--) {
+            const a = log.answers[i];
+            if (a[1] === deck && a[2] === word) {
+                a[3] = ok ? 1 : 0;
+                write(log);
+                return;
+            }
+        }
+    }
+
+    // sessions: [timestamp, deck, words, firstTryCorrect, seconds, mode]
+    function recordSession(deck, words, firstTryCorrect, seconds, mode) {
+        const log = read();
+        log.sessions.push([Date.now(), deck, words, firstTryCorrect, Math.round(seconds), mode || "reading"]);
+        write(log);
+    }
+
+    function historyByWord(log, deck) {
+        const map = new Map();
+        for (const a of log.answers) {
+            if (deck && a[1] !== deck) continue;
+            const key = itemKey(a[1], a[2]);
+            if (!map.has(key)) map.set(key, []);
+            map.get(key).push(a[3]);
+        }
+        return map;
+    }
+
+    // Struggling: 2+ misses in the last 5 tries, unless the last 2 were both right.
+    function isStruggling(results) {
+        const recent = results.slice(-5);
+        const misses = recent.filter(r => r === 0).length;
+        const lastTwoRight = results.length >= 2 && results[results.length - 1] === 1 && results[results.length - 2] === 1;
+        return misses >= 2 && !lastTwoRight;
+    }
+
+    // Learned: answered right at least twice, including the latest try.
+    function isLearned(results) {
+        const right = results.filter(r => r === 1).length;
+        return right >= 2 && results[results.length - 1] === 1;
+    }
+
+    function strugglingItems() {
+        const log = read();
+        const items = [];
+        for (const [key, results] of historyByWord(log)) {
+            if (isStruggling(results) && log.items[key]) items.push(log.items[key]);
+        }
+        return items;
+    }
+
+    function strugglingWordSet(deck) {
+        const log = read();
+        const set = new Set();
+        for (const [key, results] of historyByWord(log, deck)) {
+            if (isStruggling(results)) set.add(key.slice(key.indexOf("|") + 1));
+        }
+        return set;
+    }
+
+    function learnedCount(deck) {
+        const log = read();
+        let count = 0;
+        for (const results of historyByWord(log, deck).values()) {
+            if (isLearned(results)) count++;
+        }
+        return count;
+    }
+
+    function dayCounts() {
+        const counts = {};
+        for (const a of read().answers) {
+            const key = dayKey(a[0]);
+            counts[key] = (counts[key] || 0) + 1;
+        }
+        return counts;
+    }
+
+    function streak() {
+        const counts = dayCounts();
+        const today = new Date();
+        let current = 0;
+        const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const studiedToday = Boolean(counts[dayKey(cursor.getTime())]);
+        if (!studiedToday) cursor.setDate(cursor.getDate() - 1);
+        while (counts[dayKey(cursor.getTime())]) {
+            current++;
+            cursor.setDate(cursor.getDate() - 1);
+        }
+
+        let best = 0;
+        let run = 0;
+        let previous = null;
+        Object.keys(counts).sort().forEach(key => {
+            const [y, m, d] = key.split("-").map(Number);
+            const date = new Date(y, m - 1, d);
+            if (previous && (date - previous) / 86400000 === 1) run++;
+            else run = 1;
+            best = Math.max(best, run);
+            previous = date;
+        });
+        return { current, best: Math.max(best, current), studiedToday };
+    }
+
+    function accuracy(days) {
+        const since = Date.now() - days * 86400000;
+        const recent = read().answers.filter(a => a[0] >= since);
+        if (!recent.length) return null;
+        return Math.round(recent.filter(a => a[3] === 1).length / recent.length * 100);
+    }
+
+    function exportJson() {
+        return JSON.stringify(read());
+    }
+
+    function importJson(text) {
+        const incoming = JSON.parse(text);
+        if (!incoming || !Array.isArray(incoming.answers)) throw new Error("Tangoの記録ファイルではありません。");
+        const log = read();
+        const seen = new Set(log.answers.map(a => `${a[0]}|${a[1]}|${a[2]}`));
+        incoming.answers.forEach(a => {
+            if (!seen.has(`${a[0]}|${a[1]}|${a[2]}`)) log.answers.push(a);
+        });
+        const seenSessions = new Set(log.sessions.map(s => `${s[0]}|${s[1]}`));
+        (incoming.sessions || []).forEach(s => {
+            if (!seenSessions.has(`${s[0]}|${s[1]}`)) log.sessions.push(s);
+        });
+        Object.assign(log.items, incoming.items || {});
+        log.answers.sort((a, b) => a[0] - b[0]);
+        log.sessions.sort((a, b) => a[0] - b[0]);
+        write(log);
+        return log.answers.length;
+    }
+
+    window.TangoLog = {
+        recordAnswer,
+        amendLastAnswer,
+        recordSession,
+        strugglingItems,
+        strugglingWordSet,
+        learnedCount,
+        dayCounts,
+        dayKey,
+        streak,
+        accuracy,
+        exportJson,
+        importJson,
+        read
+    };
+})();

@@ -37,6 +37,15 @@ def favicon():
     )
 
 
+# Offline mode: the service worker must be served from the root so it covers every page.
+@app.route("/sw.js")
+def service_worker():
+    response = send_from_directory(app.static_folder, "sw.js", mimetype="text/javascript")
+    response.headers["Cache-Control"] = "no-cache"
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "db.json"
 VISITS_FILE = BASE_DIR / "visits.json"
@@ -379,6 +388,11 @@ def complete_study_session():
     except Exception:
         app.logger.exception("Could not record completed study session")
         return jsonify({"error": "Could not record completed study session."}), 500
+
+
+@app.route("/stats")
+def stats_page():
+    return render_template("stats.html")
 
 
 @app.route("/add-vocabulary")

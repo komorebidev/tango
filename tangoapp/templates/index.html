@@ -789,64 +789,67 @@
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-card);
+            text-align: center;
         }
-
+        .summary-streak {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0 0 var(--space-2);
+            color: var(--sakura-ink);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .summary-streak .tg-icon { width: 16px; height: 16px; }
         .summary h2 {
             margin: 0 0 var(--space-2);
-            font-size: 48px;
-            line-height: 52px;
-            font-weight: 600;
-            letter-spacing: -0.03em;
-        }
-
-        #summary-message {
-            margin: 0;
-            color: var(--ink-muted);
-            line-height: 24px;
-        }
-
-        .summary-stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: var(--space-3);
-            margin-top: var(--space-6);
-        }
-
-        .stat {
-            padding: var(--space-4);
-            border-radius: var(--radius-sm);
-            background: var(--surface-sunken);
-        }
-
-        .stat-value {
-            font-size: 40px;
-            line-height: 44px;
-            font-weight: 600;
+            font-size: 32px;
+            line-height: 38px;
+            font-weight: 700;
             letter-spacing: -0.02em;
-            font-variant-numeric: tabular-nums;
         }
-
-        .stat-label {
-            margin-top: var(--space-1);
-            color: var(--ink-muted);
-            font-size: 14px;
-            line-height: 20px;
-        }
-
-        .stat.hero {
-            background: var(--deck-lime);
-            color: var(--on-deck);
-        }
-
-        .stat.hero .stat-label { color: var(--on-deck); }
-
-        .summary-actions {
+        #summary-message { margin: 0; color: var(--ink-muted); line-height: 22px; }
+        .summary-ring { position: relative; width: 148px; height: 148px; margin: var(--space-5) auto 0; }
+        .summary-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .summary-ring circle { fill: none; stroke-width: 12; }
+        .summary-ring-track { stroke: var(--line); }
+        .summary-ring-bar { stroke: var(--sakura-ink); stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1); }
+        .summary-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .summary-ring-text strong { font-size: 32px; line-height: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .summary-ring-text span { color: var(--ink-muted); font-size: 12px; }
+        .summary-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-5); }
+        .stat { padding: var(--space-3) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+        .stat-value { font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .stat-label { margin-top: 2px; color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+        .summary-missed-wrap { margin-top: var(--space-6); text-align: left; }
+        .summary-subheading { margin: 0 0 var(--space-2); color: var(--ink-muted); font-size: 13px; font-weight: 600; }
+        .summary-subheading span { font-weight: 400; }
+        .summary-missed { border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+        .summary-missed-row {
+            width: 100%;
+            min-height: 52px;
+            box-sizing: border-box;
+            padding: var(--space-2) var(--space-4);
             display: flex;
+            align-items: center;
             gap: var(--space-3);
-            margin-top: var(--space-6);
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
         }
-
-        .summary-actions .tg-btn { flex: 1; }
+        .summary-missed-row:last-child { border-bottom: 0; }
+        .summary-missed-row:hover { background: var(--surface-sunken); }
+        .summary-missed-word { font-family: var(--font-jp); font-size: 18px; font-weight: 700; white-space: nowrap; }
+        .summary-missed-reading { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-jp); font-size: 13px; font-weight: 300; letter-spacing: .08em; color: var(--ink-muted); }
+        .summary-missed-meaning { margin-left: auto; min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
+        .weak-tag { flex: none; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--sakura-soft); color: var(--sakura-ink); font-size: 11px; font-weight: 700; }
+        .summary-actions { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-6); }
+        .summary-actions-row { display: flex; gap: var(--space-3); }
+        .summary-actions-row .tg-btn { flex: 1; }
 
         /* ----- Small screens ----- */
         @media (max-width: 720px) {
@@ -861,9 +864,6 @@
             }
             #page-header { margin-bottom: var(--space-6); }
             .level-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .summary-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .summary-stats .stat.hero { grid-column: 1 / -1; }
-            .summary-actions { flex-direction: column; }
         }
 
         @media (max-width: 480px) {
@@ -877,7 +877,233 @@
             .button-row { gap: var(--space-2); }
             .action-button { font-size: 15px; padding: 0 var(--space-2); }
             .summary { padding: var(--space-6) var(--space-4); }
-            .summary h2 { font-size: 40px; line-height: 44px; }
+            .summary h2 { font-size: 28px; line-height: 34px; }
+        }
+
+        /* ----- Streak, offline, 苦手 deck ----- */
+        .streak-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+            color: var(--sakura-ink);
+            font-size: 13px;
+            line-height: 18px;
+            font-weight: 700;
+        }
+        .streak-line .tg-icon { width: 15px; height: 15px; }
+
+        .offline-banner {
+            display: none;
+            align-items: center;
+            gap: var(--space-2);
+            margin: 0 0 var(--space-4);
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--inverse);
+            color: var(--on-inverse);
+            font-size: 13px;
+            line-height: 18px;
+            font-weight: 600;
+        }
+        body.is-offline .offline-banner { display: flex; }
+        body.is-offline .tg-tab[data-online-only] { opacity: .45; pointer-events: none; }
+        .ai-offline-note {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            margin: var(--space-4) auto 0;
+            width: fit-content;
+            padding: 10px 16px;
+            border: 1px dashed var(--line);
+            border-radius: var(--radius-pill);
+            color: var(--ink-muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        body.is-offline .ai-offline-note { display: flex; }
+        body.is-offline .example-hint-controls,
+        body.is-offline .example-hint-panel,
+        body.is-offline .tutor-controls,
+        body.is-offline .tutor-explanation { display: none !important; }
+
+        .weak-deck {
+            width: 100%;
+            min-height: 72px;
+            margin: 0 0 var(--space-5);
+            padding: var(--space-4) var(--space-5);
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border: 2px dashed var(--sakura);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .weak-deck:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .weak-deck-text { display: flex; flex-direction: column; gap: 2px; }
+        .weak-deck-text strong { font-size: 20px; line-height: 26px; font-weight: 600; }
+        .weak-deck-text span { color: var(--ink-muted); font-size: 13px; }
+        .weak-deck-go {
+            margin-left: auto;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--sakura-ink);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* ----- Modes ----- */
+        .mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+        .mode-option {
+            min-height: 68px;
+            padding: var(--space-3) var(--space-4);
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .mode-option[aria-checked="true"] { border: 2px solid var(--sakura-ink); padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px); background: var(--surface); }
+        .mode-option:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .mode-icon {
+            flex: none;
+            min-width: 40px;
+            height: 36px;
+            padding: 0 6px;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            background: var(--surface-sunken);
+            font-family: var(--font-jp);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .mode-icon-random { background: var(--sakura-soft); color: var(--sakura-ink); }
+        .mode-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .mode-text strong { font-size: 16px; line-height: 22px; font-weight: 600; }
+        .mode-text span { color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+        @media (max-width: 720px) {
+            .mode-options { grid-template-columns: 1fr; gap: var(--space-2); }
+            .mode-option { min-height: 60px; }
+        }
+        .level-subheading { margin: var(--space-6) 0 0; color: var(--ink-muted); font-size: 13px; line-height: 16px; font-weight: 600; }
+
+        .mode-reveal {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-6);
+            padding: var(--space-6);
+            background: var(--bg);
+            cursor: pointer;
+            transition: opacity .3s ease;
+        }
+        .mode-reveal.hidden { display: none; }
+        .mode-reveal.is-leaving { opacity: 0; }
+        .mode-reveal-kicker { margin: 0; color: var(--ink-muted); font-size: 14px; font-weight: 600; }
+        /* Random mode: three cards shuffle, the front one flips to show the mode. */
+        .mode-cards { position: relative; width: 120px; height: 160px; }
+        .mode-card {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 24px rgba(31, 26, 28, .12);
+        }
+        .mode-card-left { background: var(--deck-lilac); transform: translateX(-112px) rotate(-6deg) scale(.88); }
+        .mode-card-right { background: var(--deck-lime); transform: translateX(112px) rotate(6deg) scale(.88); }
+        .mode-card-front {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--sakura-ink);
+            background: var(--surface);
+            transform: translateY(-10px) scale(1.06);
+            box-shadow: 0 16px 32px rgba(168, 77, 91, .2);
+        }
+        .mode-card-label { font-family: var(--font-jp); font-size: 26px; font-weight: 700; color: var(--sakura-ink); opacity: 0; }
+        .mode-reveal.is-spinning .mode-card-left { animation: mode-shuffle-a 1.4s ease-in-out both; }
+        .mode-reveal.is-spinning .mode-card-front { animation: mode-shuffle-b 1.4s ease-in-out both; }
+        .mode-reveal.is-spinning .mode-card-right { animation: mode-shuffle-c 1.4s ease-in-out both; }
+        .mode-reveal.is-landed .mode-card-label { animation: mode-flip .45s ease both; }
+        .mode-reveal.is-landed .mode-card-front { animation: mode-front-flip .45s ease both; }
+        @keyframes mode-shuffle-a { 0% { transform: translateX(-100px) rotate(-8deg); } 33% { transform: translateX(100px) rotate(6deg); } 66% { transform: translateX(0) rotate(-4deg); } 100% { transform: translateX(-112px) rotate(-6deg) scale(.88); } }
+        @keyframes mode-shuffle-b { 0% { transform: none; } 33% { transform: translateX(-100px) rotate(-6deg); } 66% { transform: translateX(100px) rotate(6deg); } 100% { transform: translateY(-10px) scale(1.06); } }
+        @keyframes mode-shuffle-c { 0% { transform: translateX(100px) rotate(8deg); } 33% { transform: none; } 66% { transform: translateX(-100px) rotate(-6deg); } 100% { transform: translateX(112px) rotate(6deg) scale(.88); } }
+        @keyframes mode-front-flip { 0% { transform: translateY(-10px) scale(1.06) rotateY(0); } 50% { transform: translateY(-10px) scale(1.06) rotateY(90deg); } 100% { transform: translateY(-10px) scale(1.06) rotateY(0); } }
+        @keyframes mode-flip { 0%, 50% { opacity: 0; } 100% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .mode-card-label { opacity: 1; } }
+        .mode-reveal-result { min-height: 56px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+        .mode-reveal.is-landed .mode-reveal-result { opacity: 1; transform: none; }
+        .mode-reveal-name { margin: 0; font-size: 22px; font-weight: 700; }
+        .mode-reveal-desc { margin: 4px 0 0; color: var(--ink-muted); font-size: 14px; }
+        .mode-reveal-skip { margin: 0; color: var(--ink-muted); font-size: 13px; }
+
+        /* Prompt variants: English meaning, or kana reading for the kanji mode. */
+        .word.is-meaning { font-family: var(--font-sans); font-size: clamp(1.75rem, 8vw, 2.5rem); line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word; }
+        .word.is-kana { font-weight: 400; letter-spacing: 0.1em; }
+        .prompt-sub { margin-top: var(--space-1); color: var(--ink-muted); font-size: 15px; line-height: 20px; }
+        .repeat-badge {
+            position: absolute;
+            top: 14px;
+            right: 56px;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--sakura-soft);
+            color: var(--sakura-ink);
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 700;
+        }
+
+        .choice-area { margin-top: var(--space-5); }
+        .choice-area .kana-label { display: block; margin: 0 0 var(--space-3); text-align: center; }
+        .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+        .choice-button {
+            min-height: 76px;
+            padding: var(--space-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            color: var(--ink);
+            font-family: var(--font-jp);
+            font-size: clamp(20px, 7vw, 30px);
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .choice-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .choice-button.is-correct { border-color: var(--deck-lime); background: var(--deck-lime); color: var(--on-deck); }
+        .choice-button.is-wrong { border: 2px solid var(--deck-tangerine); color: var(--sakura-ink); }
+        .choice-grid.is-done .choice-button:not(.is-correct):not(.is-wrong) { opacity: .45; }
+        .choice-area .kana-status { margin-top: var(--space-3); }
+
+        .missed-strip-again {
+            flex: none;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            background: var(--surface);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         /* ----- さっきの単語: the word you just swiped left on ----- */
@@ -1087,6 +1313,9 @@
             <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
             <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
             <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6a3 3 0 0 1-3 3H5"/><path d="M9 10l-4 4 4 4"/></symbol>
+            <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.4C9.6 9.2 11 9 11 6.5 11 5 11.5 3.5 12 2z"/><path d="M12 22a6 6 0 0 1-6-6c0-2 1-3.5 2-4.5 0 2 1.5 3 3 3 2.5 0 3.5-2 3.5-4 2 1.5 3.5 3.5 3.5 5.5a6 6 0 0 1-6 6z" opacity=".55"/></symbol>
+            <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+            <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.5 4.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></symbol>
             <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
         </defs>
     </svg>
@@ -1098,10 +1327,12 @@
                 <div class="brand-text">
                     <h1>Tango</h1>
                     <div class="subtitle">復習アプリ</div>
+                    <div class="streak-line hidden" id="streak-line"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="streak-count">0</span>日連続</div>
                 </div>
             </div>
 
             <div class="header-actions tg-desktop-only">
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録</a>
                 <a class="tg-btn tg-btn-outline tg-btn-sm" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解練習</a>
                 <a class="tg-btn tg-btn-outline tg-btn-sm" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>単語を検索</a>
                 <a class="tg-btn tg-btn-primary tg-btn-sm" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>単語を追加</a>
@@ -1132,6 +1363,11 @@
         </div>
 
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
+            <p class="offline-banner" id="offline-banner" role="status"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>オフライン · 保存済みのデッキで学習できます</p>
+            <button type="button" class="weak-deck hidden" id="weak-deck" data-weak-deck>
+                <span class="weak-deck-text"><strong>苦手</strong><span id="weak-deck-count">よく間違える単語</span></span>
+                <span class="weak-deck-go">練習</span>
+            </button>
             <h2 class="section-label" id="deck-heading">デッキ</h2>
             <div class="tg-deck-stack" id="deck-stack">
                 <button type="button" class="tg-deck tg-deck-sakura" data-deck="main">
@@ -1180,8 +1416,28 @@
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
             <button type="button" class="tg-btn tg-btn-ghost tg-btn-sm back-button" id="back-to-decks">← デッキ一覧</button>
             <p class="active-deck-label" id="active-deck-label">デッキ：My vocabulary</p>
-            <h2 id="level-heading">学習レベルを選択</h2>
-            <p class="level-description">今回学習する単語数を選んでください。データベースの全単語を一度に学習する必要はありません。</p>
+            <h2 id="level-heading">どう練習する？</h2>
+
+            <div class="mode-options" role="radiogroup" aria-label="練習モード" id="mode-options">
+                <button type="button" class="mode-option" role="radio" data-mode="reading">
+                    <span class="mode-icon" aria-hidden="true">漢→あ</span>
+                    <span class="mode-text"><strong>読み</strong><span>漢字を見て、読みを入力</span></span>
+                </button>
+                <button type="button" class="mode-option" role="radio" data-mode="meaning">
+                    <span class="mode-icon" aria-hidden="true">A→あ</span>
+                    <span class="mode-text"><strong>意味から</strong><span>英語を見て、日本語を思い出す</span></span>
+                </button>
+                <button type="button" class="mode-option" role="radio" data-mode="kanji">
+                    <span class="mode-icon" aria-hidden="true">あ→漢</span>
+                    <span class="mode-text"><strong>漢字</strong><span>読みを見て、漢字を選ぶ</span></span>
+                </button>
+                <button type="button" class="mode-option" role="radio" data-mode="random">
+                    <span class="mode-icon mode-icon-random" aria-hidden="true"><svg class="tg-icon"><use href="#i-shuffle"/></svg></span>
+                    <span class="mode-text"><strong>ランダム</strong><span>毎回どれかを自動で選ぶ</span></span>
+                </button>
+            </div>
+
+            <h3 class="level-subheading">単語数をえらんで開始</h3>
 
             <div class="level-options">
                 <button type="button" class="level-button" data-size="10">
@@ -1219,6 +1475,7 @@
                     <span class="missed-strip-word" id="missed-strip-word" lang="ja"></span>
                     <span class="missed-strip-reading" id="missed-strip-reading" lang="ja"></span>
                     <span class="missed-strip-meaning" id="missed-strip-meaning"></span>
+                    <span class="missed-strip-again hidden" id="missed-strip-again"></span>
                     <span class="missed-strip-timer" id="missed-strip-timer" aria-hidden="true"></span>
                 </button>
 
@@ -1230,8 +1487,10 @@
                         <button type="button" class="icon-button card-speak" id="speak-word-button" aria-label="発音を聞く">
                             <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
                         </button>
+                        <span class="repeat-badge hidden" id="repeat-badge">↻ もう一度</span>
                         <span class="sr-only" id="card-label" aria-live="polite">読みを入力してください</span>
                         <div class="word" id="word" lang="ja"></div>
+                        <div class="prompt-sub hidden" id="prompt-sub"></div>
                         <div class="reading hidden" id="reading" lang="ja"></div>
                         <div class="meaning hidden" id="meaning"></div>
                         <div class="example hidden" id="example">
@@ -1271,6 +1530,12 @@
                     <p class="kana-status" id="kana-status" role="status"></p>
                 </div>
 
+                <div class="choice-area hidden" id="choice-area">
+                    <p class="kana-label">正しい漢字をえらぶ</p>
+                    <div class="choice-grid" id="choice-grid" role="group" aria-label="正しい漢字をえらぶ"></div>
+                    <p class="kana-status" id="choice-status" role="status"></p>
+                </div>
+
                 <div class="example-hint-controls" id="example-hint-controls">
                     <button type="button" class="tg-btn tg-btn-secondary ai-button" id="example-hint-button">
                         AIで例文ヒントを生成
@@ -1308,6 +1573,8 @@
                     </button>
                 </section>
 
+                <p class="ai-offline-note"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>AIヒントはオンライン時のみ</p>
+
                 <div class="button-row">
                     <button type="button" class="action-button missed-button" id="missed-button">
                         <svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>もう一回</span>
@@ -1322,6 +1589,20 @@
                 </div>
             </div>
         </section>
+
+        <div class="mode-reveal hidden" id="mode-reveal" role="status" aria-live="polite">
+            <p class="mode-reveal-kicker">ランダムモード</p>
+            <div class="mode-cards" aria-hidden="true">
+                <div class="mode-card mode-card-left"></div>
+                <div class="mode-card mode-card-right"></div>
+                <div class="mode-card mode-card-front"><span class="mode-card-label" id="mode-card-label"></span></div>
+            </div>
+            <div class="mode-reveal-result">
+                <p class="mode-reveal-name" id="mode-reveal-name"></p>
+                <p class="mode-reveal-desc" id="mode-reveal-desc"></p>
+            </div>
+            <p class="mode-reveal-skip">タップでスキップ</p>
+        </div>
 
         <dialog class="missed-dialog" id="missed-dialog" aria-labelledby="missed-dialog-word">
             <div class="missed-dialog-head">
@@ -1345,51 +1626,55 @@
             <button type="button" class="tg-btn tg-btn-primary missed-dialog-close" id="missed-dialog-close">閉じて続ける</button>
         </dialog>
 
-        <section id="summary-section" class="summary hidden">
-            <h2 id="summary-title">学習完了！</h2>
+        <section id="summary-section" class="summary hidden" aria-labelledby="summary-title">
+            <p class="summary-streak hidden" id="summary-streak"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="summary-streak-count">0</span>日連続</p>
+            <h2 id="summary-title">おつかれさま！</h2>
             <p id="summary-message"></p>
 
-            <div class="summary-stats">
-                <div class="stat hero">
-                    <div class="stat-value" id="stat-accuracy">0%</div>
-                    <div class="stat-label">初回の正答率</div>
-                </div>
-
-                <div class="stat">
-                    <div class="stat-value" id="stat-corrected">0</div>
-                    <div class="stat-label">復習で覚えた単語数</div>
-                </div>
-
-                <div class="stat">
-                    <div class="stat-value" id="stat-rounds">0</div>
-                    <div class="stat-label">完了したラウンド数</div>
+            <div class="summary-ring">
+                <svg viewBox="0 0 136 136" aria-hidden="true">
+                    <circle cx="68" cy="68" r="56" class="summary-ring-track"></circle>
+                    <circle cx="68" cy="68" r="56" class="summary-ring-bar" id="summary-ring-bar"></circle>
+                </svg>
+                <div class="summary-ring-text">
+                    <strong id="stat-accuracy">0%</strong>
+                    <span>1回目で正解</span>
                 </div>
             </div>
 
+            <div class="summary-stats">
+                <div class="stat"><div class="stat-value" id="stat-words">0</div><div class="stat-label">単語</div></div>
+                <div class="stat"><div class="stat-value" id="stat-time">0:00</div><div class="stat-label">かかった時間</div></div>
+                <div class="stat"><div class="stat-value" id="stat-missed">0</div><div class="stat-label">まちがえた</div></div>
+            </div>
+
+            <div class="summary-missed-wrap hidden" id="summary-missed-wrap">
+                <h3 class="summary-subheading">まちがえた単語 <span>（タップで答え）</span></h3>
+                <div class="summary-missed" id="summary-missed"></div>
+            </div>
+
             <div class="summary-actions">
-                <button type="button" class="tg-btn tg-btn-secondary" id="review-button">
-                    間違えた単語をもう一度復習
-                </button>
-
-                <button type="button" class="tg-btn tg-btn-primary" id="repeat-level-button">同じレベルでもう一度</button>
-
-                <button type="button" class="tg-btn tg-btn-outline" id="restart-button">
-                    別の学習を始める
-                </button>
+                <button type="button" class="tg-btn tg-btn-primary summary-review" id="review-button">まちがえた単語を復習</button>
+                <div class="summary-actions-row">
+                    <button type="button" class="tg-btn tg-btn-outline" id="repeat-level-button">もう一度</button>
+                    <button type="button" class="tg-btn tg-btn-outline" id="restart-button">デッキ一覧</button>
+                </div>
             </div>
         </section>
     </main>
 
     <nav class="tg-tabbar" aria-label="メインメニュー">
         <a class="tg-tab" href="/" aria-current="page"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
-        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
-        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
-        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+        <a class="tg-tab" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録</a>
+        <a class="tg-tab" href="/reading" data-online-only><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
+        <a class="tg-tab" href="/vocabulary-search" data-online-only><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+        <a class="tg-tab" href="/add-vocabulary" data-online-only><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
     </nav>
 
     <!-- Pinned browser builds loaded from jsDelivr; no files are added to the repository. -->
     <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js" crossorigin="anonymous"></script>
+    <script src="/static/study-log.js"></script>
     <script>
         const pageHeader = document.getElementById("page-header");
         const visitCounter = document.getElementById("visit-counter");
@@ -1955,6 +2240,7 @@
         const speakWordButton = document.getElementById("speak-word-button");
         const speakExampleButton = document.getElementById("speak-example-button");
         const deckColors = {
+            weak: "var(--sakura-ink)",
             main: "var(--sakura)",
             common: "var(--deck-lilac)",
             school: "var(--deck-lime)",
@@ -1963,6 +2249,226 @@
 
         // "unanswered" | "feedback" (graded, waiting for 次へ) | "typed-wrong" (typed a wrong reading)
         let typedResult = null;
+
+        // ----- Study modes -----
+        const MODES = {
+            reading: { label: "読み", desc: "漢字を見て、読みを入力" },
+            meaning: { label: "意味から", desc: "英語を見て、日本語を思い出す" },
+            kanji: { label: "漢字", desc: "読みを見て、漢字を選ぶ" }
+        };
+        const MODE_KEY = "tango-study-mode-v1";
+        let selectedMode = "reading";
+        try { selectedMode = localStorage.getItem(MODE_KEY) || "reading"; } catch (e) {}
+        if (selectedMode !== "random" && !MODES[selectedMode]) selectedMode = "reading";
+        let sessionMode = "reading";   // the mode this session uses (random resolves to one)
+        let cardMode = "reading";      // the current card (falls back to 読み if the card can't do the mode)
+        let sessionStartedAt = 0;
+        let repeatCounts = new Map();  // short-term repetition: how often each word was re-queued
+        const promptSub = document.getElementById("prompt-sub");
+        const repeatBadge = document.getElementById("repeat-badge");
+        const choiceArea = document.getElementById("choice-area");
+        const choiceGrid = document.getElementById("choice-grid");
+        const choiceStatus = document.getElementById("choice-status");
+        const kanaLabel = document.getElementById("kana-label");
+
+        function renderModeOptions() {
+            document.querySelectorAll(".mode-option").forEach(option => {
+                option.setAttribute("aria-checked", String(option.dataset.mode === selectedMode));
+            });
+        }
+
+        document.querySelectorAll(".mode-option").forEach(option => {
+            option.addEventListener("click", () => {
+                selectedMode = option.dataset.mode;
+                try { localStorage.setItem(MODE_KEY, selectedMode); } catch (e) {}
+                renderModeOptions();
+            });
+        });
+        renderModeOptions();
+
+        function logAnswer(item, ok) {
+            if (!window.TangoLog || !item) return;
+            TangoLog.recordAnswer(item.deck || activeDeckId, item, ok, cardMode);
+            // A re-queued card answered right no longer needs the end-of-round review.
+            if (ok && item.__repeat) {
+                missedThisRound = missedThisRound.filter(missed => missed.word !== item.word);
+            }
+        }
+
+        // Short-term repetition: put a missed card back 3–5 cards later (at most twice per round).
+        function queueRepeat(item) {
+            const count = repeatCounts.get(item.word) || 0;
+            if (count >= 2) return -1;
+            const remaining = currentDeck.length - currentIndex - 1;
+            const gap = Math.min(remaining, 3 + Math.floor(Math.random() * 3));
+            currentDeck.splice(currentIndex + 1 + gap, 0, { ...item, __repeat: true });
+            repeatCounts.set(item.word, count + 1);
+            return gap;
+        }
+
+        function unqueueRepeat(item) {
+            for (let i = currentDeck.length - 1; i > currentIndex; i--) {
+                if (currentDeck[i].__repeat && currentDeck[i].word === item.word) {
+                    currentDeck.splice(i, 1);
+                    repeatCounts.set(item.word, Math.max(0, (repeatCounts.get(item.word) || 1) - 1));
+                    return;
+                }
+            }
+        }
+
+        function againText(gap) {
+            if (gap < 0) return "";
+            return gap === 0 ? "次にもう一度" : `${gap}枚後にもう一度`;
+        }
+
+        function setWordLength(text) {
+            wordElement.style.setProperty("--len", String(Math.max(2, Array.from(text || "").length)));
+        }
+
+        function firstReadingOf(item) {
+            return String(item && item.reading || "").split(/[、,，/／・]/)[0].trim();
+        }
+
+        function choicePool() {
+            return originalDeck.filter(entry => entry && entry.word);
+        }
+
+        function modeForCard(item) {
+            let mode = sessionMode;
+            if (mode === "meaning" && !item.meaning) mode = "reading";
+            if (mode === "kanji" && (!firstReadingOf(item) || choicePool().length < 2)) mode = "reading";
+            return mode;
+        }
+
+        function renderPrompt(item) {
+            wordElement.classList.remove("is-meaning", "is-kana");
+            promptSub.classList.add("hidden");
+            speakWordButton.classList.remove("hidden");
+            if (cardMode === "meaning") {
+                wordElement.textContent = item.meaning;
+                wordElement.lang = "en";
+                wordElement.classList.add("is-meaning");
+                // Hearing the word would give the answer away.
+                speakWordButton.classList.add("hidden");
+            } else if (cardMode === "kanji") {
+                const reading = firstReadingOf(item);
+                wordElement.textContent = reading;
+                wordElement.lang = "ja";
+                wordElement.classList.add("is-kana");
+                setWordLength(reading);
+                if (item.meaning) {
+                    promptSub.textContent = item.meaning;
+                    promptSub.classList.remove("hidden");
+                }
+            } else {
+                wordElement.textContent = item.word;
+                wordElement.lang = "ja";
+                setWordLength(item.word);
+            }
+            if (!("speechSynthesis" in window)) speakWordButton.classList.add("hidden");
+        }
+
+        function shuffledCopy(list) {
+            const copy = [...list];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Kanji mode: the right word plus up to 3 look-alikes from the same deck.
+        function renderChoices(item) {
+            const target = Array.from(item.word);
+            const targetChars = new Set(target);
+            const others = choicePool()
+                .filter(entry => entry.word !== item.word)
+                .map(entry => {
+                    const chars = Array.from(entry.word);
+                    const shared = chars.filter(ch => targetChars.has(ch)).length;
+                    return { entry, score: shared * 2 - Math.abs(chars.length - target.length) + Math.random() * 1.5 };
+                })
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 8)
+                .map(scored => scored.entry);
+            const options = shuffledCopy([item, ...shuffledCopy(others).slice(0, 3)]);
+            choiceGrid.textContent = "";
+            choiceGrid.classList.remove("is-done");
+            options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "choice-button";
+                button.lang = "ja";
+                button.textContent = option.word;
+                button.dataset.word = option.word;
+                button.setAttribute("aria-label", `${index + 1}: ${option.word}`);
+                button.addEventListener("click", () => chooseOption(option.word));
+                choiceGrid.appendChild(button);
+            });
+            choiceStatus.textContent = "";
+            choiceStatus.className = "kana-status";
+        }
+
+        function chooseOption(word) {
+            if (cardMode !== "kanji" || sessionFinished || answerShownAsFeedback || typedResult) return;
+            const item = currentDeck[currentIndex];
+            if (!item) return;
+            const ok = word === item.word;
+            choiceGrid.classList.add("is-done");
+            choiceGrid.querySelectorAll(".choice-button").forEach(button => {
+                if (button.dataset.word === item.word) button.classList.add("is-correct");
+                else if (button.dataset.word === word) button.classList.add("is-wrong");
+            });
+            if (ok) {
+                typedResult = "correct";
+                choiceStatus.textContent = "正解！";
+                choiceStatus.className = "kana-status is-correct";
+                markRemembered();
+                return;
+            }
+            recordMissed(item);
+            logAnswer(item, false);
+            const gap = queueRepeat(item);
+            showAnswer(item, true);
+            choiceStatus.textContent = `正しくは「${item.word}」${gap >= 0 ? `　${againText(gap)}` : ""}`;
+            choiceStatus.className = "kana-status is-wrong";
+        }
+
+        // Random mode: a slot reel spins and lands on the chosen mode.
+        const modeReveal = document.getElementById("mode-reveal");
+
+        function revealMode(mode, done) {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            document.getElementById("mode-card-label").textContent = MODES[mode].label;
+            document.getElementById("mode-reveal-name").textContent = `${MODES[mode].label}モード`;
+            document.getElementById("mode-reveal-desc").textContent = MODES[mode].desc;
+            modeReveal.classList.remove("hidden", "is-spinning", "is-landed", "is-leaving");
+
+            let finished = false;
+            const timers = [];
+            const finish = () => {
+                if (finished) return;
+                finished = true;
+                timers.forEach(clearTimeout);
+                modeReveal.classList.add("is-leaving");
+                setTimeout(() => {
+                    modeReveal.classList.add("hidden");
+                    modeReveal.classList.remove("is-leaving", "is-spinning", "is-landed");
+                    done();
+                }, reduce ? 0 : 300);
+            };
+            modeReveal.onclick = finish;
+
+            if (reduce) {
+                modeReveal.classList.add("is-landed");
+                timers.push(setTimeout(finish, 1200));
+                return;
+            }
+            void modeReveal.offsetWidth;
+            modeReveal.classList.add("is-spinning");
+            timers.push(setTimeout(() => modeReveal.classList.add("is-landed"), 1450));
+            timers.push(setTimeout(finish, 2800));
+        }
 
         function setActionLabels(mode) {
             const left = missedButton.querySelector("span");
@@ -2003,6 +2509,7 @@
         const SHUFFLE_BAG_KEY_PREFIX = "tango-study-shuffle-bag-v1";
         let vocabularyLoadRequestId = 0;
         const deckNames = {
+            weak: "苦手",
             main: "My vocabulary",
             common: "Common",
             school: "School",
@@ -2191,6 +2698,15 @@
                 !exampleJapanese && !exampleEnglish
             );
 
+            if (cardMode !== "reading") {
+                wordElement.textContent = item.word;
+                wordElement.lang = "ja";
+                wordElement.classList.remove("is-meaning", "is-kana");
+                setWordLength(item.word);
+                promptSub.classList.add("hidden");
+                if ("speechSynthesis" in window) speakWordButton.classList.remove("hidden");
+            }
+
             answerRevealed = true;
             answerShownAsFeedback = asMissedFeedback;
             currentTutorItem = item;
@@ -2231,18 +2747,23 @@
             }
 
             const item = currentDeck[currentIndex];
+            cardMode = modeForCard(item);
 
-            wordElement.textContent = item.word;
-            wordElement.style.setProperty("--len", String(Math.max(2, Array.from(item.word || "").length)));
-            deckChipName.textContent = deckNames[activeDeckId] || "";
-            deckChipDot.style.background = deckColors[activeDeckId] || "var(--sakura)";
+            const chipDeck = item.deck && activeDeckId === "weak" ? item.deck : activeDeckId;
+            const modeSuffix = sessionMode !== "reading" ? ` · ${MODES[cardMode].label}` : "";
+            deckChipName.textContent = (deckNames[chipDeck] || "") + modeSuffix;
+            deckChipDot.style.background = deckColors[chipDeck] || "var(--sakura)";
+            repeatBadge.classList.toggle("hidden", !item.__repeat);
             hideAnswer();
+            renderPrompt(item);
             resetExampleHintForNewCard();
 
             answerRevealed = false;
             answerShownAsFeedback = false;
             typedResult = null;
-            cardLabel.textContent = "読みを入力してください";
+            cardLabel.textContent = cardMode === "kanji"
+                ? "正しい漢字をえらんでください"
+                : "読みを入力してください";
             setActionLabels("unanswered");
             resetKanaAnswer(item);
 
@@ -2265,8 +2786,11 @@
 
             if (!answerShownAsFeedback) {
                 hideAnswer();
+                renderPrompt(currentDeck[currentIndex]);
                 answerRevealed = false;
-                cardLabel.textContent = "読みを入力してください";
+                cardLabel.textContent = cardMode === "kanji"
+                    ? "正しい漢字をえらんでください"
+                    : "読みを入力してください";
                 setActionLabels("unanswered");
             }
         }
@@ -2298,14 +2822,16 @@
             }
 
             recordMissed(item);
+            logAnswer(item, false);
+            const gap = queueRepeat(item);
             const wasRevealed = answerRevealed;
 
             currentIndex++;
             renderCard();
 
             // Not seen yet: show it for a moment above the next card (tap for the full answer).
-            if (!wasRevealed) {
-                showMissedStrip(item);
+            if (!wasRevealed && !sessionFinished) {
+                showMissedStrip(item, gap);
             }
         }
 
@@ -2322,9 +2848,12 @@
             strip.tabIndex = -1;
         }
 
-        function showMissedStrip(item) {
+        function showMissedStrip(item, gap = -1) {
             if (sessionFinished || cardArea.classList.contains("hidden")) return;
             missedStripItem = item;
+            const again = document.getElementById("missed-strip-again");
+            again.textContent = againText(gap);
+            again.classList.toggle("hidden", gap < 0);
             document.getElementById("missed-strip-word").textContent = item.word || "";
             document.getElementById("missed-strip-reading").textContent = item.reading || "";
             document.getElementById("missed-strip-meaning").textContent = item.meaning || "";
@@ -2379,6 +2908,8 @@
             // "ほぼ正解": the typed reading was marked wrong, but the learner says it counts.
             if (typedResult === "wrong") {
                 const item = currentDeck[currentIndex];
+                if (window.TangoLog) TangoLog.amendLastAnswer(item.deck || activeDeckId, item.word, true);
+                unqueueRepeat(item);
                 missedThisRound = missedThisRound.filter(missed => missed.word !== item.word);
                 if (currentRound === 1) {
                     missedFirstRound = missedFirstRound.filter(missed => missed.word !== item.word);
@@ -2398,8 +2929,10 @@
             }
 
             const item = currentDeck[currentIndex];
+            logAnswer(item, true);
 
-            if (currentRound === 1) {
+            const missedEarlier = missedFirstRound.some(missed => missed.word === item.word);
+            if (currentRound === 1 && !item.__repeat && !missedEarlier) {
                 firstRoundRemembered.add(item.word);
             } else {
                 correctedWords.add(item.word);
@@ -2432,11 +2965,64 @@
 
         function beginReviewRound() {
             currentRound++;
+            repeatCounts = new Map();
             currentDeck = shuffle(missedThisRound);
             missedThisRound = [];
             currentIndex = 0;
 
             renderCard();
+        }
+
+        function renderSummaryMissed() {
+            const wrap = document.getElementById("summary-missed-wrap");
+            const list = document.getElementById("summary-missed");
+            list.textContent = "";
+            wrap.classList.toggle("hidden", missedFirstRound.length === 0);
+            const weak = window.TangoLog ? TangoLog.strugglingWordSet() : new Set();
+            missedFirstRound.forEach(item => {
+                const row = document.createElement("button");
+                row.type = "button";
+                row.className = "summary-missed-row";
+                const word = document.createElement("span");
+                word.className = "summary-missed-word";
+                word.lang = "ja";
+                word.textContent = item.word;
+                const reading = document.createElement("span");
+                reading.className = "summary-missed-reading";
+                reading.lang = "ja";
+                reading.textContent = item.reading || "";
+                const meaning = document.createElement("span");
+                meaning.className = "summary-missed-meaning";
+                meaning.textContent = item.meaning || "";
+                row.append(word, reading, meaning);
+                if (weak.has(item.word)) {
+                    const tag = document.createElement("span");
+                    tag.className = "weak-tag";
+                    tag.textContent = "苦手";
+                    row.appendChild(tag);
+                }
+                row.setAttribute("aria-label", `${item.word}の答えを見る`);
+                row.addEventListener("click", () => {
+                    missedStripItem = item;
+                    openMissedDialog();
+                });
+                list.appendChild(row);
+            });
+        }
+
+        const weakDeckButton = document.getElementById("weak-deck");
+
+        function updateHomeStats() {
+            if (!window.TangoLog) return;
+            const streak = TangoLog.streak();
+            document.getElementById("streak-line").classList.toggle("hidden", streak.current === 0);
+            document.getElementById("streak-count").textContent = streak.current;
+            document.getElementById("summary-streak").classList.toggle("hidden", streak.current === 0);
+            document.getElementById("summary-streak-count").textContent = streak.current;
+
+            const weakCount = new Set(TangoLog.strugglingItems().map(item => item.word)).size;
+            weakDeckButton.classList.toggle("hidden", weakCount === 0);
+            document.getElementById("weak-deck-count").textContent = `よく間違える${weakCount}語`;
         }
 
         function finishSession() {
@@ -2465,26 +3051,36 @@
             const accuracy = total === 0
                 ? 0
                 : Math.round((remembered / total) * 100);
+            const seconds = Math.max(0, (Date.now() - sessionStartedAt) / 1000);
 
-            document.getElementById("stat-accuracy").textContent =
-                `${accuracy}%`;
-            document.getElementById("stat-corrected").textContent =
-                correctedWords.size;
-            document.getElementById("stat-rounds").textContent =
-                completedRounds;
+            document.getElementById("stat-accuracy").textContent = `${accuracy}%`;
+            document.getElementById("stat-words").textContent = total;
+            document.getElementById("stat-time").textContent =
+                `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+            document.getElementById("stat-missed").textContent = missedFirstRound.length;
 
-            document.getElementById("summary-title").textContent =
-                "学習完了！";
+            const ring = document.getElementById("summary-ring-bar");
+            const circumference = 2 * Math.PI * 56;
+            ring.style.strokeDasharray = `${circumference}`;
+            ring.style.strokeDashoffset = `${circumference}`;
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                ring.style.strokeDashoffset = `${circumference * (1 - accuracy / 100)}`;
+            }));
 
+            document.getElementById("summary-title").textContent = "おつかれさま！";
             document.getElementById("summary-message").textContent =
                 missedFirstRound.length === 0
-                    ? "すばらしい！初回ですべての単語を覚えていました。"
-                    : "今回の学習は終了です。繰り返し復習して、記憶を定着させましょう。";
+                    ? "すばらしい！1回目で全部正解でした。"
+                    : `${total}語中${remembered}語を1回目で正解。間違えた単語も最後には覚えました。`;
 
-            reviewButton.classList.toggle(
-                "hidden",
-                missedFirstRound.length === 0
-            );
+            reviewButton.textContent = `まちがえた${missedFirstRound.length}語を復習`;
+            reviewButton.classList.toggle("hidden", missedFirstRound.length === 0);
+
+            if (!sessionCounted && window.TangoLog) {
+                TangoLog.recordSession(activeDeckId, total, remembered, seconds, sessionMode);
+            }
+            renderSummaryMissed();
+            updateHomeStats();
 
             // Count this completed session once. Optional review-again rounds
             // remain part of the same session and must not increment again.
@@ -2519,6 +3115,7 @@
             currentRound++;
             currentDeck = shuffle(missedFirstRound);
             missedThisRound = [];
+            repeatCounts = new Map();
             currentIndex = 0;
             sessionFinished = false;
 
@@ -2537,6 +3134,7 @@
         // level starts the session.
         function showHome() {
             setSessionChrome(false);
+            updateHomeStats();
             summarySection.classList.add("hidden");
             studySection.classList.add("hidden");
             levelSection.classList.add("hidden");
@@ -2599,11 +3197,17 @@
             missedFirstRound = [];
             firstRoundRemembered = new Set();
             correctedWords = new Set();
+            repeatCounts = new Map();
             completedRounds = 0;
             answerRevealed = false;
             answerShownAsFeedback = false;
             sessionFinished = false;
             sessionCounted = false;
+            sessionStartedAt = Date.now();
+            const keys = Object.keys(MODES);
+            sessionMode = selectedMode === "random"
+                ? keys[Math.floor(Math.random() * keys.length)]
+                : selectedMode;
 
             levelSection.classList.add("hidden");
             summarySection.classList.add("hidden");
@@ -2614,6 +3218,38 @@
             cardArea.classList.remove("hidden");
 
             renderCard();
+            if (selectedMode === "random") {
+                revealMode(sessionMode, () => {
+                    sessionStartedAt = Date.now();
+                    if (cardMode !== "kanji" && window.matchMedia("(pointer: fine)").matches) {
+                        kanaInput.focus({ preventScroll: true });
+                    }
+                });
+            }
+        }
+
+        async function fetchDeck(deckId) {
+            if (deckId === "weak") {
+                const seen = new Set();
+                return (window.TangoLog ? TangoLog.strugglingItems() : []).filter(item => {
+                    if (seen.has(item.word)) return false;
+                    seen.add(item.word);
+                    return true;
+                });
+            }
+            const response = await fetch(`/api/vocabulary?deck=${encodeURIComponent(deckId)}`);
+
+            if (!response.ok) {
+                let detail = `HTTP ${response.status}`;
+                try {
+                    const body = await response.json();
+                    if (body && body.error) detail = body.error;
+                } catch (_) {
+                    // Keep the HTTP status when the server does not return JSON.
+                }
+                throw new Error(`単語を読み込めませんでした（${detail}）。`);
+            }
+            return response.json();
         }
 
         async function loadVocabulary(deckId = activeDeckId, { openDeck = false } = {}) {
@@ -2631,20 +3267,7 @@
             resetTutorForNewCard();
 
             try {
-                const response = await fetch(`/api/vocabulary?deck=${encodeURIComponent(deckId)}`);
-
-                if (!response.ok) {
-                    let detail = `HTTP ${response.status}`;
-                    try {
-                        const body = await response.json();
-                        if (body && body.error) detail = body.error;
-                    } catch (_) {
-                        // Keep the HTTP status when the server does not return JSON.
-                    }
-                    throw new Error(`単語を読み込めませんでした（${detail}）。`);
-                }
-
-                const vocabulary = await response.json();
+                const vocabulary = await fetchDeck(deckId);
                 if (loadRequestId !== vocabularyLoadRequestId) return;
 
                 if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
@@ -2746,6 +3369,15 @@
                 sessionFinished ||
                 studySection.classList.contains("hidden")
             ) {
+                return;
+            }
+
+            if (cardMode === "kanji" && /^[1-4]$/.test(event.key)) {
+                const button = choiceGrid.querySelectorAll(".choice-button")[Number(event.key) - 1];
+                if (button) {
+                    event.preventDefault();
+                    button.click();
+                }
                 return;
             }
 
@@ -2883,7 +3515,14 @@
         let kanaComposing = false;
 
         function resetKanaAnswer(item) {
-            kanaExpected = readingAlternatives(item);
+            const choosing = cardMode === "kanji";
+            choiceArea.classList.toggle("hidden", !choosing);
+            if (choosing) {
+                renderChoices(item);
+                if (document.activeElement === kanaInput) kanaInput.blur();
+            }
+            kanaLabel.textContent = cardMode === "meaning" ? "日本語の読みを入力" : "読みをひらがなで";
+            kanaExpected = choosing ? [] : readingAlternatives(item);
             kanaInput.value = "";
             kanaInput.disabled = kanaExpected.length === 0;
             kanaAnswer.classList.toggle("hidden", kanaExpected.length === 0);
@@ -2977,9 +3616,11 @@
             typedResult = "wrong";
             renderKanaTiles("wrong");
             recordMissed(item);
+            logAnswer(item, false);
+            const gap = queueRepeat(item);
             showAnswer(item, true);
             showReadingDiff(typed);
-            kanaStatus.textContent = `おしい！ 正しくは「${kanaExpected[0]}」`;
+            kanaStatus.textContent = `おしい！ 正しくは「${kanaExpected[0]}」${gap >= 0 ? `　${againText(gap)}` : ""}`;
             kanaStatus.className = "kana-status is-wrong";
         }
 
@@ -3108,8 +3749,31 @@
             if (item) speak(getExampleJapanese(item));
         });
 
+        weakDeckButton.addEventListener("click", () => switchVocabularyDeck("weak"));
+
+        function syncOnline() {
+            document.body.classList.toggle("is-offline", !navigator.onLine);
+        }
+        window.addEventListener("online", syncOnline);
+        window.addEventListener("offline", syncOnline);
+        syncOnline();
+
+        // Offline mode: the service worker keeps the app and the decks on this device.
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js").catch(error => {
+                console.warn("Service worker registration failed", error);
+            });
+        }
+
         renderDeckCards();
-        loadVocabulary();
+        updateHomeStats();
+        const startDeck = new URLSearchParams(window.location.search).get("deck");
+        if (startDeck && Object.prototype.hasOwnProperty.call(deckNames, startDeck)) {
+            history.replaceState(null, "", window.location.pathname);
+            switchVocabularyDeck(startDeck);
+        } else {
+            loadVocabulary();
+        }
     </script>
 </body>
 </html>

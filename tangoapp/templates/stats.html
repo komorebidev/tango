@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記録 | Tango</title>
+    <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="/static/tango.css">
+    <style>
+        /* Stats page: everything here is read from this device's study log (static/study-log.js). */
+        .container {
+            width: min(100% - 2 * var(--space-4), 760px);
+            margin: 0 auto;
+            padding: var(--space-8) 0 var(--space-12);
+        }
+        .stats-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+        .stats-header h1 { margin: 0; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em; }
+        .stats-header .tg-btn { flex: none; }
+
+        .streak-banner {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-4) var(--space-5);
+            border-radius: var(--radius-lg);
+            background: var(--inverse);
+            color: var(--on-inverse);
+        }
+        .streak-flame {
+            flex: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--sakura);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .streak-flame .tg-icon { width: 22px; height: 22px; }
+        .streak-value { font-size: 24px; line-height: 30px; font-weight: 700; }
+        .streak-sub { font-size: 13px; line-height: 18px; opacity: .8; }
+
+        .week-bars { display: flex; gap: var(--space-2); }
+        .week-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .week-track { width: 100%; height: 96px; display: flex; align-items: flex-end; border-radius: 8px; background: var(--surface-sunken); overflow: hidden; }
+        .week-fill { width: 100%; border-radius: 8px 8px 2px 2px; background: var(--sakura-soft); }
+        .week-day.is-today .week-fill { background: var(--sakura-ink); }
+        .week-label { color: var(--ink-muted); font-size: 11px; font-weight: 600; }
+        .week-day.is-today .week-label { color: var(--ink); }
+        .week-pct { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-muted); min-height: 14px; }
+
+        .panel {
+            margin-top: var(--space-4);
+            padding: var(--space-4);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+        }
+        .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+        .panel-head h2 { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
+        .panel-head span { color: var(--ink-muted); font-size: 12px; }
+
+        .heatmap { display: flex; gap: 3px; overflow: hidden; }
+        .heat-week { display: flex; flex-direction: column; gap: 3px; }
+        .heat-day { width: 13px; height: 13px; border-radius: 3px; background: var(--surface-sunken); }
+        .heat-day.l1 { background: #F2DDE0; }
+        .heat-day.l2 { background: #E3AAB4; }
+        .heat-day.l3 { background: #C87985; }
+        .heat-day.l4 { background: #A84D5B; }
+        .heat-day.future { background: transparent; }
+        .heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: var(--space-2); color: var(--ink-muted); font-size: 11px; }
+        .heat-legend .heat-day { width: 10px; height: 10px; border-radius: 2px; }
+        @media (prefers-color-scheme: dark) {
+            .heat-day.l1 { background: #4A2E35; }
+            .heat-day.l2 { background: #7A3F4B; }
+        }
+
+        .deck-rows { display: flex; flex-direction: column; gap: var(--space-3); }
+        .deck-row-head { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 13px; }
+        .deck-row-name { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+        .deck-row-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(31, 26, 28, .15); }
+        .deck-row-count { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+        .deck-bar { height: 6px; margin-top: 6px; border-radius: var(--radius-pill); background: var(--line); overflow: hidden; }
+        .deck-bar span { display: block; height: 100%; border-radius: var(--radius-pill); }
+
+        .weak-words { display: flex; flex-wrap: wrap; gap: 6px; }
+        .weak-word { padding: 6px 10px; border-radius: var(--radius-sm); background: var(--surface-sunken); font-family: var(--font-jp); font-size: 15px; font-weight: 700; }
+        .weak-more { padding: 6px 4px; color: var(--ink-muted); font-size: 13px; }
+        .empty { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+
+        .backup { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+        .backup-note { margin: var(--space-3) 0 0; color: var(--ink-muted); font-size: 12px; line-height: 18px; }
+        .backup-status { margin: var(--space-2) 0 0; font-size: 13px; font-weight: 600; }
+
+        @media (max-width: 720px) {
+            .container { padding-top: var(--space-5); }
+            .stats-header h1 { font-size: 32px; line-height: 36px; }
+        }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+            <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+            <symbol id="i-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.4C9.6 9.2 11 9 11 6.5 11 5 11.5 3.5 12 2z"/><path d="M12 22a6 6 0 0 1-6-6c0-2 1-3.5 2-4.5 0 2 1.5 3 3 3 2.5 0 3.5-2 3.5-4 2 1.5 3.5 3.5 3.5 5.5a6 6 0 0 1-6 6z" opacity=".55"/></symbol>
+        </defs>
+    </svg>
+
+    <main class="container">
+        <header class="stats-header">
+            <h1>記録</h1>
+            <a class="tg-btn tg-btn-outline tg-btn-sm tg-desktop-only" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホームへ</a>
+        </header>
+
+        <div class="streak-banner">
+            <span class="streak-flame"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
+            <div>
+                <div class="streak-value" id="streak-value">0日連続</div>
+                <div class="streak-sub" id="streak-sub"></div>
+            </div>
+        </div>
+
+        <section class="panel" aria-labelledby="week-heading">
+            <div class="panel-head"><h2 id="week-heading">今週の正答率</h2><span id="week-total"></span></div>
+            <div class="week-bars" id="week-bars" role="img"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="weak-heading">
+            <div class="panel-head">
+                <h2 id="weak-heading">苦手な単語</h2>
+                <a class="tg-btn tg-btn-secondary tg-btn-sm hidden" id="weak-practice" href="/?deck=weak">練習する</a>
+            </div>
+            <div class="weak-words" id="weak-words"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="heat-heading">
+            <div class="panel-head"><h2 id="heat-heading">学習した日</h2><span id="heat-range"></span></div>
+            <div class="heatmap" id="heatmap" role="img"></div>
+            <div class="heat-legend" aria-hidden="true">少<span class="heat-day"></span><span class="heat-day l1"></span><span class="heat-day l2"></span><span class="heat-day l3"></span><span class="heat-day l4"></span>多</div>
+        </section>
+
+        <section class="panel" aria-labelledby="deck-heading">
+            <div class="panel-head"><h2 id="deck-heading">覚えた単語</h2><span>2回以上正解し、最後も正解</span></div>
+            <div class="deck-rows" id="deck-rows"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="backup-heading">
+            <div class="panel-head"><h2 id="backup-heading">バックアップ</h2></div>
+            <div class="backup">
+                <button type="button" class="tg-btn tg-btn-outline tg-btn-sm" id="export-button">記録を保存</button>
+                <label class="tg-btn tg-btn-outline tg-btn-sm" for="import-input">記録を読み込む</label>
+                <input type="file" id="import-input" accept="application/json,.json" class="hidden">
+            </div>
+            <p class="backup-status" id="backup-status" role="status"></p>
+            <p class="backup-note">記録はこの端末（ホーム画面のTango）だけに保存されています。アイコンを削除すると記録も消えるので、ときどき保存しておくと安心です。</p>
+        </section>
+    </main>
+
+    <nav class="tg-tabbar" aria-label="メインメニュー">
+        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
+        <a class="tg-tab" href="/stats" aria-current="page"><svg class="tg-icon"><use href="#i-chart"/></svg>記録</a>
+        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
+        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    </nav>
+
+    <script src="/static/study-log.js"></script>
+    <script>
+        const DECKS = [
+            { id: "main", name: "My vocabulary", color: "var(--sakura)" },
+            { id: "common", name: "Common", color: "var(--deck-lilac)" },
+            { id: "school", name: "School", color: "var(--deck-lime)" },
+            { id: "stations", name: "駅名", color: "var(--deck-cobalt)" }
+        ];
+
+        function renderStreak() {
+            const streak = TangoLog.streak();
+            document.getElementById("streak-value").textContent = `${streak.current}日連続`;
+            const parts = [];
+            if (streak.best > 0) parts.push(`最長 ${streak.best}日`);
+            parts.push(streak.studiedToday ? "今日はもう学習済み" : "今日はまだ学習していません");
+            document.getElementById("streak-sub").textContent = parts.join(" · ");
+        }
+
+        function renderWeek() {
+            const bars = document.getElementById("week-bars");
+            const answers = TangoLog.read().answers;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const monday = new Date(today);
+            monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
+            const names = ["月", "火", "水", "木", "金", "土", "日"];
+            const perDay = names.map(() => ({ right: 0, total: 0 }));
+            answers.forEach(a => {
+                const day = Math.floor((a[0] - monday.getTime()) / 86400000);
+                if (day >= 0 && day < 7) {
+                    perDay[day].total++;
+                    if (a[3] === 1) perDay[day].right++;
+                }
+            });
+            bars.textContent = "";
+            const labels = [];
+            let right = 0;
+            let total = 0;
+            perDay.forEach((day, index) => {
+                right += day.right;
+                total += day.total;
+                const pct = day.total ? Math.round(day.right / day.total * 100) : null;
+                const column = document.createElement("div");
+                column.className = "week-day";
+                const date = new Date(monday);
+                date.setDate(monday.getDate() + index);
+                if (date.getTime() === today.getTime()) column.classList.add("is-today");
+                column.innerHTML = '<span class="week-pct"></span><div class="week-track"><div class="week-fill"></div></div><span class="week-label"></span>';
+                column.querySelector(".week-pct").textContent = pct === null ? "" : `${pct}%`;
+                column.querySelector(".week-fill").style.height = `${pct || 0}%`;
+                column.querySelector(".week-label").textContent = names[index];
+                bars.appendChild(column);
+                labels.push(`${names[index]} ${pct === null ? "なし" : pct + "%"}`);
+            });
+            bars.setAttribute("aria-label", `曜日ごとの正答率：${labels.join("、")}`);
+            document.getElementById("week-total").textContent = total ? `${Math.round(right / total * 100)}% · ${total}枚` : "まだ学習なし";
+        }
+
+        function renderHeatmap() {
+            const map = document.getElementById("heatmap");
+            const counts = TangoLog.dayCounts();
+            const width = map.clientWidth || 320;
+            const weeks = Math.max(8, Math.min(40, Math.floor((width + 3) / 16)));
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            // Columns are weeks (Monday on top); the last column is this week.
+            const mondayOffset = (today.getDay() + 6) % 7;
+            const start = new Date(today);
+            start.setDate(today.getDate() - mondayOffset - (weeks - 1) * 7);
+            map.textContent = "";
+            let studiedDays = 0;
+            for (let w = 0; w < weeks; w++) {
+                const column = document.createElement("div");
+                column.className = "heat-week";
+                for (let d = 0; d < 7; d++) {
+                    const date = new Date(start);
+                    date.setDate(start.getDate() + w * 7 + d);
+                    const cell = document.createElement("span");
+                    cell.className = "heat-day";
+                    if (date > today) {
+                        cell.classList.add("future");
+                    } else {
+                        const count = counts[TangoLog.dayKey(date.getTime())] || 0;
+                        if (count) studiedDays++;
+                        const level = count === 0 ? 0 : count < 10 ? 1 : count < 25 ? 2 : count < 50 ? 3 : 4;
+                        if (level) cell.classList.add(`l${level}`);
+                        cell.title = `${date.getMonth() + 1}/${date.getDate()}：${count}枚`;
+                    }
+                    column.appendChild(cell);
+                }
+                map.appendChild(column);
+            }
+            map.setAttribute("aria-label", `過去${weeks}週間で${studiedDays}日学習しました`);
+            document.getElementById("heat-range").textContent =
+                `${start.getMonth() + 1}月〜${today.getMonth() + 1}月`;
+        }
+
+        async function renderDecks() {
+            const rows = document.getElementById("deck-rows");
+            rows.textContent = "";
+            for (const deck of DECKS) {
+                const learned = TangoLog.learnedCount(deck.id);
+                const row = document.createElement("div");
+                row.innerHTML = `
+                    <div class="deck-row-head">
+                        <span class="deck-row-name"><span class="deck-row-dot"></span><span class="deck-row-label"></span></span>
+                        <span class="deck-row-count"></span>
+                    </div>
+                    <div class="deck-bar"><span></span></div>`;
+                row.querySelector(".deck-row-dot").style.background = deck.color;
+                row.querySelector(".deck-row-label").textContent = deck.name;
+                row.querySelector(".deck-bar span").style.background = deck.color;
+                row.querySelector(".deck-row-count").textContent = `${learned}語`;
+                row.querySelector(".deck-bar span").style.width = "0%";
+                rows.appendChild(row);
+
+                // Deck sizes come from the same word lists the study page uses (saved for offline too).
+                fetch(`/api/vocabulary?deck=${deck.id}`)
+                    .then(response => response.ok ? response.json() : null)
+                    .then(words => {
+                        if (!Array.isArray(words) || !words.length) return;
+                        row.querySelector(".deck-row-count").textContent = `${learned} / ${words.length}`;
+                        row.querySelector(".deck-bar span").style.width =
+                            `${Math.min(100, Math.round(learned / words.length * 100))}%`;
+                    })
+                    .catch(() => {});
+            }
+        }
+
+        function renderWeak() {
+            const box = document.getElementById("weak-words");
+            const seen = new Set();
+            const items = TangoLog.strugglingItems().filter(item => !seen.has(item.word) && seen.add(item.word));
+            box.textContent = "";
+            document.getElementById("weak-practice").classList.toggle("hidden", items.length === 0);
+            if (!items.length) {
+                const empty = document.createElement("p");
+                empty.className = "empty";
+                empty.textContent = "苦手な単語はまだありません。よく間違える単語がここに集まります。";
+                box.appendChild(empty);
+                return;
+            }
+            document.getElementById("weak-heading").textContent = `苦手な単語 · ${items.length}語`;
+            items.slice(0, 12).forEach(item => {
+                const chip = document.createElement("span");
+                chip.className = "weak-word";
+                chip.lang = "ja";
+                chip.textContent = item.word;
+                chip.title = `${item.reading || ""} ${item.meaning || ""}`.trim();
+                box.appendChild(chip);
+            });
+            if (items.length > 12) {
+                const more = document.createElement("span");
+                more.className = "weak-more";
+                more.textContent = `+${items.length - 12}`;
+                box.appendChild(more);
+            }
+        }
+
+        function renderAll() {
+            renderStreak();
+            renderWeek();
+            renderHeatmap();
+            renderDecks();
+            renderWeak();
+        }
+
+        document.getElementById("export-button").addEventListener("click", () => {
+            const blob = new Blob([TangoLog.exportJson()], { type: "application/json" });
+            const link = document.createElement("a");
+            const today = new Date();
+            link.href = URL.createObjectURL(blob);
+            link.download = `tango-record-${TangoLog.dayKey(today.getTime())}.json`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        });
+
+        document.getElementById("import-input").addEventListener("change", async event => {
+            const file = event.target.files && event.target.files[0];
+            const status = document.getElementById("backup-status");
+            if (!file) return;
+            try {
+                const total = TangoLog.importJson(await file.text());
+                status.textContent = `読み込みました（合計${total}件の回答）。`;
+                renderAll();
+            } catch (error) {
+                status.textContent = `読み込めませんでした：${error.message}`;
+            }
+            event.target.value = "";
+        });
+
+        renderAll();
+        window.addEventListener("resize", () => renderHeatmap());
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js").catch(() => {});
+        }
+    </script>
+</body>
+</html>
