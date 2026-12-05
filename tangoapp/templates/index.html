@@ -626,7 +626,37 @@
             line-height: 16px;
             font-weight: 600;
         }
-        .kana-tiles-wrap { position: relative; max-width: 100%; }
+        .kana-row { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+        .kana-tiles-wrap { position: relative; min-width: 0; }
+        /* Return button at the end of the tiles: tap it (or 改行 on the keyboard) to check. */
+        .kana-check {
+            width: 52px;
+            height: 52px;
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--line);
+            border-radius: var(--radius-pill);
+            background: var(--surface);
+            color: var(--ink-muted);
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
+        }
+        .kana-check .tg-icon { width: 22px; height: 22px; }
+        .kana-check:disabled { opacity: .5; cursor: default; }
+        .kana-check.is-ready {
+            border-color: var(--sakura-ink);
+            background: var(--sakura-ink);
+            color: #FFFFFF;
+            animation: kana-ready 1.6s ease-in-out infinite;
+        }
+        .kana-check:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        @keyframes kana-ready {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(168, 77, 91, .4); }
+            50% { box-shadow: 0 0 0 8px rgba(168, 77, 91, 0); }
+        }
         .kana-tiles {
             --tile: 56px;
             display: flex;
@@ -843,7 +873,7 @@
             .subtitle { font-size: 13px; }
             .level-picker { padding: var(--space-5) var(--space-4); }
             .card { min-height: 300px; padding: 60px var(--space-4) var(--space-4); }
-            .kana-tiles { --tile: min(48px, calc((100vw - 32px - 7 * 8px) / 8)); }
+            .kana-tiles { --tile: min(48px, calc((100vw - 32px - 64px - 7 * 8px) / 8)); }
             .button-row { gap: var(--space-2); }
             .action-button { font-size: 15px; padding: 0 var(--space-2); }
             .summary { padding: var(--space-6) var(--space-4); }
@@ -898,7 +928,8 @@
         body.kb-open .reading { font-size: 18px; line-height: 26px; }
         body.kb-open .meaning { margin-top: var(--space-2); font-size: 16px; line-height: 22px; }
         body.kb-open .kana-answer { margin-top: var(--space-3); gap: var(--space-2); flex: none; }
-        body.kb-open .kana-tiles { --tile: min(44px, calc((100vw - 32px - 7 * 8px) / 8)); }
+        body.kb-open .kana-tiles { --tile: min(44px, calc((100vw - 32px - 64px - 7 * 8px) / 8)); }
+        body.kb-open .kana-check { width: 48px; height: 48px; }
         body.kb-open .button-row { margin-top: var(--space-2); flex: none; }
         body.kb-open .action-button { min-height: 44px; font-size: 15px; }
 
@@ -987,6 +1018,7 @@
             <symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
             <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
             <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+            <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6a3 3 0 0 1-3 3H5"/><path d="M9 10l-4 4 4 4"/></symbol>
             <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
         </defs>
     </svg>
@@ -1139,6 +1171,7 @@
 
                 <div class="kana-answer" id="kana-answer">
                     <label class="kana-label" for="kana-input" id="kana-label">読みをひらがなで</label>
+                    <div class="kana-row">
                     <div class="kana-tiles-wrap">
                         <div class="kana-tiles" id="kana-tiles" aria-hidden="true"></div>
                         <input
@@ -1153,6 +1186,10 @@
                             autocapitalize="off"
                             spellcheck="false"
                         >
+                    </div>
+                    <button type="button" class="kana-check" id="kana-check" aria-label="答え合わせ" disabled>
+                        <svg class="tg-icon" aria-hidden="true"><use href="#i-return"/></svg>
+                    </button>
                     </div>
                     <p class="kana-status" id="kana-status" role="status"></p>
                 </div>
@@ -1812,6 +1849,7 @@
         const kanaTiles = document.getElementById("kana-tiles");
         const kanaInput = document.getElementById("kana-input");
         const kanaStatus = document.getElementById("kana-status");
+        const kanaCheck = document.getElementById("kana-check");
         const deckChipName = document.getElementById("deck-chip-name");
         const deckChipDot = document.getElementById("deck-chip-dot");
         const speakWordButton = document.getElementById("speak-word-button");
@@ -2058,6 +2096,7 @@
             currentTutorItem = item;
             tutorControls.classList.remove("hidden");
             flashcard.classList.add("is-answered");
+            if (asMissedFeedback) updateKanaCheck("graded");
             cardLabel.textContent = `答え：${item.reading || ""} ${item.meaning || ""}`;
 
             if (typedResult === "wrong") {
@@ -2685,8 +2724,6 @@
             kanaInput.value = "";
             kanaInput.disabled = kanaExpected.length === 0;
             kanaAnswer.classList.toggle("hidden", kanaExpected.length === 0);
-            kanaStatus.textContent = "";
-            kanaStatus.className = "kana-status";
             renderKanaTiles();
             // Keep the keyboard up from card to card once it is open; on a computer, focus straight away.
             if (kanaExpected.length && (document.activeElement === kanaInput || window.matchMedia("(pointer: fine)").matches)) {
@@ -2694,9 +2731,23 @@
             }
         }
 
+        function updateKanaCheck(result) {
+            const graded = Boolean(result || typedResult || answerShownAsFeedback);
+            const typed = Array.from(toHiragana(kanaInput.value));
+            const target = Array.from(kanaExpected[0] || "");
+            kanaCheck.classList.toggle("hidden", graded);
+            kanaCheck.disabled = graded || typed.length === 0;
+            kanaCheck.classList.toggle("is-ready", !graded && target.length > 0 && typed.length >= target.length);
+            if (!graded) {
+                kanaStatus.className = "kana-status";
+                kanaStatus.textContent = typed.length ? "⏎ を押すか、キーボードの改行で答え合わせ" : "";
+            }
+        }
+
         function renderKanaTiles(result) {
             const target = Array.from(kanaExpected[0] || "");
             const typed = Array.from(toHiragana(kanaInput.value));
+            updateKanaCheck(result);
             const count = Math.max(target.length, typed.length);
             kanaTiles.textContent = "";
             for (let i = 0; i < count; i++) {
@@ -2781,6 +2832,14 @@
                 checkKanaAnswer();
             }
         }
+
+        // Keep the keyboard open: the button must not take focus from the input.
+        kanaCheck.addEventListener("pointerdown", event => event.preventDefault());
+        kanaCheck.addEventListener("mousedown", event => event.preventDefault());
+        kanaCheck.addEventListener("click", () => {
+            kanaComposing = false;
+            checkKanaAnswer();
+        });
 
         kanaInput.addEventListener("compositionstart", () => { kanaComposing = true; });
         kanaInput.addEventListener("compositionend", () => {
