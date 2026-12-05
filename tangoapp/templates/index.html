@@ -3305,6 +3305,12 @@
 
         async function switchVocabularyDeck(deckId) {
             if (!Object.prototype.hasOwnProperty.call(deckNames, deckId)) return;
+            // 苦手 only exists once some words are struggling; otherwise stay on the deck list.
+            if (deckId === "weak" && (!window.TangoLog || TangoLog.strugglingItems().length === 0)) {
+                updateHomeStats();
+                if (!originalDeck.length) loadVocabulary();
+                return;
+            }
             if (deckId === activeDeckId && originalDeck.length) {
                 showLevels();
                 return;
