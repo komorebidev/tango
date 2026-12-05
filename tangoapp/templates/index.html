@@ -880,6 +880,73 @@
             .summary h2 { font-size: 40px; line-height: 44px; }
         }
 
+        /* ----- さっきの単語: the word you just swiped left on ----- */
+        .missed-strip {
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            max-height: 0;
+            margin: 0;
+            padding: 0 14px;
+            overflow: hidden;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            border-radius: var(--radius-md);
+            background: var(--sakura-soft);
+            color: var(--ink);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            pointer-events: none;
+            transition: max-height .25s ease, opacity .25s ease, margin .25s ease, padding .25s ease;
+        }
+        .missed-strip.is-shown {
+            max-height: 64px;
+            margin-bottom: var(--space-2);
+            padding: 10px 14px 12px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .missed-strip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .missed-strip-label { flex: none; color: var(--sakura-ink); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+        .missed-strip-word { flex: none; font-family: var(--font-jp); font-size: 20px; line-height: 26px; font-weight: 700; white-space: nowrap; }
+        .missed-strip-reading { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-jp); font-size: 15px; font-weight: 300; letter-spacing: .12em; color: var(--ink-muted); }
+        .missed-strip-meaning { flex: 1 1 0; min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: 14px; font-weight: 600; }
+        .missed-strip-timer {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: var(--sakura);
+            transform-origin: left;
+        }
+        .missed-strip.is-shown .missed-strip-timer { animation: missed-drain var(--missed-ms, 4500ms) linear forwards; }
+        @keyframes missed-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+        .missed-dialog {
+            width: min(100% - 24px, 480px);
+            max-height: calc(100% - 48px);
+            box-sizing: border-box;
+            padding: var(--space-5);
+            border: 0;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 20px 48px rgba(31, 26, 28, .25);
+        }
+        .missed-dialog::backdrop { background: rgba(31, 26, 28, .32); }
+        .missed-dialog-head { display: flex; align-items: center; justify-content: space-between; margin: -8px -8px 0 0; }
+        .missed-dialog-label { color: var(--sakura-ink); font-size: 12px; font-weight: 700; }
+        .missed-dialog-word { font-family: var(--font-jp); font-size: 48px; line-height: 56px; font-weight: 700; overflow-wrap: anywhere; }
+        .missed-dialog-reading { margin-top: 4px; font-family: var(--font-jp); font-size: 20px; line-height: 28px; font-weight: 300; letter-spacing: .2em; color: var(--ink-muted); }
+        .missed-dialog-meaning { margin: var(--space-3) 0 0; font-size: 17px; line-height: 24px; font-weight: 600; }
+        .missed-dialog-example { margin-top: var(--space-4); }
+        .missed-dialog-close { width: 100%; margin-top: var(--space-5); }
+
         /* ----- Keyboard open (phones) -----
            The iPhone keyboard covers ~40% of the screen. While typing, the study
            screen is pinned to the space above the keyboard and compacts: smaller
@@ -902,6 +969,7 @@
             overflow: hidden;
         }
         body.kb-open .session-header { margin-bottom: var(--space-2); }
+        body.kb-open .missed-strip.is-shown { flex: none; max-height: 44px; padding: 6px 12px 8px; }
         body.kb-open #study-section,
         body.kb-open #card-area { flex: 1; min-height: 0; display: flex; flex-direction: column; }
         body.kb-open .card-stack { flex: 1 1 auto; min-height: 120px; padding-top: 0; display: flex; }
@@ -1145,6 +1213,15 @@
             <div id="error-message" class="message error hidden"></div>
 
             <div id="card-area" class="hidden">
+                <!-- After a left swipe the next card shows at once; the missed word stays here for a few seconds. -->
+                <button type="button" class="missed-strip" id="missed-strip" aria-label="さっきの単語の答えを見る" tabindex="-1">
+                    <span class="missed-strip-label">さっきの単語</span>
+                    <span class="missed-strip-word" id="missed-strip-word" lang="ja"></span>
+                    <span class="missed-strip-reading" id="missed-strip-reading" lang="ja"></span>
+                    <span class="missed-strip-meaning" id="missed-strip-meaning"></span>
+                    <span class="missed-strip-timer" id="missed-strip-timer" aria-hidden="true"></span>
+                </button>
+
                 <div class="card-stack">
                     <div class="card" id="flashcard" tabindex="0" aria-label="単語カード。タップで答えを表示、左右にスワイプで回答">
                         <span class="swipe-stamp swipe-stamp-right" aria-hidden="true">覚えた</span>
@@ -1246,6 +1323,28 @@
             </div>
         </section>
 
+        <dialog class="missed-dialog" id="missed-dialog" aria-labelledby="missed-dialog-word">
+            <div class="missed-dialog-head">
+                <span class="missed-dialog-label">さっきの単語</span>
+                <button type="button" class="icon-button" id="missed-dialog-speak" aria-label="発音を聞く">
+                    <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+                </button>
+            </div>
+            <div class="missed-dialog-word" id="missed-dialog-word" lang="ja"></div>
+            <div class="missed-dialog-reading" id="missed-dialog-reading" lang="ja"></div>
+            <p class="missed-dialog-meaning" id="missed-dialog-meaning"></p>
+            <div class="example missed-dialog-example" id="missed-dialog-example">
+                <button type="button" class="icon-button example-speak" id="missed-dialog-speak-example" aria-label="例文を聞く">
+                    <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+                </button>
+                <div>
+                    <div class="example-japanese" id="missed-dialog-example-ja" lang="ja"></div>
+                    <div class="example-english" id="missed-dialog-example-en"></div>
+                </div>
+            </div>
+            <button type="button" class="tg-btn tg-btn-primary missed-dialog-close" id="missed-dialog-close">閉じて続ける</button>
+        </dialog>
+
         <section id="summary-section" class="summary hidden">
             <h2 id="summary-title">学習完了！</h2>
             <p id="summary-message"></p>
@@ -1302,6 +1401,7 @@
         const deckSection = document.getElementById("deck-section");
 
         function setSessionChrome(sessionActive) {
+            if (!sessionActive && typeof hideMissedStrip === "function") hideMissedStrip();
             if (!sessionActive && document.activeElement && document.activeElement.id === "kana-input") {
                 document.activeElement.blur();
             }
@@ -2198,15 +2298,78 @@
             }
 
             recordMissed(item);
-
-            if (!answerRevealed) {
-                showAnswer(item, true);
-                return;
-            }
+            const wasRevealed = answerRevealed;
 
             currentIndex++;
             renderCard();
+
+            // Not seen yet: show it for a moment above the next card (tap for the full answer).
+            if (!wasRevealed) {
+                showMissedStrip(item);
+            }
         }
+
+        const missedStrip = document.getElementById("missed-strip");
+        const missedDialog = document.getElementById("missed-dialog");
+        const MISSED_STRIP_MS = 4500;
+        let missedStripItem = null;
+        var missedStripTimer = null;
+
+        function hideMissedStrip() {
+            const strip = document.getElementById("missed-strip");
+            if (typeof missedStripTimer !== "undefined") clearTimeout(missedStripTimer);
+            strip.classList.remove("is-shown");
+            strip.tabIndex = -1;
+        }
+
+        function showMissedStrip(item) {
+            if (sessionFinished || cardArea.classList.contains("hidden")) return;
+            missedStripItem = item;
+            document.getElementById("missed-strip-word").textContent = item.word || "";
+            document.getElementById("missed-strip-reading").textContent = item.reading || "";
+            document.getElementById("missed-strip-meaning").textContent = item.meaning || "";
+            missedStrip.style.setProperty("--missed-ms", `${MISSED_STRIP_MS}ms`);
+            hideMissedStrip();
+            void missedStrip.offsetWidth;  // restart the timer line
+            missedStrip.classList.add("is-shown");
+            missedStrip.tabIndex = 0;
+            missedStripTimer = setTimeout(hideMissedStrip, MISSED_STRIP_MS);
+        }
+
+        let refocusKanaAfterDialog = false;
+
+        function openMissedDialog() {
+            const item = missedStripItem;
+            if (!item) return;
+            hideMissedStrip();
+            document.getElementById("missed-dialog-word").textContent = item.word || "";
+            document.getElementById("missed-dialog-reading").textContent = item.reading || "";
+            document.getElementById("missed-dialog-meaning").textContent = item.meaning || "";
+            const exampleJa = getExampleJapanese(item);
+            const exampleEn = getExampleEnglish(item);
+            document.getElementById("missed-dialog-example-ja").textContent = exampleJa;
+            document.getElementById("missed-dialog-example-en").textContent = exampleEn;
+            document.getElementById("missed-dialog-example").classList.toggle("hidden", !exampleJa && !exampleEn);
+            refocusKanaAfterDialog = document.activeElement === kanaInput;
+            missedDialog.showModal();
+        }
+
+        missedStrip.addEventListener("click", openMissedDialog);
+        document.getElementById("missed-dialog-close").addEventListener("click", () => missedDialog.close());
+        missedDialog.addEventListener("click", event => {
+            if (event.target === missedDialog) missedDialog.close();  // tap outside
+        });
+        missedDialog.addEventListener("close", () => {
+            if (refocusKanaAfterDialog && !kanaInput.disabled) kanaInput.focus({ preventScroll: true });
+        });
+        document.getElementById("missed-dialog-speak").addEventListener("click", () => {
+            if (!missedStripItem) return;
+            const firstReading = String(missedStripItem.reading || "").split(/[、,，/／・]/)[0].trim();
+            speak(firstReading || missedStripItem.word);
+        });
+        document.getElementById("missed-dialog-speak-example").addEventListener("click", () => {
+            if (missedStripItem) speak(getExampleJapanese(missedStripItem));
+        });
 
         function markRemembered() {
             if (sessionFinished || currentIndex >= currentDeck.length) {

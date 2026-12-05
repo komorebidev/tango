@@ -10,7 +10,7 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **Vocabulary Search** — Search your database by Japanese word, reading, or English meaning, with Jisho integration.
 - **Vocabulary Discovery** — Select unfamiliar words from generated reading passages and add them to your database.
 - **Multiple Decks** — My vocabulary, Common, School, and 駅名 (all Tokyo Metro and Toei subway stations).
-- **Type the Reading** — Type the kana for each card and tap ⏎ (or 改行) to check. Or just swipe: right = remembered, left = again.
+- **Type the Reading** — Type the kana for each card and tap ⏎ (or 改行) to check. Or just swipe: right = remembered, left = again (the answer shows above the next card as さっきの単語; tap it for more).
 - **Audio** — Hear the word and example sentence with the phone's built-in Japanese voice.
 - **No Duplicates** — A word already in any deck can't be added again.
 - **Sakura Soft UI** — Responsive, mobile-friendly interface with a splash screen and light/dark mode.
