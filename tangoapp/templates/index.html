@@ -16,7 +16,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap">
     <link rel="stylesheet" href="/static/tango.css">
 
     <style>
@@ -92,16 +92,60 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* Focused study top bar: close, thin progress line, count. */
         .session-header {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
-            gap: var(--space-2);
-            margin-bottom: var(--space-5);
+            gap: var(--space-3);
+            margin: 0 calc(-1 * var(--space-2)) var(--space-5);
         }
 
-        .session-header .session-end-button {
-            margin-right: auto;
+        .icon-button {
+            width: 44px;
+            height: 44px;
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: transparent;
+            color: var(--ink-muted);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .icon-button:hover { color: var(--ink); background: var(--surface-sunken); }
+        .icon-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 0; }
+
+        .round-chip {
+            flex: none;
+            padding: 2px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--sakura-soft);
+            color: var(--ink);
+            font-size: 12px;
+            line-height: 18px;
+            font-weight: 600;
+        }
+
+        .progress-count {
+            flex: none;
+            min-width: 52px;
+            text-align: right;
+            color: var(--ink-muted);
+            font-size: 13px;
+            line-height: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
         }
 
         /* ----- Decks ----- */
@@ -223,25 +267,10 @@
         }
 
         /* ----- Progress ----- */
-        .progress-section {
-            margin-bottom: var(--space-2);
-        }
-
-        .progress-labels {
-            display: flex;
-            justify-content: space-between;
-            gap: var(--space-3);
-            margin-bottom: var(--space-2);
-            color: var(--ink-muted);
-            font-size: 13px;
-            line-height: 16px;
-            font-weight: 600;
-            font-variant-numeric: tabular-nums;
-        }
-
         .progress-track {
-            width: 100%;
-            height: 8px;
+            flex: 1;
+            min-width: 0;
+            height: 4px;
             background: var(--line);
             border-radius: var(--radius-pill);
             overflow: hidden;
@@ -250,7 +279,7 @@
         .progress-bar {
             width: 0;
             height: 100%;
-            background: var(--inverse);
+            background: var(--sakura);
             border-radius: var(--radius-pill);
             transition: width 0.3s ease;
         }
@@ -288,8 +317,8 @@
         .card {
             position: relative;
             z-index: 1;
-            min-height: 320px;
-            padding: var(--space-8) var(--space-6);
+            min-height: 340px;
+            padding: 64px var(--space-6) var(--space-6);
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
@@ -301,54 +330,111 @@
             text-align: center;
             touch-action: pan-y;
             user-select: none;
+            -webkit-user-select: none;
             cursor: pointer;
+            will-change: transform;
         }
+        .card:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+        .card.is-settling { transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+        .card.is-flying { transition: transform .2s ease-in, opacity .2s ease-in; opacity: 0; }
+        .card.is-entering { animation: card-enter .24s cubic-bezier(.2,.8,.2,1); }
+        @keyframes card-enter { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 
-        .card-label {
-            margin-bottom: var(--space-4);
+        .deck-chip {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             color: var(--ink-muted);
-            font-size: 13px;
+            font-size: 12px;
             line-height: 16px;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
-
-        .word {
-            font-family: var(--font-jp);
-            font-size: clamp(2.75rem, 13vw, 4.5rem);
-            line-height: 1.15;
-            font-weight: 500;
-            letter-spacing: 0.015em;
-            overflow-wrap: anywhere;
+        .deck-chip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sakura);
+            box-shadow: 0 0 0 1px rgba(31, 26, 28, .15);
         }
+        .card-speak { position: absolute; top: 8px; right: 8px; }
 
-        .reading {
-            margin-top: var(--space-2);
+        /* Swipe stamps fade in as the card is dragged. */
+        .swipe-stamp {
+            position: absolute;
+            top: 52px;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
             font-family: var(--font-jp);
             font-size: 18px;
-            line-height: 26px;
+            line-height: 24px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .swipe-stamp-right { left: 20px; background: var(--deck-lime); color: var(--on-deck); transform: rotate(-10deg); }
+        .swipe-stamp-left { right: 20px; background: var(--sakura-soft); color: var(--sakura-ink); transform: rotate(10deg); }
+
+        /* Japanese typography: the word is large and bold, the reading light and airy. */
+        .word {
+            font-family: var(--font-jp);
+            /* Scales with the number of characters so the word stays on one line. */
+            --len: 2;
+            --fit: calc((min(100vw, 760px) - 112px) / var(--len));
+            font-size: max(1.75rem, min(6rem, var(--fit)));
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            overflow-wrap: anywhere;
+        }
+        .card.is-answered .word { font-size: max(1.5rem, min(4.5rem, var(--fit) * .8)); }
+
+        .reading {
+            margin-top: var(--space-1);
+            font-family: var(--font-jp);
+            font-size: 22px;
+            line-height: 32px;
+            font-weight: 300;
+            letter-spacing: 0.2em;
             color: var(--ink-muted);
+        }
+        .reading .reading-fix {
+            color: var(--sakura-ink);
+            font-weight: 500;
+            text-decoration: underline;
+            text-decoration-color: var(--deck-tangerine);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 6px;
         }
 
         .meaning {
             margin-top: var(--space-4);
-            font-size: 22px;
-            line-height: 28px;
+            font-size: 19px;
+            line-height: 26px;
             font-weight: 600;
         }
 
         .example {
             width: 100%;
-            margin-top: var(--space-6);
-            padding-top: var(--space-4);
-            border-top: 1px solid var(--line);
+            box-sizing: border-box;
+            margin-top: var(--space-5);
+            padding: var(--space-3) var(--space-4) var(--space-3) var(--space-2);
+            border-radius: var(--radius-md);
+            background: var(--surface-sunken);
             text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1);
         }
+        .example .example-speak { width: 36px; height: 36px; color: var(--ink); }
 
         .example-japanese {
+            padding-top: 4px;
             font-family: var(--font-jp);
-            font-size: 17px;
-            line-height: 28px;
+            font-size: 16px;
+            line-height: 26px;
         }
 
         .example-english {
@@ -526,6 +612,88 @@
         .tutor-explanation .tutor-retry { margin-top: var(--space-3); }
 
         /* ----- Answer buttons ----- */
+        /* ----- Kana answer: one tile per character, a hidden input does the typing ----- */
+        .kana-answer {
+            margin-top: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        .kana-label {
+            color: var(--ink-muted);
+            font-size: 13px;
+            line-height: 16px;
+            font-weight: 600;
+        }
+        .kana-tiles-wrap { position: relative; max-width: 100%; }
+        .kana-tiles {
+            --tile: 56px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: calc(8 * var(--tile) + 7 * 8px);
+        }
+        .kana-tile {
+            width: var(--tile);
+            height: calc(var(--tile) + 8px);
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface-sunken);
+            color: var(--ink);
+            font-family: var(--font-jp);
+            font-size: calc(var(--tile) * .46);
+            font-weight: 400;
+            transition: transform .15s ease, background .2s ease, border-color .2s ease;
+        }
+        .kana-tile.is-filled { background: var(--surface); border-color: var(--line); transform: translateY(-2px); }
+        .kana-tile.is-current { background: var(--surface); border-color: var(--sakura); }
+        .kana-answer.is-focused .kana-tile.is-current::after {
+            content: "";
+            width: 2px;
+            height: 45%;
+            background: var(--sakura);
+            animation: kana-caret 1s steps(1) infinite;
+        }
+        .kana-tile.is-extra { border-style: dashed; }
+        .kana-tile.is-correct { background: var(--deck-lime); border-color: var(--deck-lime); color: var(--on-deck); animation: kana-pop .35s cubic-bezier(.2,.9,.3,1.4) both; }
+        .kana-tile.is-wrong { background: var(--surface); border-color: var(--deck-tangerine); color: var(--sakura-ink); animation: kana-shake .4s ease both; }
+        @keyframes kana-caret { 50% { opacity: 0; } }
+        @keyframes kana-pop { from { transform: scale(.82); } to { transform: none; } }
+        @keyframes kana-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+        /* The real input sits over the tiles, invisible, so tapping a tile opens the keyboard.
+           16px stops iPhone from zooming in on focus. */
+        .kana-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            opacity: 0;
+            font-size: 16px;
+            color: transparent;
+            caret-color: transparent;
+            background: transparent;
+        }
+        .kana-status {
+            min-height: 20px;
+            margin: 0;
+            color: var(--ink-muted);
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .kana-status.is-correct { color: var(--ink); }
+        .kana-status.is-wrong { color: var(--sakura-ink); }
+
         .button-row {
             display: flex;
             gap: var(--space-3);
@@ -534,9 +702,13 @@
 
         .action-button {
             flex: 1;
-            min-height: 56px;
+            min-height: 52px;
             padding: 0 var(--space-3);
-            border-radius: var(--radius-md);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: var(--radius-pill);
             border: 1px solid transparent;
             font: inherit;
             font-size: 16px;
@@ -551,13 +723,14 @@
         .missed-button {
             background: var(--surface);
             border-color: var(--line);
-            color: var(--sakura-ink);
+            color: var(--ink);
         }
 
         .remembered-button {
             background: var(--deck-lime);
             color: var(--on-deck);
         }
+        .remembered-button.is-next { background: var(--inverse); color: var(--on-inverse); }
 
         .hint {
             margin-top: var(--space-3);
@@ -669,17 +842,140 @@
             .brand-icon { width: 56px; height: 56px; border-radius: 14px; }
             .subtitle { font-size: 13px; }
             .level-picker { padding: var(--space-5) var(--space-4); }
-            .card { min-height: 280px; padding: var(--space-6) var(--space-4); }
+            .card { min-height: 300px; padding: 60px var(--space-4) var(--space-4); }
+            .kana-tiles { --tile: min(48px, calc((100vw - 32px - 7 * 8px) / 8)); }
             .button-row { gap: var(--space-2); }
             .action-button { font-size: 15px; padding: 0 var(--space-2); }
             .summary { padding: var(--space-6) var(--space-4); }
             .summary h2 { font-size: 40px; line-height: 44px; }
-            .session-header .tg-btn { padding: 0 12px; }
         }
+
+        /* ----- Keyboard open (phones) -----
+           The iPhone keyboard covers ~40% of the screen. While typing, the study
+           screen is pinned to the space above the keyboard and compacts: smaller
+           card, tiles right under it, extras hidden. --vv-h / --vv-top come from
+           window.visualViewport in the script below. */
+        body.kb-open { overflow: hidden; }
+        body.kb-open main.container {
+            position: fixed;
+            top: var(--vv-top, 0px);
+            left: 0;
+            right: 0;
+            height: var(--vv-h, 100vh);
+            width: auto;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: var(--space-2) var(--space-4) var(--space-3);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        body.kb-open .session-header { margin-bottom: var(--space-2); }
+        body.kb-open #study-section,
+        body.kb-open #card-area { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        body.kb-open .card-stack { flex: 1 1 auto; min-height: 120px; padding-top: 0; display: flex; }
+        body.kb-open .card-stack::before,
+        body.kb-open .card-stack::after,
+        body.kb-open .example-hint-controls,
+        body.kb-open .example-hint-panel,
+        body.kb-open .tutor-controls,
+        body.kb-open .tutor-explanation,
+        body.kb-open .example,
+        body.kb-open .hint,
+        body.kb-open .kana-label { display: none !important; }
+        body.kb-open .card {
+            flex: 1;
+            min-height: 0;
+            padding: 40px var(--space-4) var(--space-3);
+            overflow-y: auto;
+        }
+        body.kb-open .deck-chip { top: 14px; left: 16px; }
+        body.kb-open .card-speak { top: 2px; right: 2px; }
+        body.kb-open .swipe-stamp { top: 36px; }
+        body.kb-open .word,
+        body.kb-open .card.is-answered .word { font-size: max(1.5rem, min(3.5rem, var(--fit) * .75)); }
+        body.kb-open .reading { font-size: 18px; line-height: 26px; }
+        body.kb-open .meaning { margin-top: var(--space-2); font-size: 16px; line-height: 22px; }
+        body.kb-open .kana-answer { margin-top: var(--space-3); gap: var(--space-2); flex: none; }
+        body.kb-open .kana-tiles { --tile: min(44px, calc((100vw - 32px - 7 * 8px) / 8)); }
+        body.kb-open .button-row { margin-top: var(--space-2); flex: none; }
+        body.kb-open .action-button { min-height: 44px; font-size: 15px; }
+
+        /* ----- Splash (once per visit) ----- */
+        .splash {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #A84D5B;
+            color: #FFFFFF;
+            transition: opacity .4s ease;
+        }
+        .splash.is-leaving { opacity: 0; pointer-events: none; }
+        .splash-kanji {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: var(--font-jp);
+            font-size: 128px;
+            line-height: 136px;
+            font-weight: 900;
+        }
+        .splash-kanji span { display: block; animation: splash-ink .8s cubic-bezier(.2,.8,.2,1) both; }
+        .splash-kanji span + span { animation-delay: .2s; }
+        .splash-reading {
+            margin: var(--space-4) 0 0;
+            font-family: var(--font-jp);
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            text-indent: 0.4em;
+            opacity: .9;
+            animation: splash-fade .6s ease .8s both;
+        }
+        .splash-name {
+            position: absolute;
+            bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            animation: splash-fade .6s ease .8s both;
+        }
+        @keyframes splash-ink { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+        @keyframes splash-fade { from { opacity: 0; } to { opacity: .9; } }
     </style>
 </head>
 
 <body>
+    <!-- Splash: shown once per visit (sessionStorage), then fades out. -->
+    <div class="splash" id="splash" aria-hidden="true">
+        <div class="splash-kanji"><span>単</span><span>語</span></div>
+        <p class="splash-reading">たんご</p>
+        <p class="splash-name">Tango</p>
+    </div>
+    <script>
+        (function () {
+            const splash = document.getElementById("splash");
+            let seen = false;
+            try { seen = sessionStorage.getItem("tango-splash-seen") === "1"; } catch (e) {}
+            if (seen) { splash.remove(); return; }
+            try { sessionStorage.setItem("tango-splash-seen", "1"); } catch (e) {}
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            function leave() {
+                if (!splash.isConnected || splash.classList.contains("is-leaving")) return;
+                splash.classList.add("is-leaving");
+                setTimeout(() => splash.remove(), reduce ? 0 : 420);
+            }
+            splash.addEventListener("click", leave);
+            setTimeout(leave, reduce ? 700 : 1500);
+        })();
+    </script>
+
     <!-- Line icons from the Tango design system (24px, 1.75 stroke). -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
@@ -687,6 +983,10 @@
             <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
             <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
             <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+            <symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+            <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+            <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
             <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
         </defs>
     </svg>
@@ -712,10 +1012,23 @@
             学習完了回数： <span id="visit-count">{{ visit_count }}</span>
         </p>
 
-        <div class="session-header hidden" id="session-header" aria-label="学習中の操作">
-            <button type="button" class="tg-btn tg-btn-secondary tg-btn-sm session-end-button" id="exit-session-button">終了</button>
-            <a class="tg-btn tg-btn-outline tg-btn-sm" href="/vocabulary-search" target="_blank" rel="noopener"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
-            <a class="tg-btn tg-btn-outline tg-btn-sm" href="/add-vocabulary" target="_blank" rel="noopener"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+        <div class="session-header hidden" id="session-header">
+            <button type="button" class="icon-button" id="exit-session-button" aria-label="学習を終了">
+                <svg class="tg-icon" aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+            <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="学習の進捗"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="progress-track"
+            >
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span class="round-chip hidden" id="round-label">復習</span>
+            <span class="progress-count" id="progress-label">0 / 0</span>
         </div>
 
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
@@ -793,24 +1106,6 @@
         </section>
 
         <section id="study-section">
-            <div class="progress-section">
-                <div class="progress-labels">
-                    <span id="round-label">ラウンド 1</span>
-                    <span id="progress-label">0 / 0</span>
-                </div>
-                <div
-                    class="progress-track"
-                    role="progressbar"
-                    aria-label="学習の進捗"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow="0"
-                    id="progress-track"
-                >
-                    <div class="progress-bar" id="progress-bar"></div>
-                </div>
-            </div>
-
             <div id="loading" class="message">
                 単語を読み込んでいます…
             </div>
@@ -819,18 +1114,47 @@
 
             <div id="card-area" class="hidden">
                 <div class="card-stack">
-                    <div class="card" id="flashcard" tabindex="0" role="button" aria-label="カードをめくる">
-                        <div class="card-label" id="card-label">
-                            この単語の意味は？
-                        </div>
+                    <div class="card" id="flashcard" tabindex="0" aria-label="単語カード。タップで答えを表示、左右にスワイプで回答">
+                        <span class="swipe-stamp swipe-stamp-right" aria-hidden="true">覚えた</span>
+                        <span class="swipe-stamp swipe-stamp-left" aria-hidden="true">もう一回</span>
+                        <span class="deck-chip" id="deck-chip"><span class="deck-chip-dot" id="deck-chip-dot"></span><span id="deck-chip-name"></span></span>
+                        <button type="button" class="icon-button card-speak" id="speak-word-button" aria-label="発音を聞く">
+                            <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+                        </button>
+                        <span class="sr-only" id="card-label" aria-live="polite">読みを入力してください</span>
                         <div class="word" id="word" lang="ja"></div>
                         <div class="reading hidden" id="reading" lang="ja"></div>
                         <div class="meaning hidden" id="meaning"></div>
                         <div class="example hidden" id="example">
-                            <div class="example-japanese" id="example-japanese" lang="ja"></div>
-                            <div class="example-english" id="example-english"></div>
+                            <button type="button" class="icon-button example-speak" id="speak-example-button" aria-label="例文を聞く">
+                                <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+                            </button>
+                            <div>
+                                <div class="example-japanese" id="example-japanese" lang="ja"></div>
+                                <div class="example-english" id="example-english"></div>
+                            </div>
                         </div>
                     </div>
+                </div>
+
+                <div class="kana-answer" id="kana-answer">
+                    <label class="kana-label" for="kana-input" id="kana-label">読みをひらがなで</label>
+                    <div class="kana-tiles-wrap">
+                        <div class="kana-tiles" id="kana-tiles" aria-hidden="true"></div>
+                        <input
+                            type="text"
+                            id="kana-input"
+                            class="kana-input"
+                            lang="ja"
+                            inputmode="text"
+                            enterkeyhint="done"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                        >
+                    </div>
+                    <p class="kana-status" id="kana-status" role="status"></p>
                 </div>
 
                 <div class="example-hint-controls" id="example-hint-controls">
@@ -871,25 +1195,16 @@
                 </section>
 
                 <div class="button-row">
-                    <button
-                        type="button"
-                        class="action-button missed-button"
-                        id="missed-button"
-                    >
-                        ← 思い出せなかった
+                    <button type="button" class="action-button missed-button" id="missed-button">
+                        <svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>もう一回</span>
                     </button>
-
-                    <button
-                        type="button"
-                        class="action-button remembered-button"
-                        id="remembered-button"
-                    >
-                        覚えていた →
+                    <button type="button" class="action-button remembered-button" id="remembered-button">
+                        <span>覚えた</span><svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                     </button>
                 </div>
 
-                <div class="hint">
-                    カードをタップすると読み方・意味が表示されます。←／→キー、またはスワイプでも回答できます。
+                <div class="hint" id="study-hint">
+                    入力しなくても、カードを左右にスワイプ（←／→キー）して答えられます。
                 </div>
             </div>
         </section>
@@ -950,6 +1265,9 @@
         const deckSection = document.getElementById("deck-section");
 
         function setSessionChrome(sessionActive) {
+            if (!sessionActive && document.activeElement && document.activeElement.id === "kana-input") {
+                document.activeElement.blur();
+            }
             pageHeader.classList.toggle("hidden", sessionActive);
             visitCounter.classList.toggle("hidden", sessionActive);
             sessionHeader.classList.toggle("hidden", !sessionActive);
@@ -1490,6 +1808,41 @@
 
         const missedButton = document.getElementById("missed-button");
         const rememberedButton = document.getElementById("remembered-button");
+        const kanaAnswer = document.getElementById("kana-answer");
+        const kanaTiles = document.getElementById("kana-tiles");
+        const kanaInput = document.getElementById("kana-input");
+        const kanaStatus = document.getElementById("kana-status");
+        const deckChipName = document.getElementById("deck-chip-name");
+        const deckChipDot = document.getElementById("deck-chip-dot");
+        const speakWordButton = document.getElementById("speak-word-button");
+        const speakExampleButton = document.getElementById("speak-example-button");
+        const deckColors = {
+            main: "var(--sakura)",
+            common: "var(--deck-lilac)",
+            school: "var(--deck-lime)",
+            stations: "var(--deck-cobalt)"
+        };
+
+        // "unanswered" | "feedback" (graded, waiting for 次へ) | "typed-wrong" (typed a wrong reading)
+        let typedResult = null;
+
+        function setActionLabels(mode) {
+            const left = missedButton.querySelector("span");
+            const right = rememberedButton.querySelector("span");
+            missedButton.classList.remove("hidden");
+            rememberedButton.classList.remove("is-next");
+            if (mode === "feedback") {
+                missedButton.classList.add("hidden");
+                right.textContent = "次へ";
+                rememberedButton.classList.add("is-next");
+            } else if (mode === "typed-wrong") {
+                left.textContent = "もう一回";
+                right.textContent = "ほぼ正解";
+            } else {
+                left.textContent = "もう一回";
+                right.textContent = "覚えた";
+            }
+        }
         const reviewButton = document.getElementById("review-button");
         const restartButton = document.getElementById("restart-button");
         const repeatLevelButton = document.getElementById("repeat-level-button");
@@ -1675,6 +2028,7 @@
         }
 
         function hideAnswer() {
+            flashcard.classList.remove("is-answered");
             readingElement.classList.add("hidden");
             meaningElement.classList.add("hidden");
             exampleElement.classList.add("hidden");
@@ -1703,16 +2057,13 @@
             answerShownAsFeedback = asMissedFeedback;
             currentTutorItem = item;
             tutorControls.classList.remove("hidden");
-            cardLabel.textContent = asMissedFeedback
-                ? "答え"
-                : "読み方と意味を確認して、覚えていたか回答してください";
+            flashcard.classList.add("is-answered");
+            cardLabel.textContent = `答え：${item.reading || ""} ${item.meaning || ""}`;
 
-            if (asMissedFeedback) {
-                missedButton.textContent = "← 次へ";
-                rememberedButton.textContent = "次へ →";
+            if (typedResult === "wrong") {
+                setActionLabels("typed-wrong");
             } else {
-                missedButton.textContent = "← 思い出せなかった";
-                rememberedButton.textContent = "覚えていた →";
+                setActionLabels(asMissedFeedback ? "feedback" : "unanswered");
             }
         }
 
@@ -1723,7 +2074,8 @@
                 ? 0
                 : (completed / total) * 100;
 
-            roundLabel.textContent = `ラウンド ${currentRound}`;
+            roundLabel.textContent = `復習 ${currentRound - 1}`;
+            roundLabel.classList.toggle("hidden", currentRound === 1);
             progressLabel.textContent = `${completed} / ${total}`;
             progressBar.style.width = `${percentage}%`;
 
@@ -1742,14 +2094,22 @@
             const item = currentDeck[currentIndex];
 
             wordElement.textContent = item.word;
+            wordElement.style.setProperty("--len", String(Math.max(2, Array.from(item.word || "").length)));
+            deckChipName.textContent = deckNames[activeDeckId] || "";
+            deckChipDot.style.background = deckColors[activeDeckId] || "var(--sakura)";
             hideAnswer();
             resetExampleHintForNewCard();
 
             answerRevealed = false;
             answerShownAsFeedback = false;
-            cardLabel.textContent = "この単語の意味は？";
-            missedButton.textContent = "← 思い出せなかった";
-            rememberedButton.textContent = "覚えていた →";
+            typedResult = null;
+            cardLabel.textContent = "読みを入力してください";
+            setActionLabels("unanswered");
+            resetKanaAnswer(item);
+
+            flashcard.classList.remove("is-entering");
+            void flashcard.offsetWidth;
+            flashcard.classList.add("is-entering");
 
             updateProgress();
         }
@@ -1767,9 +2127,8 @@
             if (!answerShownAsFeedback) {
                 hideAnswer();
                 answerRevealed = false;
-                cardLabel.textContent = "この単語の意味は？";
-                missedButton.textContent = "← 思い出せなかった";
-                rememberedButton.textContent = "覚えていた →";
+                cardLabel.textContent = "読みを入力してください";
+                setActionLabels("unanswered");
             }
         }
 
@@ -1793,7 +2152,7 @@
 
             const item = currentDeck[currentIndex];
 
-            if (answerShownAsFeedback) {
+            if (answerShownAsFeedback || typedResult === "wrong") {
                 currentIndex++;
                 renderCard();
                 return;
@@ -1812,6 +2171,21 @@
 
         function markRemembered() {
             if (sessionFinished || currentIndex >= currentDeck.length) {
+                return;
+            }
+
+            // "ほぼ正解": the typed reading was marked wrong, but the learner says it counts.
+            if (typedResult === "wrong") {
+                const item = currentDeck[currentIndex];
+                missedThisRound = missedThisRound.filter(missed => missed.word !== item.word);
+                if (currentRound === 1) {
+                    missedFirstRound = missedFirstRound.filter(missed => missed.word !== item.word);
+                    firstRoundRemembered.add(item.word);
+                } else {
+                    correctedWords.add(item.word);
+                }
+                currentIndex++;
+                renderCard();
                 return;
             }
 
@@ -2182,19 +2556,96 @@
             }
         });
 
+        // ----- Swipe: the card follows the finger, tilts, and shows a stamp -----
+        const stampRight = flashcard.querySelector(".swipe-stamp-right");
+        const stampLeft = flashcard.querySelector(".swipe-stamp-left");
+        const SWIPE_THRESHOLD = 80;
         let touchStartX = null;
         let touchStartY = null;
+        let dragging = false;
+
+        function setDrag(deltaX) {
+            flashcard.style.transform = deltaX
+                ? `translateX(${deltaX}px) rotate(${deltaX / 22}deg)`
+                : "";
+            const strength = Math.min(Math.abs(deltaX) / SWIPE_THRESHOLD, 1);
+            stampRight.style.opacity = deltaX > 0 ? strength : 0;
+            stampLeft.style.opacity = deltaX < 0 ? strength : 0;
+        }
+
+        function settleCard() {
+            flashcard.classList.add("is-settling");
+            setDrag(0);
+            setTimeout(() => flashcard.classList.remove("is-settling"), 240);
+        }
+
+        function flyCard(direction) {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const finish = () => {
+                flashcard.classList.remove("is-flying");
+                setDrag(0);
+                if (direction > 0) {
+                    markRemembered();
+                } else {
+                    markMissed();
+                }
+                // A swipe that only revealed the answer brings the same card back in.
+                flashcard.classList.remove("is-entering");
+                void flashcard.offsetWidth;
+                flashcard.classList.add("is-entering");
+            };
+            if (reduce) { finish(); return; }
+            flashcard.classList.add("is-flying");
+            flashcard.style.transform = `translateX(${direction * 120}%) rotate(${direction * 14}deg)`;
+            setTimeout(finish, 200);
+        }
 
         flashcard.addEventListener("touchstart", event => {
-            if (event.touches.length !== 1) {
+            if (event.touches.length !== 1 || event.target.closest("button")) {
                 return;
             }
-
             touchStartX = event.touches[0].clientX;
             touchStartY = event.touches[0].clientY;
+            dragging = false;
         }, { passive: true });
 
+        flashcard.addEventListener("touchmove", event => {
+            if (touchStartX === null) return;
+            const deltaX = event.touches[0].clientX - touchStartX;
+            const deltaY = event.touches[0].clientY - touchStartY;
+            if (!dragging && Math.abs(deltaX) > 10 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                dragging = true;
+            }
+            if (dragging) {
+                if (event.cancelable) event.preventDefault();
+                setDrag(deltaX);
+            }
+        }, { passive: false });
+
+        flashcard.addEventListener("touchend", event => {
+            if (touchStartX === null || event.changedTouches.length !== 1) {
+                return;
+            }
+            const deltaX = event.changedTouches[0].clientX - touchStartX;
+            touchStartX = null;
+            touchStartY = null;
+            if (!dragging) return;
+            dragging = false;
+            suppressNextCardClick = true;
+            if (Math.abs(deltaX) < SWIPE_THRESHOLD) {
+                settleCard();
+                return;
+            }
+            flyCard(deltaX > 0 ? 1 : -1);
+        }, { passive: true });
+
+        flashcard.addEventListener("touchcancel", () => {
+            touchStartX = null;
+            if (dragging) { dragging = false; settleCard(); }
+        });
+
         flashcard.addEventListener("click", event => {
+            if (event.target.closest("button")) return;
             if (suppressNextCardClick) {
                 suppressNextCardClick = false;
                 return;
@@ -2203,42 +2654,237 @@
         });
 
         flashcard.addEventListener("keydown", event => {
+            if (event.target !== flashcard) return;
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
                 revealCurrentAnswer();
             }
         });
 
-        flashcard.addEventListener("touchend", event => {
-            if (
-                touchStartX === null ||
-                touchStartY === null ||
-                event.changedTouches.length !== 1
-            ) {
-                return;
+        // ----- Kana typing -----
+        // Readings may list alternatives ("こや、しょうおく"); any one counts.
+        function toHiragana(text) {
+            return String(text || "")
+                .normalize("NFKC")
+                .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+                .replace(/[\s〜~]/g, "");
+        }
+
+        function readingAlternatives(item) {
+            return String(item && item.reading || "")
+                .split(/[、,，/／・]/)
+                .map(toHiragana)
+                .filter(Boolean);
+        }
+
+        let kanaExpected = [];
+        let kanaComposing = false;
+
+        function resetKanaAnswer(item) {
+            kanaExpected = readingAlternatives(item);
+            kanaInput.value = "";
+            kanaInput.disabled = kanaExpected.length === 0;
+            kanaAnswer.classList.toggle("hidden", kanaExpected.length === 0);
+            kanaStatus.textContent = "";
+            kanaStatus.className = "kana-status";
+            renderKanaTiles();
+            // Keep the keyboard up from card to card once it is open; on a computer, focus straight away.
+            if (kanaExpected.length && (document.activeElement === kanaInput || window.matchMedia("(pointer: fine)").matches)) {
+                kanaInput.focus({ preventScroll: true });
             }
+        }
 
-            const deltaX = event.changedTouches[0].clientX - touchStartX;
-            const deltaY = event.changedTouches[0].clientY - touchStartY;
-
-            touchStartX = null;
-            touchStartY = null;
-
-            if (
-                Math.abs(deltaX) < 60 ||
-                Math.abs(deltaX) < Math.abs(deltaY)
-            ) {
-                return;
+        function renderKanaTiles(result) {
+            const target = Array.from(kanaExpected[0] || "");
+            const typed = Array.from(toHiragana(kanaInput.value));
+            const count = Math.max(target.length, typed.length);
+            kanaTiles.textContent = "";
+            for (let i = 0; i < count; i++) {
+                const tile = document.createElement("span");
+                tile.className = "kana-tile";
+                tile.textContent = typed[i] || "";
+                if (result === "correct") {
+                    tile.classList.add("is-correct");
+                    tile.style.animationDelay = `${i * 0.04}s`;
+                } else if (result === "wrong") {
+                    tile.classList.add(typed[i] && typed[i] === target[i] ? "is-filled" : "is-wrong");
+                } else if (i < typed.length) {
+                    tile.classList.add("is-filled");
+                } else if (i === typed.length) {
+                    tile.classList.add("is-current");
+                }
+                if (i >= target.length) tile.classList.add("is-extra");
+                kanaTiles.appendChild(tile);
             }
+            if (!result && typed.length >= target.length && target.length) {
+                const tail = document.createElement("span");
+                tail.className = "kana-tile is-current is-extra";
+                tail.style.opacity = "0.5";
+                kanaTiles.appendChild(tail);
+            }
+            if (!count) {
+                kanaTiles.innerHTML = "";
+            }
+        }
 
-            if (deltaX < 0) {
-                suppressNextCardClick = true;
-                markMissed();
-            } else {
-                suppressNextCardClick = true;
+        function showReadingDiff(typedText) {
+            const target = Array.from(kanaExpected[0] || "");
+            const item = currentDeck[currentIndex];
+            if (kanaExpected.length !== 1 || !item) return;
+            const typed = Array.from(typedText);
+            readingElement.textContent = "";
+            target.forEach((ch, i) => {
+                if (typed[i] === ch) {
+                    readingElement.appendChild(document.createTextNode(ch));
+                } else {
+                    const mark = document.createElement("span");
+                    mark.className = "reading-fix";
+                    mark.textContent = ch;
+                    readingElement.appendChild(mark);
+                }
+            });
+        }
+
+        function checkKanaAnswer() {
+            if (sessionFinished || currentIndex >= currentDeck.length || !kanaExpected.length) return;
+            const typed = toHiragana(kanaInput.value);
+            if (!typed) return;
+            const item = currentDeck[currentIndex];
+
+            if (kanaExpected.includes(typed)) {
+                typedResult = "correct";
+                renderKanaTiles("correct");
+                kanaStatus.textContent = "正解！";
+                kanaStatus.className = "kana-status is-correct";
                 markRemembered();
+                return;
             }
-        }, { passive: true });
+
+            typedResult = "wrong";
+            renderKanaTiles("wrong");
+            recordMissed(item);
+            showAnswer(item, true);
+            showReadingDiff(typed);
+            kanaStatus.textContent = `おしい！ 正しくは「${kanaExpected[0]}」`;
+            kanaStatus.className = "kana-status is-wrong";
+        }
+
+        function maybeAutoCheck() {
+            if (kanaComposing || typedResult || answerShownAsFeedback) return;
+            const typed = toHiragana(kanaInput.value);
+            if (kanaExpected.includes(typed)) {
+                checkKanaAnswer();
+                return;
+            }
+            const longest = Math.max(...kanaExpected.map(alt => Array.from(alt).length));
+            if (Array.from(typed).length > longest) {
+                checkKanaAnswer();
+            }
+        }
+
+        kanaInput.addEventListener("compositionstart", () => { kanaComposing = true; });
+        kanaInput.addEventListener("compositionend", () => {
+            kanaComposing = false;
+            renderKanaTiles();
+            maybeAutoCheck();
+        });
+        kanaInput.addEventListener("input", event => {
+            if (typedResult || answerShownAsFeedback) {
+                // Already graded: ignore extra typing, keep the result on screen.
+                return;
+            }
+            renderKanaTiles();
+            if (!event.isComposing) maybeAutoCheck();
+        });
+        kanaInput.addEventListener("keydown", event => {
+            if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !event.isComposing
+                && (kanaInput.value === "" || typedResult || answerShownAsFeedback)) {
+                event.preventDefault();
+                if (event.key === "ArrowLeft") markMissed(); else markRemembered();
+                return;
+            }
+            if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+            event.preventDefault();
+            if (typedResult === "wrong") {
+                markMissed();
+            } else if (answerShownAsFeedback) {
+                markRemembered();
+            } else {
+                checkKanaAnswer();
+            }
+        });
+        kanaInput.addEventListener("focus", () => {
+            kanaAnswer.classList.add("is-focused");
+            syncKeyboard();
+        });
+        kanaInput.addEventListener("blur", () => {
+            kanaAnswer.classList.remove("is-focused");
+            setTimeout(syncKeyboard, 50);
+        });
+
+        // ----- Keyboard-aware layout -----
+        // Pins the study screen to the visible area above the on-screen keyboard.
+        function syncKeyboard() {
+            const vv = window.visualViewport;
+            const coarse = window.matchMedia("(pointer: coarse)").matches;
+            const typing = document.activeElement === kanaInput && coarse && document.body.classList.contains("in-session");
+            const root = document.documentElement;
+            if (vv) {
+                root.style.setProperty("--vv-h", `${vv.height}px`);
+                root.style.setProperty("--vv-top", `${vv.offsetTop}px`);
+            }
+            const keyboardShown = vv ? (window.innerHeight - vv.height > 120 || vv.height < screen.height * 0.75) : true;
+            const open = typing && keyboardShown;
+            if (open !== document.body.classList.contains("kb-open")) {
+                document.body.classList.toggle("kb-open", open);
+            }
+            if (open && window.scrollY !== 0) window.scrollTo(0, 0);
+        }
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener("resize", syncKeyboard);
+            window.visualViewport.addEventListener("scroll", syncKeyboard);
+        }
+
+        // ----- Audio: the phone's built-in Japanese voice (Web Speech API, no server) -----
+        let japaneseVoice = null;
+        function pickVoice() {
+            if (!("speechSynthesis" in window)) return;
+            const voices = speechSynthesis.getVoices();
+            japaneseVoice = voices.find(v => v.lang === "ja-JP" && v.localService)
+                || voices.find(v => v.lang && v.lang.startsWith("ja"))
+                || null;
+        }
+        if ("speechSynthesis" in window) {
+            pickVoice();
+            speechSynthesis.addEventListener("voiceschanged", pickVoice);
+        } else {
+            speakWordButton.classList.add("hidden");
+            speakExampleButton.classList.add("hidden");
+        }
+
+        function speak(text) {
+            if (!text || !("speechSynthesis" in window)) return;
+            speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "ja-JP";
+            if (japaneseVoice) utterance.voice = japaneseVoice;
+            utterance.rate = 0.9;
+            speechSynthesis.speak(utterance);
+        }
+
+        speakWordButton.addEventListener("click", event => {
+            event.stopPropagation();
+            const item = currentDeck[currentIndex];
+            if (!item) return;
+            // Speak the kana reading: kanji alone can be misread (station names especially).
+            const firstReading = String(item.reading || "").split(/[、,，/／・]/)[0].trim();
+            speak(firstReading || item.word);
+        });
+        speakExampleButton.addEventListener("click", event => {
+            event.stopPropagation();
+            const item = currentDeck[currentIndex];
+            if (item) speak(getExampleJapanese(item));
+        });
 
         renderDeckCards();
         loadVocabulary();
