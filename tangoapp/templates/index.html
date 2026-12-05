@@ -944,7 +944,8 @@
             transform: rotate(45deg);
         }
         /* The bubble keeps the same height while loading, so the decks below never move. */
-        .word-bubble { min-height: 108px; box-sizing: border-box; }
+        .word-bubble { height: 140px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+        .word-bubble-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
         .word-bubble-dots { display: none; height: 58px; align-items: center; }
         .word-bubble-empty { display: none; margin: 0; padding: 18px 0; color: var(--ink-muted); font-size: 14px; }
         .home-word.is-loading .word-bubble-dots { display: flex; }
@@ -961,12 +962,22 @@
         .word-bubble-label { color: var(--sakura-ink); font-size: 12px; line-height: 16px; font-weight: 700; }
         .word-bubble-actions { display: flex; margin: -8px 0 -8px; }
         .word-bubble-actions .icon-button { width: 40px; height: 40px; }
-        /* One line each, so every word gives the bubble the same height. */
-        .word-bubble-main { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; padding-right: var(--space-2); white-space: nowrap; overflow: hidden; }
-        .word-bubble-reading { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        /* The word line shrinks to fit (never below 20px); the meaning may use two lines.
+           Room for both is reserved, so the bubble never changes size. */
+        .word-bubble-main { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; padding-right: var(--space-2); white-space: nowrap; }
         .word-bubble-word { font-family: var(--font-jp); font-size: 30px; line-height: 38px; font-weight: 700; }
         .word-bubble-reading { font-family: var(--font-jp); font-size: 14px; font-weight: 300; letter-spacing: .15em; color: var(--ink-muted); }
-        .word-bubble-meaning { padding-right: var(--space-2); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .word-bubble-meaning {
+            padding-right: var(--space-2);
+            font-size: 14px;
+            line-height: 18px;
+            font-weight: 600;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+        }
 
         /* ----- Streak, offline, 苦手 deck ----- */
         .streak-line {
@@ -1465,11 +1476,13 @@
                     </div>
                     <span class="tg-dots word-bubble-dots" role="status" aria-label="単語をえらんでいます"><span></span><span></span><span></span><span></span></span>
                     <p class="word-bubble-empty">あとでまた見てね</p>
-                    <div class="word-bubble-main">
-                        <span class="word-bubble-word" id="bubble-word" lang="ja"></span>
-                        <span class="word-bubble-reading" id="bubble-reading" lang="ja"></span>
+                    <div class="word-bubble-body">
+                        <div class="word-bubble-main">
+                            <span class="word-bubble-word" id="bubble-word" lang="ja"></span>
+                            <span class="word-bubble-reading" id="bubble-reading" lang="ja"></span>
+                        </div>
+                        <div class="word-bubble-meaning" id="bubble-meaning"></div>
                     </div>
-                    <div class="word-bubble-meaning" id="bubble-meaning"></div>
                 </div>
             </div>
             <button type="button" class="weak-deck hidden" id="weak-deck" data-weak-deck>
@@ -3172,15 +3185,65 @@
                 next = words[(words.indexOf(next) + 1) % words.length];
             }
             bubbleItem = next;
-            document.getElementById("bubble-word").textContent = next.word;
+            // Several spellings ("眼中にない、眼中に無い"): show the first one.
+            document.getElementById("bubble-word").textContent = String(next.word).split(/[、,，/／]/)[0].trim() || next.word;
             document.getElementById("bubble-reading").textContent = next.reading || "";
             document.getElementById("bubble-meaning").textContent = next.meaning || "";
             const main = document.querySelector(".word-bubble-main");
+            fitBubbleText();
             main.style.animation = "none";
             void main.offsetWidth;
             main.style.animation = "";
             setHomeWordState("ready");
             return true;
+        }
+
+        // Shrink instead of cutting off: the word line down to 20px, the meaning down to 12px.
+        function fitBubbleText() {
+            const main = document.querySelector(".word-bubble-main");
+            const word = document.getElementById("bubble-word");
+            const reading = document.getElementById("bubble-reading");
+            const meaning = document.getElementById("bubble-meaning");
+            let wordSize = 30;
+            let readingSize = 14;
+            word.style.fontSize = reading.style.fontSize = "";
+            word.style.lineHeight = "";
+            main.style.flexDirection = "";
+            main.style.alignItems = "";
+            main.style.gap = "";
+            while (main.scrollWidth > main.clientWidth + 1 && wordSize > 20) {
+                wordSize -= 1;
+                readingSize = Math.max(11, Math.round(wordSize * 0.47));
+                word.style.fontSize = `${wordSize}px`;
+                reading.style.fontSize = `${readingSize}px`;
+            }
+            if (main.scrollWidth > main.clientWidth + 1) {
+                // Still too long: the reading moves under the word instead of being cut.
+                main.style.flexDirection = "column";
+                main.style.alignItems = "flex-start";
+                main.style.gap = "0";
+                word.style.lineHeight = "26px";
+            }
+            // Meaning: 14px on up to 2 lines, then 13px, then 12px on up to 3 lines.
+            const steps = [[14, 18, 2], [13, 17, 2], [12, 16, 3]];
+            for (const [size, lineHeight, lines] of steps) {
+                meaning.style.fontSize = `${size}px`;
+                meaning.style.lineHeight = `${lineHeight}px`;
+                meaning.style.webkitLineClamp = String(lines);
+                if (meaning.scrollHeight <= meaning.clientHeight + 1) break;
+            }
+            // Dictionary-style entries with many senses: keep the first ones, cut at a ";".
+            const full = meaning.textContent;
+            const senses = full.split(/;\s*|\s+\/\s+/);
+            while (senses.length > 1 && meaning.scrollHeight > meaning.clientHeight + 1) {
+                senses.pop();
+                meaning.textContent = `${senses.join("; ")}; …`;
+            }
+            // Still too long: drop notes in brackets, e.g. "(job-hunting abbreviation …)".
+            if (meaning.scrollHeight > meaning.clientHeight + 1) {
+                meaning.textContent = meaning.textContent.replace(/\s*[（(][^)）]*[)）]/g, "");
+            }
+            meaning.title = full;
         }
 
         async function setupHomeWord() {
