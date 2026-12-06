@@ -1232,7 +1232,9 @@
         .mode-reveal-skip { margin: 0; color: var(--ink-muted); font-size: 13px; }
 
         /* Prompt variants: English meaning, or kana reading for the kanji mode. */
-        .word.is-meaning { font-family: var(--font-sans); font-size: clamp(1.75rem, 8vw, 2.5rem); line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word; }
+        /* English prompt (意味から): sized by its length, never the kanji size. */
+        .word.is-meaning { font-family: var(--font-sans); font-size: min(var(--mfs, 2.5rem), 9vw); line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: break-word; }
+        body.kb-open .word.is-meaning { font-size: calc(min(var(--mfs, 2.5rem), 9vw) * .68); line-height: 1.2; }
         .word.is-kana { font-weight: 400; letter-spacing: 0.1em; }
         .prompt-sub { margin-top: var(--space-1); color: var(--ink-muted); font-size: 15px; line-height: 20px; }
         .repeat-badge {
@@ -1452,6 +1454,9 @@
         body.kb-open .card {
             flex: 1;
             min-height: 0;
+            /* If the content is taller than the card, start at the top instead of spilling over it. */
+            justify-content: flex-start;
+            justify-content: safe center;
             padding: 40px var(--space-4) var(--space-3);
             overflow-y: auto;
         }
@@ -2791,6 +2796,8 @@
                 wordElement.textContent = item.meaning;
                 wordElement.lang = "en";
                 wordElement.classList.add("is-meaning");
+                const length = String(item.meaning).length;
+                wordElement.style.setProperty("--mfs", length <= 18 ? "2.5rem" : length <= 36 ? "2rem" : length <= 70 ? "1.6rem" : "1.3rem");
                 // Hearing the word would give the answer away.
                 speakWordButton.classList.add("hidden");
             } else if (cardMode === "kanji") {
