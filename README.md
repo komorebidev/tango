@@ -15,8 +15,12 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **Short-term Repetition** — A missed card comes back 3–5 cards later until you get it right.
 - **Stats, Streaks and 苦手** — A 記録 page with your streak, this week's accuracy, study days and learned words. Words you keep missing collect in a 苦手 deck. All of this is stored only on your device (no server); back it up from the 記録 page.
 - **Offline** — Works without a connection on decks you've opened before. AI, search and adding words need the internet.
-- **Mascots** — Six animal friends (bunny, tanuki, shiba, owl, hamster, cat) cheer you on at home and on the summary. Tap one to make it hop. Pick one on the マスコット page (記録 → マスコット), or ランダム (default, a new one each day) or なし.
-- **この単語、覚えてる？** — The home screen shows a random word from My vocabulary every time you open it.
+- **Mascots** — Six animal friends (bunny, tanuki, shiba, owl, hamster, cat) cheer you on at home and on the summary. Tap one to make it hop. Pick one in 設定 (⚙ on the home screen) → マスコット, or ランダム (default, a new one each day) or なし.
+- **この単語、覚えてる？** — The home screen quizzes you on a random My vocabulary word (pick the meaning from 3) every time you open it.
+- **Daily Goal** — A ring around the mascot fills as you study today (10/20/30/50 cards, set in 設定).
+- **Seasons** — The mascot wears a seasonal accessory (sakura, straw hat, momiji, scarf) and petals, leaves or snow drift on the home screen. Can be turned off.
+- **Sounds** — Soft ころころ sound effects with an on/off switch and volume in 設定.
+- **Stations by Line** — 駅名 cards show line badges (e.g. Z 14). Study one line in order, shuffled, or as a 次の駅クイズ. Line data lives in `static/lines.js`, so `stations.json` needs no extra fields.
 - **Audio** — Hear the word and example sentence with the phone's built-in Japanese voice.
 - **No Duplicates** — A word already in any deck can't be added again.
 - **Sakura Soft UI** — Responsive, mobile-friendly interface with a splash screen, light/dark mode and warm terracotta deck colours.
@@ -50,7 +54,7 @@ Azure authentication uses Microsoft Entra managed identity.
 
 ## Design
 
-Colors, fonts and shared components live in `tangoapp/static/tango.css`. Study log: `static/study-log.js`. Mascots: `static/mascot.js`. Offline: `static/sw.js`.
+Colors, fonts and shared components live in `tangoapp/static/tango.css`. Study log: `static/study-log.js`. Mascots: `static/mascot.js`. Settings: `static/settings.js`. Sounds: `static/sound.js`. Subway lines: `static/lines.js`. Offline: `static/sw.js`.
 
 ## Deployment
 

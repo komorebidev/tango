@@ -164,10 +164,10 @@
             <div class="deck-rows" id="deck-rows"></div>
         </section>
 
-        <a class="panel mascot-row" href="/mascot">
+        <a class="panel mascot-row" href="/settings">
             <span class="mascot-row-art" id="mascot-row-art" aria-hidden="true"></span>
-            <span class="mascot-row-text"><strong>マスコット</strong><span id="mascot-row-name">ランダム</span></span>
-            <span class="mascot-row-go" aria-hidden="true">変更 →</span>
+            <span class="mascot-row-text"><strong>設定</strong><span id="mascot-row-name">マスコット・効果音・目標</span></span>
+            <span class="mascot-row-go" aria-hidden="true">開く →</span>
         </a>
 
         <section class="panel" aria-labelledby="backup-heading">
@@ -191,6 +191,7 @@
     </nav>
 
     <script src="/static/study-log.js"></script>
+    <script src="/static/settings.js"></script>
     <script src="/static/mascot.js"></script>
     <script>
         const DECKS = [
@@ -354,8 +355,7 @@
             const choice = TangoMascot.getChoice();
             const id = TangoMascot.current();
             document.getElementById("mascot-row-art").innerHTML = id ? TangoMascot.svg(id, "happy", 64) : "";
-            document.getElementById("mascot-row-name").textContent =
-                choice === "none" ? "なし" : choice === "random" ? `ランダム（今日は${TangoMascot.info(id).name}）` : TangoMascot.info(id).name;
+
         }
 
         function renderAll() {

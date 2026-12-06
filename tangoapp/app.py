@@ -400,6 +400,11 @@ def mascot_page():
     return render_template("mascot.html")
 
 
+@app.route("/settings")
+def settings_page():
+    return render_template("settings.html")
+
+
 @app.route("/add-vocabulary")
 def add_vocabulary_page():
     return render_template("add_vocabulary.html")

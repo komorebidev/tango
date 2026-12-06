@@ -886,10 +886,11 @@
                count sits on the right of the lockup instead. */
             .visit-counter {
                 position: absolute;
-                top: calc(var(--space-5) + 20px);
+                top: calc(var(--space-5) + 52px);
                 right: 0;
                 margin: 0;
             }
+            .settings-link { position: absolute; top: var(--space-4); right: calc(-1 * var(--space-2)); }
             #page-header { margin-bottom: var(--space-6); }
             .level-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -908,14 +909,50 @@
             .summary h2 { font-size: 28px; line-height: 34px; }
         }
 
+        /* ----- Seasonal touches: a few petals, leaves or snowflakes drifting at the top of home ----- */
+        main.container { position: relative; z-index: 0; }
+        .season-decor { position: absolute; top: 0; left: 0; right: 0; height: 420px; overflow: hidden; pointer-events: none; z-index: -1; }
+        .season-decor span { position: absolute; top: -24px; width: 14px; height: 14px; opacity: .55; animation: season-fall linear infinite; }
+        .season-decor svg { width: 100%; height: 100%; display: block; }
+        @keyframes season-fall {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(var(--drift, 30px), 440px) rotate(220deg); }
+        }
+
         /* ----- Mascot + この単語、覚えてる？ (home) ----- */
         .home-word { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-5); }
-        .home-mascot { flex: none; display: block; width: 104px; height: 104px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        /* Daily goal: a ring around the mascot that fills with today's cards. */
+        .home-mascot-wrap { --size: 112px; position: relative; flex: none; width: var(--size); height: var(--size); margin-bottom: 14px; }
+        .goal-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+        .goal-ring circle { fill: none; stroke-width: 6; }
+        .goal-ring-track { stroke: var(--line); }
+        .goal-ring-bar { stroke: var(--sakura-ink); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1), stroke .3s ease; }
+        .home-mascot-wrap.is-done .goal-ring-bar { stroke: #8E9A5B; }
+        .home-mascot { position: absolute; inset: 9%; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .home-mascot.hidden + .goal-tag { bottom: 50%; transform: translate(-50%, 50%); border: 0; background: transparent; font-size: 15px; }
+        .goal-tag {
+            position: absolute;
+            left: 50%;
+            bottom: -12px;
+            transform: translateX(-50%);
+            padding: 2px 8px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-pill);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 11px;
+            line-height: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .home-mascot-wrap.is-done .goal-tag { border-color: var(--ok); background: var(--ok); color: var(--on-ok); }
         .summary-mascot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
         /* The mascot stays still and hops when tapped. */
         .mascot-hop { animation: mascot-hop .5s cubic-bezier(.3,.7,.4,1); transform-origin: 50% 100%; }
         @keyframes mascot-hop { 0%, 100% { transform: translateY(0) scale(1); } 35% { transform: translateY(-16px) scale(.96, 1.04); } 70% { transform: translateY(0) scale(1.05, .95); } }
         .home-mascot svg, .summary-mascot svg { display: block; width: 100%; height: 100%; }
+        .home-mascot svg { overflow: visible; }
         .mascot-bob { animation: mascot-bob 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
         .mascot-jump { animation: mascot-jump 1s cubic-bezier(.3,.7,.4,1) 3; transform-origin: 50% 100%; }
         @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
@@ -944,9 +981,37 @@
             transform: rotate(45deg);
         }
         /* The bubble keeps the same height while loading, so the decks below never move. */
-        .word-bubble { height: 140px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+        .word-bubble { height: 206px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+        /* Mini quiz: pick the meaning first; the reading and meaning show after. */
+        .bubble-choices { display: none; flex-direction: column; gap: 4px; margin-top: var(--space-2); padding-right: var(--space-2); }
+        .home-word.is-quiz .bubble-choices { display: flex; }
+        .home-word.is-quiz .word-bubble-reading,
+        .home-word.is-quiz .word-bubble-meaning { display: none; }
+        .bubble-choice {
+            min-height: 34px;
+            flex: none;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            background: var(--surface-sunken);
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .bubble-choice:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
+        .bubble-result { display: none; margin: var(--space-2) 0 0; font-size: 13px; font-weight: 700; }
+        .home-word.is-answered .bubble-result { display: block; }
+        .bubble-result.is-right { color: var(--ink); }
+        .bubble-result.is-wrong { color: var(--sakura-ink); }
         .word-bubble-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
-        .word-bubble-dots { display: none; height: 58px; align-items: center; }
+        .word-bubble-dots { display: none; flex: 1; align-items: center; }
         .word-bubble-empty { display: none; margin: 0; padding: 18px 0; color: var(--ink-muted); font-size: 14px; }
         .home-word.is-loading .word-bubble-dots { display: flex; }
         .home-word.is-empty .word-bubble-empty { display: block; }
@@ -962,12 +1027,12 @@
         .word-bubble-label { flex: 1; min-width: 0; color: var(--sakura-ink); font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; }
         /* Narrow phones: a slightly smaller mascot and buttons keep the label on one line. */
         @media (max-width: 374px) {
-            .home-mascot { width: 80px; height: 80px; }
+            .home-mascot-wrap { --size: 88px; }
             .word-bubble-actions .icon-button { width: 36px; }
             .word-bubble-head { gap: var(--space-1); }
         }
         @media (max-width: 340px) {
-            .home-mascot { width: 64px; height: 64px; }
+            .home-mascot-wrap { --size: 72px; }
         }
         .word-bubble-actions { display: flex; margin: -8px 0 -8px; }
         .word-bubble-actions .icon-button { width: 40px; height: 40px; }
@@ -1000,6 +1065,7 @@
             font-weight: 700;
         }
         .streak-line .tg-icon { width: 15px; height: 15px; }
+        .streak-line.is-empty { visibility: hidden; }
 
         .offline-banner {
             display: none;
@@ -1214,6 +1280,73 @@
             white-space: nowrap;
         }
 
+        /* ----- Stations: line badges (letter + number in the line colour) and line study ----- */
+        .line-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: var(--space-2); }
+        .line-badge {
+            height: 26px;
+            display: inline-flex;
+            align-items: stretch;
+            overflow: hidden;
+            border: 2px solid var(--line-color);
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .line-badge b { padding: 0 6px; display: flex; align-items: center; background: var(--line-color); color: #FFFFFF; text-shadow: 0 0 2px rgba(0, 0, 0, .45); font-weight: 800; }
+        .line-badge i { padding: 0 6px; display: flex; align-items: center; background: #FFFFFF; color: #1F1A1C; font-style: normal; }
+        .line-strip { width: 100%; box-sizing: border-box; margin-top: var(--space-4); padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunken); text-align: left; }
+        .line-strip-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2); font-size: 13px; }
+        .line-strip-row span:first-child { color: var(--ink-muted); }
+        .line-strip-row span:last-child { color: var(--ink-muted); text-align: right; }
+        .line-strip-row strong { font-family: var(--font-jp); }
+        .line-strip-track { position: relative; height: 6px; margin-top: 6px; border-radius: var(--radius-pill); background: var(--line-color); }
+        .line-strip-track::after { content: ""; position: absolute; left: 50%; top: -5px; width: 16px; height: 16px; box-sizing: border-box; margin-left: -8px; border-radius: 50%; border: 4px solid var(--line-color); background: #FFFFFF; }
+        .line-strip-note { margin-top: 6px; color: var(--ink-muted); font-size: 11px; }
+        .line-strip + .line-strip { margin-top: var(--space-2); }
+
+        .line-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; margin-top: var(--space-2); }
+        .line-chip {
+            min-height: 64px;
+            padding: 6px 4px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .line-chip[aria-checked="true"] { border: 2px solid var(--sakura-ink); padding: 5px 3px; }
+        .line-chip:focus-visible, .line-style:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .line-dot { width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 4px solid var(--line-color, var(--line)); background: #FFFFFF; color: #1F1A1C; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+        .line-chip small { font-family: var(--font-jp); font-size: 11px; font-weight: 600; }
+        .line-styles { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); }
+        .line-style {
+            min-height: 56px;
+            padding: 8px 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+            text-align: left;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            cursor: pointer;
+        }
+        .line-style[aria-checked="true"] { border: 2px solid var(--sakura-ink); padding: 7px 15px; }
+        .line-style strong { font-size: 15px; }
+        .line-style span { color: var(--ink-muted); font-size: 12px; }
+        .line-start { width: 100%; margin-top: var(--space-4); }
+
         /* ----- さっきの単語: the word you just swiped left on ----- */
         .missed-strip {
             position: relative;
@@ -1425,6 +1558,7 @@
             <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
             <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.5 4.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></symbol>
             <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+            <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
             <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
         </defs>
     </svg>
@@ -1436,7 +1570,7 @@
                 <div class="brand-text">
                     <h1>Tango</h1>
                     <div class="subtitle">復習アプリ</div>
-                    <div class="streak-line hidden" id="streak-line"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="streak-count">0</span>日連続</div>
+                    <div class="streak-line is-empty" id="streak-line"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="streak-count">0</span>日連続</div>
                 </div>
             </div>
 
@@ -1445,7 +1579,9 @@
                 <a class="tg-btn tg-btn-outline tg-btn-sm" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解練習</a>
                 <a class="tg-btn tg-btn-outline tg-btn-sm" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>単語を検索</a>
                 <a class="tg-btn tg-btn-primary tg-btn-sm" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>単語を追加</a>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/settings" aria-label="設定"><svg class="tg-icon"><use href="#i-gear"/></svg></a>
             </div>
+            <a class="icon-button settings-link tg-mobile-only" href="/settings" aria-label="設定"><svg class="tg-icon" aria-hidden="true"><use href="#i-gear"/></svg></a>
         </header>
 
         <p class="visit-counter" id="visit-counter">
@@ -1471,10 +1607,18 @@
             <span class="progress-count" id="progress-label">0 / 0</span>
         </div>
 
+        <div class="season-decor hidden" id="season-decor" aria-hidden="true"></div>
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
             <p class="offline-banner" id="offline-banner" role="status"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>オフライン · 保存済みのデッキで学習できます</p>
             <div class="home-word is-loading" id="home-word">
-                <div class="home-mascot" id="home-mascot" aria-hidden="true"></div>
+                <div class="home-mascot-wrap" id="home-mascot-wrap">
+                    <svg class="goal-ring" viewBox="0 0 112 112" aria-hidden="true">
+                        <circle class="goal-ring-track" cx="56" cy="56" r="52"></circle>
+                        <circle class="goal-ring-bar" id="goal-ring-bar" cx="56" cy="56" r="52"></circle>
+                    </svg>
+                    <div class="home-mascot" id="home-mascot" aria-hidden="true"></div>
+                    <span class="goal-tag" id="goal-tag" role="status"></span>
+                </div>
                 <div class="word-bubble" role="group" aria-labelledby="bubble-label">
                     <div class="word-bubble-head">
                         <span class="word-bubble-label" id="bubble-label">この単語、覚えてる？</span>
@@ -1491,6 +1635,8 @@
                             <span class="word-bubble-reading" id="bubble-reading" lang="ja"></span>
                         </div>
                         <div class="word-bubble-meaning" id="bubble-meaning"></div>
+                        <div class="bubble-choices" id="bubble-choices" role="group" aria-label="意味をえらぶ"></div>
+                        <p class="bubble-result" id="bubble-result" role="status"></p>
                     </div>
                 </div>
             </div>
@@ -1548,6 +1694,16 @@
             <p class="active-deck-label" id="active-deck-label">デッキ：My vocabulary</p>
             <h2 id="level-heading">どう練習する？</h2>
 
+            <div class="line-picker hidden" id="line-picker">
+                <h3 class="level-subheading">路線</h3>
+                <div class="line-grid" id="line-grid" role="radiogroup" aria-label="路線"></div>
+                <div class="line-styles hidden" id="line-styles" role="radiogroup" aria-label="この路線の練習方法">
+                    <button type="button" class="line-style" role="radio" data-style="order"><strong>順番に</strong><span id="line-style-order"></span></button>
+                    <button type="button" class="line-style" role="radio" data-style="next"><strong>次の駅クイズ</strong><span>「〇〇の次は？」を4択で</span></button>
+                    <button type="button" class="line-style" role="radio" data-style="shuffle"><strong>シャッフル</strong><span>この路線の駅をランダムに</span></button>
+                </div>
+            </div>
+
             <div class="mode-options" role="radiogroup" aria-label="練習モード" id="mode-options">
                 <button type="button" class="mode-option" role="radio" data-mode="reading">
                     <span class="mode-icon" aria-hidden="true">漢→あ</span>
@@ -1567,7 +1723,9 @@
                 </button>
             </div>
 
-            <h3 class="level-subheading">単語数をえらんで開始</h3>
+            <button type="button" class="tg-btn tg-btn-primary line-start hidden" id="line-start">はじめる</button>
+
+            <h3 class="level-subheading" id="level-subheading">単語数をえらんで開始</h3>
 
             <div class="level-options">
                 <button type="button" class="level-button" data-size="10">
@@ -1619,10 +1777,12 @@
                         </button>
                         <span class="repeat-badge hidden" id="repeat-badge">↻ もう一度</span>
                         <span class="sr-only" id="card-label" aria-live="polite">読みを入力してください</span>
+                        <div class="line-badges hidden" id="line-badges"></div>
                         <div class="word" id="word" lang="ja"></div>
                         <div class="prompt-sub hidden" id="prompt-sub"></div>
                         <div class="reading hidden" id="reading" lang="ja"></div>
                         <div class="meaning hidden" id="meaning"></div>
+                        <div class="line-strip hidden" id="line-strip"></div>
                         <div class="example hidden" id="example">
                             <button type="button" class="icon-button example-speak" id="speak-example-button" aria-label="例文を聞く">
                                 <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
@@ -1810,7 +1970,10 @@
     <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js" crossorigin="anonymous"></script>
     <script src="/static/study-log.js"></script>
+    <script src="/static/settings.js"></script>
     <script src="/static/mascot.js"></script>
+    <script src="/static/sound.js"></script>
+    <script src="/static/lines.js"></script>
     <script>
         const pageHeader = document.getElementById("page-header");
         const visitCounter = document.getElementById("visit-counter");
@@ -2423,6 +2586,7 @@
         renderModeOptions();
 
         function logAnswer(item, ok) {
+            if (window.TangoSound) TangoSound.play(ok ? "correct" : "wrong");
             if (!window.TangoLog || !item) return;
             TangoLog.recordAnswer(item.deck || activeDeckId, item, ok, cardMode);
             // A re-queued card answered right no longer needs the end-of-round review.
@@ -2470,17 +2634,160 @@
         }
 
         function modeForCard(item) {
+            if (item.__prev) return "next";
             let mode = sessionMode;
             if (mode === "meaning" && !item.meaning) mode = "reading";
             if (mode === "kanji" && (!firstReadingOf(item) || choicePool().length < 2)) mode = "reading";
             return mode;
         }
 
+        // ----- Stations: badges, line strip, line study -----
+        function stopsForItem(item) {
+            if (!window.TangoLines || !item) return [];
+            const deck = item.deck || activeDeckId;
+            if (deck !== "stations") return [];
+            return TangoLines.stopsFor(item.word);
+        }
+
+        function badgeHtml(stop) {
+            const [letter, number] = stop.number.split("-");
+            return `<span class="line-badge" style="--line-color:${stop.line.color}" role="img" aria-label="${stop.line.name} ${stop.number}"><b>${letter}</b><i>${number}</i></span>`;
+        }
+
+        function renderBadges(item, onlyLine) {
+            const holder = document.getElementById("line-badges");
+            let stops = stopsForItem(item);
+            if (onlyLine) stops = stops.filter(stop => stop.line.code === onlyLine.code);
+            holder.innerHTML = stops.map(badgeHtml).join("");
+            holder.classList.toggle("hidden", stops.length === 0);
+        }
+
+        function renderLineStrip(item) {
+            const holder = document.getElementById("line-strip");
+            let stops = stopsForItem(item);
+            if (item.__line) stops = stops.filter(stop => stop.line.code === item.__line.code);
+            stops = stops.slice(0, 2);
+            holder.textContent = "";
+            holder.classList.toggle("hidden", stops.length === 0);
+            stops.forEach(stop => {
+                const list = stop.line.stations;
+                const before = list[stop.index - 1];
+                const after = list[stop.index + 1];
+                const strip = document.createElement("div");
+                strip.className = "line-strip";
+                strip.style.setProperty("--line-color", stop.line.color);
+                strip.innerHTML = '<div class="line-strip-row"><span></span><strong></strong><span></span></div><div class="line-strip-track" aria-hidden="true"></div><div class="line-strip-note"></div>';
+                const cells = strip.querySelectorAll(".line-strip-row > *");
+                cells[0].textContent = before ? `← ${before[0]}` : "始発";
+                cells[1].textContent = String(item.word).split(/[、,，/／]/)[0];
+                cells[2].textContent = after ? `${after[0]} →` : "終点";
+                strip.querySelector(".line-strip-note").textContent = `${stop.line.name} ${stop.number}`;
+                holder.appendChild(strip);
+            });
+        }
+
+        let selectedLine = null;      // a TangoLines entry, or null for every line
+        let selectedLineStyle = "order";
+        let lastLineSession = null;
+
+        function lineItems(line) {
+            const byWord = new Map(originalDeck.map(item => [String(item.word).split(/[、,，/／]/)[0].trim(), item]));
+            return line.stations.map(([name]) => byWord.get(name)).filter(Boolean);
+        }
+
+        function renderLinePicker() {
+            const picker = document.getElementById("line-picker");
+            const isStations = activeDeckId === "stations" && Boolean(window.TangoLines);
+            picker.classList.toggle("hidden", !isStations);
+            if (!isStations) {
+                selectedLine = null;
+                applyLineChoice();
+                return;
+            }
+            const grid = document.getElementById("line-grid");
+            if (!grid.childElementCount) {
+                const all = document.createElement("button");
+                all.type = "button";
+                all.className = "line-chip";
+                all.setAttribute("role", "radio");
+                all.innerHTML = '<span class="line-dot">全</span><small>全路線</small>';
+                all.addEventListener("click", () => { selectedLine = null; applyLineChoice(); });
+                grid.appendChild(all);
+                TangoLines.forEach(line => {
+                    const chip = document.createElement("button");
+                    chip.type = "button";
+                    chip.className = "line-chip";
+                    chip.setAttribute("role", "radio");
+                    chip.dataset.line = line.code;
+                    chip.innerHTML = `<span class="line-dot" style="--line-color:${line.color}">${line.code}</span><small>${line.name}</small>`;
+                    chip.addEventListener("click", () => { selectedLine = line; applyLineChoice(); });
+                    grid.appendChild(chip);
+                });
+            }
+            applyLineChoice();
+        }
+
+        function applyLineChoice() {
+            document.querySelectorAll(".line-chip").forEach(chip => {
+                chip.setAttribute("aria-checked", String((chip.dataset.line || null) === (selectedLine ? selectedLine.code : null)));
+            });
+            const byLine = Boolean(selectedLine);
+            document.getElementById("line-styles").classList.toggle("hidden", !byLine);
+            document.getElementById("line-start").classList.toggle("hidden", !byLine);
+            document.querySelector(".level-options").classList.toggle("hidden", byLine);
+            document.getElementById("level-subheading").classList.toggle("hidden", byLine);
+            document.getElementById("mode-options").classList.toggle("hidden", byLine && selectedLineStyle === "next");
+            document.querySelectorAll(".line-style").forEach(option => {
+                option.setAttribute("aria-checked", String(option.dataset.style === selectedLineStyle));
+            });
+            if (byLine) {
+                const items = lineItems(selectedLine);
+                const first = selectedLine.stations[0];
+                const last = selectedLine.stations[selectedLine.stations.length - 1];
+                document.getElementById("line-style-order").textContent = `${first[0]} ${first[1]} → ${last[0]} ${last[1]}`;
+                document.getElementById("line-start").textContent = `${selectedLine.name}をはじめる（${items.length}駅）`;
+            }
+        }
+
+        document.querySelectorAll(".line-style").forEach(option => {
+            option.addEventListener("click", () => {
+                selectedLineStyle = option.dataset.style;
+                applyLineChoice();
+            });
+        });
+
+        function startLineSession(spec = { line: selectedLine, style: selectedLineStyle }) {
+            const items = lineItems(spec.line);
+            if (!items.length) return;
+            lastLineSession = spec;
+            let deck;
+            if (spec.style === "next") {
+                deck = [];
+                for (let i = 0; i < items.length - 1; i++) {
+                    deck.push({ ...items[i + 1], __prev: items[i], __line: spec.line });
+                }
+            } else {
+                deck = spec.style === "shuffle" ? shuffledCopy(items) : items.map(item => ({ ...item, __line: spec.line }));
+            }
+            startSession(deck.length, deck, spec.style === "next" ? "next" : null);
+        }
+
+        document.getElementById("line-start").addEventListener("click", () => startLineSession());
+
         function renderPrompt(item) {
             wordElement.classList.remove("is-meaning", "is-kana");
             promptSub.classList.add("hidden");
             speakWordButton.classList.remove("hidden");
-            if (cardMode === "meaning") {
+            document.getElementById("line-strip").classList.add("hidden");
+            renderBadges(cardMode === "next" ? item.__prev : item, item.__line);
+            if (cardMode === "next") {
+                wordElement.textContent = String(item.__prev.word).split(/[、,，/／]/)[0];
+                wordElement.lang = "ja";
+                setWordLength(wordElement.textContent);
+                promptSub.textContent = `次の駅は？（${item.__line.name}）`;
+                promptSub.classList.remove("hidden");
+                speakWordButton.classList.add("hidden");
+            } else if (cardMode === "meaning") {
                 wordElement.textContent = item.meaning;
                 wordElement.lang = "en";
                 wordElement.classList.add("is-meaning");
@@ -2515,6 +2822,18 @@
 
         // Kanji mode: the right word plus up to 3 look-alikes from the same deck.
         function renderChoices(item) {
+            if (cardMode === "next" && item.__line) {
+                const names = item.__line.stations.map(([name]) => name);
+                const here = names.indexOf(String(item.word).split(/[、,，/／]/)[0]);
+                const prevName = String(item.__prev.word).split(/[、,，/／]/)[0];
+                const near = names
+                    .map((name, index) => ({ name, distance: Math.abs(index - here) }))
+                    .filter(entry => entry.distance > 0 && entry.name !== prevName)
+                    .sort((a, b) => a.distance - b.distance + (Math.random() - 0.5))
+                    .slice(0, 6)
+                    .map(entry => originalDeck.find(other => String(other.word).split(/[、,，/／]/)[0] === entry.name) || { word: entry.name });
+                return drawChoices(item, shuffledCopy(near).slice(0, 3));
+            }
             const target = Array.from(item.word);
             const targetChars = new Set(target);
             const others = choicePool()
@@ -2527,7 +2846,11 @@
                 .sort((a, b) => b.score - a.score)
                 .slice(0, 8)
                 .map(scored => scored.entry);
-            const options = shuffledCopy([item, ...shuffledCopy(others).slice(0, 3)]);
+            return drawChoices(item, shuffledCopy(others).slice(0, 3));
+        }
+
+        function drawChoices(item, distractors) {
+            const options = shuffledCopy([item, ...distractors]);
             choiceGrid.textContent = "";
             choiceGrid.classList.remove("is-done");
             options.forEach((option, index) => {
@@ -2546,7 +2869,7 @@
         }
 
         function chooseOption(word) {
-            if (cardMode !== "kanji" || sessionFinished || answerShownAsFeedback || typedResult) return;
+            if ((cardMode !== "kanji" && cardMode !== "next") || sessionFinished || answerShownAsFeedback || typedResult) return;
             const item = currentDeck[currentIndex];
             if (!item) return;
             const ok = word === item.word;
@@ -2834,6 +3157,8 @@
                 !exampleJapanese && !exampleEnglish
             );
 
+            renderBadges(item, item.__line);
+            renderLineStrip(item);
             if (cardMode !== "reading") {
                 wordElement.textContent = item.word;
                 wordElement.lang = "ja";
@@ -2886,7 +3211,9 @@
             cardMode = modeForCard(item);
 
             const chipDeck = item.deck && activeDeckId === "weak" ? item.deck : activeDeckId;
-            const modeSuffix = sessionMode !== "reading" ? ` · ${MODES[cardMode].label}` : "";
+            const modeLabel = cardMode === "next" ? "次の駅" : MODES[cardMode].label;
+            const lineLabel = item.__line ? ` · ${item.__line.name}` : "";
+            const modeSuffix = lineLabel + (sessionMode !== "reading" ? ` · ${modeLabel}` : "");
             deckChipName.textContent = (deckNames[chipDeck] || "") + modeSuffix;
             deckChipDot.style.background = deckColors[chipDeck] || "var(--sakura)";
             repeatBadge.classList.toggle("hidden", !item.__repeat);
@@ -3169,7 +3496,56 @@
             try { localStorage.setItem(HOME_WORDS_KEY, JSON.stringify(sample)); } catch (error) {}
         }
 
+        function todaysCount() {
+            if (!window.TangoLog) return 0;
+            const start = new Date();
+            start.setHours(0, 0, 0, 0);
+            return TangoLog.read().answers.filter(answer => answer[0] >= start.getTime()).length;
+        }
+
+        function updateGoalRing() {
+            const goal = window.TangoSettings ? TangoSettings.get("goal") : 20;
+            const count = todaysCount();
+            const done = count >= goal;
+            const pct = Math.min(1, count / goal);
+            document.getElementById("goal-ring-bar").style.strokeDashoffset = `${326.7 * (1 - pct)}`;
+            document.getElementById("home-mascot-wrap").classList.toggle("is-done", done);
+            const tag = document.getElementById("goal-tag");
+            tag.textContent = done ? "達成！" : `${count} / ${goal}`;
+            tag.setAttribute("aria-label", done ? `今日の目標${goal}枚を達成` : `今日の目標 ${goal}枚中${count}枚`);
+            return done;
+        }
+
+        const SEASON_SHAPES = {
+            spring: '<svg viewBox="0 0 20 20"><path d="M10 2 q6 4 4 11 q-4 5 -8 0 q-2 -7 4 -11z" fill="#F2A7B4"/></svg>',
+            autumn: '<svg viewBox="0 0 20 20"><path d="M10 1 l2 6 6 -2 -3 6 4 3 -6 1 -1 5 -2 -4 -2 4 -1 -5 -6 -1 4 -3 -3 -6 6 2z" fill="#D9643C"/></svg>',
+            winter: '<svg viewBox="0 0 20 20"><g stroke="#9FB3C8" stroke-width="2" stroke-linecap="round"><path d="M10 2v16M3 6l14 8M17 6L3 14"/></g></svg>'
+        };
+
+        function renderSeasonDecor() {
+            const decor = document.getElementById("season-decor");
+            const on = window.TangoMascot && TangoMascot.seasonalOn();
+            const shape = on ? SEASON_SHAPES[TangoMascot.season()] : null;
+            decor.textContent = "";
+            decor.classList.toggle("hidden", !shape);
+            if (!shape) return;
+            const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            for (let i = 0; i < 9; i++) {
+                const bit = document.createElement("span");
+                bit.innerHTML = shape;
+                bit.style.left = `${5 + Math.random() * 90}%`;
+                bit.style.setProperty("--drift", `${Math.round(Math.random() * 60 - 30)}px`);
+                bit.style.animationDuration = `${10 + Math.random() * 8}s`;
+                bit.style.animationDelay = `${-Math.random() * 16}s`;
+                const size = 10 + Math.random() * 8;
+                bit.style.width = bit.style.height = `${size}px`;
+                if (still) bit.style.top = `${20 + Math.random() * 340}px`;
+                decor.appendChild(bit);
+            }
+        }
+
         function renderHomeMascot(expr = "happy") {
+            if (updateGoalRing() && expr === "happy") expr = "cheer";
             const holder = document.getElementById("home-mascot");
             const id = window.TangoMascot ? TangoMascot.current() : null;
             holder.classList.toggle("hidden", !id);
@@ -3194,6 +3570,7 @@
                 next = words[(words.indexOf(next) + 1) % words.length];
             }
             bubbleItem = next;
+            renderBubbleQuiz(next, words);
             // Several spellings ("眼中にない、眼中に無い"): show the first one.
             document.getElementById("bubble-word").textContent = String(next.word).split(/[、,，/／]/)[0].trim() || next.word;
             document.getElementById("bubble-reading").textContent = next.reading || "";
@@ -3207,6 +3584,59 @@
             main.style.animation = "";
             setHomeWordState("ready");
             return true;
+        }
+
+        // Mini quiz: three meanings to choose from; the reading and full meaning show after.
+        function shortMeaning(text) {
+            const first = String(text || "").split(/;\s*|\s+\/\s+|\s+—\s+/)[0].replace(/\s*[（(][^)）]*[)）]/g, "").trim();
+            return first || String(text || "").trim();
+        }
+
+        function renderBubbleQuiz(item, words) {
+            const box = document.getElementById("home-word");
+            const choices = document.getElementById("bubble-choices");
+            const result = document.getElementById("bubble-result");
+            const right = shortMeaning(item.meaning);
+            const others = shuffledCopy(words.filter(other => other.word !== item.word && other.meaning))
+                .map(other => shortMeaning(other.meaning))
+                .filter((meaning, index, list) => meaning && meaning !== right && list.indexOf(meaning) === index)
+                .slice(0, 2);
+            choices.textContent = "";
+            result.textContent = "";
+            result.className = "bubble-result";
+            box.classList.remove("is-answered");
+            box.classList.toggle("is-quiz", Boolean(right) && others.length === 2);
+            if (!box.classList.contains("is-quiz")) return;
+            shuffledCopy([right, ...others]).forEach(meaning => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "bubble-choice";
+                button.textContent = meaning;
+                button.title = meaning;
+                button.addEventListener("click", () => answerBubbleQuiz(item, meaning === right));
+                choices.appendChild(button);
+            });
+        }
+
+        function answerBubbleQuiz(item, ok) {
+            const box = document.getElementById("home-word");
+            const result = document.getElementById("bubble-result");
+            box.classList.remove("is-quiz");
+            box.classList.add("is-answered");
+            result.textContent = ok ? "正解！" : "ざんねん、正しくはこちら";
+            result.className = `bubble-result ${ok ? "is-right" : "is-wrong"}`;
+            fitBubbleText();
+            if (window.TangoSound) TangoSound.play(ok ? "correct" : "wrong");
+            if (window.TangoLog) TangoLog.recordAnswer("main", item, ok, "quiz");
+            const id = window.TangoMascot ? TangoMascot.current() : null;
+            if (id) {
+                renderHomeMascot(ok ? "cheer" : "encourage");
+                const art = document.querySelector("#home-mascot svg");
+                if (art && ok) art.classList.add("mascot-hop");
+            } else {
+                updateGoalRing();
+            }
+            updateHomeStats();
         }
 
         // Shrink instead of cutting off: the word line down to 20px, the meaning down to 12px.
@@ -3281,6 +3711,7 @@
             art.classList.remove("mascot-hop", "mascot-jump");
             void art.getBoundingClientRect();
             art.classList.add("mascot-hop");
+            if (window.TangoSound) TangoSound.play("hop");
         }
         document.getElementById("home-mascot").addEventListener("click", hopMascot);
         document.getElementById("summary-mascot").addEventListener("click", hopMascot);
@@ -3339,7 +3770,8 @@
         function updateHomeStats() {
             if (!window.TangoLog) return;
             const streak = TangoLog.streak();
-            document.getElementById("streak-line").classList.toggle("hidden", streak.current === 0);
+            // Keep the line's space when there is no streak, so the home screen never shifts.
+            document.getElementById("streak-line").classList.toggle("is-empty", streak.current === 0);
             document.getElementById("streak-count").textContent = streak.current;
             document.getElementById("summary-streak").classList.toggle("hidden", streak.current === 0);
             document.getElementById("summary-streak-count").textContent = streak.current;
@@ -3353,6 +3785,7 @@
             if (sessionFinished) {
                 return;
             }
+            if (window.TangoSound) TangoSound.play("done");
 
             sessionFinished = true;
             setSessionChrome(false);
@@ -3449,6 +3882,10 @@
 
         function repeatSameLevel() {
             if (!sessionFinished || !sessionDeck.length) return;
+            if (lastLineSession) {
+                startLineSession(lastLineSession);
+                return;
+            }
             // The shuffle bag has already advanced in finishSession(), so the next
             // session prefers unseen words until the current cycle is exhausted.
             startSession(selectedLevelSize);
@@ -3460,6 +3897,8 @@
         function showHome() {
             setSessionChrome(false);
             updateHomeStats();
+            renderHomeMascot();
+            document.getElementById("season-decor").classList.toggle("hidden", !document.getElementById("season-decor").childElementCount);
             summarySection.classList.add("hidden");
             studySection.classList.add("hidden");
             levelSection.classList.add("hidden");
@@ -3470,6 +3909,8 @@
 
         function showLevels() {
             setSessionChrome(false);
+            document.getElementById("season-decor").classList.add("hidden");
+            renderLinePicker();
             summarySection.classList.add("hidden");
             studySection.classList.add("hidden");
             errorMessage.classList.add("hidden");
@@ -3502,9 +3943,10 @@
             returnToLevelSelection();
         }
 
-        function startSession(size) {
+        function startSession(size, preset = null, forcedMode = null) {
             selectedLevelSize = size;
-            currentDeck = getNextSessionWords(size);
+            if (!preset) lastLineSession = null;
+            currentDeck = preset ? [...preset] : getNextSessionWords(size);
             sessionDeck = [...currentDeck];
             selectedSessionSize = currentDeck.length;
 
@@ -3530,9 +3972,9 @@
             sessionCounted = false;
             sessionStartedAt = Date.now();
             const keys = Object.keys(MODES);
-            sessionMode = selectedMode === "random"
+            sessionMode = forcedMode || (selectedMode === "random"
                 ? keys[Math.floor(Math.random() * keys.length)]
-                : selectedMode;
+                : selectedMode);
 
             levelSection.classList.add("hidden");
             summarySection.classList.add("hidden");
@@ -3543,7 +3985,7 @@
             cardArea.classList.remove("hidden");
 
             renderCard();
-            if (selectedMode === "random") {
+            if (selectedMode === "random" && !forcedMode) {
                 revealMode(sessionMode, () => {
                     sessionStartedAt = Date.now();
                     if (cardMode !== "kanji" && window.matchMedia("(pointer: fine)").matches) {
@@ -3703,7 +4145,7 @@
                 return;
             }
 
-            if (cardMode === "kanji" && /^[1-4]$/.test(event.key)) {
+            if ((cardMode === "kanji" || cardMode === "next") && /^[1-4]$/.test(event.key)) {
                 const button = choiceGrid.querySelectorAll(".choice-button")[Number(event.key) - 1];
                 if (button) {
                     event.preventDefault();
@@ -3846,7 +4288,9 @@
         let kanaComposing = false;
 
         function resetKanaAnswer(item) {
-            const choosing = cardMode === "kanji";
+            const choosing = cardMode === "kanji" || cardMode === "next";
+            choiceArea.querySelector(".kana-label").textContent = cardMode === "next" ? "次の駅をえらぶ" : "正しい漢字をえらぶ";
+            choiceGrid.setAttribute("aria-label", cardMode === "next" ? "次の駅をえらぶ" : "正しい漢字をえらぶ");
             choiceArea.classList.toggle("hidden", !choosing);
             if (choosing) {
                 renderChoices(item);
@@ -4098,6 +4542,7 @@
 
         renderDeckCards();
         updateHomeStats();
+        renderSeasonDecor();
         setupHomeWord();
         const startDeck = new URLSearchParams(window.location.search).get("deck");
         if (startDeck && Object.prototype.hasOwnProperty.call(deckNames, startDeck)) {

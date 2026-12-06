@@ -207,6 +207,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 }
 
 /* ---------- Bottom tab bar (phones) ---------- */
+.tg-mobile-only { display: none !important; }
+
 .tg-tabbar {
     position: fixed;
     z-index: 40;
@@ -245,6 +247,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     :root { --tabbar-space: 104px; }
     .tg-tabbar { display: flex; }
     .tg-desktop-only { display: none !important; }
+    .tg-mobile-only { display: inline-flex !important; }
     /* The tab bar steps aside during a study session so nothing covers the answer buttons. */
     body.in-session { --tabbar-space: 0px; }
     body.in-session .tg-tabbar { display: none; }

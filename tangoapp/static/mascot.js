@@ -102,6 +102,44 @@
             face(100, 114, e, { spread: 22 }) + extras(e)
     };
 
+    // Seasonal touches: a small accessory per season (drawn over any mascot), switchable in 設定.
+    function season(date = new Date()) {
+        const m = date.getMonth() + 1;
+        if (m >= 3 && m <= 5) return "spring";
+        if (m >= 6 && m <= 8) return "summer";
+        if (m >= 9 && m <= 11) return "autumn";
+        return "winter";
+    }
+
+    function leafPoints(cx, cy) {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? 16 : 7;
+            const a = -Math.PI / 2 + i * Math.PI / 5;
+            pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+        }
+        return pts.join(" ");
+    }
+
+    const ACCESSORY = {
+        spring: `<path d="M150 40 q6 -10 14 -4 q-1 10 -10 10z" fill="#F2A7B4" stroke="${INK}" stroke-width="2"/>` +
+            `<path d="M158 48 q10 -2 12 6 q-8 6 -14 0z" fill="#F7C9D1" stroke="${INK}" stroke-width="2"/>` +
+            `<path d="M146 52 q-4 9 4 12 q6 -6 2 -12z" fill="#F7C9D1" stroke="${INK}" stroke-width="2"/>` +
+            `<circle cx="154" cy="50" r="3" fill="#E39AA8"/>`,
+        summer: `<ellipse cx="100" cy="62" rx="58" ry="12" fill="#E6C47A" stroke="${INK}" stroke-width="3"/>` +
+            `<path d="M70 60 Q72 30 100 30 Q128 30 130 60Z" fill="#EFD08C" stroke="${INK}" stroke-width="3"/>` +
+            `<path d="M71 52 Q100 58 129 52 L130 60 Q100 66 70 60Z" fill="#C87985"/>`,
+        autumn: `<polygon points="${leafPoints(132, 50)}" fill="#D9643C" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>` +
+            `<path d="M132 50 L136 70" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`,
+        winter: `<path d="M48 150 Q100 172 152 150 L154 166 Q100 188 46 166Z" fill="#C87985" stroke="${INK}" stroke-width="3"/>` +
+            `<path d="M128 160 l6 26 l14 -4 l-6 -24z" fill="#C87985" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
+            `<path d="M62 160 v8 M78 164 v8 M94 166 v8 M110 166 v8 M126 164 v8" stroke="#F2DDE0" stroke-width="3" stroke-linecap="round"/>`
+    };
+
+    function seasonalOn() {
+        return !window.TangoSettings || TangoSettings.get("seasonal") !== false;
+    }
+
     const LIST = [
         { id: "bunny", name: "もち うさぎ", desc: "まるくて、もちもち。耳にさくらの花びら。" },
         { id: "tanuki", name: "たぬき", desc: "頭に葉っぱ。学んで変わる、の意味。" },
@@ -140,11 +178,13 @@
         return LIST.find(item => item.id === id) || null;
     }
 
-    function svg(id, expr = "happy", size = 120) {
+    // svg(id, expr, size, { seasonal: false }) leaves the seasonal accessory off.
+    function svg(id, expr = "happy", size = 120, options = {}) {
         const draw = DRAW[id];
         if (!draw) return "";
-        return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">${draw(expr)}</svg>`;
+        const extra = options.seasonal === false || !seasonalOn() ? "" : ACCESSORY[season()];
+        return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">${draw(expr)}${extra}</svg>`;
     }
 
-    window.TangoMascot = { LIST, getChoice, setChoice, current, info, svg };
+    window.TangoMascot = { LIST, getChoice, setChoice, current, info, svg, season, seasonalOn };
 })();

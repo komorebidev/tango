@@ -132,7 +132,7 @@
     </svg>
 
     <main class="container">
-        <a class="back-link" href="/stats">← 記録</a>
+        <a class="back-link" href="/settings">← 設定</a>
         <h1>マスコット</h1>
 
         <div class="preview" aria-live="polite">
@@ -155,7 +155,9 @@
         <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
     </nav>
 
+    <script src="/static/settings.js"></script>
     <script src="/static/mascot.js"></script>
+    <script src="/static/sound.js"></script>
     <script>
         const grid = document.getElementById("grid");
 
@@ -204,6 +206,7 @@
             art.classList.remove("mascot-hop");
             void art.getBoundingClientRect();
             art.classList.add("mascot-hop");
+            TangoSound.play("hop");
         });
 
         TangoMascot.LIST.forEach(item => addChoice(item.id, TangoMascot.svg(item.id, "happy", 60), item.name));

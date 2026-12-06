@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>設定 | Tango</title>
+    <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="/static/tango.css">
+    <style>
+        /* 設定: mascot, sound, daily goal, seasonal touches. Saved on this device (static/settings.js). */
+        .container {
+            width: min(100% - 2 * var(--space-4), 560px);
+            margin: 0 auto;
+            padding: var(--space-8) 0 var(--space-12);
+        }
+        h1 { margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.02em; }
+        .card {
+            margin-top: var(--space-3);
+            padding: var(--space-4);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+        }
+        .card-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+        .card-title { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; }
+        .card-sub { margin: 2px 0 0; color: var(--ink-muted); font-size: 13px; line-height: 18px; }
+        .mascot-card { display: flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; }
+        .mascot-card:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .mascot-art { flex: none; width: 92px; height: 92px; }
+        .mascot-art svg { width: 100%; height: 100%; display: block; }
+        .mascot-kicker { color: var(--sakura-ink); font-size: 12px; font-weight: 700; }
+        .mascot-name { font-size: 18px; font-weight: 700; }
+        .mascot-go { margin-left: auto; color: var(--sakura-ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+        /* Switch: a real checkbox styled as a toggle. */
+        .switch { position: relative; flex: none; width: 52px; height: 32px; }
+        .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .switch span { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--line); transition: background .2s ease; pointer-events: none; }
+        .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .2s ease; }
+        .switch input:checked + span { background: var(--sakura-ink); }
+        .switch input:checked + span::after { transform: translateX(20px); }
+        .switch input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+        .volume { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+        .volume.is-off { opacity: .45; }
+        .volume small { color: var(--ink-muted); font-size: 12px; }
+        .volume input { flex: 1; min-width: 0; height: 32px; accent-color: var(--sakura-ink); }
+        .test-button {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--sakura-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .test-button .tg-icon { width: 18px; height: 18px; }
+        .test-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+        .segment { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: var(--space-3); padding: 4px; border-radius: var(--radius-md); background: var(--surface-sunken); }
+        .segment button {
+            min-height: 40px;
+            border: 0;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--ink-muted);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .segment button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 26, 28, .12); }
+        .segment button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
+        @media (max-width: 720px) { .container { padding-top: var(--space-5); } }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+            <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+            <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+            <symbol id="i-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+        </defs>
+    </svg>
+
+    <main class="container">
+        <h1>設定</h1>
+
+        <a class="card mascot-card" href="/mascot" aria-label="マスコットを変える">
+            <span class="mascot-art" id="mascot-art" aria-hidden="true"></span>
+            <span>
+                <span class="mascot-kicker">マスコット</span><br>
+                <span class="mascot-name" id="mascot-name">ランダム</span><br>
+                <span class="card-sub" id="mascot-sub"></span>
+            </span>
+            <span class="mascot-go" aria-hidden="true">変更 ›</span>
+        </a>
+
+        <section class="card" aria-labelledby="sound-title">
+            <div class="card-row">
+                <div><p class="card-title" id="sound-title">効果音</p><p class="card-sub">ころころ</p></div>
+                <label class="switch"><input type="checkbox" id="sound-toggle" role="switch" aria-labelledby="sound-title"><span></span></label>
+            </div>
+            <div class="volume" id="volume-row">
+                <small aria-hidden="true">小</small>
+                <input type="range" id="volume" min="0" max="100" step="5" aria-label="音量">
+                <small aria-hidden="true">大</small>
+                <button type="button" class="test-button" id="test-sound" aria-label="音を試す"><svg class="tg-icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+            </div>
+            <p class="card-sub">iPhoneのマナーモードがオンだと鳴らないことがあります。</p>
+        </section>
+
+        <section class="card" aria-labelledby="goal-title">
+            <p class="card-title" id="goal-title">1日の目標</p>
+            <p class="card-sub">ホームのマスコットのまわりの輪が、この枚数でいっぱいになります。</p>
+            <div class="segment" role="radiogroup" aria-labelledby="goal-title" id="goal"></div>
+        </section>
+
+        <section class="card card-row" aria-labelledby="season-title">
+            <div><p class="card-title" id="season-title">季節の飾り</p><p class="card-sub">マスコットが季節の小物をつけて、ホームに花びらや雪がちらつきます。</p></div>
+            <label class="switch"><input type="checkbox" id="season-toggle" role="switch" aria-labelledby="season-title"><span></span></label>
+        </section>
+    </main>
+
+    <nav class="tg-tabbar" aria-label="メインメニュー">
+        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
+        <a class="tg-tab" href="/stats"><svg class="tg-icon"><use href="#i-chart"/></svg>記録</a>
+        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
+        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
+        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    </nav>
+
+    <script src="/static/settings.js"></script>
+    <script src="/static/mascot.js"></script>
+    <script src="/static/sound.js"></script>
+    <script>
+        const SEASON_NAMES = { spring: "春のさくら", summer: "夏のむぎわら帽子", autumn: "秋のもみじ", winter: "冬のマフラー" };
+
+        function renderMascot() {
+            const choice = TangoMascot.getChoice();
+            const id = TangoMascot.current();
+            document.getElementById("mascot-art").innerHTML = id ? TangoMascot.svg(id, "cheer", 92) : "";
+            document.getElementById("mascot-name").textContent =
+                choice === "none" ? "なし" : choice === "random" ? "ランダム" : TangoMascot.info(id).name;
+            const parts = [];
+            if (choice === "random" && id) parts.push(`今日は ${TangoMascot.info(id).name}`);
+            if (id && TangoMascot.seasonalOn()) parts.push(SEASON_NAMES[TangoMascot.season()]);
+            document.getElementById("mascot-sub").textContent = parts.join(" · ") || "表示しない";
+        }
+
+        const soundToggle = document.getElementById("sound-toggle");
+        const volume = document.getElementById("volume");
+        const volumeRow = document.getElementById("volume-row");
+
+        function renderSound() {
+            const settings = TangoSettings.all();
+            soundToggle.checked = settings.sound;
+            volume.value = Math.round(settings.volume * 100);
+            volume.disabled = !settings.sound;
+            document.getElementById("test-sound").disabled = !settings.sound;
+            volumeRow.classList.toggle("is-off", !settings.sound);
+        }
+
+        soundToggle.addEventListener("change", () => {
+            TangoSettings.set("sound", soundToggle.checked);
+            renderSound();
+            if (soundToggle.checked) TangoSound.play("correct");
+        });
+        volume.addEventListener("input", () => TangoSettings.set("volume", Number(volume.value) / 100));
+        volume.addEventListener("change", () => TangoSound.play("correct"));
+        document.getElementById("test-sound").addEventListener("click", () => TangoSound.play("correct"));
+
+        const goal = document.getElementById("goal");
+        [10, 20, 30, 50].forEach(value => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.setAttribute("role", "radio");
+            button.dataset.value = value;
+            button.textContent = `${value}枚`;
+            button.addEventListener("click", () => {
+                TangoSettings.set("goal", value);
+                renderGoal();
+            });
+            goal.appendChild(button);
+        });
+        function renderGoal() {
+            const current = TangoSettings.get("goal");
+            goal.querySelectorAll("button").forEach(button => {
+                button.setAttribute("aria-checked", String(Number(button.dataset.value) === current));
+            });
+        }
+
+        const seasonToggle = document.getElementById("season-toggle");
+        seasonToggle.addEventListener("change", () => {
+            TangoSettings.set("seasonal", seasonToggle.checked);
+            renderMascot();
+        });
+
+        seasonToggle.checked = TangoSettings.get("seasonal") !== false;
+        renderMascot();
+        renderSound();
+        renderGoal();
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js").catch(() => {});
+        }
+    </script>
+</body>
+</html>
