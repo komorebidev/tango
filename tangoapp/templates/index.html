@@ -1274,10 +1274,11 @@
 
         .missed-strip-again {
             flex: none;
-            padding: 2px 8px;
+            padding: 0 8px;
             border-radius: var(--radius-pill);
             background: var(--surface);
-            font-size: 12px;
+            font-size: 11px;
+            line-height: 18px;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -1360,8 +1361,9 @@
             overflow: hidden;
             opacity: 0;
             display: flex;
-            align-items: center;
-            gap: 10px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 2px;
             border: 0;
             border-radius: var(--radius-md);
             background: var(--sakura-soft);
@@ -1373,16 +1375,38 @@
             transition: max-height .25s ease, opacity .25s ease, margin .25s ease, padding .25s ease;
         }
         .missed-strip.is-shown {
-            max-height: 64px;
+            max-height: 76px;
             margin-bottom: var(--space-2);
-            padding: 10px 14px 12px;
+            padding: 8px 14px 11px;
             opacity: 1;
             pointer-events: auto;
         }
         .missed-strip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
         .missed-strip-label { flex: none; color: var(--sakura-ink); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
-        .missed-strip-word { flex: none; font-family: var(--font-jp); font-size: 20px; line-height: 26px; font-weight: 700; white-space: nowrap; }
-        .missed-strip-reading { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-jp); font-size: 15px; font-weight: 300; letter-spacing: .12em; color: var(--ink-muted); }
+        .missed-strip-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 18px; }
+        .missed-strip-main { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+        .missed-strip-word { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-jp); font-size: 20px; line-height: 26px; font-weight: 700; white-space: nowrap; }
+        .missed-strip-reading { flex: none; white-space: nowrap; font-family: var(--font-jp); font-size: 15px; font-weight: 400; letter-spacing: .06em; color: var(--ink-muted); }
+        .missed-strip-more {
+            flex: none;
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+            height: 24px;
+            padding: 0 4px 0 9px;
+            border-radius: var(--radius-pill);
+            background: var(--sakura-ink);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .missed-strip.no-meaning .missed-strip-meaning { visibility: hidden; }
+        .missed-strip-more .tg-icon { width: 14px; height: 14px; }
+        .missed-strip.is-measuring { max-height: none; padding: 8px 14px 11px; }
+        .missed-strip.is-long .missed-strip-word { font-size: 17px; }
+        .missed-strip.is-long .missed-strip-reading { font-size: 13px; letter-spacing: .02em; }
         .missed-strip-meaning { flex: 1 1 0; min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: 14px; font-weight: 600; }
         .missed-strip-timer {
             position: absolute;
@@ -1553,7 +1577,7 @@
             overflow: hidden;
         }
         body.kb-open .session-header { margin-bottom: var(--space-2); }
-        body.kb-open .missed-strip.is-shown { flex: none; max-height: 44px; padding: 6px 12px 8px; }
+        body.kb-open .missed-strip.is-shown { flex: none; max-height: 62px; padding: 5px 12px 8px; gap: 0; }
         body.kb-open #study-section,
         body.kb-open #card-area { flex: 1; min-height: 0; display: flex; flex-direction: column; }
         body.kb-open .card-stack { flex: 1 1 auto; min-height: 120px; padding-top: 0; display: flex; }
@@ -1878,12 +1902,17 @@
 
             <div id="card-area" class="hidden">
                 <!-- After a left swipe the next card shows at once; the missed word stays here for a few seconds. -->
-                <button type="button" class="missed-strip" id="missed-strip" aria-label="さっきの単語の答えを見る" tabindex="-1">
-                    <span class="missed-strip-label">さっきの単語</span>
-                    <span class="missed-strip-word" id="missed-strip-word" lang="ja"></span>
-                    <span class="missed-strip-reading" id="missed-strip-reading" lang="ja"></span>
-                    <span class="missed-strip-meaning" id="missed-strip-meaning"></span>
-                    <span class="missed-strip-again hidden" id="missed-strip-again"></span>
+                <button type="button" class="missed-strip" id="missed-strip" aria-label="さっきの単語を詳しく見る" tabindex="-1">
+                    <span class="missed-strip-top">
+                        <span class="missed-strip-label">さっきの単語</span>
+                        <span class="missed-strip-again hidden" id="missed-strip-again"></span>
+                    </span>
+                    <span class="missed-strip-main">
+                        <span class="missed-strip-word" id="missed-strip-word" lang="ja"></span>
+                        <span class="missed-strip-reading" id="missed-strip-reading" lang="ja"></span>
+                        <span class="missed-strip-meaning" id="missed-strip-meaning"></span>
+                        <span class="missed-strip-more" aria-hidden="true">詳しく<svg class="tg-icon"><use href="#i-chevron-right"/></svg></span>
+                    </span>
                     <span class="missed-strip-timer" id="missed-strip-timer" aria-hidden="true"></span>
                 </button>
 
@@ -3444,6 +3473,15 @@
             document.getElementById("missed-strip-word").textContent = item.word || "";
             document.getElementById("missed-strip-reading").textContent = item.reading || "";
             document.getElementById("missed-strip-meaning").textContent = item.meaning || "";
+            // Long word + reading: shrink the text a little so the reading always shows in full.
+            const stripMain = missedStrip.querySelector(".missed-strip-main");
+            missedStrip.classList.remove("is-long", "no-meaning");
+            missedStrip.classList.add("is-measuring");
+            if (stripMain.scrollWidth > stripMain.clientWidth + 1 || document.getElementById("missed-strip-word").scrollWidth > document.getElementById("missed-strip-word").clientWidth + 1) missedStrip.classList.add("is-long");
+            // Too little room for the meaning to be readable: hide it (詳しく shows everything).
+            missedStrip.classList.remove("no-meaning");
+            if (document.getElementById("missed-strip-meaning").clientWidth < 56) missedStrip.classList.add("no-meaning");
+            missedStrip.classList.remove("is-measuring");
             missedStrip.style.setProperty("--missed-ms", `${MISSED_STRIP_MS}ms`);
             hideMissedStrip();
             void missedStrip.offsetWidth;  // restart the timer line
