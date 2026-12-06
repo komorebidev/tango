@@ -23,7 +23,7 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **Stations by Line** — 駅名 cards show line badges (e.g. Z 14). Study one line in order, shuffled, or as a 次の駅クイズ. Line data lives in `static/lines.js`, so `stations.json` needs no extra fields.
 - **Audio** — Hear the word and example sentence with the phone's built-in Japanese voice.
 - **No Duplicates** — A word already in any deck can't be added again.
-- **One Screen** — On phones, home, study and summary fit on the screen with no scrolling (only 記録 scrolls). The total sessions count is on 記録.
+- **One Screen** — On phones, home, study and summary fit on the screen with no scrolling (only 記録 scrolls). Deck cards stack like Apple Wallet: name, word count and %, tap anywhere on the card. The total sessions count is on 記録.
 - **Sakura Soft UI** — Responsive, mobile-friendly interface with a splash screen, light/dark mode and warm terracotta deck colours.
 
 ## AI Integration

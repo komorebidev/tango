@@ -1439,11 +1439,20 @@
             .weak-deck { min-height: 48px; margin-bottom: var(--space-3); padding: var(--space-2) var(--space-4); }
             .weak-deck-text { flex-direction: row; align-items: baseline; gap: var(--space-2); }
             .weak-deck-text strong { font-size: 17px; }
-            .tg-deck { padding: 14px 18px 16px; }
-            .tg-deck-title { font-size: 24px; line-height: 28px; }
-            .tg-deck-foot { margin-top: 6px; }
-            .tg-deck-arrow { width: 32px; height: 32px; }
-            .tg-deck-stack > .tg-deck + .tg-deck { margin-top: calc(-1 * var(--deck-overlap, 22px)); }
+            /* Wallet-style stack: one row per deck (name · 216語 · 14%), the whole card is the button */
+            .tg-deck { --tuck: 22px; display: flex; align-items: baseline; gap: 6px; padding: 14px 20px; }
+            .tg-deck:not(:last-child) { padding-bottom: calc(14px + var(--tuck)); }
+            .tg-deck-head, .tg-deck-foot { display: contents; }
+            .tg-deck-title { order: 1; flex: 1; min-width: 0; font-size: 26px; line-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .tg-deck-foot .tg-chip { order: 2; flex-shrink: 0; height: auto; min-height: 0; padding: 0; border: 0; background: none; color: inherit; font-size: 14px; font-weight: 600; opacity: .85; }
+            .tg-deck-pct { order: 3; flex-shrink: 0; padding-top: 0; font-size: 14px; opacity: .75; }
+            .tg-deck-pct::before { content: "· "; }
+            .tg-deck-pct:empty { display: none; }
+            .tg-deck-arrow { display: none !important; }
+            .tg-deck-stack > .tg-deck + .tg-deck { margin-top: calc(-1 * var(--tuck)); }
+            .tg-deck-stack.is-tight .tg-deck { --tuck: 16px; padding-top: 8px; padding-bottom: 8px; }
+            .tg-deck-stack.is-tight .tg-deck:not(:last-child) { padding-bottom: calc(8px + var(--tuck)); }
+            .tg-deck-stack.is-tight .tg-deck-title { font-size: 24px; }
 
             /* Deck screen (どう練習する？) */
             body[data-screen="levels"] #page-header,
@@ -4016,18 +4025,12 @@
             document.body.dataset.screen = name;
         }
 
-        // Phones: overlap the deck cards a little more when needed so home fits without scrolling.
+        // Phones: if home still doesn't fit, make the deck rows a bit slimmer.
         function fitHome() {
             const stack = document.getElementById("deck-stack");
-            stack.style.removeProperty("--deck-overlap");
+            stack.classList.remove("is-tight");
             if (!window.matchMedia("(max-width: 720px)").matches || document.body.dataset.screen !== "home") return;
-            const cards = [...stack.querySelectorAll(".tg-deck")];
-            if (cards.length < 2) return;
-            const cardHeight = cards[0].getBoundingClientRect().height;
-            const over = document.documentElement.scrollHeight - window.innerHeight;
-            if (over <= 0) return;
-            const overlap = Math.min(cardHeight - 52, 22 + Math.ceil(over / (cards.length - 1)));
-            stack.style.setProperty("--deck-overlap", `${overlap}px`);
+            if (document.documentElement.scrollHeight > window.innerHeight) stack.classList.add("is-tight");
         }
         window.addEventListener("resize", () => fitHome());
 
