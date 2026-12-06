@@ -392,7 +392,12 @@ def complete_study_session():
 
 @app.route("/stats")
 def stats_page():
-    return render_template("stats.html")
+    try:
+        visit_count = read_visit_count()
+    except Exception:
+        app.logger.exception("Could not read the session counter for /stats")
+        visit_count = None
+    return render_template("stats.html", visit_count=visit_count)
 
 
 @app.route("/mascot")

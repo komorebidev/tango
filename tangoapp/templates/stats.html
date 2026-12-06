@@ -48,6 +48,8 @@
         .streak-value { font-size: 24px; line-height: 30px; font-weight: 700; }
         .streak-sub { font-size: 13px; line-height: 18px; opacity: .8; }
 
+        .visit-total { margin: var(--space-2) var(--space-1) 0; color: var(--ink-muted); font-size: 13px; text-align: right; }
+        .visit-total strong { color: var(--ink); font-variant-numeric: tabular-nums; }
         .week-bars { display: flex; gap: var(--space-2); }
         .week-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .week-track { width: 100%; height: 96px; display: flex; align-items: flex-end; border-radius: 8px; background: var(--surface-sunken); overflow: hidden; }
@@ -139,6 +141,7 @@
                 <div class="streak-sub" id="streak-sub"></div>
             </div>
         </div>
+        {% if visit_count is not none %}<p class="visit-total">学習完了回数（全体）：<strong>{{ visit_count }}</strong>回</p>{% endif %}
 
         <section class="panel" aria-labelledby="week-heading">
             <div class="panel-head"><h2 id="week-heading">今週の正答率</h2><span id="week-total"></span></div>
