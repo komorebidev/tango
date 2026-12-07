@@ -1215,6 +1215,31 @@
         }
         .level-subheading { margin: var(--space-6) 0 0; color: var(--ink-muted); font-size: 13px; line-height: 16px; font-weight: 600; }
 
+        /* Study setup: numbered steps → one big start button */
+        .level-picker { counter-reset: step; }
+        .step-heading { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 700; margin-bottom: var(--space-2); }
+        .step-heading::before { counter-increment: step; content: counter(step); flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--sakura-ink); color: #FFFFFF; font-size: 12px; }
+        .step-heading.hidden { display: none; }
+        .step-heading span { color: var(--ink-muted); font-weight: 400; font-size: 12px; }
+        .mode-option { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+        .mode-text { max-width: 100%; }
+        .mode-text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .level-options { padding: 4px; gap: 4px !important; border-radius: var(--radius-md); background: var(--surface-sunken); margin-top: 0 !important; }
+        .level-button { min-height: 60px !important; padding: var(--space-2) 2px !important; border: 0; background: transparent; }
+        .level-button:hover { background: rgba(255, 255, 255, .5); }
+        .level-button.recommended { background: transparent; }
+        .level-button.recommended::before { content: none; }
+        .level-button strong { font-size: 17px !important; line-height: 22px !important; font-weight: 700; letter-spacing: 0 !important; }
+        .level-button span { font-size: 11px !important; line-height: 14px; color: var(--ink-muted); white-space: nowrap; }
+        .level-button[aria-checked="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(31, 26, 28, .14); }
+        .level-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
+        .start-session { width: 100%; min-height: 54px; margin-top: var(--space-4); font-size: 16px; }
+        .start-session.hidden { display: none; }
+        .random-start { justify-content: center; border: 0 !important; background: none !important; margin-top: var(--space-1) !important; padding: var(--space-2) !important; color: var(--sakura-ink); }
+        .random-start:hover { text-decoration: underline; }
+        .random-start-icon { width: auto !important; height: auto !important; background: none !important; }
+        .random-start-text strong { font-size: 14px !important; color: var(--sakura-ink); }
+
         .mode-reveal {
             position: fixed;
             inset: 0;
@@ -1567,6 +1592,24 @@
             .mode-text strong { font-size: 15px; line-height: 20px; }
             .mode-text span { font-size: 11px; line-height: 14px; }
             .level-subheading { margin-top: var(--space-4); }
+            .step-heading { margin-bottom: var(--space-2); }
+            #mode-step { margin-top: var(--space-3); }
+            .mode-options { margin-top: 0 !important; }
+            .start-session { margin-top: var(--space-3); min-height: 52px; }
+            @media (max-height: 700px) {
+                .step-heading span { display: none; }
+                #mode-step { margin-top: var(--space-2); }
+                .level-subheading { margin-top: var(--space-3); }
+                .mode-option { min-height: 44px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+                .mode-text span { display: none; }
+                .level-button { min-height: 50px !important; padding: 6px 2px !important; }
+                .start-session { min-height: 48px; margin-top: var(--space-2); }
+                .random-start { padding: 6px !important; }
+                .level-picker h2 { font-size: 21px; line-height: 26px; margin-bottom: 0; }
+                .back-button { margin-bottom: 0; min-height: 36px; }
+                .level-picker { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+                .line-chip { padding-top: 6px; padding-bottom: 6px; }
+            }
             .level-options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
             .level-button { min-height: 64px; padding: var(--space-2) 4px; }
             .level-button strong { font-size: 11px; line-height: 16px; white-space: nowrap; letter-spacing: -0.02em; }
@@ -1576,7 +1619,6 @@
             .random-start-icon { width: 34px; height: 30px; }
             .random-start-text strong { font-size: 15px; line-height: 20px; }
             .random-start-text span { font-size: 11px; line-height: 14px; }
-            @media (max-height: 700px) { .random-start-text span { display: none; } }
             body.in-session .flip-hint { margin-top: var(--space-2); }
             .line-grid { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; }
             .line-chip { flex: none; width: 72px; scroll-snap-align: start; }
@@ -1942,7 +1984,7 @@
             <h2 id="level-heading">どう練習する？</h2>
 
             <div class="line-picker hidden" id="line-picker">
-                <h3 class="level-subheading">路線</h3>
+                <h3 class="level-subheading step-heading">路線 <span>（えらばなくてもOK）</span></h3>
                 <div class="line-grid" id="line-grid" role="radiogroup" aria-label="路線"></div>
                 <div class="line-styles hidden" id="line-styles" role="radiogroup" aria-label="この路線の練習方法">
                     <button type="button" class="line-style" role="radio" data-style="order"><strong>順番に</strong><span id="line-style-order"></span></button>
@@ -1951,51 +1993,50 @@
                 </div>
             </div>
 
-            <div class="mode-options" role="radiogroup" aria-label="練習モード" id="mode-options">
+            <h3 class="level-subheading step-heading" id="mode-step">モードをえらぶ</h3>
+            <div class="mode-options" role="radiogroup" aria-labelledby="mode-step" id="mode-options">
                 <button type="button" class="mode-option" role="radio" data-mode="reading">
-                    <span class="mode-icon" aria-hidden="true">漢→あ</span>
-                    <span class="mode-text"><strong>読み</strong><span>漢字を見て、読みを入力</span></span>
+                    <span class="mode-text"><strong>読み</strong><span>漢字 → 読みを入力</span></span>
                 </button>
                 <button type="button" class="mode-option" role="radio" data-mode="meaning">
-                    <span class="mode-icon" aria-hidden="true">A→あ</span>
-                    <span class="mode-text"><strong>意味から</strong><span>英語を見て、日本語を思い出す</span></span>
+                    <span class="mode-text"><strong>意味から</strong><span>英語 → 日本語</span></span>
                 </button>
                 <button type="button" class="mode-option" role="radio" data-mode="kanji">
-                    <span class="mode-icon" aria-hidden="true">あ→漢</span>
-                    <span class="mode-text"><strong>漢字</strong><span>読みを見て、漢字を選ぶ</span></span>
+                    <span class="mode-text"><strong>漢字</strong><span>読み → 漢字を選ぶ</span></span>
                 </button>
                 <button type="button" class="mode-option" role="radio" data-mode="flip">
-                    <span class="mode-icon" aria-hidden="true">めくる</span>
-                    <span class="mode-text"><strong>カード</strong><span>漢字を見て、スワイプで答える</span></span>
+                    <span class="mode-text"><strong>カード</strong><span>めくってスワイプ</span></span>
                 </button>
             </div>
 
             <button type="button" class="tg-btn tg-btn-primary line-start hidden" id="line-start">はじめる</button>
 
-            <h3 class="level-subheading" id="level-subheading">単語数をえらんで開始</h3>
+            <h3 class="level-subheading step-heading" id="level-subheading">単語数</h3>
 
-            <div class="level-options">
-                <button type="button" class="level-button" data-size="10">
-                    <strong>ライト</strong>
-                    <span>10語まで</span>
+            <div class="level-options" role="radiogroup" aria-labelledby="level-subheading">
+                <button type="button" class="level-button" role="radio" aria-checked="false" data-size="10">
+                    <strong>10語</strong>
+                    <span>ライト</span>
                 </button>
-                <button type="button" class="level-button recommended" data-size="20">
-                    <strong>スタンダード</strong>
-                    <span>20語まで</span>
+                <button type="button" class="level-button recommended" role="radio" aria-checked="false" data-size="20">
+                    <strong>20語</strong>
+                    <span>スタンダード</span>
                 </button>
-                <button type="button" class="level-button" data-size="40">
-                    <strong>集中</strong>
-                    <span>40語まで</span>
+                <button type="button" class="level-button" role="radio" aria-checked="false" data-size="40">
+                    <strong>40語</strong>
+                    <span>集中</span>
                 </button>
-                <button type="button" class="level-button" data-size="80">
-                    <strong>チャレンジ</strong>
-                    <span>80語まで</span>
+                <button type="button" class="level-button" role="radio" aria-checked="false" data-size="80">
+                    <strong>80語</strong>
+                    <span>チャレンジ</span>
                 </button>
             </div>
 
-            <button type="button" class="random-start" id="random-start">
+            <button type="button" class="tg-btn tg-btn-primary start-session" id="start-session">はじめる</button>
+
+            <button type="button" class="random-start" id="random-start" aria-label="おまかせで開始（モードも単語数もランダム）">
                 <span class="random-start-icon" aria-hidden="true"><svg class="tg-icon"><use href="#i-shuffle"/></svg></span>
-                <span class="random-start-text"><strong>おまかせで開始</strong><span>モードも単語数もランダム</span></span>
+                <span class="random-start-text"><strong>またはおまかせで開始</strong></span>
             </button>
 
             <p class="level-note">単語はランダムな順番で出題され、学習済みのセッションを完了してから次の単語へ進みます。同じ単語が一巡する前に繰り返し出にくくなります。</p>
@@ -2873,10 +2914,12 @@
         const choiceStatus = document.getElementById("choice-status");
         const kanaLabel = document.getElementById("kana-label");
 
+        var levelChoiceReady = false;   // set once the start button is wired up below
         function renderModeOptions() {
             document.querySelectorAll(".mode-option").forEach(option => {
                 option.setAttribute("aria-checked", String(option.dataset.mode === selectedMode));
             });
+            if (levelChoiceReady) renderLevelChoice();
         }
 
         document.querySelectorAll(".mode-option").forEach(option => {
@@ -3040,7 +3083,9 @@
             document.querySelector(".level-options").classList.toggle("hidden", byLine);
             document.getElementById("level-subheading").classList.toggle("hidden", byLine);
             document.getElementById("random-start").classList.toggle("hidden", byLine);
+            document.getElementById("start-session").classList.toggle("hidden", byLine);
             document.getElementById("mode-options").classList.toggle("hidden", byLine && selectedLineStyle === "next");
+            document.getElementById("mode-step").classList.toggle("hidden", byLine && selectedLineStyle === "next");
             document.querySelectorAll(".line-style").forEach(option => {
                 option.setAttribute("aria-checked", String(option.dataset.style === selectedLineStyle));
             });
@@ -4592,12 +4637,32 @@
         restartButton.addEventListener("click", returnToLevelSelection);
         repeatLevelButton.addEventListener("click", repeatSameLevel);
 
+        // Step 2 only picks the size; the big button starts.
+        const LEVEL_SIZE_KEY = "tango-level-size-v1";
+        let pickedSize = 20;
+        try { pickedSize = Number(localStorage.getItem(LEVEL_SIZE_KEY)) || 20; } catch (error) {}
+        if (![10, 20, 40, 80].includes(pickedSize)) pickedSize = 20;
+        const startSessionButton = document.getElementById("start-session");
+        function renderLevelChoice() {
+            document.querySelectorAll(".level-button").forEach(button => {
+                button.setAttribute("aria-checked", String(Number(button.dataset.size) === pickedSize));
+            });
+            const lead = { reading: "読みで", meaning: "意味から", kanji: "漢字で", flip: "カードで" }[selectedMode] || "";
+            startSessionButton.innerHTML = `${lead}${pickedSize}語はじめる <span aria-hidden="true">›</span>`;
+        }
         document.querySelectorAll(".level-button").forEach(button => {
             button.addEventListener("click", () => {
-                randomSession = null;
-                startSession(Number(button.dataset.size));
+                pickedSize = Number(button.dataset.size);
+                try { localStorage.setItem(LEVEL_SIZE_KEY, String(pickedSize)); } catch (error) {}
+                renderLevelChoice();
             });
         });
+        startSessionButton.addEventListener("click", () => {
+            randomSession = null;
+            startSession(pickedSize);
+        });
+        levelChoiceReady = true;
+        renderLevelChoice();
         document.getElementById("random-start").addEventListener("click", startRandomSession);
 
         document.addEventListener("keydown", event => {

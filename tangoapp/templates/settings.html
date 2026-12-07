@@ -91,6 +91,11 @@
             .volume { margin-top: var(--space-2); }
             .segment { margin-top: var(--space-2); }
         }
+        @media (max-width: 720px) and (max-height: 800px) {
+            /* Shorter phones: drop the helper lines so everything still fits on one screen. */
+            .card-sub { display: none; }
+            .segment { margin-top: 6px; }
+        }
         @media (max-width: 720px) and (max-height: 700px) {
             .card-sub { font-size: 12px; line-height: 16px; }
             .mascot-art { width: 60px; height: 60px; }
