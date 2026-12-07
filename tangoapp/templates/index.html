@@ -1593,10 +1593,33 @@
             body[data-screen="summary"] .summary-stats { margin-top: var(--space-3); flex: none; }
             body[data-screen="summary"] .stat { padding: var(--space-2); }
             body[data-screen="summary"] .stat-value { font-size: 18px; line-height: 24px; }
-            body[data-screen="summary"] .summary-missed-wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: var(--space-3); }
+            /* The missed list keeps room for about two rows; it never slides under the buttons. */
+            body[data-screen="summary"] .summary { overflow-y: auto; overscroll-behavior: contain; }
+            body[data-screen="summary"] .summary-missed-wrap { flex: 1 1 auto; min-height: 118px; display: flex; flex-direction: column; margin-top: var(--space-3); overflow: hidden; }
             body[data-screen="summary"] .summary-missed-wrap.hidden { display: none; }
-            body[data-screen="summary"] .summary-missed { min-height: 52px; overflow-y: auto; overscroll-behavior: contain; }
+            body[data-screen="summary"] .summary-subheading { flex: none; }
+            body[data-screen="summary"] .summary-missed { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
             body[data-screen="summary"] .summary-actions { flex: none; margin-top: var(--space-3); gap: var(--space-2); }
+            body[data-screen="summary"] .stat-label { white-space: nowrap; font-size: 12px; }
+
+            /* Shorter phones (or zoomed-in text): a more compact top half. */
+            @media (max-height: 760px) {
+                body[data-screen="summary"] .summary { padding: var(--space-3) var(--space-4); }
+                body[data-screen="summary"] .summary-mascot { width: 72px; height: 72px; }
+                body[data-screen="summary"] .summary .summary-bubble h2 { font-size: 18px; line-height: 24px; margin-bottom: 2px; }
+                body[data-screen="summary"] .summary-bubble #summary-message { font-size: 12px; line-height: 17px; }
+                body[data-screen="summary"] .summary-bubble { padding: var(--space-2) var(--space-3); }
+                body[data-screen="summary"] .summary-ring { width: 92px; height: 92px; margin-top: var(--space-2); }
+                body[data-screen="summary"] .summary-ring-text strong { font-size: 22px; line-height: 26px; }
+                body[data-screen="summary"] .summary-ring-text span { font-size: 10px; }
+                body[data-screen="summary"] .summary-stats { margin-top: var(--space-2); }
+                body[data-screen="summary"] .stat { padding: 6px 4px; }
+                body[data-screen="summary"] .stat-value { font-size: 17px; line-height: 22px; }
+                body[data-screen="summary"] .stat-label { font-size: 11px; }
+                body[data-screen="summary"] .summary-missed-wrap { margin-top: var(--space-2); min-height: 104px; }
+                body[data-screen="summary"] .summary-actions .tg-btn { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+                body[data-screen="summary"] .summary-actions { margin-top: var(--space-2); }
+            }
         }
 
         /* ----- Keyboard open (phones) -----
