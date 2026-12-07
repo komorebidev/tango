@@ -80,6 +80,7 @@
             font-weight: 600;
             cursor: pointer;
         }
+        #missed-time { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .segment button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 26, 28, .12); }
         .segment button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
         @media (max-width: 720px) {
@@ -142,6 +143,12 @@
             <p class="card-title" id="goal-title">1日の目標</p>
             <p class="card-sub">ホームのマスコットのまわりの輪が、この枚数でいっぱいになります。</p>
             <div class="segment" role="radiogroup" aria-labelledby="goal-title" id="goal"></div>
+        </section>
+
+        <section class="card" aria-labelledby="missed-time-title">
+            <p class="card-title" id="missed-time-title">まちがえた単語の表示時間</p>
+            <p class="card-sub">「もう一回」のあと、答えのカードが消えるまでの秒数。タップすると止まります。</p>
+            <div class="segment" role="radiogroup" aria-labelledby="missed-time-title" id="missed-time"></div>
         </section>
 
         <section class="card card-row" aria-labelledby="season-title">
@@ -217,6 +224,27 @@
                 button.setAttribute("aria-checked", String(Number(button.dataset.value) === current));
             });
         }
+
+        const missedTime = document.getElementById("missed-time");
+        [4, 6, 8].forEach(value => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.setAttribute("role", "radio");
+            button.dataset.value = value;
+            button.textContent = `${value}秒`;
+            button.addEventListener("click", () => {
+                TangoSettings.set("missedSeconds", value);
+                renderMissedTime();
+            });
+            missedTime.appendChild(button);
+        });
+        function renderMissedTime() {
+            const current = Number(TangoSettings.get("missedSeconds")) || 4;
+            missedTime.querySelectorAll("button").forEach(button => {
+                button.setAttribute("aria-checked", String(Number(button.dataset.value) === current));
+            });
+        }
+        renderMissedTime();
 
         const seasonToggle = document.getElementById("season-toggle");
         seasonToggle.addEventListener("change", () => {

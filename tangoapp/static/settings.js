@@ -2,7 +2,7 @@
 (function () {
     "use strict";
     const KEY = "tango-settings-v1";
-    const DEFAULTS = { sound: true, volume: 0.6, goal: 20, seasonal: true };
+    const DEFAULTS = { sound: true, volume: 0.6, goal: 20, seasonal: true, missedSeconds: 4 };
 
     function read() {
         try {

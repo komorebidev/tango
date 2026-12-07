@@ -1477,6 +1477,42 @@
         .missed-dialog-meaning { margin: var(--space-3) 0 0; font-size: 17px; line-height: 24px; font-weight: 600; }
         .missed-dialog-example { margin-top: var(--space-4); }
         .missed-dialog-close { width: 100%; margin-top: var(--space-5); }
+        .missed-dialog-again { margin-left: 8px; margin-right: auto; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--radius-pill); background: var(--sakura-soft); color: var(--sakura-ink); font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+        /* Auto card (after "もう一回"): counts down and fades away; tap to stop, then swipe up/down. */
+        .missed-chev, .missed-countdown, .missed-swipe-hint { display: none; }
+        .missed-dialog.is-auto { overflow: visible; padding-top: 30px; padding-bottom: 26px; touch-action: none; user-select: none; -webkit-user-select: none;
+            transition: opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+        .missed-dialog.is-auto .missed-dialog-close { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+        .missed-dialog.is-auto .missed-countdown,
+        .missed-dialog.is-auto .missed-swipe-hint {
+            height: 44px; margin: var(--space-3) 0 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+            color: var(--ink-muted); font-size: 13px; font-weight: 600;
+        }
+        .missed-dialog.is-auto .missed-swipe-hint,
+        .missed-dialog.is-auto.is-paused .missed-countdown { display: none; }
+        .missed-dialog.is-auto.is-paused .missed-swipe-hint { display: flex; color: var(--sakura-ink); }
+        .missed-ring { width: 26px; height: 26px; }
+        .missed-ring circle { fill: none; stroke-width: 3; }
+        .missed-ring-track { stroke: var(--line); }
+        .missed-ring-bar { stroke: var(--sakura-ink); stroke-linecap: round; stroke-dasharray: 62.83; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 13px 13px; }
+        .missed-dialog.is-counting .missed-ring-bar { animation: missed-ring var(--missed-ms, 4000ms) linear forwards; }
+        @keyframes missed-ring { to { stroke-dashoffset: 62.83; } }
+        .missed-ring text { fill: var(--ink); font-size: 10px; font-weight: 700; font-family: inherit; }
+        .missed-dialog.is-auto.is-paused .missed-chev { display: flex; }
+        .missed-chev { position: absolute; left: 50%; width: 24px; height: 24px; margin-left: -12px; align-items: center; justify-content: center; color: var(--sakura-ink); opacity: .85; pointer-events: none; }
+        .missed-chev svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        .missed-chev-up { top: 6px; animation: chev-up 1s ease-in-out 2; }
+        .missed-chev-dn { bottom: 4px; animation: chev-dn 1s ease-in-out 2; }
+        @keyframes chev-up { 50% { transform: translateY(-3px); } }
+        @keyframes chev-dn { 50% { transform: translateY(3px); } }
+        .missed-dialog.is-dragging { transition: none; }
+        .missed-dialog.is-leaving { opacity: 0; }
+        @media (prefers-reduced-motion: reduce) {
+            .missed-dialog.is-counting .missed-ring-bar { animation: none; }
+            .missed-chev-up, .missed-chev-dn { animation: none; }
+            .missed-dialog.is-auto { transition: opacity .2s ease; }
+        }
 
         /* ----- One screen, no page scrolling (phones) -----
            Each main screen fits the visible height; if something can't fit, only
@@ -2119,8 +2155,10 @@
         </div>
 
         <dialog class="missed-dialog" id="missed-dialog" aria-labelledby="missed-dialog-word">
+            <span class="missed-chev missed-chev-up" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
             <div class="missed-dialog-head">
                 <span class="missed-dialog-label">さっきの単語</span>
+                <span class="missed-dialog-again hidden" id="missed-dialog-again"></span>
                 <button type="button" class="icon-button" id="missed-dialog-speak" aria-label="発音を聞く">
                     <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
                 </button>
@@ -2137,7 +2175,16 @@
                     <div class="example-english" id="missed-dialog-example-en"></div>
                 </div>
             </div>
-            <button type="button" class="tg-btn tg-btn-primary missed-dialog-close" id="missed-dialog-close">閉じて続ける</button>
+            <div class="missed-dialog-foot">
+                <p class="missed-countdown" aria-hidden="true">
+                    <svg class="missed-ring" viewBox="0 0 26 26"><circle class="missed-ring-track" cx="13" cy="13" r="10"/><circle class="missed-ring-bar" cx="13" cy="13" r="10"/><text x="13" y="17" text-anchor="middle" id="missed-count">4</text></svg>
+                    タップでとめる
+                </p>
+                <p class="missed-swipe-hint" aria-hidden="true">上か下にスワイプで続ける</p>
+                <!-- Screen readers / keyboard: a real button to move on (visually hidden in the auto card). -->
+                <button type="button" class="tg-btn tg-btn-primary missed-dialog-close" id="missed-dialog-close">閉じて続ける</button>
+            </div>
+            <span class="missed-chev missed-chev-dn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
         </dialog>
 
         <section id="summary-section" class="summary hidden" aria-labelledby="summary-title">
@@ -2210,6 +2257,7 @@
 
         function setSessionChrome(sessionActive) {
             if (!sessionActive && typeof hideMissedStrip === "function") hideMissedStrip();
+            if (!sessionActive && document.getElementById("missed-dialog").open && document.getElementById("missed-dialog").classList.contains("is-auto")) document.getElementById("missed-dialog").close();
             if (!sessionActive && document.activeElement && document.activeElement.id === "kana-input") {
                 document.activeElement.blur();
             }
@@ -3562,9 +3610,9 @@
             currentIndex++;
             renderCard();
 
-            // Not seen yet: show it for a moment above the next card (tap for the full answer).
+            // Not seen yet: show the full answer card for a few seconds (tap to keep it).
             if (!wasRevealed && !sessionFinished) {
-                showMissedStrip(item, gap);
+                showMissedCard(item, gap);
             }
         }
 
@@ -3609,10 +3657,105 @@
 
         let refocusKanaAfterDialog = false;
 
-        function openMissedDialog() {
+        // ----- Auto answer card: counts down, fades away; tap stops it; swipe up/down to continue.
+        const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let missedCountTimer = null;
+        let missedCountLeft = 0;
+
+        function missedSeconds() {
+            const value = window.TangoSettings ? Number(TangoSettings.get("missedSeconds")) : 4;
+            return [4, 6, 8].includes(value) ? value : 4;
+        }
+
+        function stopMissedCountdown() {
+            clearInterval(missedCountTimer);
+            missedCountTimer = null;
+        }
+
+        function showMissedCard(item, gap = -1) {
+            if (sessionFinished || cardArea.classList.contains("hidden")) return;
+            missedStripItem = item;
+            const again = document.getElementById("missed-dialog-again");
+            again.textContent = againText(gap);
+            again.classList.toggle("hidden", gap < 0);
+            openMissedDialog(true);
+            const seconds = missedSeconds();
+            missedCountLeft = seconds;
+            document.getElementById("missed-count").textContent = seconds;
+            missedDialog.style.setProperty("--missed-ms", `${seconds * 1000}ms`);
+            missedDialog.classList.remove("is-counting");
+            void missedDialog.offsetWidth;  // restart the ring
+            missedDialog.classList.add("is-counting");
+            missedCountTimer = setInterval(() => {
+                missedCountLeft--;
+                if (missedCountLeft > 0) {
+                    document.getElementById("missed-count").textContent = missedCountLeft;
+                    return;
+                }
+                stopMissedCountdown();
+                leaveMissedCard(0);
+            }, 1000);
+        }
+
+        function pauseMissedCard() {
+            if (!missedDialog.classList.contains("is-auto") || missedDialog.classList.contains("is-paused")) return;
+            stopMissedCountdown();
+            missedDialog.classList.remove("is-counting");
+            missedDialog.classList.add("is-paused");
+            document.getElementById("card-label").textContent = "止めました。上か下にスワイプで続けます";
+        }
+
+        // direction: -1 up, 1 down, 0 fade in place
+        function leaveMissedCard(direction) {
+            if (!missedDialog.open || missedDialog.classList.contains("is-leaving")) return;
+            stopMissedCountdown();
+            missedDialog.classList.remove("is-dragging");
+            missedDialog.classList.add("is-leaving");
+            if (direction && !reduceMotion()) missedDialog.style.transform = `translateY(${direction * 70}vh)`;
+            setTimeout(() => missedDialog.close(), reduceMotion() ? 200 : 280);
+        }
+
+        // Drag the paused card up or down.
+        let missedDrag = null;
+        missedDialog.addEventListener("pointerdown", event => {
+            if (!missedDialog.classList.contains("is-auto") || event.target === missedDialog) return;
+            if (!missedDialog.classList.contains("is-paused")) {
+                pauseMissedCard();
+                return;
+            }
+            missedDrag = { y: event.clientY, t: performance.now(), dy: 0, id: event.pointerId };
+            try { missedDialog.setPointerCapture(event.pointerId); } catch (error) {}
+            missedDialog.classList.add("is-dragging");
+        });
+        missedDialog.addEventListener("pointermove", event => {
+            if (!missedDrag || event.pointerId !== missedDrag.id) return;
+            missedDrag.dy = event.clientY - missedDrag.y;
+            if (Math.abs(missedDrag.dy) > 4) missedDialog.style.transform = `translateY(${missedDrag.dy}px) rotate(${missedDrag.dy / 120}deg)`;
+        });
+        function endMissedDrag(event) {
+            if (!missedDrag || event.pointerId !== missedDrag.id) return;
+            const { dy, t } = missedDrag;
+            missedDrag = null;
+            const speed = Math.abs(dy) / Math.max(1, performance.now() - t);
+            if (Math.abs(dy) > 70 || (Math.abs(dy) > 24 && speed > 0.5)) {
+                leaveMissedCard(Math.sign(dy));
+            } else {
+                missedDialog.classList.remove("is-dragging");
+                missedDialog.style.transform = "";
+            }
+        }
+        missedDialog.addEventListener("pointerup", endMissedDrag);
+        missedDialog.addEventListener("pointercancel", endMissedDrag);
+
+        function openMissedDialog(auto = false) {
             const item = missedStripItem;
             if (!item) return;
             hideMissedStrip();
+            stopMissedCountdown();
+            missedDialog.classList.toggle("is-auto", auto);
+            missedDialog.classList.remove("is-paused", "is-counting", "is-leaving", "is-dragging");
+            missedDialog.style.transform = "";
+            if (!auto) document.getElementById("missed-dialog-again").classList.add("hidden");
             document.getElementById("missed-dialog-word").textContent = item.word || "";
             document.getElementById("missed-dialog-reading").textContent = item.reading || "";
             document.getElementById("missed-dialog-meaning").textContent = item.meaning || "";
@@ -3622,15 +3765,27 @@
             document.getElementById("missed-dialog-example-en").textContent = exampleEn;
             document.getElementById("missed-dialog-example").classList.toggle("hidden", !exampleJa && !exampleEn);
             refocusKanaAfterDialog = document.activeElement === kanaInput;
+            if (missedDialog.open) missedDialog.close();
             missedDialog.showModal();
+            if (auto) {
+                // Keep focus off the hidden button so a stray Enter doesn't skip it.
+                missedDialog.setAttribute("tabindex", "-1");
+                missedDialog.focus({ preventScroll: true });
+            }
         }
 
         missedStrip.addEventListener("click", openMissedDialog);
         document.getElementById("missed-dialog-close").addEventListener("click", () => missedDialog.close());
         missedDialog.addEventListener("click", event => {
-            if (event.target === missedDialog) missedDialog.close();  // tap outside
+            if (event.target === missedDialog) {  // tap outside
+                if (missedDialog.classList.contains("is-auto")) leaveMissedCard(0);
+                else missedDialog.close();
+            }
         });
         missedDialog.addEventListener("close", () => {
+            stopMissedCountdown();
+            missedDialog.classList.remove("is-auto", "is-paused", "is-counting", "is-leaving", "is-dragging");
+            missedDialog.style.transform = "";
             if (refocusKanaAfterDialog && !kanaInput.disabled) kanaInput.focus({ preventScroll: true });
         });
         document.getElementById("missed-dialog-speak").addEventListener("click", () => {
