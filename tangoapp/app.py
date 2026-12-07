@@ -611,13 +611,32 @@ def _build_vocabulary_suggestions(word, on_response=None):
     }
 
 
-def _build_example_result(word, reading, meaning, on_response=None):
-    """Generate an example while keeping example enrichment separate from Jisho."""
+def _build_example_result(word, reading, meaning, on_response=None, hint=False, mask=False):
+    """Generate an example while keeping example enrichment separate from Jisho.
+
+    hint: written for a quiz card, so the sentence must not give the reading away.
+    mask: also return the sentence with the word blanked out (for modes where the
+    word itself is the answer).
+    """
+    rules = ""
+    fields = "example and translation"
+    if hint:
+        rules += (
+            " The example is a study hint: write the word in the same script as supplied "
+            "(keep kanji as kanji), never add furigana, readings or romaji, and do not define the word."
+        )
+    if mask:
+        fields = "example, masked and translation"
+        rules += (
+            " Also return masked: the identical example sentence with the supplied word, "
+            "including any conjugated ending that belongs to it, replaced by ＿＿."
+        )
     messages = [
         {"role": "system", "content": (
             "You are a Japanese language tutor. Create one natural Japanese example sentence "
-            "that uses the supplied word naturally, plus a concise accurate English translation. "
-            "Return exactly one JSON object with string fields example and translation. "
+            "that uses the supplied word naturally, plus a concise accurate English translation."
+            + rules +
+            f" Return exactly one JSON object with string fields {fields}. "
             "No Markdown or additional text."
         )},
         {"role": "user", "content": (
@@ -634,6 +653,16 @@ def _build_example_result(word, reading, meaning, on_response=None):
         "translation": str(entry.get("translation", "")).strip(),
         "raw_output": raw_output,
     }
+    if mask:
+        masked = str(entry.get("masked", "")).strip()
+        # Fall back to a plain replace if the AI forgot the blank or left the word in.
+        if not masked or "＿" not in masked or (word and word in masked):
+            masked = result["example"].replace(word, "＿＿") if word else ""
+            # Conjugated verbs/adjectives (食べる → 食べた): blank the stem instead.
+            stem = re.sub(r"[ぁ-ゖ]+$", "", word or "")
+            if "＿" not in masked and len(stem) >= 1 and stem != word:
+                masked = re.sub(re.escape(stem) + r"[ぁ-ゖ]*", "＿＿", result["example"])
+        result["masked"] = masked if "＿" in masked else ""
     if not result["example"] or not result["translation"]:
         raise ValueError("The AI response did not include both example and translation.")
     return result
@@ -662,6 +691,8 @@ def _run_add_ai_job(job_id, operation, data):
             result = _build_example_result(
                 data["word"], data.get("reading", ""), data.get("meaning", ""),
                 mark_response_received,
+                hint=operation == "hint-example",
+                mask=operation == "hint-example" and bool(data.get("mask")),
             )
             complete_label = (
                 "例文ヒントを生成しました"
@@ -785,6 +816,7 @@ def start_vocabulary_hint():
         key: str(data.get(key, "")).strip()[:1500]
         for key in ("word", "reading", "meaning")
     }
+    bounded["mask"] = bool(data.get("mask"))
     return _start_add_ai_job("hint-example", bounded)
 
 

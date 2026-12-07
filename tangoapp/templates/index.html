@@ -1167,7 +1167,45 @@
             font-size: 12px;
             font-weight: 700;
         }
-        .mode-icon-random { background: var(--sakura-soft); color: var(--sakura-ink); }
+        .mode-option[data-mode="flip"] .mode-icon { font-size: 11px; letter-spacing: -0.02em; }
+
+        /* おまかせ: a separate one-tap start, below the normal choices */
+        .random-start {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-top: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            border: 1.5px dashed var(--sakura);
+            border-radius: var(--radius-md);
+            background: transparent;
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+        }
+        .random-start:hover { background: var(--sakura-soft); }
+        .random-start:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .random-start-icon { flex: none; width: 40px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--sakura-soft); color: var(--sakura-ink); }
+        .random-start-text { display: flex; flex-direction: column; gap: 2px; }
+        .random-start-text strong { font-size: 16px; line-height: 22px; font-weight: 600; }
+        .random-start-text span { color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+
+        /* カード mode: no typing, just tap to turn the card and swipe */
+        .flip-hint {
+            margin: var(--space-3) auto 0;
+            padding: 6px 14px;
+            width: fit-content;
+            border-radius: var(--radius-pill);
+            background: var(--sakura-soft);
+            color: var(--sakura-ink);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .card.is-flipping { animation: card-flip .32s ease; }
+        @keyframes card-flip { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
+        @media (prefers-reduced-motion: reduce) { .card.is-flipping { animation: none; } }
         .mode-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
         .mode-text strong { font-size: 16px; line-height: 22px; font-weight: 600; }
         .mode-text span { color: var(--ink-muted); font-size: 12px; line-height: 16px; }
@@ -1487,7 +1525,7 @@
             .level-picker h2 { font-size: 24px; line-height: 30px; margin-bottom: var(--space-1); }
             .back-button { margin-bottom: var(--space-1); }
             .mode-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
-            .mode-option { min-height: 56px; padding: var(--space-2) var(--space-3); gap: var(--space-2); }
+            .mode-option { min-height: 52px; padding: var(--space-2) var(--space-3); gap: var(--space-2); }
             .mode-option[aria-checked="true"] { padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px); }
             .mode-icon { min-width: 34px; height: 30px; font-size: 11px; }
             .mode-text strong { font-size: 15px; line-height: 20px; }
@@ -1498,6 +1536,12 @@
             .level-button strong { font-size: 11px; line-height: 16px; white-space: nowrap; letter-spacing: -0.02em; }
             .level-button span { font-size: 13px; }
             .level-note { display: none; }
+            .random-start { margin-top: var(--space-2); padding: 6px var(--space-3); }
+            .random-start-icon { width: 34px; height: 30px; }
+            .random-start-text strong { font-size: 15px; line-height: 20px; }
+            .random-start-text span { font-size: 11px; line-height: 14px; }
+            @media (max-height: 700px) { .random-start-text span { display: none; } }
+            body.in-session .flip-hint { margin-top: var(--space-2); }
             .line-grid { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; }
             .line-chip { flex: none; width: 72px; scroll-snap-align: start; }
             .line-styles { gap: 6px; margin-top: var(--space-2); }
@@ -1861,9 +1905,9 @@
                     <span class="mode-icon" aria-hidden="true">あ→漢</span>
                     <span class="mode-text"><strong>漢字</strong><span>読みを見て、漢字を選ぶ</span></span>
                 </button>
-                <button type="button" class="mode-option" role="radio" data-mode="random">
-                    <span class="mode-icon mode-icon-random" aria-hidden="true"><svg class="tg-icon"><use href="#i-shuffle"/></svg></span>
-                    <span class="mode-text"><strong>ランダム</strong><span>毎回どれかを自動で選ぶ</span></span>
+                <button type="button" class="mode-option" role="radio" data-mode="flip">
+                    <span class="mode-icon" aria-hidden="true">めくる</span>
+                    <span class="mode-text"><strong>カード</strong><span>漢字を見て、スワイプで答える</span></span>
                 </button>
             </div>
 
@@ -1889,6 +1933,11 @@
                     <span>80語まで</span>
                 </button>
             </div>
+
+            <button type="button" class="random-start" id="random-start">
+                <span class="random-start-icon" aria-hidden="true"><svg class="tg-icon"><use href="#i-shuffle"/></svg></span>
+                <span class="random-start-text"><strong>おまかせで開始</strong><span>モードも単語数もランダム</span></span>
+            </button>
 
             <p class="level-note">単語はランダムな順番で出題され、学習済みのセッションを完了してから次の単語へ進みます。同じ単語が一巡する前に繰り返し出にくくなります。</p>
         </section>
@@ -1984,6 +2033,7 @@
                     </div>
                 </div>
 
+                <p class="flip-hint hidden" id="flip-hint" aria-hidden="true"></p>
                 <div class="kana-answer" id="kana-answer">
                     <label class="kana-label" for="kana-input" id="kana-label">読みをひらがなで</label>
                     <div class="kana-row">
@@ -2032,7 +2082,7 @@
         </section>
 
         <div class="mode-reveal hidden" id="mode-reveal" role="status" aria-live="polite">
-            <p class="mode-reveal-kicker">ランダムモード</p>
+            <p class="mode-reveal-kicker">おまかせ</p>
             <div class="mode-cards" aria-hidden="true">
                 <div class="mode-card mode-card-left"></div>
                 <div class="mode-card mode-card-right"></div>
@@ -2460,6 +2510,8 @@
             exampleHintStatus.textContent = "";
             exampleHintDots.classList.add("hidden");
             exampleHintSentence.textContent = "";
+            exampleHintFull = "";
+            exampleHintMasked = "";
             exampleHintTranslation.textContent = "";
             exampleHintTranslation.classList.add("hidden");
             exampleHintTranslationButton.classList.add("hidden");
@@ -2467,6 +2519,28 @@
             exampleHintButton.disabled = false;
             exampleHintButton.textContent = "AIで例文ヒントを生成";
             lastObservedExampleHintStage = "sending";
+        }
+
+        // In 意味から and 漢字 the word itself is the answer, so the hint sentence
+        // shows it as ＿＿ until the answer is revealed.
+        let exampleHintFull = "";
+        let exampleHintMasked = "";
+        function hintNeedsMask() { return cardMode === "meaning" || cardMode === "kanji"; }
+        function maskedHint(result, item) {
+            let masked = String(result.masked || "");
+            if (!masked.includes("＿") || masked.includes(item.word)) masked = String(result.example || "").split(item.word).join("＿＿");
+            if (!masked.includes("＿")) {
+                const stem = String(item.word).replace(/[ぁ-ゖ]+$/, "");
+                if (stem && stem !== item.word) masked = masked.replace(new RegExp(stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[ぁ-ゖ]*", "g"), "＿＿");
+            }
+            if (!masked.includes("＿")) {
+                const reading = firstReadingOf(item);
+                if (reading) masked = masked.split(reading).join("＿＿");
+            }
+            return masked.includes("＿") ? masked : null;   // null: couldn't hide the word
+        }
+        function unmaskHint() {
+            if (exampleHintMasked && exampleHintFull) exampleHintSentence.textContent = exampleHintFull;
         }
 
         async function loadExampleHint(item) {
@@ -2492,7 +2566,8 @@
                     body: JSON.stringify({
                         word: item.word,
                         reading: item.reading || "",
-                        meaning: item.meaning || ""
+                        meaning: item.meaning || "",
+                        mask: hintNeedsMask()
                     })
                 });
                 const started = await response.json();
@@ -2525,7 +2600,10 @@
                         if (!result.example) {
                             throw new Error("AI応答に例文が含まれていませんでした。");
                         }
-                        exampleHintSentence.textContent = result.example;
+                        exampleHintFull = result.example;
+                        exampleHintMasked = hintNeedsMask() ? maskedHint(result, item) : "";
+                        if (exampleHintMasked === null) exampleHintMasked = "（答えが入るため、例文は答えのあとで表示します）";
+                        exampleHintSentence.textContent = (exampleHintMasked && !answerRevealed) ? exampleHintMasked : exampleHintFull;
                         if (result.translation) {
                             exampleHintTranslation.textContent = result.translation;
                             exampleHintTranslationButton.classList.remove("hidden");
@@ -2704,12 +2782,15 @@
         const MODES = {
             reading: { label: "読み", desc: "漢字を見て、読みを入力" },
             meaning: { label: "意味から", desc: "英語を見て、日本語を思い出す" },
-            kanji: { label: "漢字", desc: "読みを見て、漢字を選ぶ" }
+            kanji: { label: "漢字", desc: "読みを見て、漢字を選ぶ" },
+            flip: { label: "カード", desc: "漢字を見て、スワイプで答える" }
         };
+        const RANDOM_SIZES = [10, 20, 40, 80];
+        let randomSession = null;   // { mode, size } when おまかせ started this session
         const MODE_KEY = "tango-study-mode-v1";
         let selectedMode = "reading";
         try { selectedMode = localStorage.getItem(MODE_KEY) || "reading"; } catch (e) {}
-        if (selectedMode !== "random" && !MODES[selectedMode]) selectedMode = "reading";
+        if (!MODES[selectedMode]) selectedMode = "reading";   // old "random" setting → 読み
         let sessionMode = "reading";   // the mode this session uses (random resolves to one)
         let cardMode = "reading";      // the current card (falls back to 読み if the card can't do the mode)
         let sessionStartedAt = 0;
@@ -2887,6 +2968,7 @@
             document.getElementById("line-start").classList.toggle("hidden", !byLine);
             document.querySelector(".level-options").classList.toggle("hidden", byLine);
             document.getElementById("level-subheading").classList.toggle("hidden", byLine);
+            document.getElementById("random-start").classList.toggle("hidden", byLine);
             document.getElementById("mode-options").classList.toggle("hidden", byLine && selectedLineStyle === "next");
             document.querySelectorAll(".line-style").forEach(option => {
                 option.setAttribute("aria-checked", String(option.dataset.style === selectedLineStyle));
@@ -3049,10 +3131,10 @@
         // Random mode: a slot reel spins and lands on the chosen mode.
         const modeReveal = document.getElementById("mode-reveal");
 
-        function revealMode(mode, done) {
+        function revealMode(mode, done, count) {
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             document.getElementById("mode-card-label").textContent = MODES[mode].label;
-            document.getElementById("mode-reveal-name").textContent = `${MODES[mode].label}モード`;
+            document.getElementById("mode-reveal-name").textContent = count ? `${MODES[mode].label}モード · ${count}語` : `${MODES[mode].label}モード`;
             document.getElementById("mode-reveal-desc").textContent = MODES[mode].desc;
             modeReveal.classList.remove("hidden", "is-spinning", "is-landed", "is-leaving");
 
@@ -3322,6 +3404,7 @@
             }
 
             answerRevealed = true;
+            unmaskHint();
             answerShownAsFeedback = asMissedFeedback;
             currentTutorItem = item;
             tutorControls.classList.remove("hidden");
@@ -3373,13 +3456,15 @@
             hideAnswer();
             renderPrompt(item);
             resetExampleHintForNewCard();
+            // 次の駅: a sentence about the station would give the answer away.
+            document.getElementById("example-hint-controls").classList.toggle("hidden", cardMode === "next");
 
             answerRevealed = false;
             answerShownAsFeedback = false;
             typedResult = null;
             cardLabel.textContent = cardMode === "kanji"
                 ? "正しい漢字をえらんでください"
-                : "読みを入力してください";
+                : cardMode === "flip" ? "タップで答えを見る" : "読みを入力してください";
             setActionLabels("unanswered");
             resetKanaAnswer(item);
 
@@ -3397,6 +3482,7 @@
 
             if (!answerRevealed) {
                 showAnswer(currentDeck[currentIndex]);
+                if (cardMode === "flip") { setFlipHint("back"); flipCardAnimation(); }
                 return;
             }
 
@@ -3404,11 +3490,19 @@
                 hideAnswer();
                 renderPrompt(currentDeck[currentIndex]);
                 answerRevealed = false;
+                if (exampleHintMasked) exampleHintSentence.textContent = exampleHintMasked;
                 cardLabel.textContent = cardMode === "kanji"
                     ? "正しい漢字をえらんでください"
-                    : "読みを入力してください";
+                    : cardMode === "flip" ? "タップで答えを見る" : "読みを入力してください";
                 setActionLabels("unanswered");
+                if (cardMode === "flip") { setFlipHint("front"); flipCardAnimation(); }
             }
+        }
+
+        function flipCardAnimation() {
+            flashcard.classList.remove("is-flipping", "is-entering");
+            void flashcard.offsetWidth;
+            flashcard.classList.add("is-flipping");
         }
 
         function recordMissed(item) {
@@ -3561,6 +3655,13 @@
                 firstRoundRemembered.add(item.word);
             } else {
                 correctedWords.add(item.word);
+            }
+
+            // カード mode: one swipe is enough (the learner already flipped the card if they wanted to).
+            if (cardMode === "flip") {
+                currentIndex++;
+                renderCard();
+                return;
             }
 
             // Correct answers also reveal the definition and example.
@@ -4052,6 +4153,10 @@
             }
             // The shuffle bag has already advanced in finishSession(), so the next
             // session prefers unseen words until the current cycle is exhausted.
+            if (randomSession) {
+                startSession(randomSession.size, null, randomSession.mode);
+                return;
+            }
             startSession(selectedLevelSize);
         }
 
@@ -4151,10 +4256,7 @@
             sessionFinished = false;
             sessionCounted = false;
             sessionStartedAt = Date.now();
-            const keys = Object.keys(MODES);
-            sessionMode = forcedMode || (selectedMode === "random"
-                ? keys[Math.floor(Math.random() * keys.length)]
-                : selectedMode);
+            sessionMode = forcedMode || selectedMode;
 
             levelSection.classList.add("hidden");
             summarySection.classList.add("hidden");
@@ -4166,14 +4268,24 @@
             cardArea.classList.remove("hidden");
 
             renderCard();
-            if (selectedMode === "random" && !forcedMode) {
+            if (randomSession && randomSession.reveal) {
+                randomSession.reveal = false;
                 revealMode(sessionMode, () => {
                     sessionStartedAt = Date.now();
-                    if (cardMode !== "kanji" && window.matchMedia("(pointer: fine)").matches) {
+                    if (cardMode !== "kanji" && cardMode !== "flip" && window.matchMedia("(pointer: fine)").matches) {
                         kanaInput.focus({ preventScroll: true });
                     }
-                });
+                }, currentDeck.length);
             }
+        }
+
+        // おまかせ: random mode and random word count, with the card-shuffle reveal.
+        function startRandomSession() {
+            const keys = Object.keys(MODES);
+            const mode = keys[Math.floor(Math.random() * keys.length)];
+            const size = RANDOM_SIZES[Math.floor(Math.random() * RANDOM_SIZES.length)];
+            randomSession = { mode, size, reveal: true };
+            startSession(size, null, mode);
         }
 
         async function fetchDeck(deckId) {
@@ -4304,9 +4416,11 @@
 
         document.querySelectorAll(".level-button").forEach(button => {
             button.addEventListener("click", () => {
+                randomSession = null;
                 startSession(Number(button.dataset.size));
             });
         });
+        document.getElementById("random-start").addEventListener("click", startRandomSession);
 
         document.addEventListener("keydown", event => {
             if (
@@ -4478,7 +4592,10 @@
                 if (document.activeElement === kanaInput) kanaInput.blur();
             }
             kanaLabel.textContent = cardMode === "meaning" ? "日本語の読みを入力" : "読みをひらがなで";
-            kanaExpected = choosing ? [] : readingAlternatives(item);
+            const flipping = cardMode === "flip";
+            if (flipping && document.activeElement === kanaInput) kanaInput.blur();
+            setFlipHint(flipping ? "front" : null);
+            kanaExpected = (choosing || flipping) ? [] : readingAlternatives(item);
             kanaInput.value = "";
             kanaInput.disabled = kanaExpected.length === 0;
             kanaAnswer.classList.toggle("hidden", kanaExpected.length === 0);
@@ -4487,6 +4604,12 @@
             if (kanaExpected.length && (document.activeElement === kanaInput || window.matchMedia("(pointer: fine)").matches)) {
                 kanaInput.focus({ preventScroll: true });
             }
+        }
+
+        const flipHint = document.getElementById("flip-hint");
+        function setFlipHint(state) {
+            flipHint.classList.toggle("hidden", !state);
+            flipHint.textContent = state === "back" ? "← もう一回 ／ 覚えた →" : "タップでめくる";
         }
 
         function updateKanaCheck(result) {
