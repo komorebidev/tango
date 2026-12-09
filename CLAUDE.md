@@ -9,7 +9,7 @@ House rules from the owner. Follow them on every request.
   - `bicep/ACCOUNTS-SETUP.md` and `bicep/README.md` for anything about Azure or accounts
   - the Tango design system page for anything visual
 - **Show mockups and options before building** anything visual. Wait for a pick.
-- **No scrolling on phone screens** (iPhone 393×852 with larger text). Only 記録 (stats) may scroll.
+- **No scrolling on phone screens** (iPhone 393×852 with larger text). Only 記録 (stats) may scroll. The deck page is the one other exception: the page stays fixed and only its word list scrolls inside it.
 - **Design:** use the colour names in `tangoapp/static/tango.css`, never raw colour codes. No text below 12px. White text never goes on `sakura-ink`; use `brand-fill`.
 - **Don't add properties to `stations.json`.**
 - **Interface text goes in both language files.** Never write text directly into a page or script: add a key to `tangoapp/i18n/ja.json` and `tangoapp/i18n/en.json`, then use `{{ t("key") }}` (templates), `t("key")` (scripts) or `t("key")` from `i18n` (Python). English plurals use `"1 word|{n} words"`. Japanese phones get Japanese; everything else gets English. AI hints and explanations, deck content and station names stay Japanese. Check that both languages fit without scrolling.

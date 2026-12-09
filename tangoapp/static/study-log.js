@@ -9,7 +9,7 @@
     const MAX_SESSIONS = 3000;
 
     function emptyLog() {
-        return { v: 1, answers: [], sessions: [], items: {} };
+        return { v: 1, answers: [], sessions: [], items: {}, moves: {} };
     }
 
     function read() {
@@ -20,6 +20,7 @@
             if (!log || !Array.isArray(log.answers)) return emptyLog();
             log.sessions = Array.isArray(log.sessions) ? log.sessions : [];
             log.items = log.items && typeof log.items === "object" ? log.items : {};
+            log.moves = log.moves && typeof log.moves === "object" ? log.moves : {};
             return log;
         } catch (error) {
             return emptyLog();
@@ -84,11 +85,53 @@
         write(log);
     }
 
+    // Cards edited in the deck page: moves["deck|old"] = { to: "deck|new" or null (deleted), at }.
+    // History follows the card to its new spelling or deck; a deleted card's history is ignored.
+    function resolveKey(log, key) {
+        for (let hops = 0; hops < 20; hops++) {
+            const move = log.moves && log.moves[key];
+            if (!move || move.to === key) return key;
+            if (move.to === null) return null;
+            key = move.to;
+        }
+        return key;
+    }
+
+    function setMove(log, from, to) {
+        log.moves[from] = { to, at: Date.now() };
+        if (to) delete log.moves[to];   // the new place is a live card again (e.g. undo)
+    }
+
+    // The deck page changed a card: follow it (new word or deck), or forget it (deleted).
+    function moveItem(fromDeck, fromWord, toDeck, toWord, item) {
+        const log = read();
+        const from = itemKey(fromDeck, fromWord);
+        const to = toWord ? itemKey(toDeck, toWord) : null;
+        if (from !== to) setMove(log, from, to);
+        if (to && item) {
+            log.items[to] = Object.assign({}, log.items[from] || {}, {
+                word: item.word, reading: item.reading || "", meaning: item.meaning || "",
+                example: item.example || "", translation: item.translation || "", deck: toDeck
+            });
+        }
+        if (from !== to) delete log.items[from];
+        write(log);
+    }
+
+    // Undo a delete: the card is back.
+    function restoreItem(deck, word) {
+        const log = read();
+        const key = itemKey(deck, word);
+        log.moves[key] = { to: key, at: Date.now() };
+        write(log);
+    }
+
     function historyByWord(log, deck) {
         const map = new Map();
         for (const a of log.answers) {
-            if (deck && a[1] !== deck) continue;
-            const key = itemKey(a[1], a[2]);
+            const key = resolveKey(log, itemKey(a[1], a[2]));
+            if (!key) continue;
+            if (deck && key.slice(0, key.indexOf("|")) !== deck) continue;
             if (!map.has(key)) map.set(key, []);
             map.get(key).push(a[3]);
         }
@@ -195,6 +238,7 @@
             if (!seenSessions.has(`${s[0]}|${s[1]}`)) log.sessions.push(s);
         });
         Object.assign(log.items, incoming.items || {});
+        Object.assign(log.moves, incoming.moves || {});
         log.answers.sort((a, b) => a[0] - b[0]);
         log.sessions.sort((a, b) => a[0] - b[0]);
         write(log);
@@ -204,6 +248,8 @@
     window.TangoLog = {
         recordAnswer,
         amendLastAnswer,
+        moveItem,
+        restoreItem,
         recordSession,
         strugglingItems,
         strugglingWordSet,

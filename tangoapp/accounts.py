@@ -622,6 +622,18 @@ def login_page():
     return render_template("login.html", login_url="/.auth/login/aad?post_login_redirect_uri=" + quote(next_path, safe=""))
 
 
+@bp.route("/deck/<deck_id>")
+def deck_page(deck_id):
+    """Every card in one deck, to search and edit (accounts only; the gate handles sign-in)."""
+    if not ACCOUNTS_ENABLED:
+        return redirect("/")
+    user = current_user()
+    ensure_user(user)
+    if get_deck(user["id"], deck_id) is None:
+        return redirect("/")
+    return render_template("deck.html")
+
+
 @bp.route("/not-invited")
 def not_invited_page():
     user = current_user() if ACCOUNTS_ENABLED else None
@@ -815,6 +827,145 @@ def api_import_undo(user, deck_id):
     write_deck_words(user["id"], row["RowKey"], words)
     store().blob_delete(name)
     return jsonify({"count": len(words)})
+
+
+# --------------------------------------------------------------------------- editing single words
+
+WORD_FIELDS = ("word", "reading", "meaning", "example", "translation")
+
+
+def _word_rows(user_id, deck_id):
+    rows = store().query("words", _words_pk(user_id, deck_id))
+    rows.sort(key=lambda row: int(row.get("pos", 0)))
+    return rows
+
+
+def _row_entry(row):
+    try:
+        return json.loads(row["data"])
+    except (KeyError, ValueError):
+        return None
+
+
+def _recount(user_id, deck_id):
+    _set_deck_count(user_id, deck_id, len(store().query("words", _words_pk(user_id, deck_id))))
+
+
+def _clean_entry(data, base=None):
+    """The edited card: the five fields from the form, any other keys kept from before."""
+    entry = dict(base or {})
+    for field in WORD_FIELDS:
+        if field in data:
+            value = str(data.get(field) or "").strip()
+            if value:
+                entry[field] = value[:2000]
+            else:
+                entry.pop(field, None)
+    missing = [field for field in ("word", "reading", "meaning") if not entry.get(field)]
+    return entry, missing
+
+
+def _taken_elsewhere(user_id, word, skip=None):
+    """Another card (in any deck) already uses this word. skip = (deck_id, word_id) of the card itself."""
+    for deck in list_decks(user_id):
+        row = store().get("words", _words_pk(user_id, deck["id"]), word_key(word))
+        if row and (deck["id"], row["RowKey"]) != skip:
+            return deck
+    return None
+
+
+@bp.route("/api/decks/<deck_id>/words", methods=["GET"])
+@login_required
+def api_deck_words(user, deck_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    words = []
+    for word_row in _word_rows(user["id"], row["RowKey"]):
+        entry = _row_entry(word_row)
+        if entry:
+            words.append(dict(entry, id=word_row["RowKey"]))
+    return jsonify({"deck": _deck_out(row, len(words)), "words": words})
+
+
+@bp.route("/api/decks/<deck_id>/words", methods=["POST"])
+@login_required
+def api_add_deck_word(user, deck_id):
+    """Put a card back (undo a delete) or add one."""
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    entry, missing = _clean_entry((request.get_json(silent=True) or {}).get("entry") or {})
+    if missing:
+        return jsonify({"error": t("edit.required")}), 400
+    # Only this deck: other decks may already share a word (older lists did).
+    if store().get("words", _words_pk(user["id"], row["RowKey"]), word_key(entry["word"])):
+        return jsonify({"error": t("edit.duplicate", word=entry["word"], deck=row.get("name", ""))}), 409
+    add_word(user["id"], row["RowKey"], entry)
+    return jsonify({"id": word_key(entry["word"]), "entry": entry}), 201
+
+
+@bp.route("/api/decks/<deck_id>/words/<word_id>", methods=["PUT"])
+@login_required
+def api_update_deck_word(user, deck_id, word_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    pk = _words_pk(user["id"], row["RowKey"])
+    old = store().get("words", pk, _safe_key(word_id))
+    if old is None:
+        return jsonify({"error": t("edit.notFound")}), 404
+    before = _row_entry(old) or {}
+    entry, missing = _clean_entry(request.get_json(silent=True) or {}, base=before)
+    if missing:
+        return jsonify({"error": t("edit.required")}), 400
+    new_id = word_key(entry["word"])
+    if new_id != old["RowKey"]:
+        other = _taken_elsewhere(user["id"], entry["word"], skip=(row["RowKey"], old["RowKey"]))
+        if other:
+            return jsonify({"error": t("edit.duplicate", word=entry["word"], deck=other["name"])}), 409
+    store().upsert_many("words", [_word_entity(user["id"], row["RowKey"], entry, int(old.get("pos", 0)))])
+    if new_id != old["RowKey"]:
+        store().delete_many("words", pk, [old["RowKey"]])
+    return jsonify({"id": new_id, "entry": entry, "before": before})
+
+
+@bp.route("/api/decks/<deck_id>/words/<word_id>", methods=["DELETE"])
+@login_required
+def api_delete_deck_word(user, deck_id, word_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    pk = _words_pk(user["id"], row["RowKey"])
+    old = store().get("words", pk, _safe_key(word_id))
+    if old is None:
+        return jsonify({"error": t("edit.notFound")}), 404
+    store().delete_many("words", pk, [old["RowKey"]])
+    _recount(user["id"], row["RowKey"])
+    return jsonify({"entry": _row_entry(old)})
+
+
+@bp.route("/api/decks/<deck_id>/words/<word_id>/move", methods=["POST"])
+@login_required
+def api_move_deck_word(user, deck_id, word_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    target_id = str((request.get_json(silent=True) or {}).get("to") or "")
+    target = get_deck(user["id"], target_id)
+    if target is None or target["RowKey"] == row["RowKey"]:
+        return jsonify({"error": t("err.deckNotFound")}), 404
+    pk = _words_pk(user["id"], row["RowKey"])
+    old = store().get("words", pk, _safe_key(word_id))
+    if old is None:
+        return jsonify({"error": t("edit.notFound")}), 404
+    entry = _row_entry(old)
+    if store().get("words", _words_pk(user["id"], target["RowKey"]), old["RowKey"]):
+        return jsonify({"error": t("edit.duplicate", word=entry["word"], deck=target.get("name", ""))}), 409
+    add_word(user["id"], target["RowKey"], entry)
+    store().delete_many("words", pk, [old["RowKey"]])
+    _recount(user["id"], row["RowKey"])
+    return jsonify({"entry": entry, "to": _deck_out(target)})
 
 
 @bp.route("/api/progress", methods=["GET"])

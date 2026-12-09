@@ -9,6 +9,23 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-09 · Edit decks and cards in the app
+
+- **Idea:** Now that the decks live in Cosmos DB, edit them right in Tango instead of export → edit → import.
+- **Asked for:**
+  - Option A: a deck page with every word, opened from the deck's ⋯ menu.
+  - A list that scrolls inside a fixed page.
+  - An "add example with AI" button for cards without one.
+- **Changed:**
+  - **Deck page:** ⋯ → 単語を見る・編集 (View and edit words) opens `/deck/<id>`. It has search, filters (すべて / 苦手 / 例文なし) and ＋ 単語を追加, which saves into that deck.
+  - **Edit sheet:** tap a card to edit the word, reading, meaning, example and translation.
+    - When the example is empty, 「AIで例文を作成」 fills in an example and translation for you to check before saving.
+    - Offline, the button is greyed out.
+  - **Move and delete:** move a card to another deck, or delete it with a 元に戻す (undo) toast.
+  - **Progress follows the card:** when you rename or move a card, its history and 苦手 status go with it. A deleted card's history is ignored. This syncs across devices.
+  - **New API:** `/api/decks/<id>/words` (list, add) and `/api/decks/<id>/words/<word>` (edit, delete, move). Deck counts stay correct.
+  - **Language and layout:** all text is in both language files, and both languages fit on the iPhone SE.
+
 ## 2026-12-09 · English interface (follows the phone's language)
 
 - **Idea:** Show Tango in the phone's language. Does that mean translating every language and every asset?

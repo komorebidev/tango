@@ -81,6 +81,15 @@
         try { return JSON.parse(localStorage.getItem(BASE_KEY) || "null"); } catch (error) { return null; }
     }
 
+    // Card moves from the deck page: the newest change to each card wins.
+    function mergeMoves(a, b) {
+        const out = Object.assign({}, a || {});
+        Object.entries(b || {}).forEach(([key, move]) => {
+            if (!out[key] || (move && move.at >= (out[key].at || 0))) out[key] = move;
+        });
+        return out;
+    }
+
     function mergeLogs(a, b) {
         if (!a) return b || null;
         if (!b) return a;
@@ -94,7 +103,8 @@
             v: 1,
             answers: [...answers.values()].sort((x, y) => x[0] - y[0]).slice(-20000),
             sessions: [...sessions.values()].sort((x, y) => x[0] - y[0]).slice(-3000),
-            items: Object.assign({}, a.items || {}, b.items || {})
+            items: Object.assign({}, a.items || {}, b.items || {}),
+            moves: mergeMoves(a.moves, b.moves)
         };
     }
 

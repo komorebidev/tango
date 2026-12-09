@@ -91,6 +91,7 @@
         const { element, close } = ui().sheet(`
             <h2>${esc(deck.name)}</h2>
             <p class="tg-sheet-sub">${t("count.words", { n: deck.count || 0 })}</p>
+            <button type="button" class="tg-menu-row" data-act="words"><span class="tg-menu-icon">☰</span><span>${t("edit.menu")}<small>${t("edit.menuSub")}</small></span></button>
             <button type="button" class="tg-menu-row" data-act="rename"><span class="tg-menu-icon">✎</span>${t("deck.rename")}</button>
             <button type="button" class="tg-menu-row" data-act="line" role="switch" aria-checked="${deck.lineMode}"><span class="tg-menu-icon">🚇</span><span>${t("deck.lineMode")}<small>${t("deck.lineModeSub")}</small></span><span class="tg-switch${deck.lineMode ? " is-on" : ""}" aria-hidden="true"></span></button>
             <button type="button" class="tg-menu-row" data-act="export"><span class="tg-menu-icon">↓</span><span>${t("deck.export")}<small>${t("deck.exportSub")}</small></span></button>
@@ -114,6 +115,7 @@
             }
             close();
             if (act === "rename") openRename(deckId);
+            if (act === "words") { location.href = `/deck/${encodeURIComponent(deckId)}`; return; }
             if (act === "export") exportDeck(deckId).catch(error => ui().toast(t("err.export"), error.message));
             if (act === "import") pickFile(file => importIntoDeck(deckId, file));
             if (act === "delete") confirmDelete(deckId);
