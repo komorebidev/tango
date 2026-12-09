@@ -11,7 +11,7 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **Vocabulary Discovery** — Select unfamiliar words from generated reading passages and add them to your database.
 - **Accounts** — Sign in with an email code (no password). Anyone who signs up gets their own private decks and progress (or switch to invite-only later with the setup script), synced across iPhone, iPad and Safari. Make, rename, colour and delete decks from the ⋯ menu (deleting saves a backup first). Export a deck as JSON, edit it anywhere (even with an AI), and import it back with a preview and undo. 路線モード turns on the station features for any deck. The splash says hello by first name (おはよう/こんにちは/こんばんは), taken from the account's First name in External ID. Off until set up: see `bicep/ACCOUNTS-SETUP.md` (step-by-step, including creating the External ID tenant, and a list of problems hit during setup and their fixes). **⚠️ Future work:** sign-in runs without a client secret for now (works, nothing to renew, but not Microsoft's recommended setup); switching is described in that guide.
 - **Multiple Decks** — My vocabulary, Common, School, and 駅名 (all Tokyo Metro and Toei subway stations).
-- **Type the Reading** — Type the kana for each card and tap ⏎ (or 改行) to check. Or just swipe: right = remembered, left = again (the full answer card pops up for a few seconds, then fades away; tap it to stop the timer, then swipe up or down to continue. Seconds: 設定 → まちがえた単語の表示時間, default 4).
+- **Type the Reading** — Type the kana in one simple field on a line (it shows how many letters, like 2 / 3 文字) and tap ⏎ (or 改行) to check. Wrong letters get underlined. Or just swipe: right = remembered, left = again (the full answer card pops up for a few seconds, then fades away; tap it to stop the timer, then swipe up or down to continue. Seconds: 設定 → まちがえた単語の表示時間, default 4).
 - **Reading Flash** — In カード mode, if you swipe 覚えた without flipping, the word's reading floats up and fades for a moment.
 - **Start a Session** — Pick a deck, then ① a mode and ② a word count (remembered), and tap the big はじめる button.
 - **Study Modes** — 読み (kanji → type the reading), 意味から (English → type the reading), 漢字 (reading → pick the kanji from 4 words in the same deck), or カード (see the kanji, tap to flip, swipe right if you knew it — no typing). おまかせで開始 picks a random mode and word count with a card-shuffle animation. AI hints hide the word (＿＿) in 意味から and 漢字 until you see the answer.
@@ -60,13 +60,17 @@ Azure authentication uses Microsoft Entra managed identity.
 
 ## Design
 
-Colors, fonts and shared components live in `tangoapp/static/tango.css`. Study log: `static/study-log.js`. Mascots: `static/mascot.js`. Settings: `static/settings.js`. Sounds: `static/sound.js`. Subway lines: `static/lines.js`. Offline: `static/sw.js`.
+Colors, fonts and shared components live in `tangoapp/static/tango.css`. They follow the **Tango design system** (a separate Claude design system page): use its colour names, never raw colour codes, and no text smaller than 12px. Study log: `static/study-log.js`. Mascots: `static/mascot.js`. Settings: `static/settings.js`. Sounds: `static/sound.js`. Subway lines: `static/lines.js`. Offline: `static/sw.js`.
 
 ## Deployment
 
 Every push to `main` deploys to Azure automatically (`.github/workflows/deploy.yml`). Changes to only `.json` or `.md` files don't trigger a deploy.
 
 To set up the same for another Flask app, run `setup-github-deploy.ps1` once.
+
+## Change log
+
+Every push is written down in `CHANGELOG.md`: the idea, what was asked for in the end, and what changed.
 
 ## License
 

@@ -1,0 +1,86 @@
+# Change log
+
+One entry per push, newest first. Each entry has three parts:
+- **Idea:** what started it
+- **Asked for:** what was requested in the end
+- **Changed:** what actually changed
+
+Root `.md` and `.json` files don't trigger a deploy, so updating this file is free.
+
+---
+
+## 2026-12-09 · Design system clean-up and a single reading field
+
+- **Idea:** Review the Tango design system. The boxes-per-letter reading input broke while the Japanese keyboard was still converting.
+- **Asked for:** Fix what the review found, switch the reading input to design option B (one field on a notebook line with a letter counter), update the design system and all docs, and keep a change log from now on.
+- **Changed:**
+  - **Reading field:** one normal text field on a line. Shows `3 文字` before typing and `2 / 3 文字` while typing. After a wrong answer, the wrong letters are underlined. The line turns sage when correct.
+  - **New colour names in `tango.css`:**
+    - `ok-ink` and `miss-ink` for green and red text
+    - `danger` for the delete button
+    - `brand-fill` for the splash and the ⏎ button
+    - three tints for the import preview
+  - **Dark-mode fixes:** step numbers, おすすめ-style badges, the "missed" pill and the ⏎ button were white text on light pink in dark mode. They now use `brand-fill`.
+  - **Delete button:** now `danger` (6.3:1). It was 4.49:1 before.
+  - **"Missing" pill:** readable now (5.1:1). It was 3.5:1 before.
+  - **Text size:** nothing is smaller than 12px any more. 24 places were 10–11px.
+  - **Design system page:** new colours, the 12px minimum, a *Patterns* section (reading field, splash, missed-word card, sheets, dialogs, settings, login), and updated tab bar, answer buttons, deck cards, word count picker, flashcard modes and icons.
+  - **This change log:** started, and `CLAUDE.md` added with the house rules (docs every time, change log every push).
+
+## 2026-12-09 · Docs: Cosmos DB backup status, deploys explained
+
+- **Idea:** "How do I know backups work?" and "does the script deploy the app code?"
+- **Asked for:** Put both in the docs.
+- **Changed:**
+  - `bicep/ACCOUNTS-SETUP.md` now explains the two separate deploys: app code goes through GitHub, and Azure settings go through the script.
+  - It notes that a recreated web app starts empty until the code is deployed again.
+  - It has commands to check the Cosmos DB backup.
+
+## 2026-12-09 · Setup script remembers everything; sign-in values in Key Vault
+
+- **Idea:** "I won't remember these values later."
+- **Asked for:** Save the client ID and issuer URL in Key Vault, and make re-runs simple.
+- **Changed:**
+  - `setup-accounts.ps1` saves `auth-client-id` and `auth-issuer` in Key Vault and reads them back.
+  - It also keeps the owner, sign-up mode and allowed list unless you change them.
+  - A Quick reference table sits at the top of the setup guide.
+
+## 2026-12-09 · Open sign-up by default
+
+- **Idea:** Strangers could sign up but only ever saw 招待されていません.
+- **Asked for:** Make sign-up open by default, with a way to close it later by running the script.
+- **Changed:**
+  - New `ACCOUNTS_SIGNUP_MODE` setting (`open` or `invite`); `-SignupMode Open` / `InviteOnly` in the script.
+  - `signup_mode` shows on `/api/health/accounts`.
+
+## 2026-12-09 · Accounts setup fixes and docs
+
+- **Idea:** Setting up External ID took a lot of back and forth.
+- **Asked for:** Document every problem and how it was fixed, plus step-by-step tenant creation.
+- **Changed:**
+  - **Cosmos DB:** the table permissions now use a newer API version, which fixed the BadRequest error.
+  - **Setup script:** now stops in red if the deploy fails, after saving the secrets.
+  - **Setup guide:** full External ID steps and a "Problems we hit" table. Harmless Bicep warnings are explained.
+
+## 2026-12-09 · Splash greeting by first name
+
+- **Idea:** Say welcome with the person's name.
+- **Asked for:** Use only `given_name` from the External ID tenant (no name field in 設定), with a time-of-day greeting (option C).
+- **Changed:** the splash shows おはよう, こんにちは or こんばんは、〇〇さん. `/api/health/whoami` shows the name it received.
+
+## 2026-12-09 · Accounts
+
+- **Idea:** Progress and streaks didn't carry over between iPhone and iPad.
+- **Asked for:**
+  - Email-code sign-in
+  - Private decks per person in Cosmos DB for Table
+  - Create, rename, colour and delete decks (with an automatic backup on delete)
+  - JSON export and import with a preview and undo
+  - 路線モード for any deck
+  - Synced progress
+  - Secrets in Key Vault
+  - No client secret for now (flagged as future work)
+- **Changed:**
+  - New account system and deck menu.
+  - Bicep for Cosmos DB, Key Vault and sign-in.
+  - `setup-accounts.ps1` and `bicep/ACCOUNTS-SETUP.md`.

@@ -253,7 +253,7 @@
             border-radius: var(--radius-pill);
             background: var(--sakura);
             color: var(--on-deck);
-            font-size: 11px;
+            font-size: 12px;
             line-height: 20px;
             font-weight: 600;
             white-space: nowrap;
@@ -612,7 +612,7 @@
         .tutor-explanation .tutor-retry { margin-top: var(--space-3); }
 
         /* ----- Answer buttons ----- */
-        /* ----- Kana answer: one tile per character, a hidden input does the typing ----- */
+        /* ----- Kana answer: one text field on a notebook line ----- */
         .kana-answer {
             margin-top: var(--space-6);
             display: flex;
@@ -626,13 +626,81 @@
             line-height: 16px;
             font-weight: 600;
         }
-        .kana-row { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
-        .kana-tiles-wrap { position: relative; min-width: 0; }
-        /* Return button at the end of the tiles: tap it (or 改行 on the keyboard) to check. */
+        .kana-row { display: flex; align-items: flex-end; gap: 12px; width: 100%; max-width: 420px; }
+        /* One plain text field on a notebook line (design option B), so the Japanese keyboard's
+           conversion and delete work normally. .kana-mark draws the graded answer over it. */
+        .kana-field { position: relative; flex: 1; min-width: 0; }
+        .kana-input {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0 2px 6px;
+            border: 0;
+            border-bottom: 2px solid var(--line);
+            border-radius: 0;
+            background: transparent;
+            color: var(--ink);
+            font-family: var(--font-jp);
+            font-size: 26px;
+            line-height: 34px;
+            font-weight: 400;
+            caret-color: var(--sakura-ink);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: border-color .2s ease;
+        }
+        .kana-input::placeholder { color: var(--ink-muted); font-size: 17px; }
+        .kana-answer.is-focused .kana-input { border-bottom-color: var(--sakura); }
+        /* Focus = the line turns sakura and thickens (no box around the field). */
+        .kana-answer .kana-input:focus-visible { outline: none; }
+        .kana-answer.is-focused .kana-input { box-shadow: 0 1px 0 0 var(--sakura); }
+        .kana-answer.is-graded .kana-input { box-shadow: none; }
+        .kana-mark {
+            display: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            padding: 0 2px;
+            font-family: var(--font-jp);
+            font-size: 26px;
+            line-height: 34px;
+            white-space: nowrap;
+            overflow: hidden;
+            pointer-events: none;
+            text-align: left;
+        }
+        .kana-mark .is-wrong {
+            color: var(--miss-ink);
+            text-decoration: underline;
+            text-decoration-color: var(--miss);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 7px;
+        }
+        .kana-answer.is-graded .kana-input { color: transparent; caret-color: transparent; }
+        .kana-answer.is-graded .kana-mark { display: block; }
+        .kana-answer.is-correct .kana-input { border-bottom-color: var(--ok); }
+        .kana-answer.is-correct .kana-mark { animation: kana-pop .35s cubic-bezier(.2,.9,.3,1.4) both; }
+        .kana-answer.is-wrong .kana-input { border-bottom-color: var(--miss); }
+        .kana-answer.is-wrong .kana-field { animation: kana-shake .4s ease both; }
+        .kana-count {
+            margin: 6px 0 0;
+            min-height: 16px;
+            color: var(--ink-muted);
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            text-align: left;
+        }
+        .kana-count.is-over { color: var(--miss-ink); }
+        /* Return button at the end of the line: tap it (or 改行 on the keyboard) to check. */
         .kana-check {
-            width: 52px;
-            height: 52px;
+            width: 44px;
+            height: 44px;
             flex: none;
+            margin-bottom: 20px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -644,12 +712,12 @@
             touch-action: manipulation;
             transition: background .2s ease, color .2s ease, border-color .2s ease;
         }
-        .kana-check .tg-icon { width: 22px; height: 22px; }
+        .kana-check .tg-icon { width: 20px; height: 20px; }
         .kana-check:disabled { opacity: .5; cursor: default; }
         .kana-check.is-ready {
-            border-color: var(--sakura-ink);
-            background: var(--sakura-ink);
-            color: #FFFFFF;
+            border-color: var(--brand-fill);
+            background: var(--brand-fill);
+            color: var(--on-brand-fill);
             animation: kana-ready 1.6s ease-in-out infinite;
         }
         .kana-check:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
@@ -657,61 +725,8 @@
             0%, 100% { box-shadow: 0 0 0 0 rgba(168, 77, 91, .4); }
             50% { box-shadow: 0 0 0 8px rgba(168, 77, 91, 0); }
         }
-        .kana-tiles {
-            --tile: 56px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            max-width: calc(8 * var(--tile) + 7 * 8px);
-        }
-        .kana-tile {
-            width: var(--tile);
-            height: calc(var(--tile) + 8px);
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid var(--line);
-            border-radius: var(--radius-md);
-            background: var(--surface-sunken);
-            color: var(--ink);
-            font-family: var(--font-jp);
-            font-size: calc(var(--tile) * .46);
-            font-weight: 400;
-            transition: transform .15s ease, background .2s ease, border-color .2s ease;
-        }
-        .kana-tile.is-filled { background: var(--surface); border-color: var(--line); transform: translateY(-2px); }
-        .kana-tile.is-current { background: var(--surface); border-color: var(--sakura); }
-        .kana-answer.is-focused .kana-tile.is-current::after {
-            content: "";
-            width: 2px;
-            height: 45%;
-            background: var(--sakura);
-            animation: kana-caret 1s steps(1) infinite;
-        }
-        .kana-tile.is-extra { border-style: dashed; }
-        .kana-tile.is-correct { background: var(--ok); border-color: var(--ok); color: var(--on-ok); animation: kana-pop .35s cubic-bezier(.2,.9,.3,1.4) both; }
-        .kana-tile.is-wrong { background: var(--surface); border-color: var(--miss); color: var(--sakura-ink); animation: kana-shake .4s ease both; }
-        @keyframes kana-caret { 50% { opacity: 0; } }
-        @keyframes kana-pop { from { transform: scale(.82); } to { transform: none; } }
+        @keyframes kana-pop { from { transform: scale(.92); } to { transform: none; } }
         @keyframes kana-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
-        /* The real input sits over the tiles, invisible, so tapping a tile opens the keyboard.
-           16px stops iPhone from zooming in on focus. */
-        .kana-input {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            border: 0;
-            opacity: 0;
-            font-size: 16px;
-            color: transparent;
-            caret-color: transparent;
-            background: transparent;
-        }
         .kana-status {
             min-height: 20px;
             margin: 0;
@@ -874,7 +889,7 @@
         .summary-missed-word { font-family: var(--font-jp); font-size: 18px; font-weight: 700; white-space: nowrap; }
         .summary-missed-reading { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-jp); font-size: 13px; font-weight: 300; letter-spacing: .08em; color: var(--ink-muted); }
         .summary-missed-meaning { margin-left: auto; min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
-        .weak-tag { flex: none; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--sakura-soft); color: var(--sakura-ink); font-size: 11px; font-weight: 700; }
+        .weak-tag { flex: none; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--sakura-soft); color: var(--sakura-ink); font-size: 12px; font-weight: 700; }
         .summary-actions { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-6); }
         .summary-actions-row { display: flex; gap: var(--space-3); }
         .summary-actions-row .tg-btn { flex: 1; }
@@ -902,7 +917,6 @@
             .subtitle { font-size: 13px; }
             .level-picker { padding: var(--space-5) var(--space-4); }
             .card { min-height: 300px; padding: 60px var(--space-4) var(--space-4); }
-            .kana-tiles { --tile: min(48px, calc((100vw - 32px - 64px - 7 * 8px) / 8)); }
             .button-row { gap: var(--space-2); }
             .action-button { font-size: 15px; padding: 0 var(--space-2); }
             .summary { padding: var(--space-6) var(--space-4); }
@@ -927,7 +941,7 @@
         .goal-ring circle { fill: none; stroke-width: 6; }
         .goal-ring-track { stroke: var(--line); }
         .goal-ring-bar { stroke: var(--sakura-ink); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1), stroke .3s ease; }
-        .home-mascot-wrap.is-done .goal-ring-bar { stroke: #8E9A5B; }
+        .home-mascot-wrap.is-done .goal-ring-bar { stroke: var(--ok-ink); }
         .home-mascot { position: absolute; inset: 9%; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
         .home-mascot.hidden + .goal-tag { bottom: 50%; transform: translate(-50%, 50%); border: 0; background: transparent; font-size: 15px; }
         .goal-tag {
@@ -940,7 +954,7 @@
             border-radius: var(--radius-pill);
             background: var(--surface);
             color: var(--ink);
-            font-size: 11px;
+            font-size: 12px;
             line-height: 16px;
             font-weight: 700;
             white-space: nowrap;
@@ -1127,8 +1141,8 @@
             margin-left: auto;
             padding: 6px 14px;
             border-radius: var(--radius-pill);
-            background: var(--sakura-ink);
-            color: #FFFFFF;
+            background: var(--brand-fill);
+            color: var(--on-brand-fill);
             font-size: 14px;
             font-weight: 700;
         }
@@ -1167,7 +1181,7 @@
             font-size: 12px;
             font-weight: 700;
         }
-        .mode-option[data-mode="flip"] .mode-icon { font-size: 11px; letter-spacing: -0.02em; }
+        .mode-option[data-mode="flip"] .mode-icon { font-size: 12px; letter-spacing: -0.02em; }
 
         /* おまかせ: a separate one-tap start, below the normal choices */
         .random-start {
@@ -1219,7 +1233,7 @@
             animation: reading-flash 1.1s ease-out forwards;
         }
         .reading-flash small { color: var(--ink-muted); font-family: var(--font-jp); font-size: 12px; line-height: 16px; font-weight: 600; }
-        .reading-flash span { color: #7D8450; font-family: var(--font-jp); font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: .12em; }
+        .reading-flash span { color: var(--ok-ink); font-family: var(--font-jp); font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: .12em; }
         @keyframes reading-flash {
             0% { opacity: 0; transform: translateY(6px); }
             15% { opacity: .9; transform: translateY(0); }
@@ -1244,7 +1258,7 @@
         /* Study setup: numbered steps → one big start button */
         .level-picker { counter-reset: step; }
         .step-heading { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 700; margin-bottom: var(--space-2); }
-        .step-heading::before { counter-increment: step; content: counter(step); flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--sakura-ink); color: #FFFFFF; font-size: 12px; }
+        .step-heading::before { counter-increment: step; content: counter(step); flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--brand-fill); color: var(--on-brand-fill); font-size: 12px; }
         .step-heading.hidden { display: none; }
         .step-heading span { color: var(--ink-muted); font-weight: 400; font-size: 12px; }
         .mode-option { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
@@ -1256,7 +1270,7 @@
         .level-button.recommended { background: transparent; }
         .level-button.recommended::before { content: none; }
         .level-button strong { font-size: 17px !important; line-height: 22px !important; font-weight: 700; letter-spacing: 0 !important; }
-        .level-button span { font-size: 11px !important; line-height: 14px; color: var(--ink-muted); white-space: nowrap; }
+        .level-button span { font-size: 12px !important; line-height: 14px; color: var(--ink-muted); white-space: nowrap; }
         .level-button[aria-checked="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(31, 26, 28, .14); }
         .level-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
         .start-session { width: 100%; min-height: 54px; margin-top: var(--space-4); font-size: 16px; }
@@ -1366,7 +1380,7 @@
             padding: 0 8px;
             border-radius: var(--radius-pill);
             background: var(--surface);
-            font-size: 11px;
+            font-size: 12px;
             line-height: 18px;
             font-weight: 600;
             white-space: nowrap;
@@ -1395,7 +1409,7 @@
         .line-strip-row strong { font-family: var(--font-jp); }
         .line-strip-track { position: relative; height: 6px; margin-top: 6px; border-radius: var(--radius-pill); background: var(--line-color); }
         .line-strip-track::after { content: ""; position: absolute; left: 50%; top: -5px; width: 16px; height: 16px; box-sizing: border-box; margin-left: -8px; border-radius: 50%; border: 4px solid var(--line-color); background: #FFFFFF; }
-        .line-strip-note { margin-top: 6px; color: var(--ink-muted); font-size: 11px; }
+        .line-strip-note { margin-top: 6px; color: var(--ink-muted); font-size: 12px; }
         .line-strip + .line-strip { margin-top: var(--space-2); }
 
         .line-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; margin-top: var(--space-2); }
@@ -1416,8 +1430,8 @@
         }
         .line-chip[aria-checked="true"] { border: 2px solid var(--sakura-ink); padding: 5px 3px; }
         .line-chip:focus-visible, .line-style:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-        .line-dot { width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 4px solid var(--line-color, var(--line)); background: #FFFFFF; color: #1F1A1C; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
-        .line-chip small { font-family: var(--font-jp); font-size: 11px; font-weight: 600; }
+        .line-dot { width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 4px solid var(--line-color, var(--line)); background: #FFFFFF; color: #1F1A1C; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+        .line-chip small { font-family: var(--font-jp); font-size: 12px; font-weight: 600; }
         .line-styles { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); }
         .line-style {
             min-height: 56px;
@@ -1471,7 +1485,7 @@
             pointer-events: auto;
         }
         .missed-strip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-        .missed-strip-label { flex: none; color: var(--sakura-ink); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+        .missed-strip-label { flex: none; color: var(--sakura-ink); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
         .missed-strip-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 18px; }
         .missed-strip-main { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
         .missed-strip-word { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-jp); font-size: 20px; line-height: 26px; font-weight: 700; white-space: nowrap; }
@@ -1485,9 +1499,9 @@
             height: 24px;
             padding: 0 4px 0 9px;
             border-radius: var(--radius-pill);
-            background: var(--sakura-ink);
-            color: #FFFFFF;
-            font-size: 11px;
+            background: var(--brand-fill);
+            color: var(--on-brand-fill);
+            font-size: 12px;
             font-weight: 700;
             white-space: nowrap;
         }
@@ -1528,7 +1542,7 @@
         .missed-dialog-meaning { margin: var(--space-3) 0 0; font-size: 17px; line-height: 24px; font-weight: 600; }
         .missed-dialog-example { margin-top: var(--space-4); }
         .missed-dialog-close { width: 100%; margin-top: var(--space-5); }
-        .missed-dialog-again { margin-left: 8px; margin-right: auto; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--radius-pill); background: var(--sakura-soft); color: var(--sakura-ink); font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .missed-dialog-again { margin-left: 8px; margin-right: auto; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--radius-pill); background: var(--sakura-soft); color: var(--sakura-ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
 
         /* Auto card (after "もう一回"): counts down and fades away; tap to stop, then swipe up/down. */
         .missed-chev, .missed-countdown, .missed-swipe-hint { display: none; }
@@ -1626,9 +1640,9 @@
             .mode-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
             .mode-option { min-height: 52px; padding: var(--space-2) var(--space-3); gap: var(--space-2); }
             .mode-option[aria-checked="true"] { padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px); }
-            .mode-icon { min-width: 34px; height: 30px; font-size: 11px; }
+            .mode-icon { min-width: 34px; height: 30px; font-size: 12px; }
             .mode-text strong { font-size: 15px; line-height: 20px; }
-            .mode-text span { font-size: 11px; line-height: 14px; }
+            .mode-text span { font-size: 12px; line-height: 14px; }
             .level-subheading { margin-top: var(--space-4); }
             .step-heading { margin-bottom: var(--space-2); }
             #mode-step { margin-top: var(--space-3); }
@@ -1650,13 +1664,13 @@
             }
             .level-options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
             .level-button { min-height: 64px; padding: var(--space-2) 4px; }
-            .level-button strong { font-size: 11px; line-height: 16px; white-space: nowrap; letter-spacing: -0.02em; }
+            .level-button strong { font-size: 12px; line-height: 16px; white-space: nowrap; letter-spacing: -0.02em; }
             .level-button span { font-size: 13px; }
             .level-note { display: none; }
             .random-start { margin-top: var(--space-2); padding: 6px var(--space-3); }
             .random-start-icon { width: 34px; height: 30px; }
             .random-start-text strong { font-size: 15px; line-height: 20px; }
-            .random-start-text span { font-size: 11px; line-height: 14px; }
+            .random-start-text span { font-size: 12px; line-height: 14px; }
             body.in-session .flip-hint { margin-top: var(--space-2); }
             .line-grid { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; }
             .line-chip { flex: none; width: 72px; scroll-snap-align: start; }
@@ -1727,11 +1741,11 @@
                 body[data-screen="summary"] .summary-bubble { padding: var(--space-2) var(--space-3); }
                 body[data-screen="summary"] .summary-ring { width: 92px; height: 92px; margin-top: var(--space-2); }
                 body[data-screen="summary"] .summary-ring-text strong { font-size: 22px; line-height: 26px; }
-                body[data-screen="summary"] .summary-ring-text span { font-size: 10px; }
+                body[data-screen="summary"] .summary-ring-text span { font-size: 12px; }
                 body[data-screen="summary"] .summary-stats { margin-top: var(--space-2); }
                 body[data-screen="summary"] .stat { padding: 6px 4px; }
                 body[data-screen="summary"] .stat-value { font-size: 17px; line-height: 22px; }
-                body[data-screen="summary"] .stat-label { font-size: 11px; }
+                body[data-screen="summary"] .stat-label { font-size: 12px; }
                 body[data-screen="summary"] .summary-missed-wrap { margin-top: var(--space-2); min-height: 104px; }
                 body[data-screen="summary"] .summary-actions .tg-btn { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
                 body[data-screen="summary"] .summary-actions { margin-top: var(--space-2); }
@@ -1790,8 +1804,7 @@
         body.kb-open .reading { font-size: 18px; line-height: 26px; }
         body.kb-open .meaning { margin-top: var(--space-2); font-size: 16px; line-height: 22px; }
         body.kb-open .kana-answer { margin-top: var(--space-3); gap: var(--space-2); flex: none; }
-        body.kb-open .kana-tiles { --tile: min(44px, calc((100vw - 32px - 64px - 7 * 8px) / 8)); }
-        body.kb-open .kana-check { width: 48px; height: 48px; }
+        body.kb-open .kana-input, body.kb-open .kana-mark { font-size: 24px; line-height: 32px; }
         body.kb-open .button-row { margin-top: var(--space-2); flex: none; }
         body.kb-open .action-button { min-height: 44px; font-size: 15px; }
 
@@ -1804,8 +1817,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: #A84D5B;
-            color: #FFFFFF;
+            background: var(--brand-fill);
+            color: var(--on-brand-fill);
             transition: opacity .4s ease;
         }
         .splash.is-leaving { opacity: 0; pointer-events: none; }
@@ -2198,24 +2211,27 @@
                 <div class="kana-answer" id="kana-answer">
                     <label class="kana-label" for="kana-input" id="kana-label">読みをひらがなで</label>
                     <div class="kana-row">
-                    <div class="kana-tiles-wrap">
-                        <div class="kana-tiles" id="kana-tiles" aria-hidden="true"></div>
-                        <input
-                            type="text"
-                            id="kana-input"
-                            class="kana-input"
-                            lang="ja"
-                            inputmode="text"
-                            enterkeyhint="done"
-                            autocomplete="off"
-                            autocorrect="off"
-                            autocapitalize="off"
-                            spellcheck="false"
-                        >
-                    </div>
-                    <button type="button" class="kana-check" id="kana-check" aria-label="答え合わせ" disabled>
-                        <svg class="tg-icon" aria-hidden="true"><use href="#i-return"/></svg>
-                    </button>
+                        <div class="kana-field">
+                            <input
+                                type="text"
+                                id="kana-input"
+                                class="kana-input"
+                                lang="ja"
+                                inputmode="text"
+                                enterkeyhint="done"
+                                autocomplete="off"
+                                autocorrect="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                                placeholder="タップして入力"
+                                aria-describedby="kana-count"
+                            >
+                            <div class="kana-mark" id="kana-mark" aria-hidden="true"></div>
+                            <p class="kana-count" id="kana-count"></p>
+                        </div>
+                        <button type="button" class="kana-check" id="kana-check" aria-label="答え合わせ" disabled>
+                            <svg class="tg-icon" aria-hidden="true"><use href="#i-return"/></svg>
+                        </button>
                     </div>
                     <p class="kana-status" id="kana-status" role="status"></p>
                 </div>
@@ -2934,7 +2950,8 @@
         const missedButton = document.getElementById("missed-button");
         const rememberedButton = document.getElementById("remembered-button");
         const kanaAnswer = document.getElementById("kana-answer");
-        const kanaTiles = document.getElementById("kana-tiles");
+        const kanaMark = document.getElementById("kana-mark");
+        const kanaCount = document.getElementById("kana-count");
         const kanaInput = document.getElementById("kana-input");
         const kanaStatus = document.getElementById("kana-status");
         const kanaCheck = document.getElementById("kana-check");
@@ -4963,7 +4980,7 @@
             kanaInput.value = "";
             kanaInput.disabled = kanaExpected.length === 0;
             kanaAnswer.classList.toggle("hidden", kanaExpected.length === 0);
-            renderKanaTiles();
+            renderKanaField();
             // Keep the keyboard up from card to card once it is open; on a computer, focus straight away.
             if (kanaExpected.length && (document.activeElement === kanaInput || window.matchMedia("(pointer: fine)").matches)) {
                 kanaInput.focus({ preventScroll: true });
@@ -4989,38 +5006,30 @@
             }
         }
 
-        function renderKanaTiles(result) {
+        function renderKanaField(result) {
             const target = Array.from(kanaExpected[0] || "");
             const typed = Array.from(toHiragana(kanaInput.value));
             updateKanaCheck(result);
-            const count = Math.max(target.length, typed.length);
-            kanaTiles.textContent = "";
-            for (let i = 0; i < count; i++) {
-                const tile = document.createElement("span");
-                tile.className = "kana-tile";
-                tile.textContent = typed[i] || "";
-                if (result === "correct") {
-                    tile.classList.add("is-correct");
-                    tile.style.animationDelay = `${i * 0.04}s`;
-                } else if (result === "wrong") {
-                    tile.classList.add(typed[i] && typed[i] === target[i] ? "is-filled" : "is-wrong");
-                } else if (i < typed.length) {
-                    tile.classList.add("is-filled");
-                } else if (i === typed.length) {
-                    tile.classList.add("is-current");
-                }
-                if (i >= target.length) tile.classList.add("is-extra");
-                kanaTiles.appendChild(tile);
+            kanaAnswer.classList.toggle("is-graded", Boolean(result));
+            kanaAnswer.classList.toggle("is-correct", result === "correct");
+            kanaAnswer.classList.toggle("is-wrong", result === "wrong");
+            kanaMark.textContent = "";
+            if (result) {
+                typed.forEach((ch, i) => {
+                    const span = document.createElement("span");
+                    span.textContent = ch;
+                    if (result === "wrong" && ch !== target[i]) span.className = "is-wrong";
+                    kanaMark.appendChild(span);
+                });
             }
-            if (!result && typed.length >= target.length && target.length) {
-                const tail = document.createElement("span");
-                tail.className = "kana-tile is-current is-extra";
-                tail.style.opacity = "0.5";
-                kanaTiles.appendChild(tail);
+            if (!target.length) {
+                kanaCount.textContent = "";
+            } else if (!typed.length) {
+                kanaCount.textContent = `${target.length} 文字`;
+            } else {
+                kanaCount.textContent = `${typed.length} / ${target.length} 文字`;
             }
-            if (!count) {
-                kanaTiles.innerHTML = "";
-            }
+            kanaCount.classList.toggle("is-over", !result && typed.length > target.length);
         }
 
         function showReadingDiff(typedText) {
@@ -5049,7 +5058,7 @@
 
             if (kanaExpected.includes(typed)) {
                 typedResult = "correct";
-                renderKanaTiles("correct");
+                renderKanaField("correct");
                 kanaStatus.textContent = "正解！";
                 kanaStatus.className = "kana-status is-correct";
                 markRemembered();
@@ -5057,7 +5066,7 @@
             }
 
             typedResult = "wrong";
-            renderKanaTiles("wrong");
+            renderKanaField("wrong");
             recordMissed(item);
             logAnswer(item, false);
             const gap = queueRepeat(item);
@@ -5091,7 +5100,7 @@
         kanaInput.addEventListener("compositionstart", () => { kanaComposing = true; });
         kanaInput.addEventListener("compositionend", () => {
             kanaComposing = false;
-            renderKanaTiles();
+            renderKanaField();
             maybeAutoCheck();
         });
         kanaInput.addEventListener("input", event => {
@@ -5099,7 +5108,7 @@
                 // Already graded: ignore extra typing, keep the result on screen.
                 return;
             }
-            renderKanaTiles();
+            renderKanaField();
             if (!event.isComposing) maybeAutoCheck();
         });
         kanaInput.addEventListener("keydown", event => {
