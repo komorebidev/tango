@@ -9,12 +9,25 @@ param appServicePlanId string
 param aiServiceName string
 @description('Azure model deployment name.')
 param modelDeploymentName string
-// @description('Application (client) ID of the Entra app registration.')
-// param entraClientId string
-// @description('Tenant ID of the Entra directory.')
-// param entraTenantId string
+@description('Key vault that holds the secrets (see keyvault.bicep).')
+param keyVaultName string
+@description('Cosmos DB for Table endpoint for decks and words (see cosmos.bicep).')
+param cosmosTableEndpoint string
+@description('Turn on accounts (sign-in, private decks, synced progress).')
+param accountsEnabled bool = false
+@description('Email of the owner: their first sign-in copies the GitHub decks into their account.')
+param ownerEmail string = ''
+@description('Other emails allowed to use Tango, comma-separated.')
+param allowedEmails string = ''
+@description('Client ID of the sign-in app registration in the External ID tenant. Empty = sign-in off.')
+param authClientId string = ''
+@description('OpenID issuer of the External ID user flow, e.g. https://<subdomain>.ciamlogin.com/<tenant-id>/v2.0')
+param authIssuer string = ''
 var webAppName = 'tangoapp-${suffix}'
 var storageAccountName = 'tangodata${suffix}'
+var signInConfigured = !empty(authClientId) && !empty(authIssuer)
+// Secrets come from Key Vault; the vault keeps them when this Bicep is deployed again.
+var kv = '@Microsoft.KeyVault(VaultName=${keyVaultName};SecretName='
 resource webApp 'Microsoft.Web/sites@2024-04-01' = {
   name: webAppName
   location: location
@@ -60,15 +73,35 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
         }
         {
           name: 'GITHUB_TOKEN'
-          value: ''
+          value: '${kv}github-token)'
         }
         {
           name: 'CLOUDFLARE_ACCOUNT_ID'
-          value: ''
+          value: '${kv}cloudflare-account-id)'
         }
         {
           name: 'CLOUDFLARE_API_TOKEN'
-          value: ''
+          value: '${kv}cloudflare-api-token)'
+        }
+        {
+          name: 'MICROSOFT_PROVIDER_AUTHENTICATION_SECRET'
+          value: '${kv}auth-client-secret)'
+        }
+        {
+          name: 'COSMOS_TABLE_ENDPOINT'
+          value: cosmosTableEndpoint
+        }
+        {
+          name: 'ACCOUNTS_ENABLED'
+          value: (accountsEnabled && signInConfigured) ? 'true' : 'false'
+        }
+        {
+          name: 'OWNER_EMAIL'
+          value: ownerEmail
+        }
+        {
+          name: 'ALLOWED_EMAILS'
+          value: allowedEmails
         }
         {
           name: 'AZURE_AI_ENDPOINT'
@@ -98,30 +131,43 @@ resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
       enabled: true
       runtimeVersion: '~1'
     }
+    // Sign-in is offered but not forced at Azure's door: Tango itself sends people
+    // to /login, so the offline copy of the app still opens with no signal.
     globalValidation: {
       requireAuthentication: false
       unauthenticatedClientAction: 'AllowAnonymous'
     }
-    /*
-    identityProviders: {
+    identityProviders: signInConfigured ? {
       azureActiveDirectory: {
         enabled: true
         registration: {
-          openIdIssuer: 'https://login.microsoftonline.com/${entraTenantId}/v2.0'
-          clientId: entraClientId
+          openIdIssuer: authIssuer
+          clientId: authClientId
+          clientSecretSettingName: 'MICROSOFT_PROVIDER_AUTHENTICATION_SECRET'
         }
         validation: {
           allowedAudiences: [
-            entraClientId
+            'api://${authClientId}'
+            authClientId
+          ]
+        }
+        login: {
+          loginParameters: [
+            'scope=openid profile email offline_access'
           ]
         }
       }
-    }
-    */
+    } : {}
     login: {
       tokenStore: {
-        enabled: false
+        enabled: signInConfigured
       }
+      // Stay signed in on each device for 90 days.
+      cookieExpiration: {
+        convention: 'FixedTime'
+        timeToExpiration: '90.00:00:00'
+      }
+      preserveUrlFragmentsForLogins: true
     }
   }
 }

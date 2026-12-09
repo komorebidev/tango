@@ -5,11 +5,10 @@
 
 ## Important Note
 
-### Azure App Service secrets get reset on redeploy
+### Secrets live in Key Vault
 
-* The bicep sets them as blank each redeploy
-* This is because Azure key vault is not being used
-* To improve this, using key vault and referencing those values instead will avoid this issue
+* The app settings point at Key Vault (`@Microsoft.KeyVault(...)`), so redeploying no longer blanks them
+* Deploy with `setup-accounts.ps1` (see ACCOUNTS-SETUP.md): it keeps the accounts and sign-in settings too
 
 ### Troubleshooting: Bicep Microsoft Graph Deployment Error (`403 Forbidden`)
 
@@ -49,7 +48,7 @@ $webAppHostName = az webapp show --name "tangoapp-$suffix" --resource-group "tan
 ### Validate main.bicep
 
 ```powershell
-az deployment sub validate --name tango-deployment --location japaneast --template-file main.bicep --parameters location=japaneast entraClientId=$entraClientId entraTenantId=$entraTenantId
+az deployment sub validate --name tango-deployment --location japaneast --template-file main.bicep --parameters location=japaneast
 ```
 
 ### Validate entra.bicep
@@ -59,7 +58,7 @@ az deployment tenant validate --name tango-entra-validation --location japaneast
 
 ### Deploy main.bicep
 ```powershell
-az deployment sub create --name tango-deployment --location japaneast --template-file main.bicep --parameters location=japaneast entraClientId=$entraClientId entraTenantId=$entraTenantId --no-wait
+az deployment sub create --name tango-deployment --location japaneast --template-file main.bicep --parameters location=japaneast --no-wait
 ```
 
 ### Deploy entra.bicep only when the app registration itself needs updating

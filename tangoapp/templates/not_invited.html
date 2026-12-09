@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <title>招待されていません | Tango</title>
+{% include "_auth_head.html" %}
+</head>
+<body>
+    <main class="auth">
+        <div class="auth-mascot" id="auth-mascot" aria-hidden="true"></div>
+        <h2>まだ招待されていません</h2>
+        <p>{% if email %}{{ email }} は{% else %}このアカウントは{% endif %} Tango を使えません。<br>オーナーに招待してもらってください。</p>
+        <a class="tg-btn tg-btn-outline" href="/logout">別のメールでログイン</a>
+    </main>
+    <script src="/static/settings.js"></script>
+    <script src="/static/mascot.js"></script>
+    <script>
+        try { document.getElementById("auth-mascot").innerHTML = TangoMascot.svg(TangoMascot.current() || "owl", "sleepy", 110); } catch (error) {}
+    </script>
+</body>
+</html>

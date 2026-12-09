@@ -196,8 +196,10 @@
     <script src="/static/study-log.js"></script>
     <script src="/static/settings.js"></script>
     <script src="/static/mascot.js"></script>
+    <script src="/static/accounts.js"></script>
     <script>
-        const DECKS = [
+        const DECK_COLOR_CSS = { sakura: "var(--sakura)", peach: "var(--deck-peach)", sand: "var(--deck-sand)", cocoa: "var(--deck-cocoa)" };
+        let DECKS = [
             { id: "main", name: "My vocabulary", color: "var(--sakura)" },
             { id: "common", name: "Common", color: "var(--deck-peach)" },
             { id: "school", name: "School", color: "var(--deck-sand)" },
@@ -293,6 +295,10 @@
         }
 
         async function renderDecks() {
+            const me = await TangoAccount.ready;
+            if (me && me.accounts && me.decks) {
+                DECKS = me.decks.map(deck => ({ id: deck.id, name: deck.name, color: DECK_COLOR_CSS[deck.color] || "var(--sakura)" }));
+            }
             const rows = document.getElementById("deck-rows");
             rows.textContent = "";
             for (const deck of DECKS) {
@@ -397,6 +403,7 @@
         });
 
         renderAll();
+        window.addEventListener("tango:synced", renderAll);
         window.addEventListener("resize", () => renderHeatmap());
 
         if ("serviceWorker" in navigator) {

@@ -80,6 +80,25 @@
             font-weight: 600;
             cursor: pointer;
         }
+        @media (max-width: 720px) { .has-account section.card .card-sub { display: none; } .has-account .segment { margin-top: 6px; } }
+        @media (max-width: 720px) and (max-height: 760px) {
+            .has-account .mascot-card { padding-top: 8px; padding-bottom: 8px; }
+            .has-account .mascot-art svg { width: 56px; height: 56px; }
+            .has-account #mascot-sub { display: none; }
+            .has-account main > h1 { font-size: 24px; line-height: 30px; margin-bottom: 4px; }
+            .has-account .account-avatar { display: none; }
+            .has-account section[aria-label="アカウント"] { padding: 6px 8px 6px 16px !important; }
+            .has-account .card { padding-top: 10px !important; padding-bottom: 10px !important; }
+            .has-account .mascot-card { min-height: 0 !important; }
+            /* Short phones: 削除 sits in the title row instead of under everything. */
+            .has-account main { position: relative; }
+            .has-account .account-delete { position: absolute; top: 18px; right: 0; margin: 0; padding: 6px 4px; font-size: 12px; }
+        }
+        @media (max-width: 720px) and (max-height: 700px) {
+            .has-account .mascot-art { display: none; }
+            .has-account .mascot-card { padding-top: 6px !important; padding-bottom: 6px !important; }
+        }
+        .account-delete { display: block; margin: var(--space-3) auto 0; padding: 8px 12px; border: 0; background: none; color: var(--miss); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
         #missed-time { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .segment button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 26, 28, .12); }
         .segment button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
@@ -103,7 +122,7 @@
         }
     </style>
 </head>
-<body>
+<body{% if accounts_enabled %} class="has-account"{% endif %}>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
@@ -119,6 +138,18 @@
 
     <main class="container">
         <h1>設定</h1>
+{% if accounts_enabled %}
+        <section class="card" aria-label="アカウント">
+            <div class="account-row">
+                <span class="account-avatar" id="account-avatar" aria-hidden="true">?</span>
+                <div style="flex:1;min-width:0">
+                    <p class="account-email" id="account-email">…</p>
+                    <span class="account-sync" id="account-sync">同期中…</span>
+                </div>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/logout">ログアウト</a>
+            </div>
+        </section>
+{% endif %}
 
         <a class="card mascot-card" href="/mascot" aria-label="マスコットを変える">
             <span class="mascot-art" id="mascot-art" aria-hidden="true"></span>
@@ -160,6 +191,9 @@
             <div><p class="card-title" id="season-title">季節の飾り</p><p class="card-sub">マスコットが季節の小物をつけて、ホームに花びらや雪がちらつきます。</p></div>
             <label class="switch"><input type="checkbox" id="season-toggle" role="switch" aria-labelledby="season-title"><span></span></label>
         </section>
+{% if accounts_enabled %}
+        <button type="button" class="account-delete" id="account-delete">アカウントを削除</button>
+{% endif %}
     </main>
 
     <nav class="tg-tabbar" aria-label="メインメニュー">
@@ -173,7 +207,55 @@
     <script src="/static/settings.js"></script>
     <script src="/static/mascot.js"></script>
     <script src="/static/sound.js"></script>
+    <script src="/static/accounts.js"></script>
     <script>
+        // ----- Account (only with accounts) -----
+        if (document.getElementById("account-email")) {
+            const syncLabel = document.getElementById("account-sync");
+            function renderAccount() {
+                const me = TangoAccount.me;
+                if (!me || !me.email) return;
+                document.getElementById("account-email").textContent = me.email;
+                document.getElementById("account-avatar").textContent = me.email.slice(0, 1).toUpperCase();
+                const st = TangoAccount.state;
+                syncLabel.classList.toggle("is-ok", Boolean(st.lastSync) && !st.offline);
+                syncLabel.textContent = st.offline ? "オフライン（あとで同期）"
+                    : st.lastSync ? `同期済み · ${TangoAccount.ui.relativeTime(st.lastSync)}` : "同期中…";
+            }
+            TangoAccount.ready.then(renderAccount);
+            TangoAccount.onChange(renderAccount);
+            setInterval(renderAccount, 30000);
+            window.addEventListener("tango:synced", () => {
+                // Settings arrived from another device: show them (once per visit).
+                if (!sessionStorage.getItem("tango-settings-synced")) { sessionStorage.setItem("tango-settings-synced", "1"); location.reload(); }
+            });
+
+            document.getElementById("account-delete").addEventListener("click", () => {
+                const { element, close } = TangoAccount.ui.dialog(`
+                    <h2>アカウントを削除しますか？</h2>
+                    <p>デッキ・単語・学習記録がすべて消え、元に戻せません。<br>先に各デッキをエクスポートしておくと安心です。</p>
+                    <label class="tg-field-label" for="delete-confirm" style="text-align:left">確認のため「削除」と入力</label>
+                    <input class="tg-input" id="delete-confirm" autocomplete="off">
+                    <button type="button" class="tg-btn tg-btn-danger" data-go disabled>削除する</button>
+                    <button type="button" class="tg-btn tg-btn-ghost" data-cancel>キャンセル</button>`, { label: "アカウントの削除" });
+                const input = element.querySelector("#delete-confirm");
+                const go = element.querySelector("[data-go]");
+                input.addEventListener("input", () => { go.disabled = input.value.trim() !== "削除"; });
+                element.querySelector("[data-cancel]").addEventListener("click", close);
+                go.addEventListener("click", async () => {
+                    go.disabled = true;
+                    const response = await fetch("/api/account", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: "削除" }) });
+                    if (response.ok) {
+                        Object.keys(localStorage).filter(key => key.startsWith("tango-")).forEach(key => localStorage.removeItem(key));
+                        location.href = "/logout";
+                    } else {
+                        close();
+                        TangoAccount.ui.toast("削除できませんでした");
+                    }
+                });
+            });
+        }
+
         const SEASON_NAMES = { spring: "春のさくら", summer: "夏のむぎわら帽子", autumn: "秋のもみじ", winter: "冬のマフラー" };
 
         function renderMascot() {

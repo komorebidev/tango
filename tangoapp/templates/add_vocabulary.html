@@ -115,6 +115,7 @@
       button { min-height: 52px; padding: 13px 16px; }
       input, textarea { font-size: 16px; min-height: 48px; }
     }
+    .deck-picker-label { margin: 6px 0 6px; font-size: 13px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -128,6 +129,10 @@
   <a class="back-link" href="/">← 単語カードに戻る</a>
   <p class="eyebrow">TANGO / VOCABULARY</p>
   <h1>単語を追加</h1>
+{% if accounts_enabled %}
+  <p class="deck-picker-label" id="deck-picker-label">保存先のデッキ</p>
+  <div class="deck-picker" id="deck-picker" role="radiogroup" aria-labelledby="deck-picker-label"></div>
+{% endif %}
   <p class="muted intro">AI、Jisho、または手動入力で単語カードを作成できます。</p>
   <section class="panel" aria-labelledby="generate-heading">
     <span class="section-kicker">STEP 1 · CREATE A DRAFT</span>
@@ -212,6 +217,7 @@
   <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
   <a class="tg-tab" href="/add-vocabulary" aria-current="page"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
 </nav>
+<script src="/static/accounts.js"></script>
 <script>
   const generateForm = document.getElementById('generate-form');
   const wordInput = document.getElementById('word-input');
@@ -643,6 +649,35 @@
       jishoExampleButton.disabled = false;
     }
   });
+  // ----- Which deck new words go to (accounts only) -----
+  let targetDeck = null;
+  const deckPicker = document.getElementById('deck-picker');
+  if (deckPicker) {
+    const COLOR_CSS = { sakura: 'var(--sakura)', peach: 'var(--deck-peach)', sand: 'var(--deck-sand)', cocoa: 'var(--deck-cocoa)' };
+    const renderPicker = () => {
+      const decks = TangoAccount.decks();
+      let saved = null;
+      try { saved = localStorage.getItem('tango-add-deck-v1'); } catch (error) {}
+      targetDeck = decks.some(deck => deck.id === saved) ? saved : (decks.some(deck => deck.id === 'main') ? 'main' : (decks[0] || {}).id || null);
+      deckPicker.replaceChildren(...decks.map(deck => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('role', 'radio');
+        button.setAttribute('aria-checked', String(deck.id === targetDeck));
+        const dot = document.createElement('i');
+        dot.style.background = COLOR_CSS[deck.color] || COLOR_CSS.sakura;
+        button.append(dot, document.createTextNode(deck.name));
+        button.addEventListener('click', () => {
+          targetDeck = deck.id;
+          try { localStorage.setItem('tango-add-deck-v1', deck.id); } catch (error) {}
+          deckPicker.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b === button)));
+        });
+        return button;
+      }));
+    };
+    renderPicker();
+    TangoAccount.ready.then(renderPicker);
+  }
   saveForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const entry = Object.fromEntries(
@@ -654,10 +689,12 @@
       const response = await fetch('/api/vocabulary/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry)
+        body: JSON.stringify(Object.assign({}, entry, targetDeck ? { deck: targetDeck } : {}))
       });
       const data = await readResponse(response);
-      const destination = data.destination === 'github' ? 'GitHub' : 'ローカルデータベース';
+      const destination = data.destination === 'account'
+        ? `「${(TangoAccount.decks().find(deck => deck.id === data.deck) || {}).name || 'デッキ'}」`
+        : data.destination === 'github' ? 'GitHub' : 'ローカルデータベース';
       const hasExample = Boolean(entry.example && entry.translation);
       setStatus(saveStatus, `${destination}に保存しました。${hasExample ? '' : ' 例文または英訳が入力されていません。'}`, 'success');
       if (new URLSearchParams(location.search).get('source') === 'reading') advanceReadingQueue(entry.word);

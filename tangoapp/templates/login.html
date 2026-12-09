@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <title>ログイン | Tango</title>
+{% include "_auth_head.html" %}
+</head>
+<body>
+    <main class="auth">
+        <div class="auth-mascot" id="auth-mascot" aria-hidden="true"></div>
+        <h1>Tango</h1>
+        <p>単語と記録を、どの端末でも。</p>
+        <a class="tg-btn tg-btn-primary" href="{{ login_url }}">メールでログイン</a>
+        <p class="note">メールに届く6桁のコードで入れます。<br>パスワードはいりません。</p>
+    </main>
+    <script src="/static/settings.js"></script>
+    <script src="/static/mascot.js"></script>
+    <script>
+        try { document.getElementById("auth-mascot").innerHTML = TangoMascot.svg(TangoMascot.current() || "owl", "happy", 120); } catch (error) {}
+    </script>
+</body>
+</html>

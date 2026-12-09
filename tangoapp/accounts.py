@@ -1,0 +1,839 @@
+"""Accounts for Tango: sign-in, private decks and synced progress.
+
+Turned on with ACCOUNTS_ENABLED=true. Without it, Tango works exactly as before
+(one person, decks read from GitHub or local JSON files).
+
+Who you are comes from App Service's built-in sign-in ("Easy Auth"), which puts
+the signed-in person's ID in the X-MS-CLIENT-PRINCIPAL header. The browser can
+never choose the ID: the header is only trusted when App Service sign-in is on.
+
+Where data lives:
+  * Decks and words: Azure Cosmos DB for Table (COSMOS_TABLE_ENDPOINT), or a
+    local JSON file for development.
+      decks  PartitionKey = user ID, RowKey = deck ID
+      words  PartitionKey = "<user ID>_<deck ID>", RowKey = hash of the word
+      users  PartitionKey = "user", RowKey = user ID
+  * Progress (study log, settings, mascot...): one JSON file per person in Blob
+    storage, users/<user ID>/progress.json. Undo copies of imports sit next to it.
+"""
+import base64
+import hashlib
+import json
+import os
+import re
+import secrets
+import threading
+import time
+import unicodedata
+from functools import wraps
+from pathlib import Path
+from urllib.parse import quote
+
+from flask import (
+    Blueprint,
+    Response,
+    g,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+)
+
+ACCOUNTS_ENABLED = os.getenv("ACCOUNTS_ENABLED", "").strip().lower() in ("1", "true", "yes")
+OWNER_EMAIL = os.getenv("OWNER_EMAIL", "").strip().lower()
+ALLOWED_EMAILS = {
+    email.strip().lower()
+    for email in re.split(r"[,;\s]+", os.getenv("ALLOWED_EMAILS", ""))
+    if email.strip()
+}
+if OWNER_EMAIL:
+    ALLOWED_EMAILS.add(OWNER_EMAIL)
+# Local development only: pretend this email is signed in (never set on Azure).
+DEV_USER_EMAIL = os.getenv("DEV_USER_EMAIL", "").strip().lower()
+COSMOS_TABLE_ENDPOINT = os.getenv("COSMOS_TABLE_ENDPOINT", "").strip()
+LOCAL_STORE_DIR = Path(os.getenv("ACCOUNTS_LOCAL_DIR", Path(__file__).resolve().parent / ".accounts-local"))
+
+DECK_COLORS = ("sakura", "peach", "sand", "cocoa")
+# The four original decks keep their IDs so existing study history still matches.
+LEGACY_DECKS = [
+    ("main", "My vocabulary", "sakura", False, "db.json"),
+    ("common", "Common", "peach", False, "common.json"),
+    ("school", "School", "sand", False, "school.json"),
+    ("stations", "駅名", "cocoa", True, "stations.json"),
+]
+LEGACY_FILENAMES = {deck_id: filename for deck_id, _, _, _, filename in LEGACY_DECKS}
+MAX_IMPORT_WORDS = 5000
+MAX_DECKS = 50
+
+bp = Blueprint("accounts", __name__)
+_legacy_reader = None
+_lock = threading.RLock()
+
+
+# --------------------------------------------------------------------------- who is signed in
+
+def _decode_principal(header_value):
+    try:
+        padded = header_value + "=" * (-len(header_value) % 4)
+        data = json.loads(base64.b64decode(padded).decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return {}
+    claims = {}
+    for claim in data.get("claims") or []:
+        typ, val = claim.get("typ"), claim.get("val")
+        if typ and val is not None:
+            claims.setdefault(typ, val)
+    return claims
+
+
+def current_user():
+    """The signed-in person as {"id", "email"}, or None."""
+    if "tango_user" in g:
+        return g.tango_user
+    user = None
+    # App Service sets WEBSITE_AUTH_ENABLED when its sign-in is on; only then are the
+    # X-MS-CLIENT-PRINCIPAL headers written by Azure rather than by the browser.
+    if os.getenv("WEBSITE_AUTH_ENABLED", "").lower() == "true":
+        claims = _decode_principal(request.headers.get("X-MS-CLIENT-PRINCIPAL", ""))
+        user_id = (
+            claims.get("http://schemas.microsoft.com/identity/claims/objectidentifier")
+            or claims.get("oid")
+            or request.headers.get("X-MS-CLIENT-PRINCIPAL-ID", "")
+        )
+        email = (
+            claims.get("emails")
+            or claims.get("email")
+            or claims.get("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress")
+            or claims.get("preferred_username")
+            or request.headers.get("X-MS-CLIENT-PRINCIPAL-NAME", "")
+        )
+        if user_id:
+            user = {"id": _safe_key(user_id), "email": str(email or "").strip().lower()}
+    elif DEV_USER_EMAIL:
+        user = {"id": "dev-" + hashlib.sha1(DEV_USER_EMAIL.encode()).hexdigest()[:16], "email": DEV_USER_EMAIL}
+    g.tango_user = user
+    return user
+
+
+def is_allowed(user):
+    return bool(user and user["email"] and user["email"] in ALLOWED_EMAILS)
+
+
+def is_owner(user):
+    return bool(user and OWNER_EMAIL and user["email"] == OWNER_EMAIL)
+
+
+def _safe_key(value):
+    # Table keys can't hold / \ # ? or control characters.
+    return re.sub(r"[/\\#?\x00-\x1f\x7f]", "_", str(value))[:200]
+
+
+PUBLIC_PREFIXES = ("/static/", "/login", "/not-invited", "/api/health")
+PUBLIC_PATHS = {"/sw.js", "/manifest.json", "/favicon.ico"}
+
+
+def gate():
+    """before_request: everything except the login page needs an allowed account."""
+    if not ACCOUNTS_ENABLED:
+        return None
+    path = request.path
+    if path in PUBLIC_PATHS or path.startswith(PUBLIC_PREFIXES):
+        return None
+    user = current_user()
+    wants_page = request.method == "GET" and not path.startswith("/api/")
+    if user is None:
+        if wants_page:
+            return redirect("/login?next=" + quote(request.full_path.rstrip("?"), safe="/?=&"))
+        return jsonify({"error": "ログインしてください。", "login": "/login"}), 401
+    if not is_allowed(user):
+        if wants_page:
+            return redirect("/not-invited")
+        return jsonify({"error": "このアカウントは招待されていません。"}), 403
+    return None
+
+
+# --------------------------------------------------------------------------- storage backends
+
+class LocalStore:
+    """Development stand-in for Cosmos DB and Blob storage: JSON files on disk."""
+
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        self.folder.mkdir(parents=True, exist_ok=True)
+        self.table_file = self.folder / "tables.json"
+
+    def _load(self):
+        if self.table_file.exists():
+            return json.loads(self.table_file.read_text(encoding="utf-8"))
+        return {}
+
+    def _save(self, data):
+        tmp = self.table_file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(self.table_file)
+
+    def get(self, table, pk, rk):
+        with _lock:
+            return self._load().get(table, {}).get(pk, {}).get(rk)
+
+    def query(self, table, pk):
+        with _lock:
+            return list(self._load().get(table, {}).get(pk, {}).values())
+
+    def upsert_many(self, table, entities):
+        with _lock:
+            data = self._load()
+            for entity in entities:
+                data.setdefault(table, {}).setdefault(entity["PartitionKey"], {})[entity["RowKey"]] = dict(entity)
+            self._save(data)
+
+    def delete_many(self, table, pk, rks):
+        with _lock:
+            data = self._load()
+            rows = data.get(table, {}).get(pk, {})
+            for rk in rks:
+                rows.pop(rk, None)
+            self._save(data)
+
+    def blob_get(self, name):
+        path = self.folder / "blobs" / name
+        if not path.exists():
+            return None, None
+        raw = path.read_bytes()
+        return raw, hashlib.sha1(raw).hexdigest()
+
+    def blob_put(self, name, raw, etag=None):
+        """etag None = overwrite; "new" = only if absent; otherwise must match."""
+        with _lock:
+            path = self.folder / "blobs" / name
+            current = path.read_bytes() if path.exists() else None
+            if etag == "new" and current is not None:
+                raise ConflictError()
+            if etag not in (None, "new") and (current is None or hashlib.sha1(current).hexdigest() != etag):
+                raise ConflictError()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+            return hashlib.sha1(raw).hexdigest()
+
+    def blob_delete(self, name):
+        path = self.folder / "blobs" / name
+        if path.exists():
+            path.unlink()
+
+    def check(self):
+        return "local files"
+
+
+class AzureStore:
+    """Cosmos DB for Table + Blob storage, signed in with the app's managed identity."""
+
+    def __init__(self):
+        from azure.data.tables import TableServiceClient
+        from azure.identity import DefaultAzureCredential
+
+        self.credential = DefaultAzureCredential()
+        self.service = TableServiceClient(endpoint=COSMOS_TABLE_ENDPOINT, credential=self.credential)
+        self.blob_account = os.getenv("AZURE_STORAGE_ACCOUNT_URL")
+        self.blob_container = os.getenv("AZURE_STORAGE_CONTAINER_NAME")
+        self._tables = {}
+
+    def _table(self, name):
+        if name not in self._tables:
+            self._tables[name] = self.service.get_table_client(name)
+        return self._tables[name]
+
+    @staticmethod
+    def _plain(entity):
+        return {key: value for key, value in dict(entity).items()}
+
+    def get(self, table, pk, rk):
+        from azure.core.exceptions import ResourceNotFoundError
+        try:
+            return self._plain(self._table(table).get_entity(partition_key=pk, row_key=rk))
+        except ResourceNotFoundError:
+            return None
+
+    def query(self, table, pk):
+        rows = self._table(table).query_entities("PartitionKey eq @pk", parameters={"pk": pk})
+        return [self._plain(row) for row in rows]
+
+    def upsert_many(self, table, entities):
+        from azure.data.tables import UpdateMode
+        client = self._table(table)
+        by_pk = {}
+        for entity in entities:
+            by_pk.setdefault(entity["PartitionKey"], []).append(entity)
+        for group in by_pk.values():
+            for start in range(0, len(group), 100):  # a transaction holds at most 100 rows
+                client.submit_transaction(
+                    [("upsert", entity, {"mode": UpdateMode.REPLACE}) for entity in group[start:start + 100]]
+                )
+
+    def delete_many(self, table, pk, rks):
+        client = self._table(table)
+        rks = list(rks)
+        for start in range(0, len(rks), 100):
+            client.submit_transaction(
+                [("delete", {"PartitionKey": pk, "RowKey": rk}) for rk in rks[start:start + 100]]
+            )
+
+    def _blob(self, name):
+        from azure.storage.blob import BlobClient
+        return BlobClient(
+            account_url=self.blob_account,
+            container_name=self.blob_container,
+            blob_name=name,
+            credential=self.credential,
+        )
+
+    def blob_get(self, name):
+        from azure.core.exceptions import ResourceNotFoundError
+        blob = self._blob(name)
+        try:
+            downloader = blob.download_blob()
+            return downloader.readall(), downloader.properties.etag
+        except ResourceNotFoundError:
+            return None, None
+        finally:
+            blob.close()
+
+    def blob_put(self, name, raw, etag=None):
+        from azure.core import MatchConditions
+        from azure.core.exceptions import ResourceExistsError, ResourceModifiedError
+        blob = self._blob(name)
+        try:
+            if etag == "new":
+                result = blob.upload_blob(raw, overwrite=False, content_type="application/json")
+            elif etag:
+                result = blob.upload_blob(
+                    raw, overwrite=True, content_type="application/json",
+                    etag=etag, match_condition=MatchConditions.IfNotModified,
+                )
+            else:
+                result = blob.upload_blob(raw, overwrite=True, content_type="application/json")
+            return result.get("etag")
+        except (ResourceExistsError, ResourceModifiedError) as exc:
+            raise ConflictError() from exc
+        finally:
+            blob.close()
+
+    def blob_delete(self, name):
+        from azure.core.exceptions import ResourceNotFoundError
+        blob = self._blob(name)
+        try:
+            blob.delete_blob()
+        except ResourceNotFoundError:
+            pass
+        finally:
+            blob.close()
+
+    def check(self):
+        self.query("users", "health-check")
+        return "Cosmos DB"
+
+
+class ConflictError(Exception):
+    pass
+
+
+_store = None
+
+
+def store():
+    global _store
+    if _store is None:
+        _store = AzureStore() if COSMOS_TABLE_ENDPOINT else LocalStore(LOCAL_STORE_DIR)
+    return _store
+
+
+# --------------------------------------------------------------------------- decks and words
+
+def normalize_word(word):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(word or "")))
+
+
+def word_key(word):
+    return hashlib.sha1(normalize_word(word).encode("utf-8")).hexdigest()[:32]
+
+
+def _words_pk(user_id, deck_id):
+    return f"{user_id}_{deck_id}"
+
+
+def _deck_out(entity, count=None):
+    deck = {
+        "id": entity["RowKey"],
+        "name": entity.get("name", ""),
+        "color": entity.get("color", "sakura"),
+        "lineMode": bool(entity.get("lineMode")),
+        "order": int(entity.get("order", 0)),
+    }
+    if count is not None:
+        deck["count"] = count
+    return deck
+
+
+def list_decks(user_id, with_counts=False):
+    rows = sorted(store().query("decks", user_id), key=lambda row: (int(row.get("order", 0)), row.get("created", 0)))
+    decks = []
+    for row in rows:
+        count = int(row.get("count", 0)) if with_counts else None
+        decks.append(_deck_out(row, count))
+    return decks
+
+
+def get_deck(user_id, deck_id):
+    return store().get("decks", user_id, _safe_key(deck_id))
+
+
+def list_words(user_id, deck_id):
+    rows = store().query("words", _words_pk(user_id, deck_id))
+    rows.sort(key=lambda row: int(row.get("pos", 0)))
+    words = []
+    for row in rows:
+        try:
+            words.append(json.loads(row["data"]))
+        except (KeyError, ValueError):
+            continue
+    return words
+
+
+def _word_entity(user_id, deck_id, entry, pos):
+    return {
+        "PartitionKey": _words_pk(user_id, deck_id),
+        "RowKey": word_key(entry["word"]),
+        "word": entry["word"],
+        "pos": pos,
+        "data": json.dumps(entry, ensure_ascii=False),
+    }
+
+
+def _set_deck_count(user_id, deck_id, count):
+    deck = get_deck(user_id, deck_id)
+    if deck is not None:
+        deck["count"] = count
+        store().upsert_many("decks", [deck])
+
+
+def write_deck_words(user_id, deck_id, words):
+    """Make the deck hold exactly these words, in this order."""
+    pk = _words_pk(user_id, deck_id)
+    existing = {row["RowKey"] for row in store().query("words", pk)}
+    entities = [_word_entity(user_id, deck_id, entry, pos) for pos, entry in enumerate(words)]
+    store().upsert_many("words", entities)
+    stale = existing - {entity["RowKey"] for entity in entities}
+    if stale:
+        store().delete_many("words", pk, stale)
+    _set_deck_count(user_id, deck_id, len(words))
+
+
+def create_deck(user_id, name, color="sakura", line_mode=False, deck_id=None, order=None):
+    decks = store().query("decks", user_id)
+    if len(decks) >= MAX_DECKS:
+        raise ValueError(f"デッキは{MAX_DECKS}個までです。")
+    deck_id = _safe_key(deck_id or "d" + secrets.token_hex(4))
+    entity = {
+        "PartitionKey": user_id,
+        "RowKey": deck_id,
+        "name": name.strip()[:40] or "新しいデッキ",
+        "color": color if color in DECK_COLORS else "sakura",
+        "lineMode": bool(line_mode),
+        "order": order if order is not None else (max([int(d.get("order", 0)) for d in decks] or [-1]) + 1),
+        "created": int(time.time()),
+        "count": 0,
+    }
+    store().upsert_many("decks", [entity])
+    return entity
+
+
+def delete_deck(user_id, deck_id):
+    pk = _words_pk(user_id, deck_id)
+    rks = [row["RowKey"] for row in store().query("words", pk)]
+    if rks:
+        store().delete_many("words", pk, rks)
+    store().delete_many("decks", user_id, [deck_id])
+    store().blob_delete(f"users/{user_id}/undo/{deck_id}.json")
+
+
+def find_word_in_decks(user_id, word, decks=None):
+    target = normalize_word(word)
+    for deck in decks or list_decks(user_id):
+        row = store().get("words", _words_pk(user_id, deck["id"]), word_key(word))
+        if row and normalize_word(row.get("word")) == target:
+            return deck, json.loads(row["data"])
+    return None, None
+
+
+def add_word(user_id, deck_id, entry):
+    words = list_words(user_id, deck_id)
+    words.append(entry)
+    # Same order as the old db.json: by reading, then word.
+    words.sort(key=lambda item: (str(item.get("reading", "")), str(item.get("word", ""))))
+    pos = words.index(entry)
+    # Only the new word and the ones after it move; write just those.
+    store().upsert_many("words", [_word_entity(user_id, deck_id, item, i) for i, item in enumerate(words) if i >= pos])
+    _set_deck_count(user_id, deck_id, len(words))
+
+
+# --------------------------------------------------------------------------- first sign-in
+
+def ensure_user(user):
+    """First visit: record the person and give them decks. Returns the user row."""
+    with _lock:
+        row = store().get("users", "user", user["id"])
+        if row is None:
+            row = {"PartitionKey": "user", "RowKey": user["id"], "email": user["email"], "joined": int(time.time())}
+        row["email"] = user["email"]
+        row["seen"] = int(time.time())
+        if not row.get("setup"):
+            if not store().query("decks", user["id"]):
+                if is_owner(user) and _legacy_reader is not None:
+                    _copy_legacy_decks(user["id"])
+                else:
+                    create_deck(user["id"], "My vocabulary", "sakura", deck_id="main", order=0)
+            row["setup"] = True
+        store().upsert_many("users", [row])
+        return row
+
+
+def _copy_legacy_decks(user_id):
+    """The owner's first sign-in: bring db.json, common.json, school.json and stations.json over."""
+    for order, (deck_id, name, color, line_mode, _) in enumerate(LEGACY_DECKS):
+        try:
+            words = _legacy_reader(deck_id)
+        except Exception:  # A missing file shouldn't stop the others.
+            words = None
+        if words is None and deck_id != "main":
+            continue
+        create_deck(user_id, name, color, line_mode, deck_id=deck_id, order=order)
+        clean, _ = validate_words(words or [])
+        if clean:
+            write_deck_words(user_id, deck_id, clean)
+
+
+# --------------------------------------------------------------------------- import / export
+
+def validate_words(raw):
+    """Check an imported list. Returns (clean words, problems)."""
+    problems = []
+    if not isinstance(raw, list):
+        return [], ["ファイルの中身は単語のリスト（[ ... ]）である必要があります。"]
+    if len(raw) > MAX_IMPORT_WORDS:
+        return [], [f"単語は{MAX_IMPORT_WORDS}語までです（このファイルは{len(raw)}語）。"]
+    clean, seen = [], {}
+    for index, item in enumerate(raw, start=1):
+        if not isinstance(item, dict):
+            problems.append(f"{index}番目：単語のデータ（{{ ... }}）ではありません。")
+            continue
+        entry = {key: (value.strip() if isinstance(value, str) else value) for key, value in item.items()}
+        missing = [field for field in ("word", "reading", "meaning") if not str(entry.get(field) or "").strip()]
+        if missing:
+            label = entry.get("word") or ""
+            problems.append(f"{index}番目{('（' + str(label) + '）') if label else ''}：{'・'.join(missing)} がありません。")
+            continue
+        key = normalize_word(entry["word"])
+        if key in seen:
+            problems.append(f"{index}番目：「{entry['word']}」が{seen[key]}番目と重複しています。")
+            continue
+        seen[key] = index
+        clean.append(entry)
+    return clean, problems
+
+
+def diff_words(current, incoming):
+    current_by_key = {normalize_word(item.get("word")): item for item in current}
+    incoming_keys = set()
+    changed, added, unchanged = [], [], 0
+    for item in incoming:
+        key = normalize_word(item["word"])
+        incoming_keys.add(key)
+        before = current_by_key.get(key)
+        if before is None:
+            added.append(item)
+        elif before != item:
+            changed.append({"before": before, "after": item})
+        else:
+            unchanged += 1
+    missing = [item for key, item in current_by_key.items() if key not in incoming_keys]
+    return {"changed": changed, "added": added, "missing": missing, "unchanged": unchanged}
+
+
+def export_filename(deck_row):
+    if deck_row["RowKey"] in LEGACY_FILENAMES:
+        return LEGACY_FILENAMES[deck_row["RowKey"]]
+    name = re.sub(r'[\\/:*?"<>|]+', "", deck_row.get("name", "deck")).strip() or "deck"
+    return f"{name}.json"
+
+
+# --------------------------------------------------------------------------- routes
+
+def login_required(view):
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        if not ACCOUNTS_ENABLED:
+            return jsonify({"error": "Accounts are not turned on."}), 404
+        user = current_user()
+        if user is None:
+            return jsonify({"error": "ログインしてください。"}), 401
+        if not is_allowed(user):
+            return jsonify({"error": "このアカウントは招待されていません。"}), 403
+        ensure_user(user)
+        return view(user, *args, **kwargs)
+    return wrapper
+
+
+def _deck_or_404(user, deck_id):
+    row = get_deck(user["id"], deck_id)
+    if row is None:
+        return None, (jsonify({"error": "デッキが見つかりません。"}), 404)
+    return row, None
+
+
+@bp.route("/login")
+def login_page():
+    if ACCOUNTS_ENABLED and current_user() and is_allowed(current_user()):
+        return redirect(_safe_next(request.args.get("next")))
+    next_path = _safe_next(request.args.get("next"))
+    return render_template("login.html", login_url="/.auth/login/aad?post_login_redirect_uri=" + quote(next_path, safe=""))
+
+
+@bp.route("/not-invited")
+def not_invited_page():
+    user = current_user() if ACCOUNTS_ENABLED else None
+    return render_template("not_invited.html", email=(user or {}).get("email", ""))
+
+
+@bp.route("/logout")
+def logout():
+    return redirect("/.auth/logout?post_logout_redirect_uri=/login")
+
+
+def _safe_next(value):
+    value = str(value or "/")
+    return value if value.startswith("/") and not value.startswith("//") else "/"
+
+
+@bp.route("/api/me")
+def api_me():
+    if not ACCOUNTS_ENABLED:
+        return jsonify({"accounts": False})
+    user = current_user()
+    if user is None:
+        return jsonify({"accounts": True, "signedIn": False}), 401
+    if not is_allowed(user):
+        return jsonify({"accounts": True, "signedIn": True, "allowed": False, "email": user["email"]}), 403
+    ensure_user(user)
+    return jsonify({
+        "accounts": True,
+        "signedIn": True,
+        "allowed": True,
+        "id": user["id"],
+        "email": user["email"],
+        "owner": is_owner(user),
+        "decks": list_decks(user["id"], with_counts=True),
+    })
+
+
+@bp.route("/api/health/accounts")
+def api_health_accounts():
+    report = {"accounts": ACCOUNTS_ENABLED, "owner_set": bool(OWNER_EMAIL), "allowed_emails": len(ALLOWED_EMAILS),
+              "sign_in": os.getenv("WEBSITE_AUTH_ENABLED", "").lower() == "true"}
+    try:
+        report["storage"] = store().check()
+        report["storage_ok"] = True
+    except Exception as exc:  # Show the kind of problem, not secrets.
+        report["storage_ok"] = False
+        report["storage_error"] = type(exc).__name__ + ": " + str(exc)[:300]
+    return jsonify(report)
+
+
+@bp.route("/api/health/whoami")
+def api_health_whoami():
+    """Setup check: what sign-in tells Tango about you (claim names, not their values)."""
+    if os.getenv("WEBSITE_AUTH_ENABLED", "").lower() != "true":
+        return jsonify({"sign_in": False})
+    claims = _decode_principal(request.headers.get("X-MS-CLIENT-PRINCIPAL", ""))
+    user = current_user()
+    return jsonify({
+        "sign_in": True,
+        "signed_in": user is not None,
+        "email": (user or {}).get("email", ""),
+        "allowed": is_allowed(user),
+        "claim_types": sorted(claims.keys()),
+    })
+
+
+@bp.route("/api/decks", methods=["GET"])
+@login_required
+def api_decks(user):
+    return jsonify(list_decks(user["id"], with_counts=True))
+
+
+@bp.route("/api/decks", methods=["POST"])
+@login_required
+def api_create_deck(user):
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name") or "").strip()
+    if not name:
+        return jsonify({"error": "名前を入れてください。"}), 400
+    words = data.get("words")
+    clean = []
+    if words is not None:
+        clean, problems = validate_words(words)
+        if problems:
+            return jsonify({"error": "ファイルに問題があります。", "problems": problems[:50]}), 400
+    try:
+        row = create_deck(user["id"], name, data.get("color") or "sakura", bool(data.get("lineMode")))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    if clean:
+        write_deck_words(user["id"], row["RowKey"], clean)
+    return jsonify(_deck_out(get_deck(user["id"], row["RowKey"]), len(clean))), 201
+
+
+@bp.route("/api/decks/<deck_id>", methods=["PATCH"])
+@login_required
+def api_update_deck(user, deck_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    data = request.get_json(silent=True) or {}
+    if "name" in data:
+        name = str(data["name"]).strip()[:40]
+        if not name:
+            return jsonify({"error": "名前を入れてください。"}), 400
+        row["name"] = name
+    if "color" in data and data["color"] in DECK_COLORS:
+        row["color"] = data["color"]
+    if "lineMode" in data:
+        row["lineMode"] = bool(data["lineMode"])
+    store().upsert_many("decks", [row])
+    return jsonify(_deck_out(row, int(row.get("count", 0))))
+
+
+@bp.route("/api/decks/<deck_id>", methods=["DELETE"])
+@login_required
+def api_delete_deck(user, deck_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    delete_deck(user["id"], row["RowKey"])
+    return jsonify({"deleted": row["RowKey"]})
+
+
+@bp.route("/api/decks/<deck_id>/export")
+@login_required
+def api_export_deck(user, deck_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    body = json.dumps(list_words(user["id"], row["RowKey"]), ensure_ascii=False, indent=2) + "\n"
+    filename = export_filename(row)
+    return Response(
+        body,
+        mimetype="application/json",
+        headers={"Content-Disposition": f"attachment; filename=\"deck.json\"; filename*=UTF-8''{quote(filename)}"},
+    )
+
+
+@bp.route("/api/decks/<deck_id>/import/preview", methods=["POST"])
+@login_required
+def api_import_preview(user, deck_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    data = request.get_json(silent=True) or {}
+    clean, problems = validate_words(data.get("words"))
+    if problems:
+        return jsonify({"error": "ファイルに問題があります。何も変更していません。", "problems": problems[:50],
+                        "more": max(0, len(problems) - 50)}), 400
+    return jsonify(diff_words(list_words(user["id"], row["RowKey"]), clean))
+
+
+@bp.route("/api/decks/<deck_id>/import/apply", methods=["POST"])
+@login_required
+def api_import_apply(user, deck_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    data = request.get_json(silent=True) or {}
+    clean, problems = validate_words(data.get("words"))
+    if problems:
+        return jsonify({"error": "ファイルに問題があります。", "problems": problems[:50]}), 400
+    remove = {normalize_word(word) for word in data.get("remove") or []}
+    current = list_words(user["id"], row["RowKey"])
+    # Keep a copy for 元に戻す before changing anything.
+    store().blob_put(f"users/{user['id']}/undo/{row['RowKey']}.json",
+                     json.dumps({"saved": int(time.time()), "words": current}, ensure_ascii=False).encode("utf-8"))
+    incoming_keys = {normalize_word(item["word"]) for item in clean}
+    kept = [item for item in current
+            if normalize_word(item.get("word")) not in incoming_keys and normalize_word(item.get("word")) not in remove]
+    final = clean + kept
+    write_deck_words(user["id"], row["RowKey"], final)
+    return jsonify({"count": len(final), "undo": True})
+
+
+@bp.route("/api/decks/<deck_id>/import/undo", methods=["POST"])
+@login_required
+def api_import_undo(user, deck_id):
+    row, error = _deck_or_404(user, deck_id)
+    if error:
+        return error
+    name = f"users/{user['id']}/undo/{row['RowKey']}.json"
+    raw, _ = store().blob_get(name)
+    if raw is None:
+        return jsonify({"error": "元に戻せる変更がありません。"}), 404
+    words = json.loads(raw.decode("utf-8")).get("words", [])
+    write_deck_words(user["id"], row["RowKey"], words)
+    store().blob_delete(name)
+    return jsonify({"count": len(words)})
+
+
+@bp.route("/api/progress", methods=["GET"])
+@login_required
+def api_get_progress(user):
+    raw, etag = store().blob_get(f"users/{user['id']}/progress.json")
+    if raw is None:
+        return jsonify({"data": None, "etag": None})
+    return jsonify({"data": json.loads(raw.decode("utf-8")), "etag": etag})
+
+
+@bp.route("/api/progress", methods=["PUT"])
+@login_required
+def api_put_progress(user):
+    data = request.get_json(silent=True) or {}
+    payload = data.get("data")
+    if not isinstance(payload, dict):
+        return jsonify({"error": "data is required."}), 400
+    raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    if len(raw) > 8 * 1024 * 1024:
+        return jsonify({"error": "記録が大きすぎます。"}), 413
+    try:
+        etag = store().blob_put(f"users/{user['id']}/progress.json", raw, data.get("etag") or "new")
+    except ConflictError:
+        return jsonify({"error": "conflict"}), 412
+    return jsonify({"etag": etag})
+
+
+@bp.route("/api/account", methods=["DELETE"])
+@login_required
+def api_delete_account(user):
+    data = request.get_json(silent=True) or {}
+    if data.get("confirm") != "削除":
+        return jsonify({"error": "確認の文字が違います。"}), 400
+    for deck in list_decks(user["id"]):
+        delete_deck(user["id"], deck["id"])
+    store().blob_delete(f"users/{user['id']}/progress.json")
+    store().delete_many("users", "user", [user["id"]])
+    return jsonify({"deleted": True, "logout": "/logout"})
+
+
+def init_app(app, legacy_reader):
+    global _legacy_reader
+    _legacy_reader = legacy_reader
+    app.register_blueprint(bp)
+    app.before_request(gate)
+
+    @app.context_processor
+    def accounts_context():
+        return {"accounts_enabled": ACCOUNTS_ENABLED}

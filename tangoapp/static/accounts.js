@@ -1,0 +1,317 @@
+// Tango accounts (only when the server has ACCOUNTS_ENABLED): who is signed in, and
+// keeping this device's progress in sync with the account. Also small shared UI pieces
+// (sheet, dialog, toast) used by the deck screens.
+//
+// Progress lives in this browser's localStorage, exactly as before. This file copies it
+// to and from the account so the iPhone, iPad and Safari all see the same streaks,
+// 苦手, settings and mascot. It still works offline: changes sync when back online.
+(function () {
+    "use strict";
+
+    const CACHE_KEY = "tango-account-cache-v1";
+    const BASE_KEY = "tango-sync-base-v1";
+    const LOG_KEY = "tango-study-log-v1";
+    const SIMPLE_KEYS = [
+        "tango-settings-v1",
+        "tango-mascot-v1",
+        "tango-study-mode-v1",
+        "tango-level-size-v1",
+        "tango-home-words-v1"
+    ];
+    const BAG_PREFIX = "tango-study-shuffle-bag-v1";
+
+    const listeners = [];
+    const state = { me: null, syncing: false, lastSync: null, offline: false, pending: false };
+    const rawSetItem = Storage.prototype.setItem;
+    const rawRemoveItem = Storage.prototype.removeItem;
+
+    function readCache() {
+        try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (error) { return null; }
+    }
+
+    async function loadMe() {
+        try {
+            const response = await fetch("/api/me", { cache: "no-store", credentials: "same-origin" });
+            if (response.status === 401) { location.href = "/login?next=" + encodeURIComponent(location.pathname); return null; }
+            if (response.status === 403) { location.href = "/not-invited"; return null; }
+            const me = await response.json();
+            if (me && me.accounts) rawSetItem.call(localStorage, CACHE_KEY, JSON.stringify(me));
+            else rawRemoveItem.call(localStorage, CACHE_KEY);
+            return me;
+        } catch (error) {
+            // Offline: use what we knew last time so the decks still show.
+            const cached = readCache();
+            state.offline = true;
+            return cached || { accounts: false };
+        }
+    }
+
+    const ready = loadMe().then(me => {
+        state.me = me;
+        if (me && me.accounts && me.allowed) startSync();
+        return me;
+    });
+
+    // ----- Sync -----
+    function isTracked(key) {
+        return key === LOG_KEY || SIMPLE_KEYS.includes(key) || String(key).startsWith(BAG_PREFIX);
+    }
+
+    function trackedKeys() {
+        const keys = new Set(SIMPLE_KEYS);
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && key.startsWith(BAG_PREFIX)) keys.add(key);
+        }
+        return keys;
+    }
+
+    function readLocal() {
+        const keys = {};
+        trackedKeys().forEach(key => {
+            const value = localStorage.getItem(key);
+            if (value !== null) keys[key] = value;
+        });
+        let log = null;
+        try { log = JSON.parse(localStorage.getItem(LOG_KEY) || "null"); } catch (error) { log = null; }
+        return { keys, log };
+    }
+
+    function readBase() {
+        try { return JSON.parse(localStorage.getItem(BASE_KEY) || "null"); } catch (error) { return null; }
+    }
+
+    function mergeLogs(a, b) {
+        if (!a) return b || null;
+        if (!b) return a;
+        const answers = new Map();
+        for (const row of a.answers || []) answers.set(`${row[0]}|${row[1]}|${row[2]}`, row);
+        for (const row of b.answers || []) answers.set(`${row[0]}|${row[1]}|${row[2]}`, row);
+        const sessions = new Map();
+        for (const row of a.sessions || []) sessions.set(`${row[0]}|${row[1]}`, row);
+        for (const row of b.sessions || []) sessions.set(`${row[0]}|${row[1]}`, row);
+        return {
+            v: 1,
+            answers: [...answers.values()].sort((x, y) => x[0] - y[0]).slice(-20000),
+            sessions: [...sessions.values()].sort((x, y) => x[0] - y[0]).slice(-3000),
+            items: Object.assign({}, a.items || {}, b.items || {})
+        };
+    }
+
+    // Three-way merge per key: a key changed on this device since the last sync wins;
+    // otherwise the account's copy wins. The study log is always combined.
+    function merge(server, local, base) {
+        const keys = {};
+        const all = new Set([...Object.keys(server.keys || {}), ...Object.keys(local.keys)]);
+        all.forEach(key => {
+            const s = (server.keys || {})[key];
+            const l = local.keys[key];
+            const b = base && base.keys ? base.keys[key] : undefined;
+            let value;
+            if (s === undefined) value = l;
+            else if (l === undefined) value = base ? (b === undefined ? s : undefined) : s;
+            else if (!base) value = s;           // first sync on this device: the account wins
+            else value = l !== b ? l : s;         // changed here since last sync: keep it
+            if (value !== undefined) keys[key] = value;
+        });
+        return { keys, log: mergeLogs(server.log, local.log) };
+    }
+
+    function applyLocal(data) {
+        let changed = false;
+        const current = readLocal();
+        Object.entries(data.keys).forEach(([key, value]) => {
+            if (current.keys[key] !== value) { rawSetItem.call(localStorage, key, value); changed = true; }
+        });
+        Object.keys(current.keys).forEach(key => {
+            if (!(key in data.keys)) { rawRemoveItem.call(localStorage, key); changed = true; }
+        });
+        const logText = data.log ? JSON.stringify(data.log) : null;
+        if (logText && logText !== JSON.stringify(current.log)) {
+            try { rawSetItem.call(localStorage, LOG_KEY, logText); changed = true; } catch (error) {}
+        }
+        return changed;
+    }
+
+    async function syncNow({ keepalive = false } = {}) {
+        if (!state.me || !state.me.allowed) return;
+        if (state.syncing) { state.pending = true; return; }
+        state.syncing = true;
+        try {
+            for (let attempt = 0; attempt < 3; attempt++) {
+                const response = await fetch("/api/progress", { cache: "no-store" });
+                if (!response.ok) throw new Error("progress " + response.status);
+                const remote = await response.json();
+                let base = readBase();
+                if (base && base.user !== state.me.id) {
+                    // Someone else used this browser before: start from this account's copy.
+                    base = null;
+                    Object.keys(readLocal().keys).forEach(key => rawRemoveItem.call(localStorage, key));
+                    rawRemoveItem.call(localStorage, LOG_KEY);
+                }
+                const server = remote.data || { keys: {}, log: null };
+                const local = readLocal();
+                const firstUpload = !remote.data && !base && (Object.keys(local.keys).length || (local.log && local.log.answers && local.log.answers.length));
+                const merged = merge(server, local, base);
+                const changedHere = applyLocal(merged);
+                const payload = { keys: merged.keys, log: merged.log, savedAt: Date.now() };
+                const sameAsServer = remote.data && JSON.stringify(server.keys) === JSON.stringify(merged.keys) &&
+                    JSON.stringify(server.log) === JSON.stringify(merged.log);
+                let etag = remote.etag;
+                if (!sameAsServer) {
+                    const put = await fetch("/api/progress", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ data: payload, etag: remote.etag }),
+                        keepalive: keepalive && JSON.stringify(payload).length < 60000
+                    });
+                    if (put.status === 412) continue;  // changed on another device meanwhile: merge again
+                    if (!put.ok) throw new Error("save " + put.status);
+                    etag = (await put.json()).etag;
+                }
+                rawSetItem.call(localStorage, BASE_KEY, JSON.stringify({ user: state.me.id, keys: merged.keys, etag }));
+                state.lastSync = Date.now();
+                state.offline = false;
+                if (firstUpload) toast("この端末の記録をアカウントに引き継ぎました", "連続記録・苦手・設定");
+                if (changedHere) window.dispatchEvent(new CustomEvent("tango:synced"));
+                break;
+            }
+        } catch (error) {
+            state.offline = true;
+        } finally {
+            state.syncing = false;
+            notify();
+            if (state.pending) { state.pending = false; schedule(1500); }
+        }
+    }
+
+    let timer = null;
+    function schedule(delay = 4000) {
+        clearTimeout(timer);
+        timer = setTimeout(() => syncNow(), delay);
+    }
+
+    function startSync() {
+        // Watch this page's own saves to the tracked keys and sync shortly after.
+        Storage.prototype.setItem = function (key, value) {
+            rawSetItem.call(this, key, value);
+            if (this === localStorage && isTracked(key)) schedule();
+        };
+        Storage.prototype.removeItem = function (key) {
+            rawRemoveItem.call(this, key);
+            if (this === localStorage && isTracked(key)) schedule();
+        };
+        syncNow();
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "hidden") { clearTimeout(timer); syncNow({ keepalive: true }); }
+            else schedule(500);
+        });
+        window.addEventListener("online", () => schedule(500));
+    }
+
+    function notify() { listeners.forEach(fn => { try { fn(state); } catch (error) {} }); }
+
+    // ----- Shared UI -----
+    function escapeHtml(text) {
+        return String(text ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function overlay(element, { onClose } = {}) {
+        const backdrop = document.createElement("div");
+        backdrop.className = "tg-backdrop";
+        document.body.append(backdrop, element);
+        const previousFocus = document.activeElement;
+        requestAnimationFrame(() => { backdrop.classList.add("is-open"); element.classList.add("is-open"); });
+        function close() {
+            backdrop.remove();
+            element.remove();
+            document.removeEventListener("keydown", onKey);
+            if (previousFocus && previousFocus.focus) previousFocus.focus({ preventScroll: true });
+            if (onClose) onClose();
+        }
+        function onKey(event) { if (event.key === "Escape") close(); }
+        backdrop.addEventListener("click", close);
+        document.addEventListener("keydown", onKey);
+        element.setAttribute("role", "dialog");
+        element.setAttribute("aria-modal", "true");
+        const first = element.querySelector("input, button");
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
+        return close;
+    }
+
+    function sheet(html, { tall = false, label = "" } = {}) {
+        const element = document.createElement("div");
+        element.className = "tg-sheet" + (tall ? " is-tall" : "");
+        if (label) element.setAttribute("aria-label", label);
+        element.innerHTML = `<div class="tg-sheet-grab" aria-hidden="true"></div>${html}`;
+        const close = overlay(element);
+        return { element, close };
+    }
+
+    function dialog(html, { label = "" } = {}) {
+        const element = document.createElement("div");
+        element.className = "tg-dialog";
+        if (label) element.setAttribute("aria-label", label);
+        element.innerHTML = html;
+        const close = overlay(element);
+        return { element, close };
+    }
+
+    let toastTimer = null;
+    function toast(message, sub = "", action = null) {
+        document.querySelectorAll(".tg-toast").forEach(el => el.remove());
+        const element = document.createElement("div");
+        element.className = "tg-toast";
+        element.setAttribute("role", "status");
+        element.innerHTML = `<span>${escapeHtml(message)}${sub ? `<br><span style="opacity:.75">${escapeHtml(sub)}</span>` : ""}</span>`;
+        if (action) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = action.label;
+            button.addEventListener("click", () => { element.remove(); action.run(); });
+            element.appendChild(button);
+        }
+        document.body.appendChild(element);
+        requestAnimationFrame(() => element.classList.add("is-open"));
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { element.classList.remove("is-open"); setTimeout(() => element.remove(), 300); }, action ? 8000 : 4000);
+    }
+
+    function download(filename, text) {
+        const blob = new Blob([text], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
+    }
+
+    function relativeTime(ms) {
+        const seconds = Math.round((Date.now() - ms) / 1000);
+        if (seconds < 60) return "たった今";
+        if (seconds < 3600) return `${Math.floor(seconds / 60)}分前`;
+        return `${Math.floor(seconds / 3600)}時間前`;
+    }
+
+    window.TangoAccount = {
+        ready,
+        state,
+        syncNow,
+        onChange(fn) { listeners.push(fn); },
+        get me() { return state.me; },
+        enabled() { return Boolean(state.me && state.me.accounts); },
+        decks() {
+            if (state.me && state.me.decks) return state.me.decks;
+            const cached = readCache();
+            return (cached && cached.decks) || [];
+        },
+        setDecks(decks) {
+            if (!state.me) return;
+            state.me.decks = decks;
+            rawSetItem.call(localStorage, CACHE_KEY, JSON.stringify(state.me));
+        },
+        cachedMe: readCache,
+        ui: { sheet, dialog, toast, escapeHtml, download, relativeTime }
+    };
+})();

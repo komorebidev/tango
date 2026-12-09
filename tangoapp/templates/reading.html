@@ -65,7 +65,7 @@ input[type=text]{padding:10px 14px;min-height:48px;border:1px solid var(--line);
 <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
 <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
 <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
-</nav><script>
+</nav><script src="/static/accounts.js"></script><script>
 const $=id=>document.getElementById(id);let candidates=[];let busy=false;
 let readingFontSize=18;
 try{const saved=Number(localStorage.getItem('tango-reading-font-size'));if(Number.isFinite(saved)&&saved>=14&&saved<=32)readingFontSize=saved}catch(e){}

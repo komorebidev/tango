@@ -293,3 +293,86 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     0%, 60%, 100% { opacity: 1; }
     30% { opacity: .35; }
 }
+
+/* ===== Accounts: sheets, dialogs, toasts, deck menu, import preview (static/accounts.js, decks-ui.js) ===== */
+.tg-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(31, 26, 28, .34); opacity: 0; transition: opacity .2s ease; }
+.tg-backdrop.is-open { opacity: 1; }
+.tg-sheet { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 901; max-height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain;
+    margin: 0 auto; max-width: 560px; padding: 10px 20px 20px; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-float);
+    transform: translateY(24px); opacity: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s ease; font-family: var(--font-sans); }
+.tg-sheet.is-open { transform: none; opacity: 1; }
+.tg-sheet.is-tall { top: 52px; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.tg-sheet-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; flex: none; }
+.tg-sheet h2 { margin: 2px 0 4px; font-size: 19px; line-height: 26px; font-weight: 700; }
+.tg-sheet-sub { margin: 0 0 14px; color: var(--ink-muted); font-size: 13px; line-height: 19px; }
+.tg-dialog { position: fixed; left: 20px; right: 20px; top: 50%; z-index: 901; max-width: 420px; margin: 0 auto; transform: translateY(-50%); padding: 24px 22px 20px;
+    border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-float); text-align: center; font-family: var(--font-sans); }
+.tg-dialog h2 { margin: 0 0 6px; font-size: 19px; line-height: 26px; }
+.tg-dialog p { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 21px; }
+.tg-dialog .tg-btn, .tg-sheet .tg-btn-block { width: 100%; min-height: 50px; margin-top: 12px; }
+.tg-dialog-icon { font-size: 34px; line-height: 40px; }
+.tg-btn-danger { background: var(--miss); color: #FFFFFF; border-color: transparent; }
+.tg-menu-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 2px; border: 0; border-top: 1px solid var(--line); background: none;
+    color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; min-height: 56px; }
+.tg-menu-row small { display: block; color: var(--ink-muted); font-size: 12px; line-height: 16px; font-weight: 400; }
+.tg-menu-row:disabled { opacity: .45; cursor: default; }
+.tg-menu-icon { flex: none; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--sakura-soft); color: var(--sakura-ink); font-size: 15px; font-weight: 700; }
+.tg-menu-row.is-danger { color: var(--miss); }
+.tg-menu-row.is-danger .tg-menu-icon { background: color-mix(in srgb, var(--miss) 16%, transparent); color: var(--miss); }
+.tg-switch { margin-left: auto; flex: none; position: relative; width: 48px; height: 28px; border-radius: 999px; background: var(--line); transition: background .2s ease; }
+.tg-switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s ease; }
+.tg-switch.is-on { background: var(--ok); }
+.tg-switch.is-on::after { transform: translateX(20px); }
+.tg-field-label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 700; }
+.tg-input { display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.tg-input:focus { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
+.tg-colors { display: flex; gap: 12px; }
+.tg-color { width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; }
+.tg-color[aria-checked="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
+.tg-link-btn { display: block; width: 100%; margin-top: 10px; padding: 8px; border: 0; background: none; color: var(--sakura-ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.tg-toast { position: fixed; left: 16px; right: 16px; top: calc(12px + env(safe-area-inset-top)); z-index: 950; max-width: 520px; margin: 0 auto; display: flex; gap: 10px; align-items: center;
+    padding: 12px 14px; border-radius: 18px; background: var(--inverse); color: var(--on-inverse); font-size: 13px; line-height: 18px; box-shadow: var(--shadow-float);
+    transform: translateY(-12px); opacity: 0; transition: transform .25s ease, opacity .25s ease; font-family: var(--font-sans); }
+.tg-toast.is-open { transform: none; opacity: 1; }
+.tg-toast button { margin-left: auto; flex: none; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.tg-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.tg-pill { padding: 4px 10px; border-radius: 999px; background: var(--surface-sunken); font-size: 12px; font-weight: 700; }
+.tg-pill.is-changed { background: #F7E7C9; color: #1F1A1C; }
+.tg-pill.is-added { background: #E3E8CC; color: #1F1A1C; }
+.tg-pill.is-missing { background: #F6DED8; color: var(--miss); }
+.tg-import-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 12px; }
+.tg-import-sec { margin: 12px 0 4px; color: var(--ink-muted); font-size: 12px; font-weight: 700; }
+.tg-import-item { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+.tg-import-item > b { flex: none; min-width: 64px; font-family: var(--font-jp); font-size: 16px; }
+.tg-import-item s { color: var(--ink-muted); }
+.tg-import-item em { font-style: normal; color: #5D6331; font-weight: 600; }
+.tg-import-item input { flex: none; width: 20px; height: 20px; align-self: center; accent-color: var(--miss); }
+.tg-import-foot { flex: none; margin: 0 -20px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.tg-import-foot p { margin: 0 0 8px; text-align: center; color: var(--ink-muted); font-size: 12px; }
+.tg-problems { margin: 8px 0 0; padding-left: 18px; color: var(--miss); font-size: 13px; line-height: 19px; text-align: left; }
+@media (prefers-color-scheme: dark) { .tg-import-item em { color: var(--ok); } }
+
+/* Home deck cards with a ⋯ button (accounts) */
+.deck-item { position: relative; display: flex; flex-direction: column; }
+.deck-item > .tg-deck { width: 100%; }
+.tg-deck-stack > .deck-item + .deck-item { margin-top: calc(-1 * var(--space-6)); }
+.deck-item .tg-deck-head { padding-right: 44px; }
+.deck-more { position: absolute; z-index: 2; top: var(--space-5); right: var(--space-5); width: 36px; height: 36px; border: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.38); color: inherit; font-size: 16px; font-weight: 800; letter-spacing: 1px; cursor: pointer; }
+.deck-item .tg-deck-cocoa + .deck-more, .deck-more.on-dark { color: #FFFFFF; background: rgba(255,255,255,.22); }
+.deck-more:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.deck-new { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin-top: var(--space-3); border: 1.5px dashed var(--sakura);
+    border-radius: 20px; background: transparent; color: var(--sakura-ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.deck-empty-hint { margin: var(--space-3) 0 0; text-align: center; color: var(--ink-muted); font-size: 13px; line-height: 19px; }
+
+/* Account card (設定) and deck picker (追加) */
+.account-row { display: flex; align-items: center; gap: 12px; }
+.account-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--sakura-soft); color: var(--sakura-ink); font-weight: 800; font-size: 18px; }
+.account-email { margin: 0; font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+.account-sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.account-sync.is-ok::before { background: var(--ok); }
+.deck-picker { display: flex; gap: 8px; overflow-x: auto; margin: 4px 0 14px; padding-bottom: 2px; scrollbar-width: none; }
+.deck-picker button { flex: none; display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.deck-picker button i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.deck-picker button[aria-checked="true"] { border-color: var(--ink); background: var(--surface); }

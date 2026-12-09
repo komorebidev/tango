@@ -1,0 +1,134 @@
+<#
+.SYNOPSIS
+  Turns on Tango accounts: deploys the Bicep (Cosmos DB, Key Vault, sign-in settings)
+  and moves the app's secrets into Key Vault without you retyping them.
+
+.DESCRIPTION
+  Run in Azure Cloud Shell (PowerShell), from this bicep folder:
+
+    ./setup-accounts.ps1 -OwnerEmail you@example.com -AllowedEmails "mum@example.com,dad@example.com" `
+        -ClientId <Application (client) ID> -Issuer <issuer URL>
+
+  -ClientId and -Issuer come from the "Tango" app registration in your External ID
+  tenant. The first time, it asks for that app's client secret (typed, not shown).
+
+  What it does, in this order (the order matters: the old Bicep blanked the secrets):
+    1. Reads the current secret values from the web app's settings
+       (GitHub token, Cloudflare ID and token, the sign-in client secret).
+    2. Reads the sign-in settings you made in the portal (client ID and issuer).
+    3. Deploys main.bicep. Secrets in the app settings become Key Vault references.
+    4. Writes the saved values into the new Key Vault.
+    5. Restarts the app.
+  Values are only held in memory while it runs; nothing is written to a file or printed.
+
+  Safe to run again (for example to change the allowed emails, or after renewing the
+  sign-in client secret: then add -NewClientSecret).
+#>
+param(
+    [Parameter(Mandatory = $true)][string]$OwnerEmail,
+    [string]$AllowedEmails = "",
+    [string]$Location = "japaneast",
+    [string]$ClientId = "",
+    [string]$Issuer = "",
+    [string]$NewClientSecret = ""
+)
+$ErrorActionPreference = "Stop"
+
+$subId = az account show --query id -o tsv
+$suffix = $subId.Substring($subId.Length - 4)
+$rg = "tango-$suffix"
+$app = "tangoapp-$suffix"
+$vault = "tangokv-$suffix"
+Write-Host "Subscription suffix $suffix · web app $app · resource group $rg"
+
+# 1. Current secrets (skip ones that are already Key Vault references).
+$settings = az webapp config appsettings list -g $rg -n $app -o json | ConvertFrom-Json
+function Get-Setting($name) {
+    $item = $settings | Where-Object { $_.name -eq $name }
+    if (-not $item) { return "" }
+    $value = [string]$item.value
+    if ($value.StartsWith("@Microsoft.KeyVault")) { return "" }
+    return $value
+}
+$secrets = [ordered]@{
+    "github-token"          = Get-Setting "GITHUB_TOKEN"
+    "cloudflare-account-id" = Get-Setting "CLOUDFLARE_ACCOUNT_ID"
+    "cloudflare-api-token"  = Get-Setting "CLOUDFLARE_API_TOKEN"
+    "auth-client-secret"    = Get-Setting "MICROSOFT_PROVIDER_AUTHENTICATION_SECRET"
+}
+if ($NewClientSecret) { $secrets["auth-client-secret"] = $NewClientSecret }
+foreach ($key in $secrets.Keys) {
+    $state = if ($secrets[$key]) { "found" } else { "not in app settings (kept as is in Key Vault)" }
+    Write-Host "  $key : $state"
+}
+
+# 2. Sign-in settings: from -ClientId/-Issuer, or what is already on the app.
+# (PowerShell names ignore case, so the working copies are called $signin*.)
+$signinClientId = $ClientId
+$signinIssuer = $Issuer.TrimEnd("/")
+if (-not ($signinClientId -and $signinIssuer)) {
+    $auth = az rest --method get --uri "/subscriptions/$subId/resourceGroups/$rg/providers/Microsoft.Web/sites/$app/config/authsettingsV2/list?api-version=2024-04-01" -o json | ConvertFrom-Json
+    $aad = $auth.properties.identityProviders.azureActiveDirectory
+    if ($aad -and $aad.registration) {
+        if (-not $signinClientId) { $signinClientId = [string]$aad.registration.clientId }
+        if (-not $signinIssuer) { $signinIssuer = [string]$aad.registration.openIdIssuer }
+    }
+}
+if ($signinClientId -and $signinIssuer -and -not $secrets["auth-client-secret"]) {
+    $existing = az keyvault secret show --vault-name $vault --name auth-client-secret --query name -o tsv 2>$null
+    if (-not $existing) {
+        $secure = Read-Host "Paste the client secret VALUE of the Tango app registration" -AsSecureString
+        $secrets["auth-client-secret"] = [System.Net.NetworkCredential]::new("", $secure).Password
+    }
+}
+if ($signinClientId -and $signinIssuer) {
+    Write-Host "Sign-in: client $signinClientId"
+    Write-Host "  issuer $signinIssuer"
+} else {
+    Write-Host "Sign-in is not set up yet: accounts stay OFF this time (the app keeps working as before)." -ForegroundColor Yellow
+}
+
+# 3. Deploy.
+$me = az ad signed-in-user show --query id -o tsv
+$accountsOn = if ($signinClientId -and $signinIssuer) { "true" } else { "false" }
+Write-Host "Deploying main.bicep (takes a few minutes)..."
+az deployment sub create `
+    --name tango-deployment `
+    --location $Location `
+    --template-file main.bicep `
+    --parameters location=$Location `
+        accountsEnabled=$accountsOn `
+        ownerEmail=$OwnerEmail `
+        allowedEmails=$AllowedEmails `
+        authClientId=$signinClientId `
+        authIssuer=$signinIssuer `
+        adminPrincipalId=$me `
+    --output none
+Write-Host "Deployed."
+
+# 4. Secrets into Key Vault (new permissions can take a minute or two to apply: retry).
+foreach ($key in $secrets.Keys) {
+    $value = $secrets[$key]
+    if (-not $value) { continue }
+    $saved = $false
+    for ($try = 1; $try -le 12 -and -not $saved; $try++) {
+        $tmp = New-TemporaryFile
+        try {
+            Set-Content -Path $tmp -Value $value -NoNewline
+            az keyvault secret set --vault-name $vault --name $key --file $tmp --output none 2>$null
+            if ($LASTEXITCODE -eq 0) { $saved = $true }
+        } finally {
+            Remove-Item $tmp -Force
+        }
+        if (-not $saved) { Start-Sleep -Seconds 15 }
+    }
+    if ($saved) { Write-Host "  saved $key in Key Vault" }
+    else { Write-Host "  could not save $key yet: run this script again in a few minutes" -ForegroundColor Yellow }
+}
+
+# 5. Restart so the app reads the secrets from Key Vault.
+az webapp restart -g $rg -n $app --output none
+$hostName = az webapp show -g $rg -n $app --query defaultHostName -o tsv
+Write-Host ""
+Write-Host "Done. Check: https://$hostName/api/health/accounts" -ForegroundColor Green
+Write-Host "Then sign in on your phone: https://$hostName/"

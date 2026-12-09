@@ -2,3 +2,4 @@ Flask
 requests
 azure-identity
 azure-storage-blob
+azure-data-tables>=12.6.0

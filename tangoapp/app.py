@@ -22,6 +22,7 @@ from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from cloudflare_ai import run_ai
 from ai_fallback import run_ai_with_fallback
+import accounts
 from azure_ai import run_azure_ai
 
 app = Flask(__name__)
@@ -375,13 +376,32 @@ def extract_ai_json(ai_result):
     return entry, raw_output
 
 
+# Accounts (sign-in, private decks, synced progress). Off unless ACCOUNTS_ENABLED=true.
+accounts.init_app(app, legacy_reader=lambda deck: read_vocabulary(deck))
+
+
+def signed_in_user():
+    """With accounts on: the signed-in, allowed person (decks set up). Otherwise None."""
+    if not accounts.ACCOUNTS_ENABLED:
+        return None
+    user = accounts.current_user()
+    if user is None or not accounts.is_allowed(user):
+        return None
+    accounts.ensure_user(user)
+    return user
+
+
 @app.route("/")
 def index():
-    return render_template("index.html", visit_count=read_visit_count())
+    visit_count = None if accounts.ACCOUNTS_ENABLED else read_visit_count()
+    return render_template("index.html", visit_count=visit_count)
 
 
 @app.route("/api/study-session/complete", methods=["POST"])
 def complete_study_session():
+    if accounts.ACCOUNTS_ENABLED:
+        # The shared counter would mix everyone's sessions; each person's own count is in their log.
+        return jsonify({"count": None})
     try:
         count = increment_visit_count()
         return jsonify({"count": count})
@@ -392,6 +412,8 @@ def complete_study_session():
 
 @app.route("/stats")
 def stats_page():
+    if accounts.ACCOUNTS_ENABLED:
+        return render_template("stats.html", visit_count=None)
     try:
         visit_count = read_visit_count()
     except Exception:
@@ -423,6 +445,17 @@ def vocabulary_search_page():
 
 @app.route("/api/vocabulary", methods=["GET"])
 def api_vocabulary():
+    user = signed_in_user()
+    if user is not None:
+        deck_id = (request.args.get("deck") or "main").strip()
+        if accounts.get_deck(user["id"], deck_id) is None:
+            return jsonify({"error": "デッキが見つかりません。"}), 404
+        try:
+            return jsonify(accounts.list_words(user["id"], deck_id))
+        except Exception as exc:
+            app.logger.exception("Could not read deck %s", deck_id)
+            return jsonify({"error": f"Could not load the deck: {exc}"}), 502
+
     deck = (request.args.get("deck") or "main").strip().lower()
     if deck not in ("main", "common", "school", "stations"):
         return jsonify({"error": "Unknown vocabulary deck."}), 400
@@ -491,12 +524,28 @@ def existing_word_message(deck, existing, fallback_word=""):
     )
 
 
+def account_existing_message(deck, existing, fallback_word=""):
+    details = "：".join(part for part in (existing.get("reading", ""), existing.get("meaning", "")) if part)
+    return (f'「{existing.get("word", fallback_word)}」はすでに「{deck["name"]}」に登録されています'
+            + (f"（{details}）" if details else "") + "。")
+
+
 @app.route("/api/vocabulary/exists", methods=["GET"])
 def api_vocabulary_exists():
     """Tell the add page whether a word is already in any deck."""
     word = (request.args.get("word") or "").strip()
     if not word:
         return jsonify({"error": "word is required."}), 400
+    user = signed_in_user()
+    if user is not None:
+        deck, existing = accounts.find_word_in_decks(user["id"], word)
+        return jsonify({
+            "exists": existing is not None,
+            "deck": deck["id"] if deck else None,
+            "deck_name": deck["name"] if deck else None,
+            "entry": existing,
+            "message": account_existing_message(deck, existing, word) if existing else None,
+        })
     try:
         deck, existing = find_word_in_all_decks(word)
     except (requests.RequestException, ValueError, OSError, KeyError) as exc:
@@ -1106,6 +1155,27 @@ def save_vocabulary_entry():
             {"error": "Please fill in all fields before saving."}
         ), 400
 
+    user = signed_in_user()
+    if user is not None:
+        deck_id = str(data.get("deck") or "main").strip()
+        target = accounts.get_deck(user["id"], deck_id)
+        if target is None:
+            return jsonify({"error": "保存先のデッキが見つかりません。"}), 404
+        try:
+            with vocabulary_lock:
+                deck, existing = accounts.find_word_in_decks(user["id"], entry["word"])
+                if existing is not None:
+                    return jsonify({
+                        "error": account_existing_message(deck, existing, entry["word"]),
+                        "deck": deck["id"],
+                        "existing": existing,
+                    }), 409
+                accounts.add_word(user["id"], deck_id, entry)
+            return jsonify({"success": True, "destination": "account", "deck": deck_id, "entry": entry})
+        except Exception as exc:
+            app.logger.exception("Could not save vocabulary to the account")
+            return jsonify({"error": f"Could not save vocabulary: {exc}"}), 502
+
     try:
         with vocabulary_lock:
             vocabulary = read_vocabulary()
@@ -1244,6 +1314,9 @@ def api_health():
 
 @app.route("/api/stats")
 def api_stats():
+    user = signed_in_user()
+    if user is not None:
+        return jsonify({"count": len(accounts.list_words(user["id"], "main"))})
     try:
         vocabulary = read_vocabulary()
         return jsonify({"count": len(vocabulary)})

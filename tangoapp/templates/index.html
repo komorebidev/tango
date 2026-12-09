@@ -1602,6 +1602,18 @@
             .tg-deck-stack.is-tight .tg-deck { --tuck: 16px; padding-top: 8px; padding-bottom: 8px; }
             .tg-deck-stack.is-tight .tg-deck:not(:last-child) { padding-bottom: calc(8px + var(--tuck)); }
             .tg-deck-stack.is-tight .tg-deck-title { font-size: 24px; }
+            /* Accounts: each deck sits in a .deck-item with its ⋯ button */
+            .tg-deck-stack { --tuck: 22px; }
+            .tg-deck-stack.is-tight { --tuck: 16px; }
+            .deck-item > .tg-deck { padding-right: 60px; }
+            .deck-item:not(:last-child) > .tg-deck { padding-bottom: calc(14px + var(--tuck)); }
+            .tg-deck-stack.is-tight .deck-item:not(:last-child) > .tg-deck { padding-bottom: calc(8px + var(--tuck)); }
+            .tg-deck-stack > .deck-item + .deck-item { margin-top: calc(-1 * var(--tuck)); }
+            .deck-item .tg-deck-head { padding-right: 0; }
+            .deck-more { top: 11px; right: 12px; width: 36px; height: 36px; }
+            .tg-deck-stack.is-tight .deck-more { top: 5px; }
+            .deck-new { min-height: 46px; margin-top: var(--space-2); }
+            .tg-deck-stack.is-scrolling { overflow-y: auto; overscroll-behavior: contain; border-radius: 28px; -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
 
             /* Deck screen (どう練習する？) */
             body[data-screen="levels"] #page-header,
@@ -1960,7 +1972,7 @@
                 <span class="weak-deck-go">練習</span>
             </button>
             <h2 class="section-label" id="deck-heading">デッキ</h2>
-            <div class="tg-deck-stack" id="deck-stack">
+            <div class="tg-deck-stack" id="deck-stack">{% if not accounts_enabled %}
                 <button type="button" class="tg-deck tg-deck-sakura" data-deck="main">
                     <div class="tg-deck-head">
                         <h3 class="tg-deck-title">My vocabulary</h3>
@@ -2001,7 +2013,7 @@
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
-            </div>
+            {% endif %}            </div>
         </section>
 
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
@@ -2312,6 +2324,8 @@
     <script src="/static/mascot.js"></script>
     <script src="/static/sound.js"></script>
     <script src="/static/lines.js"></script>
+    <script src="/static/accounts.js"></script>
+    <script src="/static/decks-ui.js"></script>
     <script>
         const pageHeader = document.getElementById("page-header");
         const visitCounter = document.getElementById("visit-counter");
@@ -3017,7 +3031,7 @@
         function stopsForItem(item) {
             if (!window.TangoLines || !item) return [];
             const deck = item.deck || activeDeckId;
-            if (deck !== "stations") return [];
+            if (!isLineDeck(deck)) return [];
             return TangoLines.stopsFor(item.word);
         }
 
@@ -3069,7 +3083,7 @@
 
         function renderLinePicker() {
             const picker = document.getElementById("line-picker");
-            const isStations = activeDeckId === "stations" && Boolean(window.TangoLines);
+            const isStations = isLineDeck(activeDeckId) && Boolean(window.TangoLines);
             picker.classList.toggle("hidden", !isStations);
             if (!isStations) {
                 selectedLine = null;
@@ -3344,6 +3358,7 @@
         let activeDeckId = "main";
         const SHUFFLE_BAG_KEY_PREFIX = "tango-study-shuffle-bag-v1";
         let vocabularyLoadRequestId = 0;
+        const ACCOUNTS = {{ 'true' if accounts_enabled else 'false' }};
         const deckNames = {
             weak: "苦手",
             main: "My vocabulary",
@@ -3351,6 +3366,23 @@
             school: "School",
             stations: "駅名"
         };
+        // With accounts, the decks are each person's own: names and 路線モード come from the account.
+        function rebuildDeckNames() {
+            if (!ACCOUNTS) return;
+            Object.keys(deckNames).forEach(key => { if (key !== "weak") delete deckNames[key]; });
+            TangoAccount.decks().forEach(deck => { deckNames[deck.id] = deck.name; });
+        }
+        function isLineDeck(deckId) {
+            if (!ACCOUNTS) return deckId === "stations";
+            return window.TangoDecksUI ? TangoDecksUI.isLineDeck(deckId) : false;
+        }
+        // The word of the day and the home quiz use "main", or the first deck if it was deleted.
+        function homeDeckId() {
+            if (!ACCOUNTS) return "main";
+            const decks = TangoAccount.decks();
+            return decks.some(deck => deck.id === "main") ? "main" : (decks[0] ? decks[0].id : null);
+        }
+        if (ACCOUNTS) rebuildDeckNames();
 
         function getShuffleBagKey() {
             // Preserve the existing main-deck storage key so its rotation state survives this update.
@@ -3382,11 +3414,12 @@
                 const deckId = card.dataset.deck;
                 const isActive = deckId === activeDeckId;
                 const saved = readSavedDeckProgress(deckId);
-                const total = isActive && originalDeck.length ? originalDeck.length : saved && saved.total;
+                const accountCount = ACCOUNTS && window.TangoDecksUI ? TangoDecksUI.deckCount(deckId) : null;
+                const total = isActive && originalDeck.length ? originalDeck.length : (ACCOUNTS ? accountCount : saved && saved.total);
                 const percentElement = card.querySelector('[data-role="percent"]');
                 const countElement = card.querySelector('[data-role="count"]');
 
-                countElement.textContent = total ? `${total}語` : "未学習";
+                countElement.textContent = total ? `${total}語` : (ACCOUNTS ? "0語" : "未学習");
 
                 if (saved && saved.total) {
                     const percent = Math.min(100, Math.round((saved.done / saved.total) * 100));
@@ -4008,7 +4041,9 @@
 
         function getMainDeck() {
             if (!mainDeckPromise) {
-                mainDeckPromise = fetchDeck("main").catch(error => {
+                const homeId = homeDeckId();
+                if (!homeId) return Promise.resolve([]);
+                mainDeckPromise = fetchDeck(homeId).catch(error => {
                     mainDeckPromise = null;
                     throw error;
                 });
@@ -4444,8 +4479,16 @@
         function fitHome() {
             const stack = document.getElementById("deck-stack");
             stack.classList.remove("is-tight");
+            stack.style.removeProperty("max-height");
+            stack.classList.remove("is-scrolling");
             if (!window.matchMedia("(max-width: 720px)").matches || document.body.dataset.screen !== "home") return;
             if (document.documentElement.scrollHeight > window.innerHeight) stack.classList.add("is-tight");
+            // Many decks on a small phone: the deck list scrolls by itself, the page still doesn't.
+            const over = document.documentElement.scrollHeight - window.innerHeight;
+            if (over > 0) {
+                stack.style.maxHeight = `${Math.max(120, stack.getBoundingClientRect().height - over - 4)}px`;
+                stack.classList.add("is-scrolling");
+            }
         }
         window.addEventListener("resize", () => fitHome());
 
@@ -4603,7 +4646,9 @@
                 if (loadRequestId !== vocabularyLoadRequestId) return;
 
                 if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
-                    throw new Error(`${deckNames[deckId] || "選択した"}デッキに単語がありません。JSONファイルを確認してください。`);
+                    throw new Error(ACCOUNTS
+                        ? `「${deckNames[deckId] || "このデッキ"}」にはまだ単語がありません。追加 から入れるか、⋯ メニューからインポートしてください。`
+                        : `${deckNames[deckId] || "選択した"}デッキに単語がありません。JSONファイルを確認してください。`);
                 }
 
                 originalDeck = vocabulary;
@@ -4674,10 +4719,14 @@
         exitSessionButton.addEventListener("click", exitSessionEarly);
         document.getElementById("back-to-decks").addEventListener("click", showHome);
 
-        deckStack.querySelectorAll("[data-deck]").forEach(card => {
-            card.addEventListener("click", () => {
-                switchVocabularyDeck(card.dataset.deck);
-            });
+        deckStack.addEventListener("click", event => {
+            const more = event.target.closest("[data-deck-more]");
+            if (more) {
+                TangoDecksUI.openMenu(more.dataset.deckMore);
+                return;
+            }
+            const card = event.target.closest("[data-deck]");
+            if (card) switchVocabularyDeck(card.dataset.deck);
         });
 
         missedButton.addEventListener("click", markMissed);
@@ -5136,17 +5185,58 @@
             });
         }
 
-        renderDeckCards();
-        updateHomeStats();
-        renderSeasonDecor();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHome());
-        setupHomeWord();
-        const startDeck = new URLSearchParams(window.location.search).get("deck");
-        if (startDeck && Object.prototype.hasOwnProperty.call(deckNames, startDeck)) {
-            history.replaceState(null, "", window.location.pathname);
-            switchVocabularyDeck(startDeck);
+        function startHome() {
+            renderDeckCards();
+            updateHomeStats();
+            renderSeasonDecor();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHome());
+            setupHomeWord();
+            const startDeck = new URLSearchParams(window.location.search).get("deck");
+            if (startDeck && Object.prototype.hasOwnProperty.call(deckNames, startDeck)) {
+                history.replaceState(null, "", window.location.pathname);
+                switchVocabularyDeck(startDeck);
+            } else if (!ACCOUNTS) {
+                loadVocabulary();
+            } else {
+                // Load the first deck quietly behind the list, if it has words.
+                const first = homeDeckId();
+                if (first && TangoDecksUI.deckCount(first)) { activeDeckId = first; loadVocabulary(first); }
+            }
+        }
+
+        if (ACCOUNTS) {
+            TangoDecksUI.init({
+                onChanged(deckId, info = {}) {
+                    rebuildDeckNames();
+                    renderDeckCards();
+                    fitHome();
+                    if (deckId && info.words) {
+                        if (deckId === activeDeckId) originalDeck = [];
+                        if (deckId === homeDeckId()) { mainDeckPromise = null; setupHomeWord(); }
+                    }
+                },
+                onDeleted(deckId) {
+                    rebuildDeckNames();
+                    if (deckId === activeDeckId) { originalDeck = []; activeDeckId = homeDeckId() || "main"; }
+                    mainDeckPromise = null;
+                    setupHomeWord();
+                    renderDeckCards();
+                }
+            });
+            TangoDecksUI.render();          // from the last known list, so the decks show at once
+            TangoAccount.ready.then(() => {
+                rebuildDeckNames();
+                TangoDecksUI.render();
+                startHome();
+            });
+            window.addEventListener("tango:synced", () => {
+                updateHomeStats();
+                renderHomeMascot("happy");
+                renderSeasonDecor();
+                renderDeckCards();
+            });
         } else {
-            loadVocabulary();
+            startHome();
         }
     </script>
 </body>

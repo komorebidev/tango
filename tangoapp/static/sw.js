@@ -3,7 +3,7 @@
 // right away) and saved here; with no connection, or a very slow one, the saved
 // copy is used. Fonts and the two CDN scripts rarely change, so they come from
 // the saved copy first.
-const CACHE = "tango-offline-v3";
+const CACHE = "tango-offline-v4";
 const PRECACHE = [
     "/",
     "/stats",
@@ -15,6 +15,8 @@ const PRECACHE = [
     "/static/lines.js",
     "/static/tango.css",
     "/static/study-log.js",
+    "/static/accounts.js",
+    "/static/decks-ui.js",
     "/static/manifest.json",
     "/static/icons/icon-192.png",
     "/static/icons/apple-touch-icon.png",
@@ -51,7 +53,8 @@ async function networkFirst(request) {
     const cache = await caches.open(CACHE);
     try {
         const response = await Promise.race([fetch(request), timeout(NETWORK_TIMEOUT_MS)]);
-        if (response && response.ok) {
+        // A redirect (to the login page) is never saved in place of the page asked for.
+        if (response && response.ok && !response.redirected) {
             cache.put(request, response.clone());
         }
         return response;

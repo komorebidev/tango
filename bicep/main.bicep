@@ -1,14 +1,24 @@
 targetScope = 'subscription'
 @description('Azure region for the resource group and application.')
 param location string = 'japaneast'
-// @description('Application (client) ID of the Entra app registration.')
-// param entraClientId string
-// @description('Tenant ID of the Entra directory.')
-// param entraTenantId string
+@description('Turn on accounts once sign-in is set up (setup-accounts.ps1 decides this).')
+param accountsEnabled bool = false
+@description('Owner email: their first sign-in copies the GitHub decks into their account.')
+param ownerEmail string = ''
+@description('Other emails allowed to use Tango, comma-separated.')
+param allowedEmails string = ''
+@description('Client ID of the sign-in app registration in the External ID tenant.')
+param authClientId string = ''
+@description('OpenID issuer of the External ID user flow.')
+param authIssuer string = ''
+@description('Object ID of the person deploying, so they may write Key Vault secrets.')
+param adminPrincipalId string = ''
 var suffix = substring(subscription().id, length(subscription().id) - 4, 4)
 var resourceGroupName = 'tango-${suffix}'
 var aiServiceName = 'tangoai-${suffix}'
 var modelDeploymentName = 'gpt-5-mini'
+var keyVaultName = 'tangokv-${suffix}'
+var cosmosTableEndpoint = 'https://tangocosmos-${suffix}.table.cosmos.azure.com:443/'
 resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
   location: location
@@ -25,9 +35,14 @@ module flask './flask.bicep' = {
   scope: rg
   name: 'flask-deployment'
   params: {
-// entraClientId: entraClientId
-// entraTenantId: entraTenantId
     location: location
+    keyVaultName: keyVaultName
+    cosmosTableEndpoint: cosmosTableEndpoint
+    accountsEnabled: accountsEnabled
+    ownerEmail: ownerEmail
+    allowedEmails: allowedEmails
+    authClientId: authClientId
+    authIssuer: authIssuer
     suffix: suffix
     appServicePlanId: servicePlan.outputs.appServicePlanId
     aiServiceName: aiServiceName
@@ -53,6 +68,25 @@ module blob './blob.bicep' = {
     webAppPrincipalId: flask.outputs.webAppPrincipalId
   }
 }
+module cosmos './cosmos.bicep' = {
+  scope: rg
+  name: 'cosmos-deployment'
+  params: {
+    location: location
+    suffix: suffix
+    webAppPrincipalId: flask.outputs.webAppPrincipalId
+  }
+}
+module keyVault './keyvault.bicep' = {
+  scope: rg
+  name: 'keyvault-deployment'
+  params: {
+    location: location
+    suffix: suffix
+    webAppPrincipalId: flask.outputs.webAppPrincipalId
+    adminPrincipalId: adminPrincipalId
+  }
+}
 output resourceGroupName string = rg.name
 output webAppName string = flask.outputs.webAppName
 output webAppUrl string = flask.outputs.webAppUrl
@@ -62,3 +96,5 @@ output storageContainerName string = blob.outputs.containerName
 output aiServiceName string = aiFoundry.outputs.aiServiceName
 output aiEndpoint string = aiFoundry.outputs.aiEndpoint
 output aiModelDeploymentName string = aiFoundry.outputs.modelDeploymentName
+output keyVaultName string = keyVault.outputs.vaultName
+output cosmosAccountName string = cosmos.outputs.accountName
