@@ -1,5 +1,17 @@
 # Turning on Tango accounts
 
+> [!WARNING]
+> ## ⚠️ FUTURE WORK: sign-in has NO client secret
+>
+> **For now, Tango's sign-in deliberately runs without a client secret** (App Service's "implicit" / ID-token flow), so nothing expires and there is nothing to renew.
+>
+> **This is not Microsoft's recommended setup.** The recommended one is the *authorization code flow with a client secret*: the proof of who you are goes straight from Microsoft to the server instead of passing through the browser.
+>
+> **To do in the future** (about 10 minutes, see [Future work: client secret](#future-work-client-secret) at the end):
+> 1. Create a client secret on the `Tango` app registration (a 10-year one with `az ad app credential reset --years 10`, or 24 months in the portal).
+> 2. Run `./setup-accounts.ps1 ... -UseClientSecret` and paste the value.
+> 3. Put the expiry date in your calendar.
+
 The code is already deployed and stays **off** until step 3 finishes. Until then Tango works exactly as before.
 
 You need: about 30 minutes, the Azure portal, and Azure Cloud Shell (PowerShell).
@@ -18,7 +30,7 @@ You need: about 30 minutes, the Azure portal, and Azure Cloud Shell (PowerShell)
    - **Register**. Copy the **Application (client) ID**.
 5. In that app registration:
    - **Authentication** → under *Implicit grant and hybrid flows* tick **ID tokens** → **Save**.
-   - **Certificates & secrets** → **New client secret** → expiry **24 months** → **Add**. Copy the **Value** now (it is shown only once). Put a reminder in your calendar to renew it before it expires.
+   - **Certificates & secrets**: skip for now (no client secret, see the ⚠️ FUTURE WORK note at the top).
    - **Token configuration** → **Add optional claim** → **ID** → tick **email** → **Add** (tick the Graph permission box if asked). Tango needs the email to check the allowed list.
    - **Overview** → **Endpoints** → copy **OpenID Connect metadata document**, and delete `/.well-known/openid-configuration` from the end. That is the **Issuer URL**. It looks like `https://tangousers.ciamlogin.com/<tenant-id>/v2.0`.
 6. **Entra ID** → **External Identities** → **User flows** → **New user flow**
@@ -50,7 +62,7 @@ If it is already cloned: `cd tango; git pull; cd bicep`.
     -Issuer "<Issuer URL>"
 ```
 
-It asks for the client secret value (paste it; it is not shown). Then it, in order:
+Then it, in order:
 
 1. Reads the current secrets from the web app (GitHub token, Cloudflare ID and token).
 2. Deploys the Bicep: Cosmos DB for Table (serverless, free 7-day backup), Key Vault, sign-in settings, Blob soft delete.
@@ -60,7 +72,7 @@ It asks for the client secret value (paste it; it is not shown). Then it, in ord
 Notes:
 - The Bicep sets the App Service plan to **B1**. If you had switched to the free tier, switch back afterwards (see `README.md` in this folder).
 - To change who is allowed later, run the script again with a new `-AllowedEmails` (same `-ClientId` and `-Issuer`).
-- After renewing the client secret, run it again with `-NewClientSecret "<value>"`.
+- ⚠️ No client secret is used yet: see FUTURE WORK at the top and the last section.
 
 ## 4. Check it
 
@@ -78,3 +90,28 @@ The allowed-emails list already keeps strangers out (they see 招待されてい
 ## Restoring decks (Cosmos DB backup)
 
 Azure portal → **tangocosmos-<suffix>** → **Point In Time Restore** → pick a time in the last 7 days → restore into a new account. Then set the web app setting `COSMOS_TABLE_ENDPOINT` to the new account's Table endpoint and give the app's identity the *Cosmos DB Built-in Data Contributor* role on it (same as `cosmos.bicep`).
+
+## Future work: client secret
+
+> [!IMPORTANT]
+> **⚠️ Still to do.** Sign-in currently uses no client secret (ID-token / implicit flow). It works, and nothing expires, but it is weaker than Microsoft's recommended code flow.
+
+**Why it matters:** with a secret, App Service swaps a one-time code for your identity directly with Microsoft, server to server. Without one, the signed ID token comes back through the browser. Tango only needs to know who you are (no access to Outlook, OneDrive, etc.), so the risk is small, but the code flow is the standard.
+
+**How to switch (about 10 minutes):**
+
+1. Create a secret on the `Tango` app registration in the External ID tenant. Either:
+   - 10 years, from Cloud Shell (works unless a tenant policy blocks it):
+     ```powershell
+     az login --tenant <External ID tenant ID> --allow-no-subscriptions
+     az ad app credential reset --id <client ID> --years 10 --append --query password -o tsv
+     ```
+   - or 24 months in the portal: **Certificates & secrets** → **New client secret**.
+2. Back in your normal directory, from `tango/bicep`:
+   ```powershell
+   ./setup-accounts.ps1 -OwnerEmail "..." -AllowedEmails "..." -ClientId "..." -Issuer "..." -UseClientSecret
+   ```
+   Paste the secret when asked. It goes into Key Vault as `auth-client-secret`, and the sign-in settings switch to the code flow.
+3. Put the secret's expiry date in your calendar. When it expires, new sign-ins stop working: create a new one and run step 2 again with `-NewClientSecret "<value>"`.
+
+Nothing else in the app changes.

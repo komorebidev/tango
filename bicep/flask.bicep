@@ -23,6 +23,11 @@ param allowedEmails string = ''
 param authClientId string = ''
 @description('OpenID issuer of the External ID user flow, e.g. https://<subdomain>.ciamlogin.com/<tenant-id>/v2.0')
 param authIssuer string = ''
+// ⚠️ FUTURE WORK: sign-in currently runs WITHOUT a client secret (implicit / ID-token flow).
+// Set this to true (and store the secret in Key Vault as auth-client-secret) to switch to
+// the recommended code flow. See bicep/ACCOUNTS-SETUP.md → "Future work: client secret".
+@description('Use a client secret for sign-in (recommended code flow). false = no secret, ID-token flow.')
+param authUseClientSecret bool = false
 var webAppName = 'tangoapp-${suffix}'
 var storageAccountName = 'tangodata${suffix}'
 var signInConfigured = !empty(authClientId) && !empty(authIssuer)
@@ -50,7 +55,7 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
       appCommandLine: 'gunicorn --bind=0.0.0.0:8000 --timeout 600 app:app'
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
-      appSettings: [
+      appSettings: concat([
         {
           name: 'GITHUB_REPOSITORY'
           value: 'komorebidev/tango'
@@ -84,10 +89,6 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
           value: '${kv}cloudflare-api-token)'
         }
         {
-          name: 'MICROSOFT_PROVIDER_AUTHENTICATION_SECRET'
-          value: '${kv}auth-client-secret)'
-        }
-        {
           name: 'COSMOS_TABLE_ENDPOINT'
           value: cosmosTableEndpoint
         }
@@ -119,7 +120,12 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
           name: 'AZURE_STORAGE_CONTAINER_NAME'
           value: 'tango-data'
         }
-      ]
+      ], authUseClientSecret ? [
+        {
+          name: 'MICROSOFT_PROVIDER_AUTHENTICATION_SECRET'
+          value: '${kv}auth-client-secret)'
+        }
+      ] : [])
     }
   }
 }
@@ -140,10 +146,14 @@ resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
     identityProviders: signInConfigured ? {
       azureActiveDirectory: {
         enabled: true
-        registration: {
+        // ⚠️ FUTURE WORK: no clientSecretSettingName = no secret, ID-token (implicit) sign-in.
+        registration: authUseClientSecret ? {
           openIdIssuer: authIssuer
           clientId: authClientId
           clientSecretSettingName: 'MICROSOFT_PROVIDER_AUTHENTICATION_SECRET'
+        } : {
+          openIdIssuer: authIssuer
+          clientId: authClientId
         }
         validation: {
           allowedAudiences: [

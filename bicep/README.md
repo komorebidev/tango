@@ -5,6 +5,11 @@
 
 ## Important Note
 
+### ⚠️ FUTURE WORK: sign-in has no client secret
+
+* Accounts sign-in currently runs **without a client secret** (ID-token / implicit flow): nothing expires, but it is not Microsoft's recommended setup
+* To switch to the recommended code flow, see "Future work: client secret" in ACCOUNTS-SETUP.md (`setup-accounts.ps1 -UseClientSecret`)
+
 ### Secrets live in Key Vault
 
 * The app settings point at Key Vault (`@Microsoft.KeyVault(...)`), so redeploying no longer blanks them

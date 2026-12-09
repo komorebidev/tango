@@ -10,7 +10,11 @@
         -ClientId <Application (client) ID> -Issuer <issuer URL>
 
   -ClientId and -Issuer come from the "Tango" app registration in your External ID
-  tenant. The first time, it asks for that app's client secret (typed, not shown).
+  tenant.
+
+  !! FUTURE WORK: sign-in currently uses NO client secret (ID-token / implicit flow).
+  !! To move to the recommended flow later, create a secret and run again with
+  !! -UseClientSecret (it asks for the value) - see ACCOUNTS-SETUP.md.
 
   What it does, in this order (the order matters: the old Bicep blanked the secrets):
     1. Reads the current secret values from the web app's settings
@@ -30,7 +34,10 @@ param(
     [string]$Location = "japaneast",
     [string]$ClientId = "",
     [string]$Issuer = "",
-    [string]$NewClientSecret = ""
+    [string]$NewClientSecret = "",
+    # FUTURE WORK: sign-in runs without a client secret for now. Add -UseClientSecret to
+    # switch to the recommended code flow (see ACCOUNTS-SETUP.md, "Future work").
+    [switch]$UseClientSecret
 )
 $ErrorActionPreference = "Stop"
 
@@ -74,7 +81,8 @@ if (-not ($signinClientId -and $signinIssuer)) {
         if (-not $signinIssuer) { $signinIssuer = [string]$aad.registration.openIdIssuer }
     }
 }
-if ($signinClientId -and $signinIssuer -and -not $secrets["auth-client-secret"]) {
+if (-not $UseClientSecret -and -not $NewClientSecret) { $secrets.Remove("auth-client-secret") }
+if ($UseClientSecret -and $signinClientId -and $signinIssuer -and -not $secrets["auth-client-secret"]) {
     $existing = az keyvault secret show --vault-name $vault --name auth-client-secret --query name -o tsv 2>$null
     if (-not $existing) {
         $secure = Read-Host "Paste the client secret VALUE of the Tango app registration" -AsSecureString
@@ -91,6 +99,7 @@ if ($signinClientId -and $signinIssuer) {
 # 3. Deploy.
 $me = az ad signed-in-user show --query id -o tsv
 $accountsOn = if ($signinClientId -and $signinIssuer) { "true" } else { "false" }
+$useSecret = if ($UseClientSecret -or $NewClientSecret) { "true" } else { "false" }
 Write-Host "Deploying main.bicep (takes a few minutes)..."
 az deployment sub create `
     --name tango-deployment `
@@ -102,6 +111,7 @@ az deployment sub create `
         allowedEmails=$AllowedEmails `
         authClientId=$signinClientId `
         authIssuer=$signinIssuer `
+        authUseClientSecret=$useSecret `
         adminPrincipalId=$me `
     --output none
 Write-Host "Deployed."

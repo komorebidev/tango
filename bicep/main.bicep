@@ -11,6 +11,8 @@ param allowedEmails string = ''
 param authClientId string = ''
 @description('OpenID issuer of the External ID user flow.')
 param authIssuer string = ''
+@description('Sign in with a client secret (recommended). false = no secret. FUTURE WORK: see ACCOUNTS-SETUP.md.')
+param authUseClientSecret bool = false
 @description('Object ID of the person deploying, so they may write Key Vault secrets.')
 param adminPrincipalId string = ''
 var suffix = substring(subscription().id, length(subscription().id) - 4, 4)
@@ -43,6 +45,7 @@ module flask './flask.bicep' = {
     allowedEmails: allowedEmails
     authClientId: authClientId
     authIssuer: authIssuer
+    authUseClientSecret: authUseClientSecret
     suffix: suffix
     appServicePlanId: servicePlan.outputs.appServicePlanId
     aiServiceName: aiServiceName
