@@ -1741,7 +1741,8 @@
                 body[data-screen="summary"] .summary-bubble { padding: var(--space-2) var(--space-3); }
                 body[data-screen="summary"] .summary-ring { width: 92px; height: 92px; margin-top: var(--space-2); }
                 body[data-screen="summary"] .summary-ring-text strong { font-size: 22px; line-height: 26px; }
-                body[data-screen="summary"] .summary-ring-text span { font-size: 12px; }
+                /* Small ring: keep 12px but let the label wrap inside the ring (1回目で / 正解). */
+                body[data-screen="summary"] .summary-ring-text span { font-size: 12px; line-height: 13px; max-width: 4em; text-align: center; }
                 body[data-screen="summary"] .summary-stats { margin-top: var(--space-2); }
                 body[data-screen="summary"] .stat { padding: 6px 4px; }
                 body[data-screen="summary"] .stat-value { font-size: 17px; line-height: 22px; }

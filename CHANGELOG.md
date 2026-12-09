@@ -9,6 +9,14 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-09 · 12px check on small phones
+
+- **Idea:** Some 10–11px text had been small on purpose, so the screens fit on short phones.
+- **Asked for:** Make sure raising everything to 12px didn't make anything look bad on smaller screens.
+- **Changed:**
+  - Checked the study setup, study and summary screens on iPhone SE (375×667), 390×700, 390×750 and 393×852, before and after. Everything still fits and no text sticks out.
+  - One fix: on short phones the score ring's 1回目で正解 spilled past the ring at 12px. It now wraps onto two lines (1回目で / 正解) inside the ring.
+
 ## 2026-12-09 · Design system clean-up and a single reading field
 
 - **Idea:** Review the Tango design system. The boxes-per-letter reading input broke while the Japanese keyboard was still converting.
