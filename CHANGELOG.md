@@ -9,6 +9,24 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-09 · Typing modes: your answer decides; mascot shows first
+
+- **Idea:**
+  - Swiping right in the typing modes repeated the answer you'd just typed, with the full explanation.
+  - A 覚えた button makes no sense when the typed answer decides.
+  - The mascot only appeared once the database had loaded.
+- **Asked for:**
+  - In 読み, 意味から and 漢字, a wrong answer is wrong: no 覚えた and no ほぼ正解, plus a わからない button.
+  - Right answers move on, and wrong ones show the small pop-up like カード mode.
+  - The mascot appears first and says something while things load (the suggested lines).
+- **Changed:**
+  - **読み, 意味から, 漢字 and 次の駅:** only a small わからない button (or swipe left / ←). Swipe right and → do nothing, and tapping the card brings up the keyboard instead of revealing the answer.
+  - **Right answer:** next card after a moment, and a flash of what wasn't shown (the meaning, or the kanji and reading).
+  - **Wrong answer:** the mistake shows for a moment, then you go to the next card and the missed-word pop-up appears. It has a new あなた：… line with your wrong letters underlined. ほぼ正解 is gone.
+  - **カード mode:** unchanged (覚えた / もう一回).
+  - **Mascot:** drawn straight away from what's saved on the phone. The bubble says a loading line ("単語を準備中…"). After 3 seconds it switches to a slow line ("もう少しだけ…"). On a first sign-in it says "記録を持ってきてるよ".
+  - **Known trade-off:** in 駅名 decks, the line strip used to appear on the card after you answered. Since a right answer now moves straight on, you no longer see it there.
+
 ## 2026-12-09 · Train picker only for station decks; updates show up reliably
 
 - **Idea:** A brand-new test account saw the train line picker on its first deck. The new reading field also didn't seem to arrive after the deploy.

@@ -776,6 +776,10 @@
             color: var(--on-ok);
         }
         .remembered-button.is-next { background: var(--inverse); color: var(--on-inverse); }
+        /* Typing and choice modes: the answer decides, so only a small わからない button. */
+        .button-row.is-input { justify-content: center; }
+        .button-row.is-input .remembered-button { display: none; }
+        .button-row.is-input .missed-button { flex: 0 0 auto; min-height: 44px; padding: 0 var(--space-5); font-size: 15px; color: var(--ink-muted); }
 
         .hint {
             margin-top: var(--space-3);
@@ -1027,7 +1031,15 @@
         .word-bubble-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
         .word-bubble-dots { display: none; flex: 1; align-items: center; }
         .word-bubble-empty { display: none; margin: 0; padding: 18px 0; color: var(--ink-muted); font-size: 14px; }
-        .home-word.is-loading .word-bubble-dots { display: flex; }
+        .home-word.is-loading .word-bubble-dots { display: flex; flex: none; }
+        /* While the words load, the mascot talks (see startLoadingTalk). */
+        .word-bubble-wait { display: none; margin: 0 0 6px; white-space: pre-line; color: var(--ink); font-family: var(--font-jp); font-size: 15px; line-height: 22px; font-weight: 500; }
+        .home-word.is-loading .word-bubble-wait { display: block; }
+        .home-word.is-loading .word-bubble { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .home-word.is-loading .word-bubble-head,
+        .home-word.is-loading .word-bubble-body,
+        .home-word.is-loading .bubble-choices,
+        .home-word.is-loading .bubble-result { display: none; }
         .home-word.is-empty .word-bubble-empty { display: block; }
         .home-word.is-loading .word-bubble-main,
         .home-word.is-loading .word-bubble-meaning,
@@ -1234,6 +1246,7 @@
         }
         .reading-flash small { color: var(--ink-muted); font-family: var(--font-jp); font-size: 12px; line-height: 16px; font-weight: 600; }
         .reading-flash span { color: var(--ok-ink); font-family: var(--font-jp); font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: .12em; }
+        .reading-flash span.is-en { font-family: var(--font-sans); font-size: 18px; line-height: 24px; letter-spacing: 0; max-width: 260px; text-align: center; }
         @keyframes reading-flash {
             0% { opacity: 0; transform: translateY(6px); }
             15% { opacity: .9; transform: translateY(0); }
@@ -1538,6 +1551,8 @@
         .missed-dialog-head { display: flex; align-items: center; justify-content: space-between; margin: -8px -8px 0 0; }
         .missed-dialog-label { color: var(--sakura-ink); font-size: 12px; font-weight: 700; }
         .missed-dialog-word { font-family: var(--font-jp); font-size: 48px; line-height: 56px; font-weight: 700; overflow-wrap: anywhere; }
+        .missed-dialog-yours { margin-top: 6px; font-family: var(--font-jp); font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+        .missed-dialog-yours u { text-decoration: underline; text-decoration-color: var(--miss); text-decoration-thickness: 2px; text-underline-offset: 4px; color: var(--miss-ink); }
         .missed-dialog-reading { margin-top: 4px; font-family: var(--font-jp); font-size: 20px; line-height: 28px; font-weight: 300; letter-spacing: .2em; color: var(--ink-muted); }
         .missed-dialog-meaning { margin: var(--space-3) 0 0; font-size: 17px; line-height: 24px; font-weight: 600; }
         .missed-dialog-example { margin-top: var(--space-4); }
@@ -1991,7 +2006,8 @@
                             <button type="button" class="icon-button" id="bubble-next" aria-label="別の単語"><svg class="tg-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
                         </span>
                     </div>
-                    <span class="tg-dots word-bubble-dots" role="status" aria-label="単語をえらんでいます"><span></span><span></span><span></span><span></span></span>
+                    <p class="word-bubble-wait" id="bubble-wait" role="status" lang="ja"></p>
+                    <span class="tg-dots word-bubble-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                     <p class="word-bubble-empty">あとでまた見てね</p>
                     <div class="word-bubble-body">
                         <div class="word-bubble-main">
@@ -2253,9 +2269,7 @@
                     </button>
                 </div>
 
-                <div class="hint" id="study-hint">
-                    入力しなくても、カードを左右にスワイプ（←／→キー）して答えられます。
-                </div>
+                <div class="hint" id="study-hint"></div>
             </div>
         </section>
 
@@ -2284,6 +2298,7 @@
             </div>
             <div class="missed-dialog-word" id="missed-dialog-word" lang="ja"></div>
             <div class="missed-dialog-reading" id="missed-dialog-reading" lang="ja"></div>
+            <div class="missed-dialog-yours hidden" id="missed-dialog-yours" lang="ja"></div>
             <p class="missed-dialog-meaning" id="missed-dialog-meaning"></p>
             <div class="example missed-dialog-example" id="missed-dialog-example">
                 <button type="button" class="icon-button example-speak" id="missed-dialog-speak-example" aria-label="例文を聞く">
@@ -2949,6 +2964,8 @@
         const progressTrack = document.getElementById("progress-track");
 
         const missedButton = document.getElementById("missed-button");
+        const stampLeft = document.querySelector(".swipe-stamp-left");
+        const studyHint = document.getElementById("study-hint");
         const rememberedButton = document.getElementById("remembered-button");
         const kanaAnswer = document.getElementById("kana-answer");
         const kanaMark = document.getElementById("kana-mark");
@@ -3320,12 +3337,11 @@
                 markRemembered();
                 return;
             }
-            recordMissed(item);
-            logAnswer(item, false);
-            const gap = queueRepeat(item);
-            showAnswer(item, true);
-            choiceStatus.textContent = `正しくは「${item.word}」${gap >= 0 ? `　${againText(gap)}` : ""}`;
+            typedResult = "wrong";
+            choiceStatus.textContent = `正しくは「${item.word}」`;
             choiceStatus.className = "kana-status is-wrong";
+            const esc = String(word).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            missWithPopup(item, `あなた：<u>${esc}</u>`);
         }
 
         // Random mode: a slot reel spins and lands on the chosen mode.
@@ -3364,11 +3380,27 @@
             timers.push(setTimeout(finish, 2800));
         }
 
+        // 読み, 意味から, 漢字 and 次の駅: what you type or pick decides. Only カード asks you to judge yourself.
+        function inputDecides() {
+            return cardMode !== "flip";
+        }
+
         function setActionLabels(mode) {
             const left = missedButton.querySelector("span");
             const right = rememberedButton.querySelector("span");
             missedButton.classList.remove("hidden");
             rememberedButton.classList.remove("is-next");
+            const input = inputDecides();
+            missedButton.closest(".button-row").classList.toggle("is-input", input);
+            stampLeft.textContent = input ? "わからない" : "もう一回";
+            studyHint.textContent = input
+                ? "わからない時は「わからない」か、カードを左にスワイプ（←キー）。"
+                : "カードを左右にスワイプ（←／→キー）して答えられます。";
+            if (input) {
+                left.textContent = "わからない";
+                right.textContent = "覚えた";
+                return;
+            }
             if (mode === "feedback") {
                 missedButton.classList.add("hidden");
                 right.textContent = "次へ";
@@ -3699,6 +3731,9 @@
                 return;
             }
 
+            // Typing and choice modes: no peeking; わからない shows the answer.
+            if (inputDecides() && !answerShownAsFeedback) return;
+
             if (!answerRevealed) {
                 showAnswer(currentDeck[currentIndex]);
                 if (cardMode === "flip") { setFlipHint("back"); flipCardAnimation(); }
@@ -3744,12 +3779,15 @@
 
             const item = currentDeck[currentIndex];
 
-            if (answerShownAsFeedback || typedResult === "wrong") {
+            if (answerShownAsFeedback) {
                 currentIndex++;
                 renderCard();
                 return;
             }
+            // Already answered (the next card is on its way).
+            if (typedResult) return;
 
+            missedYours = { item: null, html: "" };
             recordMissed(item);
             logAnswer(item, false);
             const gap = queueRepeat(item);
@@ -3907,6 +3945,10 @@
             document.getElementById("missed-dialog-word").textContent = item.word || "";
             document.getElementById("missed-dialog-reading").textContent = item.reading || "";
             document.getElementById("missed-dialog-meaning").textContent = item.meaning || "";
+            const yours = document.getElementById("missed-dialog-yours");
+            const showYours = auto && missedYours.item === item && missedYours.html;
+            yours.innerHTML = showYours ? missedYours.html : "";
+            yours.classList.toggle("hidden", !showYours);
             const exampleJa = getExampleJapanese(item);
             const exampleEn = getExampleEnglish(item);
             document.getElementById("missed-dialog-example-ja").textContent = exampleJa;
@@ -3946,6 +3988,31 @@
         });
 
         // A quiet reminder of the card you just knew: its word and reading drift up and fade.
+        // After a correct typed / chosen answer: show what the card didn't.
+        function flashReveal(item, mode) {
+            if (mode === "reading") return flashText(item.word, String(item.meaning || "").split(/;\s*/).slice(0, 2).join("; "), true);
+            if (mode === "kanji") return flashText(item.word, item.meaning || "", true);
+            return flashReading(item);   // 意味から and 次の駅: the kanji and its reading
+        }
+
+        function flashText(small, big, english) {
+            if (!big || sessionFinished) return;
+            document.querySelectorAll(".reading-flash").forEach(el => el.remove());
+            const flash = document.createElement("div");
+            flash.className = "reading-flash";
+            flash.setAttribute("aria-hidden", "true");
+            const top = document.createElement("small");
+            top.lang = "ja";
+            top.textContent = small;
+            const main = document.createElement("span");
+            if (english) main.className = "is-en"; else main.lang = "ja";
+            main.textContent = big;
+            flash.append(top, main);
+            flashcard.appendChild(flash);
+            flash.addEventListener("animationend", () => flash.remove());
+            setTimeout(() => flash.remove(), 1600);
+        }
+
         function flashReading(item) {
             const reading = firstReadingOf(item);
             if (!reading || reading === item.word || sessionFinished) return;
@@ -3970,28 +4037,14 @@
                 return;
             }
 
-            // "ほぼ正解": the typed reading was marked wrong, but the learner says it counts.
-            if (typedResult === "wrong") {
-                const item = currentDeck[currentIndex];
-                if (window.TangoLog) TangoLog.amendLastAnswer(item.deck || activeDeckId, item.word, true);
-                unqueueRepeat(item);
-                missedThisRound = missedThisRound.filter(missed => missed.word !== item.word);
-                if (currentRound === 1) {
-                    missedFirstRound = missedFirstRound.filter(missed => missed.word !== item.word);
-                    firstRoundRemembered.add(item.word);
-                } else {
-                    correctedWords.add(item.word);
-                }
-                currentIndex++;
-                renderCard();
-                return;
-            }
-
             if (answerShownAsFeedback) {
                 currentIndex++;
                 renderCard();
                 return;
             }
+
+            // Typing and choice modes: 覚えた only comes from a correct answer, never from a swipe.
+            if (inputDecides() && typedResult !== "correct") return;
 
             const item = currentDeck[currentIndex];
             logAnswer(item, true);
@@ -4013,9 +4066,16 @@
                 return;
             }
 
-            // Correct answers also reveal the definition and example.
-            // The next click on either action button advances to the next card.
-            showAnswer(item, true);
+            // Typing and choice modes: a moment to see the ✓, then the next card and a flash of
+            // the part that wasn't on the card (no repeat of the answer you just gave).
+            const answered = currentIndex;
+            const mode = cardMode;
+            setTimeout(() => {
+                if (sessionFinished || currentIndex !== answered) return;
+                currentIndex++;
+                renderCard();
+                flashReveal(item, mode);
+            }, 450);
         }
 
         function finishRound() {
@@ -4167,7 +4227,28 @@
 
         }
 
+        // ----- Loading talk: the mascot shows straight away and says something while words load -----
+        const LOADING_TALK = {
+            normal: ["単語を準備中…", "ちょっと待っててね", "カードをシャッフル中…", "今日の単語を探してるよ", "ノートを開いてるところ…"],
+            slow: ["もう少しだけ…", "サーバーが起きるのを\n待ってるよ", "お茶でも飲んで\n待とうか"],
+            first: ["記録を持ってきてるよ", "はじめまして！\n準備するね"]
+        };
+        var loadingTalkTimer = null;
+        function pickTalk(list) { return list[Math.floor(Math.random() * list.length)]; }
+        function startLoadingTalk() {
+            const wait = document.getElementById("bubble-wait");
+            if (!wait) return;
+            let firstTime = false;
+            try { firstTime = ACCOUNTS && !localStorage.getItem("tango-sync-base-v1"); } catch (e) {}
+            wait.textContent = pickTalk(firstTime ? LOADING_TALK.first : LOADING_TALK.normal);
+            clearTimeout(loadingTalkTimer);
+            loadingTalkTimer = setTimeout(() => {
+                if (document.getElementById("home-word").classList.contains("is-loading")) wait.textContent = pickTalk(LOADING_TALK.slow);
+            }, 3000);
+        }
+
         function setHomeWordState(state) {
+            if (state !== "loading") clearTimeout(loadingTalkTimer);
             const box = document.getElementById("home-word");
             box.classList.toggle("is-loading", state === "loading");
             box.classList.toggle("is-empty", state === "empty");
@@ -4845,7 +4926,6 @@
 
         // ----- Swipe: the card follows the finger, tilts, and shows a stamp -----
         const stampRight = flashcard.querySelector(".swipe-stamp-right");
-        const stampLeft = flashcard.querySelector(".swipe-stamp-left");
         const SWIPE_THRESHOLD = 80;
         let touchStartX = null;
         let touchStartY = null;
@@ -4856,7 +4936,7 @@
                 ? `translateX(${deltaX}px) rotate(${deltaX / 22}deg)`
                 : "";
             const strength = Math.min(Math.abs(deltaX) / SWIPE_THRESHOLD, 1);
-            stampRight.style.opacity = deltaX > 0 ? strength : 0;
+            stampRight.style.opacity = deltaX > 0 && !inputDecides() ? strength : 0;
             stampLeft.style.opacity = deltaX < 0 ? strength : 0;
         }
 
@@ -4919,7 +4999,7 @@
             if (!dragging) return;
             dragging = false;
             suppressNextCardClick = true;
-            if (Math.abs(deltaX) < SWIPE_THRESHOLD) {
+            if (Math.abs(deltaX) < SWIPE_THRESHOLD || (deltaX > 0 && inputDecides() && !answerShownAsFeedback)) {
                 settleCard();
                 return;
             }
@@ -4935,6 +5015,11 @@
             if (event.target.closest("button") || event.target.closest(".card-extras")) return;
             if (suppressNextCardClick) {
                 suppressNextCardClick = false;
+                return;
+            }
+            // Typing modes: no peeking (use わからない); a tap just brings up the keyboard.
+            if (inputDecides() && !answerShownAsFeedback) {
+                if (!kanaInput.disabled && !kanaAnswer.classList.contains("hidden")) kanaInput.focus({ preventScroll: true });
                 return;
             }
             revealCurrentAnswer();
@@ -5055,7 +5140,7 @@
         }
 
         function checkKanaAnswer() {
-            if (sessionFinished || currentIndex >= currentDeck.length || !kanaExpected.length) return;
+            if (sessionFinished || currentIndex >= currentDeck.length || !kanaExpected.length || typedResult) return;
             const typed = toHiragana(kanaInput.value);
             if (!typed) return;
             const item = currentDeck[currentIndex];
@@ -5071,13 +5156,33 @@
 
             typedResult = "wrong";
             renderKanaField("wrong");
+            kanaStatus.textContent = `正しくは「${kanaExpected[0]}」`;
+            kanaStatus.className = "kana-status is-wrong";
+            missWithPopup(item, yoursHtml(typed, kanaExpected[0]));
+        }
+
+        // Wrong answer in a typing or choice mode: a moment to see the mark, then the next card
+        // and the missed-word pop-up (same as カード mode).
+        var missedYours = { item: null, html: "" };
+        function missWithPopup(item, yours) {
             recordMissed(item);
             logAnswer(item, false);
             const gap = queueRepeat(item);
-            showAnswer(item, true);
-            showReadingDiff(typed);
-            kanaStatus.textContent = `おしい！ 正しくは「${kanaExpected[0]}」${gap >= 0 ? `　${againText(gap)}` : ""}`;
-            kanaStatus.className = "kana-status is-wrong";
+            missedYours = { item, html: yours };
+            const answered = currentIndex;
+            setTimeout(() => {
+                if (sessionFinished || currentIndex !== answered) return;
+                currentIndex++;
+                renderCard();
+                if (!sessionFinished) showMissedCard(item, gap);
+            }, 700);
+        }
+
+        function yoursHtml(typed, target) {
+            const want = Array.from(target || "");
+            const esc = ch => ch.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            const marked = Array.from(typed).map((ch, i) => ch === want[i] ? esc(ch) : `<u>${esc(ch)}</u>`).join("");
+            return `あなた：${marked}`;
         }
 
         function maybeAutoCheck() {
@@ -5260,6 +5365,10 @@
                 }
             });
             TangoDecksUI.render();          // from the last known list, so the decks show at once
+            // The mascot and its goal ring only need this phone's saved progress: show them now,
+            // with a loading line in the bubble, instead of waiting for the account.
+            renderHomeMascot("encourage");
+            startLoadingTalk();
             TangoAccount.ready.then(() => {
                 rebuildDeckNames();
                 TangoDecksUI.render();
@@ -5272,6 +5381,8 @@
                 renderDeckCards();
             });
         } else {
+            renderHomeMascot("encourage");
+            startLoadingTalk();
             startHome();
         }
     </script>
