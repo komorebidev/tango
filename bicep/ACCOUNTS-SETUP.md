@@ -14,7 +14,7 @@
 
 ## Quick reference (after the first setup)
 
-Run from the `bicep` folder (Cloud Shell or a Codespace, signed in to your **normal** Azure account, after `git pull`). The script **remembers** the owner email, client ID, issuer, sign-up mode and allowed list from the last run, so only pass what you want to change. It is always safe to re-run.
+Run from the `bicep` folder (Cloud Shell or a Codespace, signed in to your **normal** Azure account, after `git pull`). The script **remembers** the owner email, sign-up mode and allowed list (app settings) and the client ID and issuer URL (saved in Key Vault as `auth-client-id` and `auth-issuer`) from the last run, so only pass what you want to change. It is always safe to re-run.
 
 | I want to… | Run |
 |---|---|
@@ -23,6 +23,8 @@ Run from the `bicep` folder (Cloud Shell or a Codespace, signed in to your **nor
 | Add someone while invite only | `./setup-accounts.ps1 -AllowedEmails "friend1@…,friend2@…,new@…"` (the full list: it replaces the old one) |
 | **Reopen sign-up** | `./setup-accounts.ps1 -SignupMode Open` |
 | Redeploy the Bicep without changing anything | `./setup-accounts.ps1` |
+| Look up the client ID or issuer URL | `az keyvault secret show --vault-name tangokv-<suffix> --name auth-client-id --query value -o tsv` (or `--name auth-issuer`). Also in the portal: **tangokv-<suffix>** → **Objects → Secrets** |
+| Change the client ID or issuer | `./setup-accounts.ps1 -ClientId "…" -Issuer "…"` (saved to Key Vault again) |
 | Give someone a first name for the splash | External ID tenant → **Users** → the person → **Edit properties** → **First name** (step 1.9) |
 
 - **Open** (the default): anyone who signs up gets their own private Tango profile.
@@ -186,7 +188,7 @@ It, in order:
 
 1. Reads the current secrets from the web app (skipping any that are already in Key Vault).
 2. Deploys the Bicep: Cosmos DB for Table (serverless, free 7-day backup), Key Vault, sign-in settings, Blob soft delete.
-3. Writes the secrets into Key Vault. The app settings now point at Key Vault, so redeploying never blanks them again.
+3. Writes the secrets into Key Vault. The app settings now point at Key Vault, so redeploying never blanks them again. It also saves the sign-in **client ID** and **issuer URL** there (`auth-client-id`, `auth-issuer`) so you never need to find them again.
 4. Restarts the app and prints the health check address.
 
 If the deployment fails, it says so in **red**, still saves the secrets to Key Vault (so nothing is lost), and stops before restarting. Fix the error and run it again: **it is safe to re-run**. On a re-run it says the secrets are *"kept as is in Key Vault"*; that is expected.

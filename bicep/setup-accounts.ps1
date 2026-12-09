@@ -27,6 +27,8 @@
     3. Deploys main.bicep. Secrets in the app settings become Key Vault references.
     4. Writes the saved values into the new Key Vault.
     5. Restarts the app.
+  It also saves the sign-in client ID and issuer URL in Key Vault (auth-client-id,
+  auth-issuer) and reads them from there next time.
   Values are only held in memory while it runs; nothing is written to a file or printed.
 
   Who can use Tango (-SignupMode):
@@ -101,10 +103,20 @@ foreach ($key in $secrets.Keys) {
     Write-Host "  $key : $state"
 }
 
-# 2. Sign-in settings: from -ClientId/-Issuer, or what is already on the app.
+# 2. Sign-in settings: from -ClientId/-Issuer, else Key Vault (auth-client-id, auth-issuer),
+# else what is already on the app. They are saved to Key Vault in step 4 every run.
 # (PowerShell names ignore case, so the working copies are called $signin*.)
 $signinClientId = $ClientId
 $signinIssuer = $Issuer.TrimEnd("/")
+function Get-VaultValue($name) {
+    try {
+        $value = az keyvault secret show --vault-name $vault --name $name --query value -o tsv 2>$null
+        if ($LASTEXITCODE -eq 0 -and $value) { return ([string]$value).Trim() }
+    } catch {}
+    return ""
+}
+if (-not $signinClientId) { $signinClientId = Get-VaultValue "auth-client-id" }
+if (-not $signinIssuer) { $signinIssuer = (Get-VaultValue "auth-issuer").TrimEnd("/") }
 if (-not ($signinClientId -and $signinIssuer)) {
     $auth = az rest --method get --uri "/subscriptions/$subId/resourceGroups/$rg/providers/Microsoft.Web/sites/$app/config/authsettingsV2/list?api-version=2024-04-01" -o json | ConvertFrom-Json
     $aad = $auth.properties.identityProviders.azureActiveDirectory
@@ -114,6 +126,9 @@ if (-not ($signinClientId -and $signinIssuer)) {
     }
 }
 if (-not $UseClientSecret -and -not $NewClientSecret) { $secrets.Remove("auth-client-secret") }
+# Keep the sign-in values in Key Vault too, so they can be looked up later.
+if ($signinClientId) { $secrets["auth-client-id"] = $signinClientId }
+if ($signinIssuer) { $secrets["auth-issuer"] = $signinIssuer }
 if ($UseClientSecret -and $signinClientId -and $signinIssuer -and -not $secrets["auth-client-secret"]) {
     $existing = az keyvault secret show --vault-name $vault --name auth-client-secret --query name -o tsv 2>$null
     if (-not $existing) {
