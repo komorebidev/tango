@@ -3124,7 +3124,10 @@
 
         function renderLinePicker() {
             const picker = document.getElementById("line-picker");
-            const isStations = isLineDeck(activeDeckId) && Boolean(window.TangoLines);
+            // Only when the deck has 路線モード on AND actually holds station names: a deck with no
+            // stations (like a new account's empty deck) never shows the train picker.
+            const isStations = isLineDeck(activeDeckId) && Boolean(window.TangoLines)
+                && originalDeck.some(item => TangoLines.stopsFor(item.word).length > 0);
             picker.classList.toggle("hidden", !isStations);
             if (!isStations) {
                 selectedLine = null;

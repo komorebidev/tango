@@ -3,7 +3,7 @@
 // right away) and saved here; with no connection, or a very slow one, the saved
 // copy is used. Fonts and the two CDN scripts rarely change, so they come from
 // the saved copy first.
-const CACHE = "tango-offline-v4";
+const CACHE = "tango-offline-v5";
 const PRECACHE = [
     "/",
     "/stats",
@@ -49,21 +49,27 @@ function timeout(ms) {
     return new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms));
 }
 
-async function networkFirst(request) {
+async function networkFirst(request, event) {
     const cache = await caches.open(CACHE);
-    try {
-        const response = await Promise.race([fetch(request), timeout(NETWORK_TIMEOUT_MS)]);
+    // Start the download and always let it finish: if it is slower than the timeout
+    // (for example the first visit after a deploy, while the server wakes up), the saved
+    // copy is shown now and the fresh one is saved for the next visit.
+    const download = fetch(request).then(response => {
         // A redirect (to the login page) is never saved in place of the page asked for.
         if (response && response.ok && !response.redirected) {
-            cache.put(request, response.clone());
+            return cache.put(request, response.clone()).then(() => response, () => response);
         }
         return response;
+    });
+    if (event) event.waitUntil(download.catch(() => null));
+    try {
+        return await Promise.race([download, timeout(NETWORK_TIMEOUT_MS)]);
     } catch (error) {
         const cached = await cache.match(request) ||
             (request.mode === "navigate" ? await cache.match(new URL(request.url).pathname) : null) ||
             (request.mode === "navigate" ? await cache.match("/") : null);
         if (cached) return cached;
-        throw error;
+        return download;
     }
 }
 
@@ -86,7 +92,7 @@ self.addEventListener("fetch", event => {
     if (url.origin === self.location.origin) {
         if (url.pathname.startsWith("/api/") && !isCacheableApi(url)) return;
         if (url.pathname === "/sw.js") return;
-        event.respondWith(networkFirst(request));
+        event.respondWith(networkFirst(request, event));
         return;
     }
 

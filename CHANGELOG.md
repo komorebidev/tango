@@ -9,6 +9,14 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-09 · Train picker only for station decks; updates show up reliably
+
+- **Idea:** A brand-new test account saw the train line picker on its first deck. The new reading field also didn't seem to arrive after the deploy.
+- **Asked for:** Keep 路線モード (train mode) off by default for other accounts so new people don't get a confusing first experience. Check why the update didn't show.
+- **Changed:**
+  - **Train picker:** now appears only when the deck has 路線モード on *and* actually holds station names. New accounts and new decks already started with 路線モード off; this guard covers any other way it could show.
+  - **Updates:** the deploy did succeed. But right after a deploy the server takes a while to wake up, so the app showed its saved copy, and the slow fresh copy was thrown away. Now the fresh copy is always saved for the next open. The offline cache was renamed (v5) so phones pick this up.
+
 ## 2026-12-09 · 12px check on small phones
 
 - **Idea:** Some 10–11px text had been small on purpose, so the screens fit on short phones.
