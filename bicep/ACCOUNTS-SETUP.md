@@ -12,6 +12,24 @@
 > 2. Run `./setup-accounts.ps1 ... -UseClientSecret` and paste the value.
 > 3. Put the expiry date in your calendar.
 
+## Quick reference (after the first setup)
+
+Run from the `bicep` folder (Cloud Shell or a Codespace, signed in to your **normal** Azure account, after `git pull`). The script **remembers** the owner email, client ID, issuer, sign-up mode and allowed list from the last run, so only pass what you want to change. It is always safe to re-run.
+
+| I want to… | Run |
+|---|---|
+| See the current mode | Open `https://tangoapp-<suffix>.azurewebsites.net/api/health/accounts` → `signup_mode` is `open` or `invite` |
+| **Close sign-up** (invite only) | `./setup-accounts.ps1 -SignupMode InviteOnly -AllowedEmails "friend1@…,friend2@…"` |
+| Add someone while invite only | `./setup-accounts.ps1 -AllowedEmails "friend1@…,friend2@…,new@…"` (the full list: it replaces the old one) |
+| **Reopen sign-up** | `./setup-accounts.ps1 -SignupMode Open` |
+| Redeploy the Bicep without changing anything | `./setup-accounts.ps1` |
+| Give someone a first name for the splash | External ID tenant → **Users** → the person → **Edit properties** → **First name** (step 1.9) |
+
+- **Open** (the default): anyone who signs up gets their own private Tango profile.
+- **Invite only:** you + `-AllowedEmails`. Everyone else sees 招待されていません and Tango stores nothing for them. When closing, list everyone who already uses Tango, or they lose access (their decks are kept and come back when you add them).
+- Your own email is always allowed and is never in `-AllowedEmails`.
+- Never deploy `main.bicep` by hand; always use the script.
+
 The code is already deployed and stays **off** until step 4 finishes. Until then Tango works exactly as before.
 
 You need: about 45 minutes, the Microsoft Entra admin center, and somewhere to run PowerShell (Azure Cloud Shell or a GitHub Codespace).
@@ -159,7 +177,7 @@ The script deploys `main.bicep` itself, **after** saving the current secrets (Gi
     -Issuer "<Issuer URL>"
 ```
 
-- **Sign-up is open by default:** anyone who signs up with an email code gets their own empty Tango profile, private from everyone else. To close it later, see step 6.
+- **Sign-up is open by default** (`-SignupMode Open`): anyone who signs up with an email code gets their own empty Tango profile, private from everyone else. To close it later, see step 6.
 - `-AllowedEmails` only matters in invite-only mode. Your own email is always allowed. Leave it out to keep the current list.
 - It does **not** ask for a secret (no client secret for now).
 - It takes about 5–10 minutes.
@@ -177,7 +195,7 @@ Lines starting with `Warning` are fine (see *Problems we hit* below).
 
 Notes:
 - The Bicep sets the App Service plan to **B1**. If you had switched to the free tier, switch back afterwards (see `README.md` in this folder).
-- Later runs keep the current sign-up mode and allowed list unless you pass `-SignupMode` or `-AllowedEmails`.
+- Later runs remember the owner email, client ID, issuer, sign-up mode and allowed list: pass only what changes (see *Quick reference* at the top).
 - ⚠️ No client secret is used yet: see FUTURE WORK at the top and the last section.
 
 ## 5. Check it
@@ -197,9 +215,10 @@ Notes:
 **Invite only.** Only you and the emails you list can use Tango. Everyone else sees 招待されていません, and Tango stores nothing for them. To switch, run the script again:
 
 ```powershell
-./setup-accounts.ps1 -OwnerEmail "you@example.com" -ClientId "..." -Issuer "..." `
-    -SignupMode InviteOnly -AllowedEmails "friend1@example.com,friend2@example.com"
+./setup-accounts.ps1 -SignupMode InviteOnly -AllowedEmails "friend1@example.com,friend2@example.com"
 ```
+
+(The script remembers your owner email, client ID and issuer from the last run.)
 
 List everyone who already uses Tango (except you) in `-AllowedEmails`, or they lose access. Their decks stay in Cosmos DB and come back if you add them later.
 
@@ -222,6 +241,7 @@ To reopen: the same command with `-SignupMode Open`. To add someone in invite-on
 | `Warning BCP081: … tableRoleAssignments … does not have types available` | Bicep has no built-in description of this newer resource type | Harmless, ignore. It doesn't block the deployment |
 | `BadRequest: The API version used by you [2023-04-15] is invalid or too old to be used for RBAC support` (Cosmos `tableRoleAssignments`) | Cosmos DB for Table permissions need a preview API newer than 2024-08-15 | `cosmos.bicep` now uses `2024-12-01-preview`. `git pull` and run the script again |
 | Script printed **Deployed.** even though the deployment failed | It didn't check the result | Fixed: it now shows the failure in red, still saves secrets to Key Vault, and stops before the restart |
+| Strangers could sign up but only saw 招待されていません | The first version was invite-only, with no way to open it | Added `-SignupMode Open` / `InviteOnly` (open is the default). See *Quick reference* |
 | Worried the failed run lost the secrets | The old Bicep used to blank them | The secrets were saved to Key Vault; a re-run keeps them |
 
 ## Restoring decks (Cosmos DB backup)
@@ -246,7 +266,7 @@ Azure portal → **tangocosmos-<suffix>** → **Point In Time Restore** → pick
    - or 24 months in the portal: **Certificates & secrets** → **New client secret**.
 2. Back in your normal directory, from `tango/bicep`:
    ```powershell
-   ./setup-accounts.ps1 -OwnerEmail "..." -AllowedEmails "..." -ClientId "..." -Issuer "..." -UseClientSecret
+   ./setup-accounts.ps1 -UseClientSecret
    ```
    Paste the secret when asked. It goes into Key Vault as `auth-client-secret`, and the sign-in settings switch to the code flow.
 3. Put the secret's expiry date in your calendar. When it expires, new sign-ins stop working: create a new one and run step 2 again with `-NewClientSecret "<value>"`.

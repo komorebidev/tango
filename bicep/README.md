@@ -20,6 +20,7 @@
 * Step-by-step for creating the External ID tenant by hand (it can't be done in Bicep), the app registration, claims (`email`, `given_name`) and the sign-in flow
 * Run `setup-accounts.ps1` (Cloud Shell or a Codespace). **Don't deploy `main.bicep` by hand first**: the script saves the current secrets before deploying
 * Its table "Problems we hit and how they were fixed" lists every issue from the first setup
+* Its "Quick reference" at the top has the commands for later: close sign-up (`-SignupMode InviteOnly -AllowedEmails ...`), reopen (`-SignupMode Open`), add people. The script remembers everything else
 
 ### Known Bicep issues (Cosmos DB for Table)
 

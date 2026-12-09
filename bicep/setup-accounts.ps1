@@ -6,8 +6,12 @@
 .DESCRIPTION
   Run in Azure Cloud Shell (PowerShell), from this bicep folder:
 
-    ./setup-accounts.ps1 -OwnerEmail you@example.com -AllowedEmails "mum@example.com,dad@example.com" `
-        -ClientId <Application (client) ID> -Issuer <issuer URL>
+    First time:
+    ./setup-accounts.ps1 -OwnerEmail you@example.com -ClientId <Application (client) ID> -Issuer <issuer URL>
+
+    Later runs remember the owner, client ID, issuer, sign-up mode and allowed list,
+    so only pass what you want to change, e.g.:
+    ./setup-accounts.ps1 -SignupMode InviteOnly -AllowedEmails "mum@example.com,dad@example.com"
 
   -ClientId and -Issuer come from the "Tango" app registration in your External ID
   tenant.
@@ -36,7 +40,7 @@
   the allowed emails, or after renewing the sign-in client secret: then add -NewClientSecret).
 #>
 param(
-    [Parameter(Mandatory = $true)][string]$OwnerEmail,
+    [string]$OwnerEmail = "",
     [string]$AllowedEmails = "",
     [ValidateSet("Open", "InviteOnly", "Keep")][string]$SignupMode = "Keep",
     [string]$Location = "japaneast",
@@ -73,11 +77,14 @@ $secrets = [ordered]@{
 }
 if ($NewClientSecret) { $secrets["auth-client-secret"] = $NewClientSecret }
 
-# Who can use Tango: keep the current mode and list unless asked to change them.
 function Get-PlainSetting($name) {
     $item = $settings | Where-Object { $_.name -eq $name }
     if ($item) { return [string]$item.value } else { return "" }
 }
+# Owner, sign-up mode and allowed list: keep what the app uses now unless given.
+if (-not $OwnerEmail) { $OwnerEmail = (Get-PlainSetting "OWNER_EMAIL") }
+if (-not $OwnerEmail) { throw "First run: add -OwnerEmail you@example.com" }
+Write-Host "Owner: $OwnerEmail"
 $signupMode = switch ($SignupMode) {
     "Open"       { "open" }
     "InviteOnly" { "invite" }
