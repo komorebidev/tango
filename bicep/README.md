@@ -15,6 +15,18 @@
 * The app settings point at Key Vault (`@Microsoft.KeyVault(...)`), so redeploying no longer blanks them
 * Deploy with `setup-accounts.ps1` (see ACCOUNTS-SETUP.md): it keeps the accounts and sign-in settings too
 
+### Accounts setup: read ACCOUNTS-SETUP.md
+
+* Step-by-step for creating the External ID tenant by hand (it can't be done in Bicep), the app registration, claims (`email`, `given_name`) and the sign-in flow
+* Run `setup-accounts.ps1` (Cloud Shell or a Codespace). **Don't deploy `main.bicep` by hand first**: the script saves the current secrets before deploying
+* Its table "Problems we hit and how they were fixed" lists every issue from the first setup
+
+### Known Bicep issues (Cosmos DB for Table)
+
+* `Warning BCP081 ... tableRoleAssignments ... does not have types available`: harmless, deployment still runs
+* `BadRequest: The API version used by you [2023-04-15] is invalid or too old to be used for RBAC support`: table role assignments need a preview API newer than 2024-08-15. `cosmos.bicep` uses `2024-12-01-preview`
+* If a deployment fails, `setup-accounts.ps1` now stops in red (after saving secrets to Key Vault). Fix and re-run: it is safe to re-run
+
 ### Troubleshooting: Bicep Microsoft Graph Deployment Error (`403 Forbidden`)
 
 Even as a Global Admin, deploying Bicep files that use Microsoft Graph from Cloud Shell fails with a `403 Forbidden` error because Cloud Shell's default session uses an Azure token instead of a Microsoft Graph token.

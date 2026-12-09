@@ -12,48 +12,144 @@
 > 2. Run `./setup-accounts.ps1 ... -UseClientSecret` and paste the value.
 > 3. Put the expiry date in your calendar.
 
-The code is already deployed and stays **off** until step 3 finishes. Until then Tango works exactly as before.
+The code is already deployed and stays **off** until step 4 finishes. Until then Tango works exactly as before.
 
-You need: about 30 minutes, the Azure portal, and Azure Cloud Shell (PowerShell).
+You need: about 45 minutes, the Microsoft Entra admin center, and somewhere to run PowerShell (Azure Cloud Shell or a GitHub Codespace).
 
-## 1. Create the External ID tenant and email-code sign-in (Microsoft Entra admin center)
+**Write these down as you go** (you need them in step 4):
 
-1. Go to <https://entra.microsoft.com> → **Entra ID** → **Overview** → **Manage tenants** → **Create** → **External** → **Continue**.
-   Name it (for example *Tango Users*), choose a domain name (for example `tangousers`), location **Japan** (or nearest), and link your Azure subscription. Creating it takes a few minutes. It is free for up to 50,000 users a month.
-2. Switch into the new tenant (gear icon → **Directories + subscriptions** → **Switch**).
-3. **Entra ID** → **External Identities** → **All identity providers** → check **Email one-time passcode** is **Configured / Yes**.
-4. **Entra ID** → **App registrations** → **New registration**
-   - Name: `Tango`
-   - Supported account types: **Accounts in this organizational directory only**
-   - Redirect URI: **Web** → `https://tangoapp-<suffix>.azurewebsites.net/.auth/login/aad/callback`
-     (your app's address + `/.auth/login/aad/callback`)
-   - **Register**. Copy the **Application (client) ID**.
-5. In that app registration:
-   - **Authentication** → under *Implicit grant and hybrid flows* tick **ID tokens** → **Save**.
-   - **Certificates & secrets**: skip for now (no client secret, see the ⚠️ FUTURE WORK note at the top).
-   - **Token configuration** → **Add optional claim** → **ID** → tick **email** and **given_name** → **Add** (tick the Graph permission box if asked). Tango needs the email to check the allowed list, and shows the first name on the splash (おかえり、〇〇さん).
-   - **Overview** → **Endpoints** → copy **OpenID Connect metadata document**, and delete `/.well-known/openid-configuration` from the end. That is the **Issuer URL**. It looks like `https://tangousers.ciamlogin.com/<tenant-id>/v2.0`.
-6. **Entra ID** → **External Identities** → **User flows** → **New user flow**
-   - Name: `signin-email`
-   - Identity providers: **Email one-time passcode** only
-   - User attributes: **Email Address** and **Given Name** (sign-up asks for the first name once)
-   - **Create**, then open the flow → **Applications** → **Add application** → **Tango** → **Select**.
-7. **First names live here, not in Tango.** People who signed up before you ticked Given Name have none: **Entra ID** → **Users** → pick the person → **Edit properties** → **First name** → **Save**. They see it after their next sign-in. No name = the normal splash.
-8. Optional: **Company branding** → add the Tango icon and pink background colour so the sign-in page looks like Tango.
+| Value | Where it comes from | Looks like |
+|---|---|---|
+| Domain name | You choose it in 1.1 | `tangousers` |
+| Tenant ID | External tenant → **Overview** | `1a2b3c4d-…` |
+| Client ID | `Tango` app registration → **Overview** → *Application (client) ID* | `9f8e7d6c-…` |
+| Issuer URL | Step 1.7 | `https://tangousers.ciamlogin.com/1a2b3c4d-…/v2.0` |
 
-## 2. Get the repo into Cloud Shell
+## 1. Create the External ID tenant (manual, in the Entra admin center)
 
-Open <https://portal.azure.com> (your normal directory, not the External ID one) → Cloud Shell → **PowerShell**.
+Do all of step 1 at <https://entra.microsoft.com>. There are **two directories** from now on:
+
+- your **normal** one (where the Azure subscription and `tangoapp-<suffix>` live), and
+- the new **External ID** one (only for Tango's users and sign-in).
+
+The gear icon (top right) → **Directories + subscriptions** shows which one you are in and lets you **Switch**. Most "I can't find that menu" moments come from being in the wrong one.
+
+### 1.1 Create the tenant
+
+1. In your **normal** directory: **Entra ID** → **Overview** → **Manage tenants** → **+ Create**.
+2. Pick **External** → **Continue**.
+3. **Basics** tab:
+   - Tenant name: `Tango Users` (only a label)
+   - Domain name: `tangousers` (becomes `tangousers.onmicrosoft.com`, and the sign-in page is `tangousers.ciamlogin.com`). It must be unique worldwide; try another if it is taken.
+   - Location: **Japan** (or nearest). It can't be changed later.
+4. **Subscription** tab: your Azure subscription and resource group `tango-<suffix>`. Billing is free up to 50,000 users a month.
+5. **Review + create** → **Create**. It can take up to 30 minutes. A bell notification says when it's done.
+
+### 1.2 Switch into it
+
+Gear icon → **Directories + subscriptions** → find *Tango Users* → **Switch**. The top right of the page now shows the new tenant name. Copy the **Tenant ID** from **Entra ID** → **Overview**.
+
+### 1.3 Check email codes are on
+
+**Entra ID** → **External Identities** → **All identity providers** → **Email one-time passcode** should say **Configured**. (It is on by default in new External tenants.)
+
+### 1.4 Register the app
+
+**Entra ID** → **App registrations** → **+ New registration**:
+
+- Name: `Tango`
+- Supported account types: **Accounts in this organizational directory only** (*Single tenant*). This is right even for family and friends: everyone who signs up with an email code becomes a user *inside* this External tenant. The other choices are for work/school or personal Microsoft accounts.
+- Redirect URI: platform **Web** (not SPA, not Public client), address
+  `https://tangoapp-<suffix>.azurewebsites.net/.auth/login/aad/callback`
+  (`<suffix>` = last 4 characters of your subscription ID, e.g. `tangoapp-d3c0`).
+- **Register**. Copy the **Application (client) ID** from **Overview**.
+
+### 1.5 Authentication
+
+In the `Tango` app registration → **Authentication** → *Implicit grant and hybrid flows* → tick **ID tokens** → **Save**.
+
+**Certificates & secrets**: skip (no client secret for now, see the ⚠️ FUTURE WORK note at the top).
+
+### 1.6 Email and first name in the sign-in token ("Token configuration")
+
+Tango needs the **email** to check the allowed list, and the **given_name** (first name) for the splash greeting.
+
+1. In the `Tango` app registration's left menu, under **Manage**: **Token configuration**. (It sits between *Certificates & secrets* and *API permissions*. On a narrow screen, widen the menu or scroll.)
+2. **+ Add optional claim** → token type **ID** → tick **email** and **given_name** → **Add**.
+3. A message says these claims *"require OpenID Connect scopes"* with a checkbox *"Turn on the Microsoft Graph email, profile permission"*: **tick it** → **Add**. This lets Microsoft put the email and name in the token.
+4. **API permissions**: under Microsoft Graph you should now see **email**, **profile**, **openid** and **offline_access** (Delegated). Add any that are missing with **+ Add a permission** → **Microsoft Graph** → **Delegated permissions** → *OpenId permissions*. If there is a **Grant admin consent for Tango Users** button, click it → **Yes**, so nobody gets an "allow access?" screen.
+
+Only **email** and **given_name** are used. (A language claim, `xms_pl`, was considered and is parked until accounts are finished: it is always empty unless set by hand per user.)
+
+If **Token configuration** really isn't there: **Manifest** → set `"optionalClaims"` to
+`{ "idToken": [ { "name": "email", "essential": false }, { "name": "given_name", "essential": false } ], "accessToken": [], "saml2Token": [] }` → **Save**.
+
+### 1.7 Issuer URL
+
+1. `Tango` app registration → **Overview** → **Endpoints** (button at the top; a panel opens on the right).
+2. Copy **OpenID Connect metadata document**. It looks like
+   `https://tangousers.ciamlogin.com/1a2b3c4d-…/v2.0/.well-known/openid-configuration`.
+3. Open it in a browser: you should see text starting with `{`. That proves it is right.
+4. Delete `/.well-known/openid-configuration` from the end. What's left is the **Issuer URL**.
+
+If the address starts with `login.microsoftonline.com` instead of `ciamlogin.com`, build it yourself from **1.1** and **1.2**: `https://<domain>.ciamlogin.com/<Tenant ID>/v2.0`.
+
+### 1.8 Sign-in flow
+
+**Entra ID** → **External Identities** → **User flows** → **+ New user flow**:
+
+- Name: `signin-email`
+- Identity providers: **Email one-time passcode** only
+- User attributes: **Email Address** and **Given Name** (sign-up asks for the first name once)
+- **Create**, then open the flow → **Applications** → **+ Add application** → **Tango** → **Select**.
+
+### 1.9 First names
+
+First names live in the External tenant, not in Tango (there is no name field in 設定). People who signed up before **Given Name** was ticked have none: **Entra ID** → **Users** → pick the person → **Edit properties** → **First name** → **Save**. They see it after their next sign-in. No name = the normal splash.
+
+### 1.10 Optional: branding
+
+**Company branding** → add the Tango icon and pink background so the sign-in page looks like Tango.
+
+## 2. Pick where to run the script
+
+Switch back to your **normal** directory first. Either:
+
+**A. Azure Cloud Shell (easiest).** <https://portal.azure.com> → `>_` icon → **PowerShell**. It is already signed in to Azure.
 
 ```powershell
-gh auth login          # once; or use git with a personal access token
+gh auth login              # once: GitHub.com → HTTPS → Login with a web browser
 gh repo clone komorebidev/tango
 cd tango/bicep
 ```
 
 If it is already cloned: `cd tango; git pull; cd bicep`.
 
-## 3. Run the setup script
+**B. GitHub Codespace.** Open a terminal in the repo:
+
+```bash
+git pull
+pwsh                          # switch to PowerShell
+az login --use-device-code    # your NORMAL Azure account, not the External tenant
+az bicep install              # once
+cd bicep
+```
+
+If `pwsh` or `az` says *command not found*, use Cloud Shell instead.
+
+**Check you are in the right Azure account** (either way):
+
+```powershell
+az account show --output table
+```
+
+The subscription ID must end in your `<suffix>` (e.g. `d3c0`). Otherwise `az account list --output table` and `az account set --subscription "<ID>"`. Signed in as the wrong user or tenant: `az logout`, then `az login --use-device-code`.
+
+## 3. Don't deploy the Bicep by hand first
+
+The script deploys `main.bicep` itself, **after** saving the current secrets (GitHub token, Cloudflare ID and token) from the web app. Deploying `main.bicep` some other way first can blank those secrets before they are saved.
+
+## 4. Run the setup script
 
 ```powershell
 ./setup-accounts.ps1 `
@@ -63,30 +159,53 @@ If it is already cloned: `cd tango; git pull; cd bicep`.
     -Issuer "<Issuer URL>"
 ```
 
-Then it, in order:
+- Your own email is allowed automatically. List only other people, separated by commas, or leave `-AllowedEmails` out.
+- It does **not** ask for a secret (no client secret for now).
+- It takes about 5–10 minutes.
 
-1. Reads the current secrets from the web app (GitHub token, Cloudflare ID and token).
+It, in order:
+
+1. Reads the current secrets from the web app (skipping any that are already in Key Vault).
 2. Deploys the Bicep: Cosmos DB for Table (serverless, free 7-day backup), Key Vault, sign-in settings, Blob soft delete.
-3. Writes the secrets into Key Vault. The app settings now point at Key Vault, so redeploying the Bicep never blanks them again.
-4. Restarts the app.
+3. Writes the secrets into Key Vault. The app settings now point at Key Vault, so redeploying never blanks them again.
+4. Restarts the app and prints the health check address.
+
+If the deployment fails, it says so in **red**, still saves the secrets to Key Vault (so nothing is lost), and stops before restarting. Fix the error and run it again: **it is safe to re-run**. On a re-run it says the secrets are *"kept as is in Key Vault"*; that is expected.
+
+Lines starting with `Warning` are fine (see *Problems we hit* below).
 
 Notes:
 - The Bicep sets the App Service plan to **B1**. If you had switched to the free tier, switch back afterwards (see `README.md` in this folder).
 - To change who is allowed later, run the script again with a new `-AllowedEmails` (same `-ClientId` and `-Issuer`).
 - ⚠️ No client secret is used yet: see FUTURE WORK at the top and the last section.
 
-## 4. Check it
+## 5. Check it
 
-1. Open `https://tangoapp-<suffix>.azurewebsites.net/api/health/accounts`. You want `"accounts": true`, `"sign_in": true`, `"storage_ok": true`.
-   If `storage_ok` is false, wait 5 minutes (new permissions take time) and reload.
-2. Open Tango on your iPhone Home Screen app → **メールでログイン** → enter your email → enter the 6-digit code from Mail.
-3. The first time **you** (the owner) sign in, your four decks are copied from GitHub into your account, and this device's streaks and history are moved into your account.
-4. If you see 招待されていません, open `/api/health/whoami` while signed in: it shows the email Tango received. If it's empty, check the **email** optional claim in step 1.5. `given_name` there is the name on the splash; if it's empty, check the **given_name** claim and the person's First name (step 1.7).
-5. Sign in on the iPad and in Safari too. Their history is merged in.
+1. Wait about 5 minutes (new permissions take time), then open `https://tangoapp-<suffix>.azurewebsites.net/api/health/accounts`. You want `"accounts": true`, `"sign_in": true`, `"storage_ok": true`. If `storage_ok` is false, wait 5 more minutes and reload.
+2. **iPhone first:** open Tango from the Home Screen → **メールでログイン** → your email → the 6-digit code from Mail. The splash says おはよう / こんにちは / こんばんは、〇〇さん.
+3. The first time **you** (the owner) sign in, your four decks are copied from GitHub into your account, and this device's streaks and history move into your account.
+4. If you see 招待されていません, open `/api/health/whoami` while signed in. `email` is what Tango received: if it's empty, check **1.6**. `given_name` is the splash name: if it's empty, check **1.6** and the person's First name (**1.9**).
+5. Then sign in on the iPad and in Safari. Their history is merged in.
 
-## 5. Optional: close sign-up
+## 6. Optional: close sign-up
 
 The allowed-emails list already keeps strangers out (they see 招待されていません). To also stop new accounts being created at all once your family has signed in, turn off sign-up on the `signin-email` user flow with Microsoft Graph (`isSignUpAllowed: false`): see "Disable sign-up in a sign-up and sign-in user flow" in the External ID docs.
+
+## Problems we hit and how they were fixed
+
+| What happened | Why | Fix |
+|---|---|---|
+| Menus like **Token configuration** or **Endpoints** "missing" | Signed in to the normal directory, or looking at the wrong page | Switch to the External tenant (1.2), open **App registrations → Tango**. Token configuration is under **Manage**; Endpoints is a button at the top of **Overview** |
+| Unsure which **Supported account type** | The names suggest work accounts | **Single tenant**: email-code users live inside the External tenant (1.4) |
+| Unsure which **Redirect URI platform** | Several look plausible | **Web**, plus tick **ID tokens** (1.4, 1.5) |
+| *"Some of these claims require OpenID Connect scopes"* | email and given_name need the `email` and `profile` permissions | Tick the checkbox and **Add**; grant admin consent (1.6) |
+| Not sure what the Issuer URL is | Endpoints shows the metadata address, not the issuer | Remove `/.well-known/openid-configuration` from the end, or build it from domain + tenant ID (1.7) |
+| Asked to type a client secret | Older instructions | No secret for now; the script no longer asks |
+| Cloud Shell or Codespace? | Both can run it | Either; Cloud Shell needs no setup (2) |
+| `Warning BCP081: … tableRoleAssignments … does not have types available` | Bicep has no built-in description of this newer resource type | Harmless, ignore. It doesn't block the deployment |
+| `BadRequest: The API version used by you [2023-04-15] is invalid or too old to be used for RBAC support` (Cosmos `tableRoleAssignments`) | Cosmos DB for Table permissions need a preview API newer than 2024-08-15 | `cosmos.bicep` now uses `2024-12-01-preview`. `git pull` and run the script again |
+| Script printed **Deployed.** even though the deployment failed | It didn't check the result | Fixed: it now shows the failure in red, still saves secrets to Key Vault, and stops before the restart |
+| Worried the failed run lost the secrets | The old Bicep used to blank them | The secrets were saved to Key Vault; a re-run keeps them |
 
 ## Restoring decks (Cosmos DB backup)
 
