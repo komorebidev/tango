@@ -11,6 +11,7 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **Vocabulary Discovery** — Select unfamiliar words from generated reading passages and add them to your database.
 - **Multiple Decks** — My vocabulary, Common, School, and 駅名 (all Tokyo Metro and Toei subway stations).
 - **Type the Reading** — Type the kana for each card and tap ⏎ (or 改行) to check. Or just swipe: right = remembered, left = again (the full answer card pops up for a few seconds, then fades away; tap it to stop the timer, then swipe up or down to continue. Seconds: 設定 → まちがえた単語の表示時間, default 4).
+- **Reading Flash** — In カード mode, if you swipe 覚えた without flipping, the word's reading floats up and fades for a moment.
 - **Start a Session** — Pick a deck, then ① a mode and ② a word count (remembered), and tap the big はじめる button.
 - **Study Modes** — 読み (kanji → type the reading), 意味から (English → type the reading), 漢字 (reading → pick the kanji from 4 words in the same deck), or カード (see the kanji, tap to flip, swipe right if you knew it — no typing). おまかせで開始 picks a random mode and word count with a card-shuffle animation. AI hints hide the word (＿＿) in 意味から and 漢字 until you see the answer.
 - **Short-term Repetition** — A missed card comes back 3–5 cards later until you get it right.
