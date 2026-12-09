@@ -12,6 +12,18 @@
 > 2. Run `./setup-accounts.ps1 ... -UseClientSecret` and paste the value.
 > 3. Put the expiry date in your calendar.
 
+## Two separate deploys: code vs. Azure setup
+
+| | **App code** (Python, pages, JS) | **Azure setup** (Bicep) |
+|---|---|---|
+| How | Automatic: GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main` | By hand: `./setup-accounts.ps1` |
+| What it changes | The Tango program running on `tangoapp-<suffix>` | Cosmos DB, Key Vault, Blob, the web app's **settings** (sign-up mode, allowed emails, owner, Key Vault links) and **sign-in** config |
+| When | Every push (except root `*.json` / `*.md` changes) | Only when you change who can use Tango, the sign-in, or the Azure resources |
+
+`setup-accounts.ps1` = **Bicep redeploy → save secrets and sign-in values to Key Vault → restart the app.** It does **not** upload the app code; that only comes from GitHub Actions.
+
+**Order doesn't matter.** If the script runs first, the new code reads the new settings when its deploy finishes. If the code deploys first, the script's restart picks up the settings. The only catch: if both touch the web app at the same moment, one can fail with a *conflict* error. Then wait for the green tick in the repo's **Actions** tab and re-run the script.
+
 ## Quick reference (after the first setup)
 
 Run from the `bicep` folder (Cloud Shell or a Codespace, signed in to your **normal** Azure account, after `git pull`). The script **remembers** the owner email, sign-up mode and allowed list (app settings) and the client ID and issuer URL (saved in Key Vault as `auth-client-id` and `auth-issuer`) from the last run, so only pass what you want to change. It is always safe to re-run.
