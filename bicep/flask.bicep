@@ -17,8 +17,14 @@ param cosmosTableEndpoint string
 param accountsEnabled bool = false
 @description('Email of the owner: their first sign-in copies the GitHub decks into their account.')
 param ownerEmail string = ''
-@description('Other emails allowed to use Tango, comma-separated.')
+@description('Other emails allowed to use Tango, comma-separated. Only used when accountsSignupMode is invite.')
 param allowedEmails string = ''
+@description('open = anyone who signs up gets their own Tango profile. invite = only the owner and allowedEmails.')
+@allowed([
+  'open'
+  'invite'
+])
+param accountsSignupMode string = 'open'
 @description('Client ID of the sign-in app registration in the External ID tenant. Empty = sign-in off.')
 param authClientId string = ''
 @description('OpenID issuer of the External ID user flow, e.g. https://<subdomain>.ciamlogin.com/<tenant-id>/v2.0')
@@ -103,6 +109,10 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
         {
           name: 'ALLOWED_EMAILS'
           value: allowedEmails
+        }
+        {
+          name: 'ACCOUNTS_SIGNUP_MODE'
+          value: accountsSignupMode
         }
         {
           name: 'AZURE_AI_ENDPOINT'

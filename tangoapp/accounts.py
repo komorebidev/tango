@@ -48,6 +48,10 @@ ALLOWED_EMAILS = {
 }
 if OWNER_EMAIL:
     ALLOWED_EMAILS.add(OWNER_EMAIL)
+# "open": anyone who signs up in the External ID tenant gets their own Tango profile.
+# "invite": only OWNER_EMAIL and ALLOWED_EMAILS (everyone else sees 招待されていません).
+# Missing or unknown = "invite", so nothing opens up by accident; setup-accounts.ps1 sets it.
+SIGNUP_MODE = "open" if os.getenv("ACCOUNTS_SIGNUP_MODE", "").strip().lower() == "open" else "invite"
 # Local development only: pretend this email is signed in (never set on Azure).
 DEV_USER_EMAIL = os.getenv("DEV_USER_EMAIL", "").strip().lower()
 COSMOS_TABLE_ENDPOINT = os.getenv("COSMOS_TABLE_ENDPOINT", "").strip()
@@ -132,7 +136,11 @@ def _clean_name(value):
 
 
 def is_allowed(user):
-    return bool(user and user["email"] and user["email"] in ALLOWED_EMAILS)
+    if not user:
+        return False
+    if SIGNUP_MODE == "open":
+        return True
+    return bool(user["email"] and user["email"] in ALLOWED_EMAILS)
 
 
 def is_owner(user):
@@ -653,7 +661,8 @@ def api_me():
 
 @bp.route("/api/health/accounts")
 def api_health_accounts():
-    report = {"accounts": ACCOUNTS_ENABLED, "owner_set": bool(OWNER_EMAIL), "allowed_emails": len(ALLOWED_EMAILS),
+    report = {"accounts": ACCOUNTS_ENABLED, "owner_set": bool(OWNER_EMAIL), "signup_mode": SIGNUP_MODE,
+              "allowed_emails": len(ALLOWED_EMAILS),
               "sign_in": os.getenv("WEBSITE_AUTH_ENABLED", "").lower() == "true"}
     try:
         report["storage"] = store().check()

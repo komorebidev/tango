@@ -5,8 +5,14 @@ param location string = 'japaneast'
 param accountsEnabled bool = false
 @description('Owner email: their first sign-in copies the GitHub decks into their account.')
 param ownerEmail string = ''
-@description('Other emails allowed to use Tango, comma-separated.')
+@description('Other emails allowed to use Tango, comma-separated (invite mode only).')
 param allowedEmails string = ''
+@description('open = anyone who signs up gets a Tango profile; invite = owner + allowedEmails only.')
+@allowed([
+  'open'
+  'invite'
+])
+param accountsSignupMode string = 'open'
 @description('Client ID of the sign-in app registration in the External ID tenant.')
 param authClientId string = ''
 @description('OpenID issuer of the External ID user flow.')
@@ -43,6 +49,7 @@ module flask './flask.bicep' = {
     accountsEnabled: accountsEnabled
     ownerEmail: ownerEmail
     allowedEmails: allowedEmails
+    accountsSignupMode: accountsSignupMode
     authClientId: authClientId
     authIssuer: authIssuer
     authUseClientSecret: authUseClientSecret

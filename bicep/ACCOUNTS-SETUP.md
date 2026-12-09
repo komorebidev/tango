@@ -72,7 +72,7 @@ In the `Tango` app registration → **Authentication** → *Implicit grant and h
 
 ### 1.6 Email and first name in the sign-in token ("Token configuration")
 
-Tango needs the **email** to check the allowed list, and the **given_name** (first name) for the splash greeting.
+Tango needs the **email** to know who you are (and for the allowed list in invite-only mode), and the **given_name** (first name) for the splash greeting.
 
 1. In the `Tango` app registration's left menu, under **Manage**: **Token configuration**. (It sits between *Certificates & secrets* and *API permissions*. On a narrow screen, widen the menu or scroll.)
 2. **+ Add optional claim** → token type **ID** → tick **email** and **given_name** → **Add**.
@@ -159,7 +159,8 @@ The script deploys `main.bicep` itself, **after** saving the current secrets (Gi
     -Issuer "<Issuer URL>"
 ```
 
-- Your own email is allowed automatically. List only other people, separated by commas, or leave `-AllowedEmails` out.
+- **Sign-up is open by default:** anyone who signs up with an email code gets their own empty Tango profile, private from everyone else. To close it later, see step 6.
+- `-AllowedEmails` only matters in invite-only mode. Your own email is always allowed. Leave it out to keep the current list.
 - It does **not** ask for a secret (no client secret for now).
 - It takes about 5–10 minutes.
 
@@ -176,7 +177,7 @@ Lines starting with `Warning` are fine (see *Problems we hit* below).
 
 Notes:
 - The Bicep sets the App Service plan to **B1**. If you had switched to the free tier, switch back afterwards (see `README.md` in this folder).
-- To change who is allowed later, run the script again with a new `-AllowedEmails` (same `-ClientId` and `-Issuer`).
+- Later runs keep the current sign-up mode and allowed list unless you pass `-SignupMode` or `-AllowedEmails`.
 - ⚠️ No client secret is used yet: see FUTURE WORK at the top and the last section.
 
 ## 5. Check it
@@ -187,9 +188,24 @@ Notes:
 4. If you see 招待されていません, open `/api/health/whoami` while signed in. `email` is what Tango received: if it's empty, check **1.6**. `given_name` is the splash name: if it's empty, check **1.6** and the person's First name (**1.9**).
 5. Then sign in on the iPad and in Safari. Their history is merged in.
 
-## 6. Optional: close sign-up
+## 6. Later: open or close sign-up
 
-The allowed-emails list already keeps strangers out (they see 招待されていません). To also stop new accounts being created at all once your family has signed in, turn off sign-up on the `signin-email` user flow with Microsoft Graph (`isSignUpAllowed: false`): see "Disable sign-up in a sign-up and sign-in user flow" in the External ID docs.
+`/api/health/accounts` shows the current mode as `signup_mode`.
+
+**Open (default).** Anyone who signs up gets their own Tango profile (one empty deck, their own progress). Nobody can see anyone else's decks.
+
+**Invite only.** Only you and the emails you list can use Tango. Everyone else sees 招待されていません, and Tango stores nothing for them. To switch, run the script again:
+
+```powershell
+./setup-accounts.ps1 -OwnerEmail "you@example.com" -ClientId "..." -Issuer "..." `
+    -SignupMode InviteOnly -AllowedEmails "friend1@example.com,friend2@example.com"
+```
+
+List everyone who already uses Tango (except you) in `-AllowedEmails`, or they lose access. Their decks stay in Cosmos DB and come back if you add them later.
+
+To reopen: the same command with `-SignupMode Open`. To add someone in invite-only mode: run it again with the longer `-AllowedEmails` list.
+
+**Also stop new Microsoft sign-ins being created (optional).** Invite only keeps strangers out of Tango, but they can still create a sign-in in your External ID tenant (free, harmless). To stop that too, turn off sign-up on the `signin-email` user flow with Microsoft Graph (`isSignUpAllowed: false`): see "Disable sign-up in a sign-up and sign-in user flow" in the External ID docs. Then you add new people yourself under **Entra ID → Users**.
 
 ## Problems we hit and how they were fixed
 

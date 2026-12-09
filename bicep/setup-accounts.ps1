@@ -25,12 +25,20 @@
     5. Restarts the app.
   Values are only held in memory while it runs; nothing is written to a file or printed.
 
-  Safe to run again (for example to change the allowed emails, or after renewing the
-  sign-in client secret: then add -NewClientSecret).
+  Who can use Tango (-SignupMode):
+    Open        anyone who signs up with an email code gets their own Tango profile
+                (the default the first time).
+    InviteOnly  only -OwnerEmail and -AllowedEmails; everyone else sees 招待されていません.
+    (left out)  keeps whatever the app uses now.
+  -AllowedEmails left out also keeps the current list.
+
+  Safe to run again (for example to close sign-up with -SignupMode InviteOnly, to change
+  the allowed emails, or after renewing the sign-in client secret: then add -NewClientSecret).
 #>
 param(
     [Parameter(Mandatory = $true)][string]$OwnerEmail,
     [string]$AllowedEmails = "",
+    [ValidateSet("Open", "InviteOnly", "Keep")][string]$SignupMode = "Keep",
     [string]$Location = "japaneast",
     [string]$ClientId = "",
     [string]$Issuer = "",
@@ -64,6 +72,23 @@ $secrets = [ordered]@{
     "auth-client-secret"    = Get-Setting "MICROSOFT_PROVIDER_AUTHENTICATION_SECRET"
 }
 if ($NewClientSecret) { $secrets["auth-client-secret"] = $NewClientSecret }
+
+# Who can use Tango: keep the current mode and list unless asked to change them.
+function Get-PlainSetting($name) {
+    $item = $settings | Where-Object { $_.name -eq $name }
+    if ($item) { return [string]$item.value } else { return "" }
+}
+$signupMode = switch ($SignupMode) {
+    "Open"       { "open" }
+    "InviteOnly" { "invite" }
+    default      { if ((Get-PlainSetting "ACCOUNTS_SIGNUP_MODE") -eq "invite") { "invite" } else { "open" } }
+}
+if (-not $PSBoundParameters.ContainsKey("AllowedEmails")) { $AllowedEmails = Get-PlainSetting "ALLOWED_EMAILS" }
+if ($signupMode -eq "open") {
+    Write-Host "Sign-up: OPEN (anyone who signs up gets their own Tango profile)" -ForegroundColor Yellow
+} else {
+    Write-Host "Sign-up: INVITE ONLY (owner + allowed emails: $AllowedEmails)"
+}
 foreach ($key in $secrets.Keys) {
     $state = if ($secrets[$key]) { "found" } else { "not in app settings (kept as is in Key Vault)" }
     Write-Host "  $key : $state"
@@ -109,6 +134,7 @@ az deployment sub create `
         accountsEnabled=$accountsOn `
         ownerEmail=$OwnerEmail `
         allowedEmails=$AllowedEmails `
+        accountsSignupMode=$signupMode `
         authClientId=$signinClientId `
         authIssuer=$signinIssuer `
         authUseClientSecret=$useSecret `
