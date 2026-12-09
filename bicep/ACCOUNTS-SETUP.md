@@ -202,6 +202,7 @@ The allowed-emails list already keeps strangers out (they see 招待されてい
 | Not sure what the Issuer URL is | Endpoints shows the metadata address, not the issuer | Remove `/.well-known/openid-configuration` from the end, or build it from domain + tenant ID (1.7) |
 | Asked to type a client secret | Older instructions | No secret for now; the script no longer asks |
 | Cloud Shell or Codespace? | Both can run it | Either; Cloud Shell needs no setup (2) |
+| `Warning BCP329: The provided value can be as small as -4` (main.bicep line 18) | Bicep can't tell that the subscription ID is always longer than 4 characters when taking its last 4 (the `<suffix>`) | Harmless, ignore |
 | `Warning BCP081: … tableRoleAssignments … does not have types available` | Bicep has no built-in description of this newer resource type | Harmless, ignore. It doesn't block the deployment |
 | `BadRequest: The API version used by you [2023-04-15] is invalid or too old to be used for RBAC support` (Cosmos `tableRoleAssignments`) | Cosmos DB for Table permissions need a preview API newer than 2024-08-15 | `cosmos.bicep` now uses `2024-12-01-preview`. `git pull` and run the script again |
 | Script printed **Deployed.** even though the deployment failed | It didn't check the result | Fixed: it now shows the failure in red, still saves secrets to Key Vault, and stops before the restart |
