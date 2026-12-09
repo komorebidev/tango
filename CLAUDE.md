@@ -8,6 +8,7 @@ House rules from the owner. Follow them on every request.
   - `README.md` (very short, simple wording)
   - `bicep/ACCOUNTS-SETUP.md` and `bicep/README.md` for anything about Azure or accounts
   - the Tango design system page for anything visual
+  - `LEARNINGS.md` when something teaches a lesson worth carrying to the next app (put it in the right section)
 - **Show mockups and options before building** anything visual. Wait for a pick.
 - **No scrolling on phone screens** (iPhone 393×852 with larger text). Only 記録 (stats) may scroll. The deck page is the one other exception: the page stays fixed and only its word list scrolls inside it.
 - **Design:** use the colour names in `tangoapp/static/tango.css`, never raw colour codes. No text below 12px. White text never goes on `sakura-ink`; use `brand-fill`.

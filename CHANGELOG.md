@@ -9,6 +9,15 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-09 · Server answers several requests at once; learnings file
+
+- **Idea:** After checking why Tango sometimes feels slow (it's start-ups after deploys and sleep, not the code), the question was whether more threads would help with one user, and whether more users use more memory.
+- **Asked for:** Increase the threads. Write all of this down as learnings the next app can use, along with the deploy workflow and folder layout reasoning.
+- **Changed:**
+  - **Threads:** new `tangoapp/gunicorn.conf.py`: 1 worker, 4 threads. A slow AI request no longer makes page loads and syncs wait. Ships with the normal code deploy; no Bicep run needed.
+  - **`LEARNINGS.md`:** new file at the root with lessons on hosting size and speed, deploys, folder layout, sign-in, design and working with Claude.
+  - **Docs:** README, `bicep/README.md` (server size and speed), a comment in `flask.bicep`, and a `CLAUDE.md` rule to keep `LEARNINGS.md` up to date.
+
 ## 2026-12-09 · Edit decks and cards in the app
 
 - **Idea:** Now that the decks live in Cosmos DB, edit them right in Tango instead of export → edit → import.

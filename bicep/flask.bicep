@@ -58,6 +58,7 @@ resource webApp 'Microsoft.Web/sites@2024-04-01' = {
     siteConfig: {
       linuxFxVersion: 'PYTHON|3.12'
       alwaysOn: false
+      // Workers and threads are set in tangoapp/gunicorn.conf.py (1 worker, 4 threads), which gunicorn reads by itself.
       appCommandLine: 'gunicorn --bind=0.0.0.0:8000 --timeout 600 app:app'
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'

@@ -1,0 +1,100 @@
+# Learnings from building Tango
+
+What building Tango taught, written so the **next app** can start from it. Copy this file into a new project (or give it to Claude at the start) and skip the mistakes.
+
+Each point: **what to do**, then *why* in a few words. Newest lessons are added to the right section, not the end.
+
+---
+
+## 1. Hosting on Azure App Service (Python / Flask)
+
+### Pick the size
+- **B1 (Basic, Linux) is the floor for a real app.** *Free (F1) allows the same settings, but gives 60 CPU minutes a day and 1 GB of memory. On B1, Tango's plan already uses about 1.3–1.4 GB when idle, and AI calls and deploy builds would use up the CPU minutes.*
+- **Memory runs out before CPU.** On B1, Tango sits at 75–80% memory all the time with peaks of 95–97%, but CPU is mostly 15–25%. *Most of that memory is a fixed cost (Python, Flask, Azure libraries, the built-in sign-in layer, Azure's own tools), not users.*
+- **Next sizes up** (Linux, East US list prices, Dec 2026; check **Scale up** in the portal for your region):
+  - B1: 1 core, 1.75 GB, about $13/month
+  - B2: 2 cores, 3.5 GB, about $26/month (twice the room, same hardware)
+  - P0v3: 1 faster core, 4 GB, about $57/month (newer hardware and SSD)
+  - P0v4: about $66/month, or about $25/month on a 3-year reservation
+- **Move up only if memory keeps creeping**, not because the app feels slow. *Tango's slowness was start-ups, not the size.*
+
+### Why it felt slow (and what fixes it)
+- **Normal requests took 0.1–0.3 s.** The code was never the slow part.
+- **The slow moments were start-ups:** after every deploy, and after the app fell asleep. *With Always On off, the first visit after a quiet spell waits for the app to start.* → **Turn Always On on** (B1 includes it at no extra cost). Biggest single speed win.
+- **Deploys max out the CPU (99%)** because the build runs on the same single core as the app. *Using the app right after a push feels slow; it settles.* Many pushes in one day = a bumpy day.
+- **Turning on built-in sign-in + Cosmos DB + Key Vault raised idle CPU from about 5% to about 20%.** Expect a background cost when adding platform features.
+
+### Gunicorn: workers and threads
+- **Start with 1 worker and about 4 threads.** *One sync worker with no threads answers one request at a time: a slow AI call or database save makes page loads, scripts and syncs wait behind it.*
+- **When threads matter:** a page load fires many requests at once (page, scripts, CSS, pictures, data); background requests (saving progress, checking AI jobs, offline cache) happen while an AI call runs; **more than one user**; the same user on two devices. *For one user it's a small gain; with friends it's a big one. Cheap, so do it before others join.*
+- **Keep 1 worker if job status lives in memory.** *A second worker is a separate copy of the app and can't see the first one's jobs, and each worker is a full copy in memory.* If you ever need more workers, move job status into the database first.
+- **Threads need locks on shared state.** *Tango's job lists and visit counter already had `threading.Lock`; check this before adding threads.*
+- **Put gunicorn settings in `gunicorn.conf.py` in the app folder**, not in the Bicep start command. *Gunicorn reads it by itself, so changing it ships with a normal code push; the start command only changes when someone reruns the infrastructure script.*
+
+### Users and memory
+- **A database means more users add little memory.** *Data is read, sent and dropped per request. What adds memory: requests happening at the same moment, AI job status kept in memory (clear finished ones), threads (a few MB each), and above all extra workers.*
+
+### Measuring instead of guessing
+- **Use the Azure MCP server for read-only checks** (response times, requests, CPU and memory of the plan, deploy history). *It turned "is it my code or the tier?" into numbers in minutes.*
+- **Pass the tenant ID on every call** if your sign-in defaults to another tenant (e.g. an External ID tenant). *Otherwise calls fail with a tenant mismatch.*
+- Process-level detail (which process uses CPU) isn't available through the MCP: use the portal → **Diagnose and solve problems** → **Linux CPU Drill Down**.
+
+---
+
+## 2. Deploying
+
+- **Two separate deploys, never mixed:**
+  - **App code** → GitHub Actions on every push to `main`.
+  - **Azure setup (Bicep)** → one script the owner runs by hand.
+  *A Bicep redeploy updates resources in place and never touches the code. Exception: if it creates a brand-new web app, that app starts empty until the next code deploy.*
+- **One reusable workflow file for every app.** It finds the web app by a `github-repo` tag (and the folder by `github-app-dir`), so nothing in it names a resource group or app. *Renaming or rebuilding the app needs no workflow change as long as Bicep sets the tag.* One-time setup per repo: `setup-github-deploy.ps1`.
+- **Sign in to Azure from GitHub without a stored password** (federated identity, `id-token: write`), limited to the `main` branch and to deploying web apps.
+- **Skip deploys for root `*.md` and `*.json`** (`paths-ignore`). *Docs and the change log are free to update; data files the app commits don't redeploy it.*
+- **End the workflow with a "does the site answer?" check** (any status below 500 counts, since sign-in pages answer 401/302).
+- **Setup scripts must check every result and fail loudly** (red, stop before the restart). *Tango's script once printed "Deployed." after a failed deployment.*
+- **Secrets live in Key Vault and app settings point at them** (`@Microsoft.KeyVault(...)`). *A redeploy used to blank secrets; with references it can't.* Save anything you'll need later (client ID, issuer URL) in the vault too, and have scripts read it back.
+- **Scripts remember their last answers** (owner email, allowed emails, sign-up mode) so a re-run needs only the one thing that changes.
+- **Make re-running safe.** Order of code deploy vs. setup script shouldn't matter; if both hit the app at once one may fail with a conflict, just re-run.
+- **After a deploy, phones may show the old version once.** *The service worker served its saved copy while the server was waking.* Use network-first and always save the fresh copy when it arrives; rename the cache (`…-v7`) when the offline files change.
+
+---
+
+## 3. Folder structure (and why)
+
+- **The app lives in its own folder** (`tangoapp/` with `app.py` + `requirements.txt`). *The workflow zips just that folder; the repo root can hold scripts, docs and data without shipping them.*
+- **Data files at the repo root** (word lists like `common.json`, `stations.json`). *Editing them doesn't trigger a deploy.* Don't add fields to a shared data file when the extra info can live in code (Tango's subway line data is in `static/lines.js`).
+- **`bicep/` holds one module per resource** (service plan, web app, Cosmos, Key Vault, Blob, AI), with `main.bicep` tying them together. **`entra.bicep` is separate** *because it deploys at tenant level, not resource-group level.*
+- **The setup script and its guide sit next to the Bicep** (`bicep/setup-accounts.ps1`, `bicep/ACCOUNTS-SETUP.md`).
+- **Front-end scripts split by feature** (`study-log.js`, `mascot.js`, `settings.js`, `sound.js`, `lines.js`, `sw.js`, `i18n.js`). *Easy to find, and the offline cache lists them by name.*
+- **Interface text in `i18n/en.json` + `ja.json`** from day one. *Tango added this late: 571 keys moved out of pages and scripts in one big change.*
+- **Keep line endings consistent per file** (some Bicep files are CRLF). Note which in the project rules so edits don't flip them.
+
+---
+
+## 4. Accounts and sign-in (Entra External ID)
+
+- **Creating the External ID tenant is manual** (portal); write the steps down the first time. *Getting it right took a lot of back and forth.* Tango's steps and every problem hit are in `bicep/ACCOUNTS-SETUP.md`.
+- **Ask only for the claims you use** (Tango: `email`, `given_name`). Keep names in the identity tenant, not a settings field.
+- **Make sign-up mode a switch** (open / invite-only) in the setup script from the start.
+- **Cosmos DB for Table role assignments need a newer preview API** (`2024-12-01-preview`); the old one fails with *BadRequest … too old for RBAC*. Serverless Cosmos plus the free 7-day backup is enough for a small app.
+- **Future work to plan for early:** sign-in with a client secret (code flow) instead of ID tokens only.
+
+---
+
+## 5. App and design
+
+- **Phone screens fit without scrolling** (iPhone 393×852 with larger text), except pages that are lists by nature. Test with automated layout checks at several heights, including small phones.
+- **Use design tokens (colour names), never raw colour codes; no text under 12px.** Check that small phones still fit after raising sizes.
+- **Don't tie the first paint to the database.** *The mascot used to wait for decks to load; now it shows at once and talks while data loads.*
+- **New users get the simplest defaults** (Tango: train mode off, the train picker only when the deck has station names). *A test account showed a confusing first screen.*
+- **Let the answer decide in typing modes:** no "I remembered it" button where the app can check the answer.
+
+---
+
+## 6. Working with Claude
+
+- **Keep the house rules in `CLAUDE.md`** (docs every request, mockups before visual work, ask before pushing, change log, restore generated files before committing).
+- **Change log per push:** date, title, then **Idea / Asked for / Changed**. *Easy to see later why something changed.*
+- **Update the docs in the same request**, including a "problems we hit and how we fixed them" table.
+- **Ask "check, don't touch" first** for performance and cost questions, then decide.
+- **Add new lessons here** when something surprising happens.

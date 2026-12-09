@@ -44,7 +44,7 @@ Azure authentication uses Microsoft Entra managed identity.
 
 - **Backend:** Python, Flask
 - **Frontend:** HTML, CSS, JavaScript
-- **Hosting:** Azure App Service
+- **Hosting:** Azure App Service (B1). The server runs 1 worker with 4 threads, so a slow AI request doesn't hold up everything else (`tangoapp/gunicorn.conf.py`).
 - **Infrastructure:** Azure Bicep
 - **Vocabulary Storage:** Azure Cosmos DB for Table per account (free 7-day backup); JSON files on GitHub without accounts
 - **Sign-in:** App Service built-in sign-in with Microsoft Entra External ID (email one-time code)
@@ -69,6 +69,10 @@ Colors, fonts and shared components live in `tangoapp/static/tango.css`. They fo
 Every push to `main` deploys to Azure automatically (`.github/workflows/deploy.yml`). Changes to only `.json` or `.md` files don't trigger a deploy.
 
 To set up the same for another Flask app, run `setup-github-deploy.ps1` once.
+
+## Learnings
+
+`LEARNINGS.md` collects what building Tango taught (hosting size and speed, deploys, folder layout, sign-in, design), so the next app can start from it.
 
 ## Change log
 

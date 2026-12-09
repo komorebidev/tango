@@ -99,6 +99,14 @@ python -c "import os, zipfile; zip_path = '../app.zip'; zipf = zipfile.ZipFile(z
 $subId = az account show --query id --output tsv; $suffix = $subId.Substring($subId.Length - 4); $rg = "tango-$suffix"; $app = "tangoapp-$suffix"; az webapp deploy --resource-group $rg --name $app --src-path "app.zip" --type zip
 ```
 
+## Server size and speed
+
+* The plan is **B1** (1 core, 1.75 GB). Memory sits at 75-80% even when idle; CPU is mostly 15-25% and hits 99% while a deploy builds
+* Slow moments are start-ups after a deploy or after sleeping (`alwaysOn: false` in `flask.bicep`). Turning Always On on is the biggest speed win and costs nothing extra on B1
+* Gunicorn runs **1 worker with 4 threads**, set in `tangoapp/gunicorn.conf.py` (gunicorn reads it by itself; it ships with a normal code push, no Bicep deploy needed). Keep 1 worker: AI job status lives in the app's memory
+* Bigger sizes if memory keeps creeping (Linux, East US, Dec 2026): B2 2 cores / 3.5 GB about $26/month; P0v3 1 faster core / 4 GB about $57/month. Exact prices: portal > App Service plan > **Scale up**
+* More in `LEARNINGS.md` at the repo root
+
 ## Check deploy status
 
 ```powershell
