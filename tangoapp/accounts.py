@@ -18,6 +18,7 @@ Where data lives:
 """
 import base64
 import hashlib
+from i18n import t
 import json
 import os
 import re
@@ -168,11 +169,11 @@ def gate():
     if user is None:
         if wants_page:
             return redirect("/login?next=" + quote(request.full_path.rstrip("?"), safe="/?=&"))
-        return jsonify({"error": "ログインしてください。", "login": "/login"}), 401
+        return jsonify({"error": t("auth.signIn"), "login": "/login"}), 401
     if not is_allowed(user):
         if wants_page:
             return redirect("/not-invited")
-        return jsonify({"error": "このアカウントは招待されていません。"}), 403
+        return jsonify({"error": t("auth.notInvited")}), 403
     return None
 
 
@@ -454,12 +455,12 @@ def write_deck_words(user_id, deck_id, words):
 def create_deck(user_id, name, color="sakura", line_mode=False, deck_id=None, order=None):
     decks = store().query("decks", user_id)
     if len(decks) >= MAX_DECKS:
-        raise ValueError(f"デッキは{MAX_DECKS}個までです。")
+        raise ValueError(t("deck.max", n=MAX_DECKS))
     deck_id = _safe_key(deck_id or "d" + secrets.token_hex(4))
     entity = {
         "PartitionKey": user_id,
         "RowKey": deck_id,
-        "name": name.strip()[:40] or "新しいデッキ",
+        "name": name.strip()[:40] or t("deck.new"),
         "color": color if color in DECK_COLORS else "sakura",
         "lineMode": bool(line_mode),
         "order": order if order is not None else (max([int(d.get("order", 0)) for d in decks] or [-1]) + 1),
@@ -541,23 +542,23 @@ def validate_words(raw):
     """Check an imported list. Returns (clean words, problems)."""
     problems = []
     if not isinstance(raw, list):
-        return [], ["ファイルの中身は単語のリスト（[ ... ]）である必要があります。"]
+        return [], [t("json.mustList")]
     if len(raw) > MAX_IMPORT_WORDS:
-        return [], [f"単語は{MAX_IMPORT_WORDS}語までです（このファイルは{len(raw)}語）。"]
+        return [], [t("json.tooMany", max=MAX_IMPORT_WORDS, n=len(raw))]
     clean, seen = [], {}
     for index, item in enumerate(raw, start=1):
         if not isinstance(item, dict):
-            problems.append(f"{index}番目：単語のデータ（{{ ... }}）ではありません。")
+            problems.append(t("json.notEntry", i=index))
             continue
         entry = {key: (value.strip() if isinstance(value, str) else value) for key, value in item.items()}
         missing = [field for field in ("word", "reading", "meaning") if not str(entry.get(field) or "").strip()]
         if missing:
             label = entry.get("word") or ""
-            problems.append(f"{index}番目{('（' + str(label) + '）') if label else ''}：{'・'.join(missing)} がありません。")
+            problems.append(t("json.missing", i=index, label=(f" ({label})" if label else ""), fields=", ".join(missing)))
             continue
         key = normalize_word(entry["word"])
         if key in seen:
-            problems.append(f"{index}番目：「{entry['word']}」が{seen[key]}番目と重複しています。")
+            problems.append(t("json.duplicate", i=index, word=entry['word'], other=seen[key]))
             continue
         seen[key] = index
         clean.append(entry)
@@ -598,9 +599,9 @@ def login_required(view):
             return jsonify({"error": "Accounts are not turned on."}), 404
         user = current_user()
         if user is None:
-            return jsonify({"error": "ログインしてください。"}), 401
+            return jsonify({"error": t("auth.signIn")}), 401
         if not is_allowed(user):
-            return jsonify({"error": "このアカウントは招待されていません。"}), 403
+            return jsonify({"error": t("auth.notInvited")}), 403
         ensure_user(user)
         return view(user, *args, **kwargs)
     return wrapper
@@ -609,7 +610,7 @@ def login_required(view):
 def _deck_or_404(user, deck_id):
     row = get_deck(user["id"], deck_id)
     if row is None:
-        return None, (jsonify({"error": "デッキが見つかりません。"}), 404)
+        return None, (jsonify({"error": t("err.deckNotFound")}), 404)
     return row, None
 
 
@@ -702,13 +703,13 @@ def api_create_deck(user):
     data = request.get_json(silent=True) or {}
     name = str(data.get("name") or "").strip()
     if not name:
-        return jsonify({"error": "名前を入れてください。"}), 400
+        return jsonify({"error": t("deck.needName")}), 400
     words = data.get("words")
     clean = []
     if words is not None:
         clean, problems = validate_words(words)
         if problems:
-            return jsonify({"error": "ファイルに問題があります。", "problems": problems[:50]}), 400
+            return jsonify({"error": t("json.problems"), "problems": problems[:50]}), 400
     try:
         row = create_deck(user["id"], name, data.get("color") or "sakura", bool(data.get("lineMode")))
     except ValueError as exc:
@@ -728,7 +729,7 @@ def api_update_deck(user, deck_id):
     if "name" in data:
         name = str(data["name"]).strip()[:40]
         if not name:
-            return jsonify({"error": "名前を入れてください。"}), 400
+            return jsonify({"error": t("deck.needName")}), 400
         row["name"] = name
     if "color" in data and data["color"] in DECK_COLORS:
         row["color"] = data["color"]
@@ -772,7 +773,7 @@ def api_import_preview(user, deck_id):
     data = request.get_json(silent=True) or {}
     clean, problems = validate_words(data.get("words"))
     if problems:
-        return jsonify({"error": "ファイルに問題があります。何も変更していません。", "problems": problems[:50],
+        return jsonify({"error": t("json.problems") + " " + t("json.nothingChanged"), "problems": problems[:50],
                         "more": max(0, len(problems) - 50)}), 400
     return jsonify(diff_words(list_words(user["id"], row["RowKey"]), clean))
 
@@ -786,7 +787,7 @@ def api_import_apply(user, deck_id):
     data = request.get_json(silent=True) or {}
     clean, problems = validate_words(data.get("words"))
     if problems:
-        return jsonify({"error": "ファイルに問題があります。", "problems": problems[:50]}), 400
+        return jsonify({"error": t("json.problems"), "problems": problems[:50]}), 400
     remove = {normalize_word(word) for word in data.get("remove") or []}
     current = list_words(user["id"], row["RowKey"])
     # Keep a copy for 元に戻す before changing anything.
@@ -809,7 +810,7 @@ def api_import_undo(user, deck_id):
     name = f"users/{user['id']}/undo/{row['RowKey']}.json"
     raw, _ = store().blob_get(name)
     if raw is None:
-        return jsonify({"error": "元に戻せる変更がありません。"}), 404
+        return jsonify({"error": t("import.nothingToUndo")}), 404
     words = json.loads(raw.decode("utf-8")).get("words", [])
     write_deck_words(user["id"], row["RowKey"], words)
     store().blob_delete(name)
@@ -834,7 +835,7 @@ def api_put_progress(user):
         return jsonify({"error": "data is required."}), 400
     raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     if len(raw) > 8 * 1024 * 1024:
-        return jsonify({"error": "記録が大きすぎます。"}), 413
+        return jsonify({"error": t("sync.tooBig")}), 413
     try:
         etag = store().blob_put(f"users/{user['id']}/progress.json", raw, data.get("etag") or "new")
     except ConflictError:
@@ -846,8 +847,8 @@ def api_put_progress(user):
 @login_required
 def api_delete_account(user):
     data = request.get_json(silent=True) or {}
-    if data.get("confirm") != "削除":
-        return jsonify({"error": "確認の文字が違います。"}), 400
+    if data.get("confirm") not in ("削除", "DELETE"):
+        return jsonify({"error": t("settings.confirmWrong")}), 400
     for deck in list_decks(user["id"]):
         delete_deck(user["id"], deck["id"])
     store().blob_delete(f"users/{user['id']}/progress.json")

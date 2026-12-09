@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
-    <title>ログイン | Tango</title>
+    <title>{{ t("login.title") }} | Tango</title>
 {% include "_auth_head.html" %}
 </head>
 <body>
     <main class="auth">
         <div class="auth-mascot" id="auth-mascot" aria-hidden="true"></div>
         <h1>Tango</h1>
-        <p>単語と記録を、どの端末でも。</p>
-        <a class="tg-btn tg-btn-primary" href="{{ login_url }}">メールでログイン</a>
-        <p class="note">メールに届く6桁のコードで入れます。<br>パスワードはいりません。</p>
+        <p>{{ t("login.tagline") }}</p>
+        <a class="tg-btn tg-btn-primary" href="{{ login_url }}">{{ t("login.button") }}</a>
+        <p class="note">{{ t("login.note1") }}<br>{{ t("login.note2") }}</p>
     </main>
     <script src="/static/settings.js"></script>
     <script src="/static/mascot.js"></script>

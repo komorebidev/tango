@@ -5,10 +5,10 @@
     "use strict";
 
     const COLORS = [
-        { id: "sakura", css: "var(--sakura)", label: "さくら" },
-        { id: "peach", css: "var(--deck-peach)", label: "ピーチ" },
-        { id: "sand", css: "var(--deck-sand)", label: "サンド" },
-        { id: "cocoa", css: "var(--deck-cocoa)", label: "ココア" }
+        { id: "sakura", css: "var(--sakura)", label: t("color.sakura") },
+        { id: "peach", css: "var(--deck-peach)", label: t("color.peach") },
+        { id: "sand", css: "var(--deck-sand)", label: t("color.sand") },
+        { id: "cocoa", css: "var(--deck-cocoa)", label: t("color.cocoa") }
     ];
     let hooks = { onOpen() {}, onChanged() {}, onDeleted() {} };
 
@@ -52,11 +52,11 @@
                         <span class="tg-deck-pct" data-role="percent"></span>
                     </div>
                     <div class="tg-deck-foot">
-                        <span class="tg-chip" data-role="count">${deck.count ? `${deck.count}語` : "0語"}</span>
+                        <span class="tg-chip" data-role="count">${t("count.words", { n: deck.count || 0 })}</span>
                         <span class="tg-deck-arrow" aria-hidden="true"><svg class="tg-icon"><use href="#i-arrow-right"/></svg></span>
                     </div>
                 </button>
-                <button type="button" class="deck-more${deck.color === "cocoa" ? " on-dark" : ""}" data-deck-more="${esc(deck.id)}" aria-label="${esc(deck.name)}のメニュー">⋯</button>
+                <button type="button" class="deck-more${deck.color === "cocoa" ? " on-dark" : ""}" data-deck-more="${esc(deck.id)}" aria-label="${esc(t("deck.menu", { deck: deck.name }))}">⋯</button>
             </div>`).join("");
         let after = document.getElementById("deck-new-wrap");
         if (!after) {
@@ -65,14 +65,14 @@
             stack.after(after);
         }
         const empty = list.length === 0 || (list.length === 1 && !list[0].count);
-        after.innerHTML = `<button type="button" class="deck-new" id="deck-new">＋ 新しいデッキ</button>` +
-            (empty ? `<p class="deck-empty-hint">まだ単語がありません。<br><a href="/add-vocabulary" style="color:var(--sakura-ink);font-weight:700">追加</a> から最初の単語を入れてみよう。</p>` : "");
+        after.innerHTML = `<button type="button" class="deck-new" id="deck-new">＋ ${t("deck.new")}</button>` +
+            (empty ? `<p class="deck-empty-hint">${t("deck.emptyHint1")}<br><a href="/add-vocabulary" style="color:var(--sakura-ink);font-weight:700">${t("tab.add")}</a> ${t("deck.emptyHint2")}</p>` : "");
         after.querySelector("#deck-new").addEventListener("click", openNewDeck);
         hooks.onChanged(null);
     }
 
     function colorPicker(selected) {
-        return `<div class="tg-colors" role="radiogroup" aria-label="色">${COLORS.map(color =>
+        return `<div class="tg-colors" role="radiogroup" aria-label="${t("deck.color")}">${COLORS.map(color =>
             `<button type="button" class="tg-color" role="radio" aria-label="${color.label}" aria-checked="${color.id === selected}" data-color="${color.id}" style="background:${color.css}"></button>`
         ).join("")}</div>`;
     }
@@ -90,13 +90,13 @@
         if (!deck) return;
         const { element, close } = ui().sheet(`
             <h2>${esc(deck.name)}</h2>
-            <p class="tg-sheet-sub">${deck.count || 0}語</p>
-            <button type="button" class="tg-menu-row" data-act="rename"><span class="tg-menu-icon">✎</span>名前と色を変える</button>
-            <button type="button" class="tg-menu-row" data-act="line" role="switch" aria-checked="${deck.lineMode}"><span class="tg-menu-icon">🚇</span><span>路線モード<small>路線バッジ・路線えらび・次の駅</small></span><span class="tg-switch${deck.lineMode ? " is-on" : ""}" aria-hidden="true"></span></button>
-            <button type="button" class="tg-menu-row" data-act="export"><span class="tg-menu-icon">↓</span><span>エクスポート<small>JSONファイルで保存（AIで編集できる）</small></span></button>
-            <button type="button" class="tg-menu-row" data-act="import"><span class="tg-menu-icon">↑</span><span>インポート<small>編集したJSONで更新（反映前に確認）</small></span></button>
-            <button type="button" class="tg-menu-row is-danger" data-act="delete"><span class="tg-menu-icon">✕</span><span>デッキを削除<small>先にバックアップを自動で保存</small></span></button>`,
-        { label: `${deck.name}のメニュー` });
+            <p class="tg-sheet-sub">${t("count.words", { n: deck.count || 0 })}</p>
+            <button type="button" class="tg-menu-row" data-act="rename"><span class="tg-menu-icon">✎</span>${t("deck.rename")}</button>
+            <button type="button" class="tg-menu-row" data-act="line" role="switch" aria-checked="${deck.lineMode}"><span class="tg-menu-icon">🚇</span><span>${t("deck.lineMode")}<small>${t("deck.lineModeSub")}</small></span><span class="tg-switch${deck.lineMode ? " is-on" : ""}" aria-hidden="true"></span></button>
+            <button type="button" class="tg-menu-row" data-act="export"><span class="tg-menu-icon">↓</span><span>${t("deck.export")}<small>${t("deck.exportSub")}</small></span></button>
+            <button type="button" class="tg-menu-row" data-act="import"><span class="tg-menu-icon">↑</span><span>${t("deck.import")}<small>${t("deck.importSub")}</small></span></button>
+            <button type="button" class="tg-menu-row is-danger" data-act="delete"><span class="tg-menu-icon">✕</span><span>${t("deck.delete")}<small>${t("deck.deleteSub")}</small></span></button>`,
+        { label: t("deck.menu", { deck: deck.name }) });
         element.addEventListener("click", async event => {
             const row = event.target.closest("[data-act]");
             if (!row) return;
@@ -109,12 +109,12 @@
                     await api(`/api/decks/${encodeURIComponent(deckId)}`, { method: "PATCH", body: JSON.stringify({ lineMode: next }) });
                     await refreshDecks();
                     hooks.onChanged(deckId, { lineMode: true });
-                } catch (error) { ui().toast("保存できませんでした", error.message); }
+                } catch (error) { ui().toast(t("err.save"), error.message); }
                 return;
             }
             close();
             if (act === "rename") openRename(deckId);
-            if (act === "export") exportDeck(deckId).catch(error => ui().toast("エクスポートできませんでした", error.message));
+            if (act === "export") exportDeck(deckId).catch(error => ui().toast(t("err.export"), error.message));
             if (act === "import") pickFile(file => importIntoDeck(deckId, file));
             if (act === "delete") confirmDelete(deckId);
         });
@@ -123,11 +123,11 @@
     function openRename(deckId) {
         const deck = deckById(deckId);
         const { element, close } = ui().sheet(`
-            <h2>名前と色</h2>
-            <label class="tg-field-label" for="deck-name-input">名前</label>
+            <h2>${t("deck.nameColor")}</h2>
+            <label class="tg-field-label" for="deck-name-input">${t("deck.name")}</label>
             <input class="tg-input" id="deck-name-input" maxlength="40" value="${esc(deck.name)}" autocomplete="off">
-            <span class="tg-field-label">色</span>${colorPicker(deck.color)}
-            <button type="button" class="tg-btn tg-btn-primary tg-btn-block" data-save>保存</button>`);
+            <span class="tg-field-label">${t("deck.color")}</span>${colorPicker(deck.color)}
+            <button type="button" class="tg-btn tg-btn-primary tg-btn-block" data-save>${t("common.save")}</button>`);
         const getColor = wireColors(element);
         element.querySelector("[data-save]").addEventListener("click", async () => {
             const name = element.querySelector("#deck-name-input").value.trim();
@@ -136,7 +136,7 @@
                 await api(`/api/decks/${encodeURIComponent(deckId)}`, { method: "PATCH", body: JSON.stringify({ name, color: getColor() }) });
                 close();
                 await refreshDecks();
-            } catch (error) { ui().toast("保存できませんでした", error.message); }
+            } catch (error) { ui().toast(t("err.save"), error.message); }
         });
     }
 
@@ -145,12 +145,12 @@
         const used = new Set(decks().map(deck => deck.color));
         const color = (COLORS.find(c => !used.has(c.id)) || COLORS[0]).id;
         const { element, close } = ui().sheet(`
-            <h2>新しいデッキ</h2>
-            <label class="tg-field-label" for="new-deck-name">名前</label>
-            <input class="tg-input" id="new-deck-name" maxlength="40" placeholder="例：N2 文法" autocomplete="off">
-            <span class="tg-field-label">色</span>${colorPicker(color)}
-            <button type="button" class="tg-btn tg-btn-primary tg-btn-block" data-create>作成</button>
-            <button type="button" class="tg-link-btn" data-from-file>JSONファイルから作る</button>`, { label: "新しいデッキ" });
+            <h2>${t("deck.new")}</h2>
+            <label class="tg-field-label" for="new-deck-name">${t("deck.name")}</label>
+            <input class="tg-input" id="new-deck-name" maxlength="40" placeholder="${t("deck.namePlaceholder")}" autocomplete="off">
+            <span class="tg-field-label">${t("deck.color")}</span>${colorPicker(color)}
+            <button type="button" class="tg-btn tg-btn-primary tg-btn-block" data-create>${t("deck.create")}</button>
+            <button type="button" class="tg-link-btn" data-from-file>${t("deck.fromFile")}</button>`, { label: t("deck.new") });
         const getColor = wireColors(element);
         const nameInput = element.querySelector("#new-deck-name");
         element.querySelector("[data-create]").addEventListener("click", () => createDeck(nameInput.value.trim(), getColor(), null, close));
@@ -163,16 +163,16 @@
     }
 
     async function createDeck(name, color, words, close) {
-        if (!name) { ui().toast("名前を入れてください"); return; }
+        if (!name) { ui().toast(t("deck.needName")); return; }
         try {
             const deck = await api("/api/decks", { method: "POST", body: JSON.stringify({ name, color, words }) });
             close();
             await refreshDecks();
-            ui().toast(`「${deck.name}」を作りました`, words ? `${words.length}語` : "");
+            ui().toast(t("deck.created", { deck: deck.name }), words ? t("count.words", { n: words.length }) : "");
             if (words) suggestLineMode(deck.id, words);
         } catch (error) {
             if (error.body && error.body.problems) showProblems(error.body);
-            else ui().toast("作れませんでした", error.message);
+            else ui().toast(t("err.create"), error.message);
         }
     }
 
@@ -207,9 +207,9 @@
             let where = "";
             if (match) {
                 const before = text.slice(0, Number(match[1]));
-                where = `${before.split("\n").length}行目あたり`;
+                where = t("json.line", { n: before.split("\n").length });
             }
-            const box = ui().dialog(`<div class="tg-dialog-icon">⚠️</div><h2>JSONとして読めません</h2><p>${where ? esc(where) + "の書き方がおかしいようです。" : "ファイルの書き方がおかしいようです。"}<br>何も変更していません。</p><button type="button" class="tg-btn tg-btn-primary" data-close>閉じる</button>`);
+            const box = ui().dialog(`<div class="tg-dialog-icon">⚠️</div><h2>${t("json.bad")}</h2><p>${where ? esc(t("json.badAt", { where })) : t("json.badFile")}<br>${t("json.nothingChanged")}</p><button type="button" class="tg-btn tg-btn-primary" data-close>${t("common.close")}</button>`);
             box.element.querySelector("[data-close]").addEventListener("click", box.close);
             return null;
         }
@@ -217,8 +217,8 @@
 
     function showProblems(body) {
         const list = (body.problems || []).map(problem => `<li>${esc(problem)}</li>`).join("");
-        const more = body.more ? `<li>…ほか${body.more}件</li>` : "";
-        const { element, close } = ui().dialog(`<div class="tg-dialog-icon">⚠️</div><h2>ファイルに問題があります</h2><p>何も変更していません。直してからもう一度どうぞ。</p><ul class="tg-problems">${list}${more}</ul><button type="button" class="tg-btn tg-btn-primary" data-close>閉じる</button>`);
+        const more = body.more ? `<li>${t("json.more", { n: body.more })}</li>` : "";
+        const { element, close } = ui().dialog(`<div class="tg-dialog-icon">⚠️</div><h2>${t("json.problems")}</h2><p>${t("json.problemsSub")}</p><ul class="tg-problems">${list}${more}</ul><button type="button" class="tg-btn tg-btn-primary" data-close>${t("common.close")}</button>`);
         element.querySelector("[data-close]").addEventListener("click", close);
     }
 
@@ -226,10 +226,10 @@
         const parts = [];
         ["reading", "meaning", "example", "translation"].forEach(field => {
             if ((before[field] || "") !== (after[field] || "")) {
-                parts.push(before[field] ? `<s>${esc(before[field])}</s> → <em>${esc(after[field] || "（なし）")}</em>` : `${field === "example" ? "例文" : field === "translation" ? "英訳" : field === "meaning" ? "意味" : "読み"}を追加 <em>${esc(after[field])}</em>`);
+                parts.push(before[field] ? `<s>${esc(before[field])}</s> → <em>${esc(after[field] || t("import.none"))}</em>` : `${t("import.added", { field: t("field." + field) })} <em>${esc(after[field])}</em>`);
             }
         });
-        return parts.join("<br>") || "その他の項目を変更";
+        return parts.join("<br>") || t("import.other");
     }
 
     async function importIntoDeck(deckId, file) {
@@ -240,34 +240,34 @@
             preview = await api(`/api/decks/${encodeURIComponent(deckId)}/import/preview`, { method: "POST", body: JSON.stringify({ words }) });
         } catch (error) {
             if (error.body && error.body.problems) showProblems(error.body);
-            else ui().toast("確認できませんでした", error.message);
+            else ui().toast(t("err.check"), error.message);
             return;
         }
         const deck = deckById(deckId);
         const total = preview.changed.length + preview.added.length;
         const { element, close } = ui().sheet(`
-            <h2>インポートの確認</h2>
+            <h2>${t("import.title")}</h2>
             <p class="tg-sheet-sub">${esc(file.name)} → ${esc(deck.name)}</p>
             <div class="tg-pills">
-                <span class="tg-pill is-changed">${preview.changed.length} 変更</span>
-                <span class="tg-pill is-added">${preview.added.length} 追加</span>
-                <span class="tg-pill is-missing">${preview.missing.length} ファイルにない</span>
-                <span class="tg-pill">${preview.unchanged} そのまま</span>
+                <span class="tg-pill is-changed">${t("import.nChanged", { n: preview.changed.length })}</span>
+                <span class="tg-pill is-added">${t("import.nAdded", { n: preview.added.length })}</span>
+                <span class="tg-pill is-missing">${t("import.nMissing", { n: preview.missing.length })}</span>
+                <span class="tg-pill">${t("import.nSame", { n: preview.unchanged })}</span>
             </div>
             <div class="tg-import-body">
-                ${preview.changed.length ? `<p class="tg-import-sec">変更</p>${preview.changed.map(c => `<div class="tg-import-item"><b lang="ja">${esc(c.after.word)}</b><span>${fieldsSummary(c.before, c.after)}</span></div>`).join("")}` : ""}
-                ${preview.added.length ? `<p class="tg-import-sec">追加</p>${preview.added.map(a => `<div class="tg-import-item"><b lang="ja">${esc(a.word)}</b><span>${esc(a.reading)} · ${esc(a.meaning)}</span></div>`).join("")}` : ""}
-                ${preview.missing.length ? `<p class="tg-import-sec">ファイルにない（チェックした単語だけ削除）</p>${preview.missing.map(m => `<label class="tg-import-item"><input type="checkbox" data-remove="${esc(m.word)}"><b lang="ja">${esc(m.word)}</b><span>${esc(m.reading)} · ${esc(m.meaning)}</span></label>`).join("")}` : ""}
-                ${!total && !preview.missing.length ? `<p class="tg-sheet-sub" style="margin-top:16px">変更はありません。</p>` : ""}
+                ${preview.changed.length ? `<p class="tg-import-sec">${t("import.changed")}</p>${preview.changed.map(c => `<div class="tg-import-item"><b lang="ja">${esc(c.after.word)}</b><span>${fieldsSummary(c.before, c.after)}</span></div>`).join("")}` : ""}
+                ${preview.added.length ? `<p class="tg-import-sec">${t("import.addedSec")}</p>${preview.added.map(a => `<div class="tg-import-item"><b lang="ja">${esc(a.word)}</b><span>${esc(a.reading)} · ${esc(a.meaning)}</span></div>`).join("")}` : ""}
+                ${preview.missing.length ? `<p class="tg-import-sec">${t("import.missingSec")}</p>${preview.missing.map(m => `<label class="tg-import-item"><input type="checkbox" data-remove="${esc(m.word)}"><b lang="ja">${esc(m.word)}</b><span>${esc(m.reading)} · ${esc(m.meaning)}</span></label>`).join("")}` : ""}
+                ${!total && !preview.missing.length ? `<p class="tg-sheet-sub" style="margin-top:16px">${t("import.noChanges")}</p>` : ""}
             </div>
             <div class="tg-import-foot">
-                <p>反映前の状態を保存します。あとで元に戻せます。</p>
-                <button type="button" class="tg-btn tg-btn-primary" style="width:100%;min-height:50px" data-apply>反映する（${total}語）</button>
-            </div>`, { tall: true, label: "インポートの確認" });
+                <p>${t("import.undoNote")}</p>
+                <button type="button" class="tg-btn tg-btn-primary" style="width:100%;min-height:50px" data-apply>${t("import.apply", { n: total })}</button>
+            </div>`, { tall: true, label: t("import.title") });
         const applyButton = element.querySelector("[data-apply]");
         const updateCount = () => {
             const removing = element.querySelectorAll("[data-remove]:checked").length;
-            applyButton.textContent = `反映する（${total + removing}語）`;
+            applyButton.textContent = t("import.apply", { n: total + removing });
             applyButton.disabled = total + removing === 0;
         };
         element.addEventListener("change", updateCount);
@@ -280,11 +280,11 @@
                 close();
                 await refreshDecks();
                 hooks.onChanged(deckId, { words: true });
-                ui().toast(`反映しました（${result.count}語）`, "", { label: "元に戻す", run: () => undoImport(deckId) });
+                ui().toast(t("import.applied", { n: result.count }), "", { label: t("import.undo"), run: () => undoImport(deckId) });
                 if (!deck.lineMode) suggestLineMode(deckId, words);
             } catch (error) {
                 applyButton.disabled = false;
-                ui().toast("反映できませんでした", error.message);
+                ui().toast(t("err.apply"), error.message);
             }
         });
     }
@@ -294,8 +294,8 @@
             const result = await api(`/api/decks/${encodeURIComponent(deckId)}/import/undo`, { method: "POST", body: "{}" });
             await refreshDecks();
             hooks.onChanged(deckId, { words: true });
-            ui().toast(`元に戻しました（${result.count}語）`);
-        } catch (error) { ui().toast("元に戻せませんでした", error.message); }
+            ui().toast(t("import.undone", { n: result.count }));
+        } catch (error) { ui().toast(t("err.undo"), error.message); }
     }
 
     // ----- 路線モード suggestion -----
@@ -307,10 +307,10 @@
         if (!deck || deck.lineMode) return;
         const { element, close } = ui().dialog(`
             <div class="tg-dialog-icon">🚇</div>
-            <h2>路線モードをオンにする？</h2>
-            <p>このデッキの単語は、ほとんどが東京の駅名です。<br>路線バッジや「次の駅」クイズが使えます。</p>
-            <button type="button" class="tg-btn tg-btn-primary" data-on>オンにする</button>
-            <button type="button" class="tg-btn tg-btn-ghost" data-later>あとで</button>`, { label: "路線モード" });
+            <h2>${t("line.suggestTitle")}</h2>
+            <p>${t("line.suggestBody1")}<br>${t("line.suggestBody2")}</p>
+            <button type="button" class="tg-btn tg-btn-primary" data-on>${t("line.turnOn")}</button>
+            <button type="button" class="tg-btn tg-btn-ghost" data-later>${t("common.later")}</button>`, { label: t("deck.lineMode") });
         element.querySelector("[data-later]").addEventListener("click", close);
         element.querySelector("[data-on]").addEventListener("click", async () => {
             close();
@@ -318,7 +318,7 @@
                 await api(`/api/decks/${encodeURIComponent(deckId)}`, { method: "PATCH", body: JSON.stringify({ lineMode: true }) });
                 await refreshDecks();
                 hooks.onChanged(deckId, { lineMode: true });
-            } catch (error) { ui().toast("保存できませんでした", error.message); }
+            } catch (error) { ui().toast(t("err.save"), error.message); }
         });
     }
 
@@ -327,10 +327,10 @@
         const deck = deckById(deckId);
         const fileName = deck.id === "main" ? "db.json" : `${deck.name}.json`;
         const { element, close } = ui().dialog(`
-            <h2>「${esc(deck.name)}」を削除しますか？</h2>
-            <p>${deck.count || 0}語が消えます。<br>削除の前に <b>${esc(fileName)}</b> を自動で保存します。</p>
-            <button type="button" class="tg-btn tg-btn-danger" data-delete>バックアップして削除</button>
-            <button type="button" class="tg-btn tg-btn-ghost" data-cancel>キャンセル</button>`, { label: "デッキの削除" });
+            <h2>${esc(t("deck.deleteTitle", { deck: deck.name }))}</h2>
+            <p>${t("deck.deleteBody", { n: deck.count || 0 })}<br>${t("deck.deleteBackup", { file: `<b>${esc(fileName)}</b>` })}</p>
+            <button type="button" class="tg-btn tg-btn-danger" data-delete>${t("deck.deleteConfirm")}</button>
+            <button type="button" class="tg-btn tg-btn-ghost" data-cancel>${t("common.cancel")}</button>`, { label: t("deck.delete") });
         element.querySelector("[data-cancel]").addEventListener("click", close);
         element.querySelector("[data-delete]").addEventListener("click", async event => {
             event.currentTarget.disabled = true;
@@ -340,10 +340,10 @@
                 close();
                 await refreshDecks();
                 hooks.onDeleted(deckId);
-                ui().toast(`「${deck.name}」を削除しました`, "バックアップを保存しました");
+                ui().toast(t("deck.deleted", { deck: deck.name }), t("deck.backupSaved"));
             } catch (error) {
                 close();
-                ui().toast("削除できませんでした", error.message);
+                ui().toast(t("err.delete"), error.message);
             }
         });
     }

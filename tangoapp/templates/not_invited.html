@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
-    <title>招待されていません | Tango</title>
+    <title>{{ t("invite.title") }} | Tango</title>
 {% include "_auth_head.html" %}
 </head>
 <body>
     <main class="auth">
         <div class="auth-mascot" id="auth-mascot" aria-hidden="true"></div>
-        <h2>まだ招待されていません</h2>
-        <p>{% if email %}{{ email }} は{% else %}このアカウントは{% endif %} Tango を使えません。<br>オーナーに招待してもらってください。</p>
-        <a class="tg-btn tg-btn-outline" href="/logout">別のメールでログイン</a>
+        <h2>{{ t("invite.heading") }}</h2>
+        <p>{% if email %}{{ t("invite.email", email=email) }}{% else %}{{ t("invite.account") }}{% endif %}<br>{{ t("invite.ask") }}</p>
+        <a class="tg-btn tg-btn-outline" href="/logout">{{ t("invite.other") }}</a>
     </main>
     <script src="/static/settings.js"></script>
     <script src="/static/mascot.js"></script>

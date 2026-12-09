@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
+{% include "_i18n.html" %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>単語 | Tango</title>
+    <title>Tango</title>
     <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
 
@@ -243,7 +244,7 @@
         }
 
         .level-button.recommended::before {
-            content: "おすすめ";
+            content: attr(data-badge);
             position: absolute;
             top: -10px;
             left: 50%;
@@ -1428,7 +1429,7 @@
         .line-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; margin-top: var(--space-2); }
         .line-chip {
             min-height: 64px;
-            padding: 6px 4px;
+            padding: 6px 2px;
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
             background: var(--surface);
@@ -1444,7 +1445,7 @@
         .line-chip[aria-checked="true"] { border: 2px solid var(--sakura-ink); padding: 5px 3px; }
         .line-chip:focus-visible, .line-style:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
         .line-dot { width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 4px solid var(--line-color, var(--line)); background: #FFFFFF; color: #1F1A1C; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
-        .line-chip small { font-family: var(--font-jp); font-size: 12px; font-weight: 600; }
+        .line-chip small { font-family: var(--font-jp); font-size: 12px; font-weight: 600; letter-spacing: -0.03em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .line-styles { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); }
         .line-style {
             min-height: 56px;
@@ -1907,8 +1908,8 @@
             const greet = document.getElementById("splash-greet");
             if (greet && greet.dataset.name) {
                 const hour = new Date().getHours();
-                const word = hour >= 4 && hour < 11 ? "おはよう" : hour >= 11 && hour < 18 ? "こんにちは" : "こんばんは";
-                greet.textContent = word + "、" + greet.dataset.name + "さん";
+                const key = hour >= 4 && hour < 11 ? "splash.morning" : hour >= 11 && hour < 18 ? "splash.afternoon" : "splash.evening";
+                greet.textContent = t(key, { name: greet.dataset.name });
             }
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             function leave() {
@@ -1948,33 +1949,33 @@
                 <img class="brand-icon" src="/static/icons/icon-192.png" alt="" width="64" height="64">
                 <div class="brand-text">
                     <h1>Tango</h1>
-                    <div class="subtitle">復習アプリ</div>
-                    <div class="streak-line is-empty" id="streak-line"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="streak-count">0</span>日連続</div>
+                    <div class="subtitle">{{ t("home.subtitle") }}</div>
+                    <div class="streak-line is-empty" id="streak-line"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="streak-count">0</span>{{ t("home.streakDays") }}</div>
                 </div>
             </div>
 
             <div class="header-actions tg-desktop-only">
-                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録</a>
-                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解練習</a>
-                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>単語を検索</a>
-                <a class="tg-btn tg-btn-primary tg-btn-sm" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>単語を追加</a>
-                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/settings" aria-label="設定"><svg class="tg-icon"><use href="#i-gear"/></svg></a>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{{ t("tab.stats") }}</a>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>{{ t("nav.readingPractice") }}</a>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>{{ t("nav.searchWords") }}</a>
+                <a class="tg-btn tg-btn-primary tg-btn-sm" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>{{ t("nav.addWords") }}</a>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/settings" aria-label="{{ t("nav.settings") }}"><svg class="tg-icon"><use href="#i-gear"/></svg></a>
             </div>
-            <a class="icon-button settings-link tg-mobile-only" href="/settings" aria-label="設定"><svg class="tg-icon" aria-hidden="true"><use href="#i-gear"/></svg></a>
+            <a class="icon-button settings-link tg-mobile-only" href="/settings" aria-label="{{ t("nav.settings") }}"><svg class="tg-icon" aria-hidden="true"><use href="#i-gear"/></svg></a>
         </header>
 
         <p class="visit-counter" id="visit-counter">
-            学習完了回数： <span id="visit-count">{{ visit_count }}</span>
+            {{ t("home.visits") }} <span id="visit-count">{{ visit_count }}</span>
         </p>
 
         <div class="session-header hidden" id="session-header">
-            <button type="button" class="icon-button" id="exit-session-button" aria-label="学習を終了">
+            <button type="button" class="icon-button" id="exit-session-button" aria-label="{{ t("study.exit") }}">
                 <svg class="tg-icon" aria-hidden="true"><use href="#i-close"/></svg>
             </button>
             <div
                 class="progress-track"
                 role="progressbar"
-                aria-label="学習の進捗"
+                aria-label="{{ t("study.progress") }}"
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="0"
@@ -1982,13 +1983,13 @@
             >
                 <div class="progress-bar" id="progress-bar"></div>
             </div>
-            <span class="round-chip hidden" id="round-label">復習</span>
+            <span class="round-chip hidden" id="round-label">{{ t("study.review") }}</span>
             <span class="progress-count" id="progress-label">0 / 0</span>
         </div>
 
         <div class="season-decor hidden" id="season-decor" aria-hidden="true"></div>
         <section class="deck-section" id="deck-section" aria-labelledby="deck-heading">
-            <p class="offline-banner" id="offline-banner" role="status"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>オフライン · 保存済みのデッキで学習できます</p>
+            <p class="offline-banner" id="offline-banner" role="status"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>{{ t("home.offline") }}</p>
             <div class="home-word is-loading" id="home-word">
                 <div class="home-mascot-wrap" id="home-mascot-wrap">
                     <svg class="goal-ring" viewBox="0 0 112 112" aria-hidden="true">
@@ -2000,31 +2001,31 @@
                 </div>
                 <div class="word-bubble" role="group" aria-labelledby="bubble-label">
                     <div class="word-bubble-head">
-                        <span class="word-bubble-label" id="bubble-label">この単語、覚えてる？</span>
+                        <span class="word-bubble-label" id="bubble-label">{{ t("bubble.label") }}</span>
                         <span class="word-bubble-actions">
-                            <button type="button" class="icon-button" id="bubble-speak" aria-label="発音を聞く"><svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg></button>
-                            <button type="button" class="icon-button" id="bubble-next" aria-label="別の単語"><svg class="tg-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                            <button type="button" class="icon-button" id="bubble-speak" aria-label="{{ t("a11y.speak") }}"><svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg></button>
+                            <button type="button" class="icon-button" id="bubble-next" aria-label="{{ t("bubble.another") }}"><svg class="tg-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
                         </span>
                     </div>
                     <p class="word-bubble-wait" id="bubble-wait" role="status" lang="ja"></p>
                     <span class="tg-dots word-bubble-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                    <p class="word-bubble-empty">あとでまた見てね</p>
+                    <p class="word-bubble-empty">{{ t("bubble.empty") }}</p>
                     <div class="word-bubble-body">
                         <div class="word-bubble-main">
                             <span class="word-bubble-word" id="bubble-word" lang="ja"></span>
                             <span class="word-bubble-reading" id="bubble-reading" lang="ja"></span>
                         </div>
                         <div class="word-bubble-meaning" id="bubble-meaning"></div>
-                        <div class="bubble-choices" id="bubble-choices" role="group" aria-label="意味をえらぶ"></div>
+                        <div class="bubble-choices" id="bubble-choices" role="group" aria-label="{{ t("bubble.pickMeaning") }}"></div>
                         <p class="bubble-result" id="bubble-result" role="status"></p>
                     </div>
                 </div>
             </div>
             <button type="button" class="weak-deck hidden" id="weak-deck" data-weak-deck>
-                <span class="weak-deck-text"><strong>苦手</strong><span id="weak-deck-count">よく間違える単語</span></span>
-                <span class="weak-deck-go">練習</span>
+                <span class="weak-deck-text"><strong>{{ t("weak.title") }}</strong><span id="weak-deck-count">{{ t("weak.sub") }}</span></span>
+                <span class="weak-deck-go">{{ t("weak.go") }}</span>
             </button>
-            <h2 class="section-label" id="deck-heading">デッキ</h2>
+            <h2 class="section-label" id="deck-heading">{{ t("home.decks") }}</h2>
             <div class="tg-deck-stack" id="deck-stack">{% if not accounts_enabled %}
                 <button type="button" class="tg-deck tg-deck-sakura" data-deck="main">
                     <div class="tg-deck-head">
@@ -2070,102 +2071,102 @@
         </section>
 
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
-            <button type="button" class="tg-btn tg-btn-ghost tg-btn-sm back-button" id="back-to-decks">← デッキ一覧</button>
-            <p class="active-deck-label" id="active-deck-label">デッキ：My vocabulary</p>
-            <h2 id="level-heading">どう練習する？</h2>
+            <button type="button" class="tg-btn tg-btn-ghost tg-btn-sm back-button" id="back-to-decks">← {{ t("nav.allDecks") }}</button>
+            <p class="active-deck-label" id="active-deck-label"></p>
+            <h2 id="level-heading">{{ t("setup.heading") }}</h2>
 
             <div class="line-picker hidden" id="line-picker">
-                <h3 class="level-subheading step-heading">路線 <span>（えらばなくてもOK）</span></h3>
-                <div class="line-grid" id="line-grid" role="radiogroup" aria-label="路線"></div>
-                <div class="line-styles hidden" id="line-styles" role="radiogroup" aria-label="この路線の練習方法">
-                    <button type="button" class="line-style" role="radio" data-style="order"><strong>順番に</strong><span id="line-style-order"></span></button>
-                    <button type="button" class="line-style" role="radio" data-style="next"><strong>次の駅クイズ</strong><span>「〇〇の次は？」を4択で</span></button>
-                    <button type="button" class="line-style" role="radio" data-style="shuffle"><strong>シャッフル</strong><span>この路線の駅をランダムに</span></button>
+                <h3 class="level-subheading step-heading">{{ t("setup.line") }} <span>{{ t("setup.lineOptional") }}</span></h3>
+                <div class="line-grid" id="line-grid" role="radiogroup" aria-label="{{ t("setup.line") }}"></div>
+                <div class="line-styles hidden" id="line-styles" role="radiogroup" aria-label="{{ t("setup.lineStyle") }}">
+                    <button type="button" class="line-style" role="radio" data-style="order"><strong>{{ t("line.order") }}</strong><span id="line-style-order"></span></button>
+                    <button type="button" class="line-style" role="radio" data-style="next"><strong>{{ t("line.next") }}</strong><span>{{ t("line.nextDesc") }}</span></button>
+                    <button type="button" class="line-style" role="radio" data-style="shuffle"><strong>{{ t("line.shuffle") }}</strong><span>{{ t("line.shuffleDesc") }}</span></button>
                 </div>
             </div>
 
-            <h3 class="level-subheading step-heading" id="mode-step">モードをえらぶ</h3>
+            <h3 class="level-subheading step-heading" id="mode-step">{{ t("setup.mode") }}</h3>
             <div class="mode-options" role="radiogroup" aria-labelledby="mode-step" id="mode-options">
                 <button type="button" class="mode-option" role="radio" data-mode="reading">
-                    <span class="mode-text"><strong>読み</strong><span>漢字 → 読みを入力</span></span>
+                    <span class="mode-text"><strong>{{ t("mode.reading") }}</strong><span>{{ t("mode.readingDesc") }}</span></span>
                 </button>
                 <button type="button" class="mode-option" role="radio" data-mode="meaning">
-                    <span class="mode-text"><strong>意味から</strong><span>英語 → 日本語</span></span>
+                    <span class="mode-text"><strong>{{ t("mode.meaning") }}</strong><span>{{ t("mode.meaningDesc") }}</span></span>
                 </button>
                 <button type="button" class="mode-option" role="radio" data-mode="kanji">
-                    <span class="mode-text"><strong>漢字</strong><span>読み → 漢字を選ぶ</span></span>
+                    <span class="mode-text"><strong>{{ t("mode.kanji") }}</strong><span>{{ t("mode.kanjiDesc") }}</span></span>
                 </button>
                 <button type="button" class="mode-option" role="radio" data-mode="flip">
-                    <span class="mode-text"><strong>カード</strong><span>めくってスワイプ</span></span>
+                    <span class="mode-text"><strong>{{ t("mode.flip") }}</strong><span>{{ t("mode.flipDesc") }}</span></span>
                 </button>
             </div>
 
-            <button type="button" class="tg-btn tg-btn-primary line-start hidden" id="line-start">はじめる</button>
+            <button type="button" class="tg-btn tg-btn-primary line-start hidden" id="line-start">{{ t("setup.start") }}</button>
 
-            <h3 class="level-subheading step-heading" id="level-subheading">単語数</h3>
+            <h3 class="level-subheading step-heading" id="level-subheading">{{ t("setup.count") }}</h3>
 
             <div class="level-options" role="radiogroup" aria-labelledby="level-subheading">
                 <button type="button" class="level-button" role="radio" aria-checked="false" data-size="10">
-                    <strong>10語</strong>
-                    <span>ライト</span>
+                    <strong>{{ t("setup.nWords", n=10) }}</strong>
+                    <span>{{ t("level.light") }}</span>
                 </button>
-                <button type="button" class="level-button recommended" role="radio" aria-checked="false" data-size="20">
-                    <strong>20語</strong>
-                    <span>スタンダード</span>
+                <button type="button" class="level-button recommended" data-badge="{{ t("setup.recommended") }}" role="radio" aria-checked="false" data-size="20">
+                    <strong>{{ t("setup.nWords", n=20) }}</strong>
+                    <span>{{ t("level.standard") }}</span>
                 </button>
                 <button type="button" class="level-button" role="radio" aria-checked="false" data-size="40">
-                    <strong>40語</strong>
-                    <span>集中</span>
+                    <strong>{{ t("setup.nWords", n=40) }}</strong>
+                    <span>{{ t("level.focus") }}</span>
                 </button>
                 <button type="button" class="level-button" role="radio" aria-checked="false" data-size="80">
-                    <strong>80語</strong>
-                    <span>チャレンジ</span>
+                    <strong>{{ t("setup.nWords", n=80) }}</strong>
+                    <span>{{ t("level.challenge") }}</span>
                 </button>
             </div>
 
-            <button type="button" class="tg-btn tg-btn-primary start-session" id="start-session">はじめる</button>
+            <button type="button" class="tg-btn tg-btn-primary start-session" id="start-session">{{ t("setup.start") }}</button>
 
-            <button type="button" class="random-start" id="random-start" aria-label="おまかせで開始（モードも単語数もランダム）">
+            <button type="button" class="random-start" id="random-start" aria-label="{{ t("setup.randomA11y") }}">
                 <span class="random-start-icon" aria-hidden="true"><svg class="tg-icon"><use href="#i-shuffle"/></svg></span>
-                <span class="random-start-text"><strong>またはおまかせで開始</strong></span>
+                <span class="random-start-text"><strong>{{ t("setup.random") }}</strong></span>
             </button>
 
-            <p class="level-note">単語はランダムな順番で出題され、学習済みのセッションを完了してから次の単語へ進みます。同じ単語が一巡する前に繰り返し出にくくなります。</p>
+            <p class="level-note">{{ t("setup.note") }}</p>
         </section>
 
         <section id="study-section">
             <div id="loading" class="message">
-                単語を読み込んでいます…
+                {{ t("study.loading") }}
             </div>
 
             <div id="error-message" class="message error hidden"></div>
 
             <div id="card-area" class="hidden">
                 <!-- After a left swipe the next card shows at once; the missed word stays here for a few seconds. -->
-                <button type="button" class="missed-strip" id="missed-strip" aria-label="さっきの単語を詳しく見る" tabindex="-1">
+                <button type="button" class="missed-strip" id="missed-strip" aria-label="{{ t("missed.stripA11y") }}" tabindex="-1">
                     <span class="missed-strip-top">
-                        <span class="missed-strip-label">さっきの単語</span>
+                        <span class="missed-strip-label">{{ t("missed.label") }}</span>
                         <span class="missed-strip-again hidden" id="missed-strip-again"></span>
                     </span>
                     <span class="missed-strip-main">
                         <span class="missed-strip-word" id="missed-strip-word" lang="ja"></span>
                         <span class="missed-strip-reading" id="missed-strip-reading" lang="ja"></span>
                         <span class="missed-strip-meaning" id="missed-strip-meaning"></span>
-                        <span class="missed-strip-more" aria-hidden="true">詳しく<svg class="tg-icon"><use href="#i-chevron-right"/></svg></span>
+                        <span class="missed-strip-more" aria-hidden="true">{{ t("missed.more") }}<svg class="tg-icon"><use href="#i-chevron-right"/></svg></span>
                     </span>
                     <span class="missed-strip-timer" id="missed-strip-timer" aria-hidden="true"></span>
                 </button>
 
                 <div class="card-stack">
-                    <div class="card" id="flashcard" tabindex="0" aria-label="単語カード。タップで答えを表示、左右にスワイプで回答">
-                        <span class="swipe-stamp swipe-stamp-right" aria-hidden="true">覚えた</span>
-                        <span class="swipe-stamp swipe-stamp-left" aria-hidden="true">もう一回</span>
+                    <div class="card" id="flashcard" tabindex="0" aria-label="{{ t("card.a11y") }}">
+                        <span class="swipe-stamp swipe-stamp-right" aria-hidden="true">{{ t("answer.remembered") }}</span>
+                        <span class="swipe-stamp swipe-stamp-left" aria-hidden="true">{{ t("answer.again") }}</span>
                         <span class="deck-chip" id="deck-chip"><span class="deck-chip-dot" id="deck-chip-dot"></span><span id="deck-chip-name"></span></span>
-                        <button type="button" class="icon-button card-speak" id="speak-word-button" aria-label="発音を聞く">
+                        <button type="button" class="icon-button card-speak" id="speak-word-button" aria-label="{{ t("a11y.speak") }}">
                             <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
                         </button>
-                        <span class="repeat-badge hidden" id="repeat-badge">↻ もう一度</span>
-                        <span class="sr-only" id="card-label" aria-live="polite">読みを入力してください</span>
+                        <span class="repeat-badge hidden" id="repeat-badge">↻ {{ t("card.repeat") }}</span>
+                        <span class="sr-only" id="card-label" aria-live="polite"></span>
                         <div class="line-badges hidden" id="line-badges"></div>
                         <div class="word" id="word" lang="ja"></div>
                         <div class="prompt-sub hidden" id="prompt-sub"></div>
@@ -2173,7 +2174,7 @@
                         <div class="meaning hidden" id="meaning"></div>
                         <div class="line-strip hidden" id="line-strip"></div>
                         <div class="example hidden" id="example">
-                            <button type="button" class="icon-button example-speak" id="speak-example-button" aria-label="例文を聞く">
+                            <button type="button" class="icon-button example-speak" id="speak-example-button" aria-label="{{ t("a11y.speakExample") }}">
                                 <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
                             </button>
                             <div>
@@ -2184,12 +2185,12 @@
                         <div class="card-extras" id="card-extras">
                     <div class="example-hint-controls" id="example-hint-controls">
                         <button type="button" class="tg-btn tg-btn-secondary ai-button" id="example-hint-button">
-                            AIで例文ヒントを生成
+                            {{ t("ai.hintButton") }}
                         </button>
                     </div>
 
                     <section class="example-hint-panel hidden" id="example-hint-panel" aria-live="polite">
-                        <h2>例文ヒント</h2>
+                        <h2>{{ t("ai.hintTitle") }}</h2>
                         <ol class="tutor-progress" id="example-hint-progress"></ol>
                         <div class="tg-dots hidden" id="example-hint-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                         <p class="tutor-status" id="example-hint-status" role="status"></p>
@@ -2197,36 +2198,36 @@
                         <p class="example-hint-translation hidden" id="example-hint-translation"></p>
                         <div class="example-hint-actions">
                             <button type="button" class="tg-btn tg-btn-outline tg-btn-sm hidden" id="example-hint-translation-button">
-                                英訳を見る
+                                {{ t("ai.showTranslation") }}
                             </button>
                         </div>
                     </section>
 
                     <div class="tutor-controls hidden" id="tutor-controls">
                         <button type="button" class="tg-btn tg-btn-secondary ai-button" id="tutor-help-button">
-                            AIに解説してもらう
+                            {{ t("ai.explainButton") }}
                         </button>
                     </div>
 
                     <section class="tutor-explanation hidden" id="tutor-explanation" aria-live="polite">
-                        <h2>単語の解説</h2>
+                        <h2>{{ t("ai.explainTitle") }}</h2>
                         <ol class="tutor-progress" id="tutor-progress"></ol>
                         <div class="tg-dots hidden" id="tutor-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                         <p class="tutor-status" id="tutor-status" role="status"></p>
                         <div class="tutor-content" id="tutor-explanation-content"></div>
                         <button type="button" class="tg-btn tg-btn-outline tg-btn-sm tutor-retry hidden" id="tutor-retry-button">
-                            再試行
+                            {{ t("common.retry") }}
                         </button>
                     </section>
 
-                    <p class="ai-offline-note"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>AIヒントはオンライン時のみ</p>
+                    <p class="ai-offline-note"><svg class="tg-icon" aria-hidden="true"><use href="#i-offline"/></svg>{{ t("ai.offline") }}</p>
                         </div>
                     </div>
                 </div>
 
                 <p class="flip-hint hidden" id="flip-hint" aria-hidden="true"></p>
                 <div class="kana-answer" id="kana-answer">
-                    <label class="kana-label" for="kana-input" id="kana-label">読みをひらがなで</label>
+                    <label class="kana-label" for="kana-input" id="kana-label">{{ t("field.label") }}</label>
                     <div class="kana-row">
                         <div class="kana-field">
                             <input
@@ -2240,13 +2241,13 @@
                                 autocorrect="off"
                                 autocapitalize="off"
                                 spellcheck="false"
-                                placeholder="タップして入力"
+                                placeholder="{{ t("field.placeholder") }}"
                                 aria-describedby="kana-count"
                             >
                             <div class="kana-mark" id="kana-mark" aria-hidden="true"></div>
                             <p class="kana-count" id="kana-count"></p>
                         </div>
-                        <button type="button" class="kana-check" id="kana-check" aria-label="答え合わせ" disabled>
+                        <button type="button" class="kana-check" id="kana-check" aria-label="{{ t("field.check") }}" disabled>
                             <svg class="tg-icon" aria-hidden="true"><use href="#i-return"/></svg>
                         </button>
                     </div>
@@ -2254,18 +2255,18 @@
                 </div>
 
                 <div class="choice-area hidden" id="choice-area">
-                    <p class="kana-label">正しい漢字をえらぶ</p>
-                    <div class="choice-grid" id="choice-grid" role="group" aria-label="正しい漢字をえらぶ"></div>
+                    <p class="kana-label">{{ t("choice.kanji") }}</p>
+                    <div class="choice-grid" id="choice-grid" role="group" aria-label="{{ t("choice.kanji") }}"></div>
                     <p class="kana-status" id="choice-status" role="status"></p>
                 </div>
 
 
                 <div class="button-row">
                     <button type="button" class="action-button missed-button" id="missed-button">
-                        <svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>もう一回</span>
+                        <svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>{{ t("answer.again") }}</span>
                     </button>
                     <button type="button" class="action-button remembered-button" id="remembered-button">
-                        <span>覚えた</span><svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                        <span>{{ t("answer.remembered") }}</span><svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                     </button>
                 </div>
 
@@ -2274,7 +2275,7 @@
         </section>
 
         <div class="mode-reveal hidden" id="mode-reveal" role="status" aria-live="polite">
-            <p class="mode-reveal-kicker">おまかせ</p>
+            <p class="mode-reveal-kicker">{{ t("random.kicker") }}</p>
             <div class="mode-cards" aria-hidden="true">
                 <div class="mode-card mode-card-left"></div>
                 <div class="mode-card mode-card-right"></div>
@@ -2284,15 +2285,15 @@
                 <p class="mode-reveal-name" id="mode-reveal-name"></p>
                 <p class="mode-reveal-desc" id="mode-reveal-desc"></p>
             </div>
-            <p class="mode-reveal-skip">タップでスキップ</p>
+            <p class="mode-reveal-skip">{{ t("random.skip") }}</p>
         </div>
 
         <dialog class="missed-dialog" id="missed-dialog" aria-labelledby="missed-dialog-word">
             <span class="missed-chev missed-chev-up" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
             <div class="missed-dialog-head">
-                <span class="missed-dialog-label">さっきの単語</span>
+                <span class="missed-dialog-label">{{ t("missed.label") }}</span>
                 <span class="missed-dialog-again hidden" id="missed-dialog-again"></span>
-                <button type="button" class="icon-button" id="missed-dialog-speak" aria-label="発音を聞く">
+                <button type="button" class="icon-button" id="missed-dialog-speak" aria-label="{{ t("a11y.speak") }}">
                     <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
                 </button>
             </div>
@@ -2301,7 +2302,7 @@
             <div class="missed-dialog-yours hidden" id="missed-dialog-yours" lang="ja"></div>
             <p class="missed-dialog-meaning" id="missed-dialog-meaning"></p>
             <div class="example missed-dialog-example" id="missed-dialog-example">
-                <button type="button" class="icon-button example-speak" id="missed-dialog-speak-example" aria-label="例文を聞く">
+                <button type="button" class="icon-button example-speak" id="missed-dialog-speak-example" aria-label="{{ t("a11y.speakExample") }}">
                     <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
                 </button>
                 <div>
@@ -2312,21 +2313,21 @@
             <div class="missed-dialog-foot">
                 <p class="missed-countdown" aria-hidden="true">
                     <svg class="missed-ring" viewBox="0 0 26 26"><circle class="missed-ring-track" cx="13" cy="13" r="10"/><circle class="missed-ring-bar" cx="13" cy="13" r="10"/><text x="13" y="17" text-anchor="middle" id="missed-count">4</text></svg>
-                    タップでとめる
+                    {{ t("missed.tapToStop") }}
                 </p>
-                <p class="missed-swipe-hint" aria-hidden="true">上か下にスワイプで続ける</p>
+                <p class="missed-swipe-hint" aria-hidden="true">{{ t("missed.swipeHint") }}</p>
                 <!-- Screen readers / keyboard: a real button to move on (visually hidden in the auto card). -->
-                <button type="button" class="tg-btn tg-btn-primary missed-dialog-close" id="missed-dialog-close">閉じて続ける</button>
+                <button type="button" class="tg-btn tg-btn-primary missed-dialog-close" id="missed-dialog-close">{{ t("missed.close") }}</button>
             </div>
             <span class="missed-chev missed-chev-dn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
         </dialog>
 
         <section id="summary-section" class="summary hidden" aria-labelledby="summary-title">
-            <p class="summary-streak hidden" id="summary-streak"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="summary-streak-count">0</span>日連続</p>
+            <p class="summary-streak hidden" id="summary-streak"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="summary-streak-count">0</span>{{ t("home.streakDays") }}</p>
             <div class="summary-hero" id="summary-hero">
                 <div class="summary-mascot" id="summary-mascot" aria-hidden="true"></div>
                 <div class="summary-bubble">
-                    <h2 id="summary-title">おつかれさま！</h2>
+                    <h2 id="summary-title">{{ t("summary.title") }}</h2>
                     <p id="summary-message"></p>
                 </div>
             </div>
@@ -2338,37 +2339,37 @@
                 </svg>
                 <div class="summary-ring-text">
                     <strong id="stat-accuracy">0%</strong>
-                    <span>1回目で正解</span>
+                    <span>{{ t("summary.firstTry") }}</span>
                 </div>
             </div>
 
             <div class="summary-stats">
-                <div class="stat"><div class="stat-value" id="stat-words">0</div><div class="stat-label">単語</div></div>
-                <div class="stat"><div class="stat-value" id="stat-time">0:00</div><div class="stat-label">かかった時間</div></div>
-                <div class="stat"><div class="stat-value" id="stat-missed">0</div><div class="stat-label">まちがえた</div></div>
+                <div class="stat"><div class="stat-value" id="stat-words">0</div><div class="stat-label">{{ t("summary.words") }}</div></div>
+                <div class="stat"><div class="stat-value" id="stat-time">0:00</div><div class="stat-label">{{ t("summary.time") }}</div></div>
+                <div class="stat"><div class="stat-value" id="stat-missed">0</div><div class="stat-label">{{ t("summary.missed") }}</div></div>
             </div>
 
             <div class="summary-missed-wrap hidden" id="summary-missed-wrap">
-                <h3 class="summary-subheading">まちがえた単語 <span>（タップで答え）</span></h3>
+                <h3 class="summary-subheading">{{ t("summary.missedWords") }} <span>{{ t("summary.tapForAnswer") }}</span></h3>
                 <div class="summary-missed" id="summary-missed"></div>
             </div>
 
             <div class="summary-actions">
-                <button type="button" class="tg-btn tg-btn-primary summary-review" id="review-button">まちがえた単語を復習</button>
+                <button type="button" class="tg-btn tg-btn-primary summary-review" id="review-button">{{ t("summary.review") }}</button>
                 <div class="summary-actions-row">
-                    <button type="button" class="tg-btn tg-btn-outline" id="repeat-level-button">もう一度</button>
-                    <button type="button" class="tg-btn tg-btn-outline" id="restart-button">デッキ一覧</button>
+                    <button type="button" class="tg-btn tg-btn-outline" id="repeat-level-button">{{ t("summary.again") }}</button>
+                    <button type="button" class="tg-btn tg-btn-outline" id="restart-button">{{ t("nav.allDecks") }}</button>
                 </div>
             </div>
         </section>
     </main>
 
-    <nav class="tg-tabbar" aria-label="メインメニュー">
-        <a class="tg-tab" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録</a>
-        <a class="tg-tab" href="/reading" data-online-only><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
-        <a class="tg-tab" href="/" aria-current="page"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
-        <a class="tg-tab" href="/vocabulary-search" data-online-only><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
-        <a class="tg-tab" href="/add-vocabulary" data-online-only><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    <nav class="tg-tabbar" aria-label="{{ t("nav.main") }}">
+        <a class="tg-tab" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{{ t("tab.stats") }}</a>
+        <a class="tg-tab" href="/reading" data-online-only><svg class="tg-icon"><use href="#i-book"/></svg>{{ t("tab.reading") }}</a>
+        <a class="tg-tab" href="/" aria-current="page"><svg class="tg-icon"><use href="#i-home"/></svg>{{ t("tab.home") }}</a>
+        <a class="tg-tab" href="/vocabulary-search" data-online-only><svg class="tg-icon"><use href="#i-search"/></svg>{{ t("tab.search") }}</a>
+        <a class="tg-tab" href="/add-vocabulary" data-online-only><svg class="tg-icon"><use href="#i-plus"/></svg>{{ t("tab.add") }}</a>
     </nav>
 
     <!-- Pinned browser builds loaded from jsDelivr; no files are added to the repository. -->
@@ -2441,11 +2442,11 @@
         let lastObservedExampleHintStage = "sending";
 
         const exampleHintStages = [
-            ["sending", "ヒントのリクエストを送信"],
-            ["accepted", "サーバーでリクエストを受付"],
-            ["inference", "AIが例文を生成中"],
-            ["response_received", "AI応答を受信"],
-            ["completed", "例文ヒントを表示"]
+            ["sending", t("ai.stage.sending")],
+            ["accepted", t("ai.stage.accepted")],
+            ["inference", t("ai.stage.inference")],
+            ["response_received", t("ai.stage.response")],
+            ["completed", t("ai.stage.completed")]
         ];
 
         let currentTutorItem = null;
@@ -2453,11 +2454,11 @@
         let lastObservedTutorStage = "sending";
 
         const tutorStages = [
-            ["sending", "解説リクエストを送信"],
-            ["accepted", "サーバーでリクエストを受付"],
-            ["inference", "AI推論を実行中"],
-            ["response_received", "AI応答を受信"],
-            ["completed", "解説を画面に表示"]
+            ["sending", t("ai.estage.sending")],
+            ["accepted", t("ai.stage.accepted")],
+            ["inference", t("ai.estage.inference")],
+            ["response_received", t("ai.stage.response")],
+            ["completed", t("ai.estage.completed")]
         ];
 
         // Render common Markdown without relying on external CDN scripts.
@@ -2624,7 +2625,7 @@
             }
 
             flushParagraph();
-            tutorExplanationContent.innerHTML = blocks.join("\n") || "<p>解説が空でした。</p>";
+            tutorExplanationContent.innerHTML = blocks.join("\n") || `<p>${t("ai.empty")}</p>`;
         }
 
         // Prefer the pinned CDN libraries. The built-in fallback keeps headings,
@@ -2644,7 +2645,7 @@
                     const safeHtml = window.DOMPurify.sanitize(renderedHtml, {
                         USE_PROFILES: { html: true }
                     });
-                    tutorExplanationContent.innerHTML = safeHtml || "<p>解説が空でした。</p>";
+                    tutorExplanationContent.innerHTML = safeHtml || `<p>${t("ai.empty")}</p>`;
                     tutorExplanationContent.classList.remove("tutor-content-plain");
                     return;
                 }
@@ -2674,7 +2675,7 @@
             if (isFailed) {
                 const failure = document.createElement("li");
                 failure.className = "failed";
-                failure.textContent = "! エラーが発生しました";
+                failure.textContent = "! " + t("ai.error");
                 tutorProgress.appendChild(failure);
             }
 
@@ -2702,7 +2703,7 @@
             if (failed) {
                 const failure = document.createElement("li");
                 failure.className = "failed";
-                failure.textContent = "! 例文ヒントの生成に失敗しました";
+                failure.textContent = "! " + t("ai.hintFailed");
                 exampleHintProgress.appendChild(failure);
             }
             // Deck-colour dots replace the elapsed-time counter while the AI works.
@@ -2722,9 +2723,9 @@
             exampleHintTranslation.textContent = "";
             exampleHintTranslation.classList.add("hidden");
             exampleHintTranslationButton.classList.add("hidden");
-            exampleHintTranslationButton.textContent = "英訳を見る";
+            exampleHintTranslationButton.textContent = t("ai.showTranslation");
             exampleHintButton.disabled = false;
-            exampleHintButton.textContent = "AIで例文ヒントを生成";
+            exampleHintButton.textContent = t("ai.hintButton");
             lastObservedExampleHintStage = "sending";
         }
 
@@ -2764,7 +2765,7 @@
             exampleHintStatus.textContent = "";
             renderExampleHintProgress("sending", 0);
             exampleHintButton.disabled = true;
-            exampleHintButton.textContent = "例文ヒントを生成中…";
+            exampleHintButton.textContent = t("ai.hintWorking");
 
             try {
                 const response = await fetch("/api/vocabulary/hint/start", {
@@ -2779,11 +2780,11 @@
                 });
                 const started = await response.json();
                 if (!response.ok) {
-                    throw new Error(started.error || `リクエストに失敗しました（HTTP ${response.status}）。`);
+                    throw new Error(started.error || t("ai.requestFailed", { status: response.status }));
                 }
                 if (requestId !== exampleHintRequestId) return;
                 if (!started.job_id || !started.status_url) {
-                    throw new Error("進捗確認用の情報がサーバーから返されませんでした。");
+                    throw new Error(t("ai.noJob"));
                 }
 
                 lastObservedExampleHintStage = "accepted";
@@ -2793,7 +2794,7 @@
                     const statusResponse = await fetch(started.status_url, { cache: "no-store" });
                     const status = await statusResponse.json();
                     if (!statusResponse.ok) {
-                        throw new Error(status.error || `進捗を取得できませんでした（HTTP ${statusResponse.status}）。`);
+                        throw new Error(status.error || t("ai.statusFailed", { status: statusResponse.status }));
                     }
                     if (requestId !== exampleHintRequestId) return;
 
@@ -2805,30 +2806,30 @@
                     if (status.status === "completed") {
                         const result = status.result || {};
                         if (!result.example) {
-                            throw new Error("AI応答に例文が含まれていませんでした。");
+                            throw new Error(t("ai.noSentence"));
                         }
                         exampleHintFull = result.example;
                         exampleHintMasked = hintNeedsMask() ? maskedHint(result, item) : "";
-                        if (exampleHintMasked === null) exampleHintMasked = "（答えが入るため、例文は答えのあとで表示します）";
+                        if (exampleHintMasked === null) exampleHintMasked = t("ai.maskedLater");
                         exampleHintSentence.textContent = (exampleHintMasked && !answerRevealed) ? exampleHintMasked : exampleHintFull;
                         if (result.translation) {
                             exampleHintTranslation.textContent = result.translation;
                             exampleHintTranslationButton.classList.remove("hidden");
                         }
                         renderExampleHintProgress("completed", status.elapsed_seconds);
-                        exampleHintButton.textContent = "別の例文を生成";
+                        exampleHintButton.textContent = t("ai.another");
                         break;
                     }
                     if (status.status === "failed" || status.stage === "failed") {
-                        throw new Error(status.error || "AI推論に失敗しました。");
+                        throw new Error(status.error || t("ai.inferenceFailed"));
                     }
                     await new Promise(resolve => setTimeout(resolve, 700));
                 }
             } catch (error) {
                 if (requestId === exampleHintRequestId) {
                     renderExampleHintProgress("failed");
-                    exampleHintStatus.textContent = `失敗：${error && error.message ? error.message : "不明なエラー"}`;
-                    exampleHintButton.textContent = "再試行";
+                    exampleHintStatus.textContent = t("ai.failed", { detail: error && error.message ? error.message : t("ai.unknown") });
+                    exampleHintButton.textContent = t("common.retry");
                 }
             } finally {
                 if (requestId === exampleHintRequestId) {
@@ -2850,7 +2851,7 @@
             event.stopPropagation();
             const willShow = exampleHintTranslation.classList.contains("hidden");
             exampleHintTranslation.classList.toggle("hidden", !willShow);
-            exampleHintTranslationButton.textContent = willShow ? "英訳を隠す" : "英訳を見る";
+            exampleHintTranslationButton.textContent = willShow ? t("ai.hideTranslation") : t("ai.showTranslation");
         });
 
         function resetTutorForNewCard() {
@@ -2864,7 +2865,7 @@
             tutorDots.classList.add("hidden");
             tutorRetryButton.classList.add("hidden");
             tutorHelpButton.disabled = false;
-            tutorHelpButton.textContent = "AIに解説してもらう";
+            tutorHelpButton.textContent = t("ai.explainButton");
             lastObservedTutorStage = "sending";
         }
 
@@ -2879,7 +2880,7 @@
             tutorRetryButton.classList.add("hidden");
             renderTutorProgress("sending");
             tutorHelpButton.disabled = true;
-            tutorHelpButton.textContent = "解説をリクエスト中…";
+            tutorHelpButton.textContent = t("ai.explainWorking");
 
             try {
                 const response = await fetch("/api/vocabulary/explain", {
@@ -2895,7 +2896,7 @@
                 });
                 const started = await response.json();
                 if (!response.ok) {
-                    throw new Error(started.error || `リクエストに失敗しました（HTTP ${response.status}）。`);
+                    throw new Error(started.error || t("ai.requestFailed", { status: response.status }));
                 }
                 if (requestId !== tutorRequestId) return;
 
@@ -2903,14 +2904,14 @@
                 renderTutorProgress("accepted");
                 const statusUrl = started.status_url || `/api/vocabulary/explain/${encodeURIComponent(started.job_id)}`;
                 if (!started.job_id || !statusUrl) {
-                    throw new Error("サーバーから進捗確認用の情報が返されませんでした。");
+                    throw new Error(t("ai.noJob"));
                 }
 
                 while (requestId === tutorRequestId) {
                     const statusResponse = await fetch(statusUrl, { cache: "no-store" });
                     const status = await statusResponse.json();
                     if (!statusResponse.ok) {
-                        throw new Error(status.error || `進捗を取得できませんでした（HTTP ${statusResponse.status}）。`);
+                        throw new Error(status.error || t("ai.statusFailed", { status: statusResponse.status }));
                     }
                     if (requestId !== tutorRequestId) return;
 
@@ -2920,29 +2921,29 @@
                     renderTutorProgress(status.stage || lastObservedTutorStage, status.elapsed_seconds);
 
                     if (status.status === "completed") {
-                        renderTutorMarkdown(status.explanation || "解説が空でした。もう一度お試しください。");
+                        renderTutorMarkdown(status.explanation || t("ai.emptyRetry"));
                         renderTutorProgress("completed", status.elapsed_seconds);
-                        tutorHelpButton.textContent = "もう一度解説してもらう";
+                        tutorHelpButton.textContent = t("ai.explainAgain");
                         break;
                     }
                     if (status.status === "failed" || status.stage === "failed") {
-                        throw new Error(status.error || "AI推論に失敗しました。");
+                        throw new Error(status.error || t("ai.inferenceFailed"));
                     }
                     await new Promise(resolve => setTimeout(resolve, 700));
                 }
             } catch (error) {
                 if (requestId === tutorRequestId) {
                     renderTutorProgress("failed");
-                    const detail = error && error.message ? error.message : "不明なエラー";
-                    tutorStatus.textContent = `失敗：${detail}`;
-                    tutorExplanationContent.textContent = "解説を取得できませんでした。接続状態とサーバーログを確認して再試行してください。";
+                    const detail = error && error.message ? error.message : t("ai.unknown");
+                    tutorStatus.textContent = t("ai.failed", { detail });
+                    tutorExplanationContent.textContent = t("ai.explainFailed");
                     tutorRetryButton.classList.remove("hidden");
                 }
             } finally {
                 if (requestId === tutorRequestId) {
                     tutorHelpButton.disabled = false;
-                    if (tutorHelpButton.textContent === "解説をリクエスト中…") {
-                        tutorHelpButton.textContent = "AIに解説してもらう";
+                    if (tutorHelpButton.textContent === t("ai.explainWorking")) {
+                        tutorHelpButton.textContent = t("ai.explainButton");
                     }
                 }
             }
@@ -2990,10 +2991,10 @@
 
         // ----- Study modes -----
         const MODES = {
-            reading: { label: "読み", desc: "漢字を見て、読みを入力" },
-            meaning: { label: "意味から", desc: "英語を見て、日本語を思い出す" },
-            kanji: { label: "漢字", desc: "読みを見て、漢字を選ぶ" },
-            flip: { label: "カード", desc: "漢字を見て、スワイプで答える" }
+            reading: { label: t("mode.reading"), desc: t("mode.readingLong") },
+            meaning: { label: t("mode.meaning"), desc: t("mode.meaningLong") },
+            kanji: { label: t("mode.kanji"), desc: t("mode.kanjiLong") },
+            flip: { label: t("mode.flip"), desc: t("mode.flipLong") }
         };
         const RANDOM_SIZES = [10, 20, 40, 80];
         let randomSession = null;   // { mode, size } when おまかせ started this session
@@ -3062,7 +3063,7 @@
 
         function againText(gap) {
             if (gap < 0) return "";
-            return gap === 0 ? "次にもう一度" : `${gap}枚後にもう一度`;
+            return gap === 0 ? t("again.next") : t("again.later", { n: gap });
         }
 
         function setWordLength(text) {
@@ -3095,7 +3096,7 @@
 
         function badgeHtml(stop) {
             const [letter, number] = stop.number.split("-");
-            return `<span class="line-badge" style="--line-color:${stop.line.color}" role="img" aria-label="${stop.line.name} ${stop.number}"><b>${letter}</b><i>${number}</i></span>`;
+            return `<span class="line-badge" style="--line-color:${stop.line.color}" role="img" aria-label="${stop.line.label} ${stop.number}"><b>${letter}</b><i>${number}</i></span>`;
         }
 
         function renderBadges(item, onlyLine) {
@@ -3122,10 +3123,10 @@
                 strip.style.setProperty("--line-color", stop.line.color);
                 strip.innerHTML = '<div class="line-strip-row"><span></span><strong></strong><span></span></div><div class="line-strip-track" aria-hidden="true"></div><div class="line-strip-note"></div>';
                 const cells = strip.querySelectorAll(".line-strip-row > *");
-                cells[0].textContent = before ? `← ${before[0]}` : "始発";
+                cells[0].textContent = before ? `← ${before[0]}` : t("line.first");
                 cells[1].textContent = String(item.word).split(/[、,，/／]/)[0];
-                cells[2].textContent = after ? `${after[0]} →` : "終点";
-                strip.querySelector(".line-strip-note").textContent = `${stop.line.name} ${stop.number}`;
+                cells[2].textContent = after ? `${after[0]} →` : t("line.last");
+                strip.querySelector(".line-strip-note").textContent = `${stop.line.label} ${stop.number}`;
                 holder.appendChild(strip);
             });
         }
@@ -3157,7 +3158,7 @@
                 all.type = "button";
                 all.className = "line-chip";
                 all.setAttribute("role", "radio");
-                all.innerHTML = '<span class="line-dot">全</span><small>全路線</small>';
+                all.innerHTML = `<span class="line-dot">${t("line.allDot")}</span><small>${t("line.all")}</small>`;
                 all.addEventListener("click", () => { selectedLine = null; applyLineChoice(); });
                 grid.appendChild(all);
                 TangoLines.forEach(line => {
@@ -3166,7 +3167,7 @@
                     chip.className = "line-chip";
                     chip.setAttribute("role", "radio");
                     chip.dataset.line = line.code;
-                    chip.innerHTML = `<span class="line-dot" style="--line-color:${line.color}">${line.code}</span><small>${line.name}</small>`;
+                    chip.innerHTML = `<span class="line-dot" style="--line-color:${line.color}">${line.code}</span><small>${line.short}</small>`;
                     chip.addEventListener("click", () => { selectedLine = line; applyLineChoice(); });
                     grid.appendChild(chip);
                 });
@@ -3195,7 +3196,7 @@
                 const first = selectedLine.stations[0];
                 const last = selectedLine.stations[selectedLine.stations.length - 1];
                 document.getElementById("line-style-order").textContent = `${first[0]} ${first[1]} → ${last[0]} ${last[1]}`;
-                document.getElementById("line-start").textContent = `${selectedLine.name}をはじめる（${items.length}駅）`;
+                document.getElementById("line-start").textContent = t("line.start", { line: selectedLine.label, n: items.length });
             }
         }
 
@@ -3234,7 +3235,7 @@
                 wordElement.textContent = String(item.__prev.word).split(/[、,，/／]/)[0];
                 wordElement.lang = "ja";
                 setWordLength(wordElement.textContent);
-                promptSub.textContent = `次の駅は？（${item.__line.name}）`;
+                promptSub.textContent = t("line.nextPrompt", { line: item.__line.label });
                 promptSub.classList.remove("hidden");
                 speakWordButton.classList.add("hidden");
             } else if (cardMode === "meaning") {
@@ -3332,16 +3333,16 @@
             });
             if (ok) {
                 typedResult = "correct";
-                choiceStatus.textContent = "正解！";
+                choiceStatus.textContent = t("answer.correct");
                 choiceStatus.className = "kana-status is-correct";
                 markRemembered();
                 return;
             }
             typedResult = "wrong";
-            choiceStatus.textContent = `正しくは「${item.word}」`;
+            choiceStatus.textContent = t("answer.correctIs", { answer: item.word });
             choiceStatus.className = "kana-status is-wrong";
             const esc = String(word).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-            missWithPopup(item, `あなた：<u>${esc}</u>`);
+            missWithPopup(item, t("answer.yours", { answer: `<u>${esc}</u>` }));
         }
 
         // Random mode: a slot reel spins and lands on the chosen mode.
@@ -3350,7 +3351,7 @@
         function revealMode(mode, done, count) {
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             document.getElementById("mode-card-label").textContent = MODES[mode].label;
-            document.getElementById("mode-reveal-name").textContent = count ? `${MODES[mode].label}モード · ${count}語` : `${MODES[mode].label}モード`;
+            document.getElementById("mode-reveal-name").textContent = count ? t("random.modeCount", { mode: MODES[mode].label, n: count }) : t("random.mode", { mode: MODES[mode].label });
             document.getElementById("mode-reveal-desc").textContent = MODES[mode].desc;
             modeReveal.classList.remove("hidden", "is-spinning", "is-landed", "is-leaving");
 
@@ -3392,25 +3393,25 @@
             rememberedButton.classList.remove("is-next");
             const input = inputDecides();
             missedButton.closest(".button-row").classList.toggle("is-input", input);
-            stampLeft.textContent = input ? "わからない" : "もう一回";
+            stampLeft.textContent = input ? t("answer.dontKnow") : t("answer.again");
             studyHint.textContent = input
-                ? "わからない時は「わからない」か、カードを左にスワイプ（←キー）。"
-                : "カードを左右にスワイプ（←／→キー）して答えられます。";
+                ? t("hint.input")
+                : t("hint.flip");
             if (input) {
-                left.textContent = "わからない";
-                right.textContent = "覚えた";
+                left.textContent = t("answer.dontKnow");
+                right.textContent = t("answer.remembered");
                 return;
             }
             if (mode === "feedback") {
                 missedButton.classList.add("hidden");
-                right.textContent = "次へ";
+                right.textContent = t("answer.next");
                 rememberedButton.classList.add("is-next");
             } else if (mode === "typed-wrong") {
-                left.textContent = "もう一回";
-                right.textContent = "ほぼ正解";
+                left.textContent = t("answer.again");
+                right.textContent = t("answer.remembered");
             } else {
-                left.textContent = "もう一回";
-                right.textContent = "覚えた";
+                left.textContent = t("answer.again");
+                right.textContent = t("answer.remembered");
             }
         }
         const reviewButton = document.getElementById("review-button");
@@ -3436,7 +3437,7 @@
         let vocabularyLoadRequestId = 0;
         const ACCOUNTS = {{ 'true' if accounts_enabled else 'false' }};
         const deckNames = {
-            weak: "苦手",
+            weak: t("weak.title"),
             main: "My vocabulary",
             common: "Common",
             school: "School",
@@ -3495,16 +3496,16 @@
                 const percentElement = card.querySelector('[data-role="percent"]');
                 const countElement = card.querySelector('[data-role="count"]');
 
-                countElement.textContent = total ? `${total}語` : (ACCOUNTS ? "0語" : "未学習");
+                countElement.textContent = total ? t("count.words", { n: total }) : (ACCOUNTS ? t("count.words", { n: 0 }) : t("count.notStudied"));
 
                 if (saved && saved.total) {
                     const percent = Math.min(100, Math.round((saved.done / saved.total) * 100));
                     percentElement.textContent = `${percent}%`;
-                    percentElement.title = "今の周回で学習済みの割合";
+                    percentElement.title = t("deck.pctTitle");
                 } else {
                     percentElement.textContent = "";
                 }
-                card.setAttribute("aria-label", `${deckNames[deckId] || deckId}を開く${total ? `（${total}語）` : ""}`);
+                card.setAttribute("aria-label", t("deck.open", { deck: deckNames[deckId] || deckId }) + (total ? ` (${t("count.words", { n: total })})` : ""));
             });
         }
 
@@ -3661,7 +3662,7 @@
             tutorControls.classList.remove("hidden");
             flashcard.classList.add("is-answered");
             if (asMissedFeedback) updateKanaCheck("graded");
-            cardLabel.textContent = `答え：${item.reading || ""} ${item.meaning || ""}`;
+            cardLabel.textContent = t("card.answer", { reading: item.reading || "", meaning: item.meaning || "" });
 
             if (typedResult === "wrong") {
                 setActionLabels("typed-wrong");
@@ -3677,7 +3678,7 @@
                 ? 0
                 : (completed / total) * 100;
 
-            roundLabel.textContent = `復習 ${currentRound - 1}`;
+            roundLabel.textContent = t("study.reviewN", { n: currentRound - 1 });
             roundLabel.classList.toggle("hidden", currentRound === 1);
             progressLabel.textContent = `${completed} / ${total}`;
             progressBar.style.width = `${percentage}%`;
@@ -3698,8 +3699,8 @@
             cardMode = modeForCard(item);
 
             const chipDeck = item.deck && activeDeckId === "weak" ? item.deck : activeDeckId;
-            const modeLabel = cardMode === "next" ? "次の駅" : MODES[cardMode].label;
-            const lineLabel = item.__line ? ` · ${item.__line.name}` : "";
+            const modeLabel = cardMode === "next" ? t("mode.next") : MODES[cardMode].label;
+            const lineLabel = item.__line ? ` · ${item.__line.label}` : "";
             const modeSuffix = lineLabel + (sessionMode !== "reading" ? ` · ${modeLabel}` : "");
             deckChipName.textContent = (deckNames[chipDeck] || "") + modeSuffix;
             deckChipDot.style.background = deckColors[chipDeck] || "var(--sakura)";
@@ -3714,8 +3715,8 @@
             answerShownAsFeedback = false;
             typedResult = null;
             cardLabel.textContent = cardMode === "kanji"
-                ? "正しい漢字をえらんでください"
-                : cardMode === "flip" ? "タップで答えを見る" : "読みを入力してください";
+                ? t("card.pickKanji")
+                : cardMode === "flip" ? t("card.tapToSee") : t("card.typeReading");
             setActionLabels("unanswered");
             resetKanaAnswer(item);
 
@@ -3746,8 +3747,8 @@
                 answerRevealed = false;
                 if (exampleHintMasked) exampleHintSentence.textContent = exampleHintMasked;
                 cardLabel.textContent = cardMode === "kanji"
-                    ? "正しい漢字をえらんでください"
-                    : cardMode === "flip" ? "タップで答えを見る" : "読みを入力してください";
+                    ? t("card.pickKanji")
+                    : cardMode === "flip" ? t("card.tapToSee") : t("card.typeReading");
                 setActionLabels("unanswered");
                 if (cardMode === "flip") { setFlipHint("front"); flipCardAnimation(); }
             }
@@ -3888,7 +3889,7 @@
             stopMissedCountdown();
             missedDialog.classList.remove("is-counting");
             missedDialog.classList.add("is-paused");
-            document.getElementById("card-label").textContent = "止めました。上か下にスワイプで続けます";
+            document.getElementById("card-label").textContent = t("missed.paused");
         }
 
         // direction: -1 up, 1 down, 0 fade in place
@@ -4119,15 +4120,15 @@
             let expr = "encourage";
             if (accuracy >= 80) {
                 expr = "cheer";
-                title.textContent = "やったね！";
+                title.textContent = t("summary.great");
             } else if (accuracy >= 50) {
                 expr = "happy";
-                title.textContent = "いい調子！";
+                title.textContent = t("summary.good");
             } else {
-                title.textContent = "つぎは覚えられるよ";
+                title.textContent = t("summary.next");
             }
             if (!id) {
-                title.textContent = "おつかれさま！";
+                title.textContent = t("summary.title");
                 art.innerHTML = "";
                 return;
             }
@@ -4185,8 +4186,8 @@
             document.getElementById("goal-ring-bar").style.strokeDashoffset = `${326.7 * (1 - pct)}`;
             document.getElementById("home-mascot-wrap").classList.toggle("is-done", done);
             const tag = document.getElementById("goal-tag");
-            tag.textContent = done ? "達成！" : `${count} / ${goal}`;
-            tag.setAttribute("aria-label", done ? `今日の目標${goal}枚を達成` : `今日の目標 ${goal}枚中${count}枚`);
+            tag.textContent = done ? t("goal.done") : `${count} / ${goal}`;
+            tag.setAttribute("aria-label", done ? t("goal.doneA11y", { goal }) : t("goal.a11y", { goal, count }));
             return done;
         }
 
@@ -4229,9 +4230,9 @@
 
         // ----- Loading talk: the mascot shows straight away and says something while words load -----
         const LOADING_TALK = {
-            normal: ["単語を準備中…", "ちょっと待っててね", "カードをシャッフル中…", "今日の単語を探してるよ", "ノートを開いてるところ…"],
-            slow: ["もう少しだけ…", "サーバーが起きるのを\n待ってるよ", "お茶でも飲んで\n待とうか"],
-            first: ["記録を持ってきてるよ", "はじめまして！\n準備するね"]
+            normal: [t("talk.n1"), t("talk.n2"), t("talk.n3"), t("talk.n4"), t("talk.n5")],
+            slow: [t("talk.s1"), t("talk.s2"), t("talk.s3")],
+            first: [t("talk.f1"), t("talk.f2")]
         };
         var loadingTalkTimer = null;
         function pickTalk(list) { return list[Math.floor(Math.random() * list.length)]; }
@@ -4318,7 +4319,7 @@
             const result = document.getElementById("bubble-result");
             box.classList.remove("is-quiz");
             box.classList.add("is-answered");
-            result.textContent = ok ? "正解！" : "ざんねん、正しくはこちら";
+            result.textContent = ok ? t("answer.correct") : t("bubble.wrong");
             result.className = `bubble-result ${ok ? "is-right" : "is-wrong"}`;
             fitBubbleText();
             if (window.TangoSound) TangoSound.play(ok ? "correct" : "wrong");
@@ -4448,10 +4449,10 @@
                 if (weak.has(item.word)) {
                     const tag = document.createElement("span");
                     tag.className = "weak-tag";
-                    tag.textContent = "苦手";
+                    tag.textContent = t("weak.title");
                     row.appendChild(tag);
                 }
-                row.setAttribute("aria-label", `${item.word}の答えを見る`);
+                row.setAttribute("aria-label", t("summary.rowA11y", { word: item.word }));
                 row.addEventListener("click", () => {
                     missedStripItem = item;
                     openMissedDialog();
@@ -4474,7 +4475,7 @@
             const weakCount = new Set(TangoLog.strugglingItems().map(item => item.word)).size;
             weakDeckButton.classList.toggle("hidden", weakCount === 0);
             requestAnimationFrame(fitHome);
-            document.getElementById("weak-deck-count").textContent = `よく間違える${weakCount}語`;
+            document.getElementById("weak-deck-count").textContent = t("weak.count", { n: weakCount });
         }
 
         function finishSession() {
@@ -4521,14 +4522,14 @@
                 ring.style.strokeDashoffset = `${circumference * (1 - accuracy / 100)}`;
             }));
 
-            document.getElementById("summary-title").textContent = "おつかれさま！";
+            document.getElementById("summary-title").textContent = t("summary.title");
             document.getElementById("summary-message").textContent =
                 missedFirstRound.length === 0
-                    ? "すばらしい！1回目で全部正解でした。"
-                    : `${total}語中${remembered}語を1回目で正解。間違えた単語も最後には覚えました。`;
+                    ? t("summary.perfect")
+                    : t("summary.partial", { total, remembered });
 
             renderSummaryMascot(accuracy);
-            reviewButton.textContent = `まちがえた${missedFirstRound.length}語を復習`;
+            reviewButton.textContent = t("summary.reviewN", { n: missedFirstRound.length });
             reviewButton.classList.toggle("hidden", missedFirstRound.length === 0);
 
             if (!sessionCounted && window.TangoLog) {
@@ -4544,7 +4545,7 @@
                 fetch("/api/study-session/complete", { method: "POST" })
                     .then(response => {
                         if (!response.ok) {
-                            throw new Error("学習完了を記録できませんでした。");
+                            throw new Error(t("err.recordSession"));
                         }
                         return response.json();
                     })
@@ -4656,7 +4657,7 @@
             }
 
             const confirmed = window.confirm(
-                "現在の学習を終了して、レベル選択に戻りますか？\nこのセッションは完了として記録されません。"
+                t("study.exitConfirm")
             );
             if (!confirmed) return;
 
@@ -4678,7 +4679,7 @@
             if (currentDeck.length === 0 || currentDeck.some(item => !item)) {
                 levelSection.classList.add("hidden");
                 studySection.classList.remove("hidden");
-                errorMessage.textContent = "学習できる単語がありません。単語データを確認してください。";
+                errorMessage.textContent = t("err.noWords");
                 errorMessage.classList.remove("hidden");
                 return;
             }
@@ -4747,7 +4748,7 @@
                 } catch (_) {
                     // Keep the HTTP status when the server does not return JSON.
                 }
-                throw new Error(`単語を読み込めませんでした（${detail}）。`);
+                throw new Error(t("err.loadDetail", { detail }));
             }
             return response.json();
         }
@@ -4755,7 +4756,7 @@
         async function loadVocabulary(deckId = activeDeckId, { openDeck = false } = {}) {
             setSessionChrome(false);
             const loadRequestId = ++vocabularyLoadRequestId;
-            loading.textContent = `${deckNames[deckId] || "単語"}を読み込んでいます…`;
+            loading.textContent = t("study.loadingDeck", { deck: deckNames[deckId] || "" });
             // On first page load the deck is fetched quietly behind the deck list.
             loading.classList.toggle("hidden", !openDeck);
             errorMessage.classList.add("hidden");
@@ -4772,19 +4773,19 @@
 
                 if (!Array.isArray(vocabulary) || vocabulary.length === 0) {
                     throw new Error(ACCOUNTS
-                        ? `「${deckNames[deckId] || "このデッキ"}」にはまだ単語がありません。追加 から入れるか、⋯ メニューからインポートしてください。`
-                        : `${deckNames[deckId] || "選択した"}デッキに単語がありません。JSONファイルを確認してください。`);
+                        ? t("err.emptyDeck", { deck: deckNames[deckId] || "" })
+                        : t("err.emptyFile", { deck: deckNames[deckId] || "" }));
                 }
 
                 originalDeck = vocabulary;
 
                 const wordNames = getVocabularyWords();
                 if (new Set(wordNames).size !== wordNames.length) {
-                    throw new Error("単語データに同じ単語が重複しています。単語データベースを確認してください。");
+                    throw new Error(t("err.duplicate"));
                 }
 
                 loadShuffleProgress();
-                activeDeckLabel.textContent = `デッキ：${deckNames[deckId] || deckId}`;
+                activeDeckLabel.textContent = t("setup.deckLabel", { deck: deckNames[deckId] || deckId });
                 renderDeckCards();
                 loading.classList.add("hidden");
                 if (openDeck) {
@@ -4798,7 +4799,7 @@
                 studySection.classList.remove("hidden");
                 cardArea.classList.add("hidden");
                 errorMessage.textContent =
-                    `単語を読み込めませんでした：${error.message}`;
+                    t("err.load", { detail: error.message });
                 // Bring the deck list back (the error shows below it) so another deck can be picked.
                 deckSection.classList.remove("hidden");
                 errorMessage.classList.remove("hidden");
@@ -4822,7 +4823,7 @@
                 !cardArea.classList.contains("hidden") &&
                 !sessionFinished && currentDeck.length > 0;
             if (inActiveStudy &&
-                !window.confirm("デッキを切り替えると、現在のセッションは終了します。切り替えますか？")) {
+                !window.confirm(t("study.switchConfirm"))) {
                 return;
             }
 
@@ -4870,8 +4871,7 @@
             document.querySelectorAll(".level-button").forEach(button => {
                 button.setAttribute("aria-checked", String(Number(button.dataset.size) === pickedSize));
             });
-            const lead = { reading: "読みで", meaning: "意味から", kanji: "漢字で", flip: "カードで" }[selectedMode] || "";
-            startSessionButton.innerHTML = `${lead}${pickedSize}語はじめる <span aria-hidden="true">›</span>`;
+            startSessionButton.innerHTML = `${escapeTutorHtml(t("setup.startWith", { mode: MODES[selectedMode] ? MODES[selectedMode].label : "", n: pickedSize }))} <span aria-hidden="true">›</span>`;
         }
         document.querySelectorAll(".level-button").forEach(button => {
             button.addEventListener("click", () => {
@@ -5054,14 +5054,14 @@
 
         function resetKanaAnswer(item) {
             const choosing = cardMode === "kanji" || cardMode === "next";
-            choiceArea.querySelector(".kana-label").textContent = cardMode === "next" ? "次の駅をえらぶ" : "正しい漢字をえらぶ";
-            choiceGrid.setAttribute("aria-label", cardMode === "next" ? "次の駅をえらぶ" : "正しい漢字をえらぶ");
+            choiceArea.querySelector(".kana-label").textContent = cardMode === "next" ? t("choice.next") : t("choice.kanji");
+            choiceGrid.setAttribute("aria-label", cardMode === "next" ? t("choice.next") : t("choice.kanji"));
             choiceArea.classList.toggle("hidden", !choosing);
             if (choosing) {
                 renderChoices(item);
                 if (document.activeElement === kanaInput) kanaInput.blur();
             }
-            kanaLabel.textContent = cardMode === "meaning" ? "日本語の読みを入力" : "読みをひらがなで";
+            kanaLabel.textContent = cardMode === "meaning" ? t("field.labelMeaning") : t("field.label");
             const flipping = cardMode === "flip";
             if (flipping && document.activeElement === kanaInput) kanaInput.blur();
             setFlipHint(flipping ? "front" : null);
@@ -5079,7 +5079,7 @@
         const flipHint = document.getElementById("flip-hint");
         function setFlipHint(state) {
             flipHint.classList.toggle("hidden", !state);
-            flipHint.textContent = state === "back" ? "← もう一回 ／ 覚えた →" : "タップでめくる";
+            flipHint.textContent = state === "back" ? t("flip.back") : t("flip.front");
         }
 
         function updateKanaCheck(result) {
@@ -5091,7 +5091,7 @@
             kanaCheck.classList.toggle("is-ready", !graded && target.length > 0 && typed.length >= target.length);
             if (!graded) {
                 kanaStatus.className = "kana-status";
-                kanaStatus.textContent = typed.length ? "⏎ を押すか、キーボードの改行で答え合わせ" : "";
+                kanaStatus.textContent = typed.length ? t("field.howToCheck") : "";
             }
         }
 
@@ -5114,9 +5114,9 @@
             if (!target.length) {
                 kanaCount.textContent = "";
             } else if (!typed.length) {
-                kanaCount.textContent = `${target.length} 文字`;
+                kanaCount.textContent = t("field.count", { n: target.length });
             } else {
-                kanaCount.textContent = `${typed.length} / ${target.length} 文字`;
+                kanaCount.textContent = t("field.countOf", { typed: typed.length, n: target.length });
             }
             kanaCount.classList.toggle("is-over", !result && typed.length > target.length);
         }
@@ -5148,7 +5148,7 @@
             if (kanaExpected.includes(typed)) {
                 typedResult = "correct";
                 renderKanaField("correct");
-                kanaStatus.textContent = "正解！";
+                kanaStatus.textContent = t("answer.correct");
                 kanaStatus.className = "kana-status is-correct";
                 markRemembered();
                 return;
@@ -5156,7 +5156,7 @@
 
             typedResult = "wrong";
             renderKanaField("wrong");
-            kanaStatus.textContent = `正しくは「${kanaExpected[0]}」`;
+            kanaStatus.textContent = t("answer.correctIs", { answer: kanaExpected[0] });
             kanaStatus.className = "kana-status is-wrong";
             missWithPopup(item, yoursHtml(typed, kanaExpected[0]));
         }
@@ -5182,7 +5182,7 @@
             const want = Array.from(target || "");
             const esc = ch => ch.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
             const marked = Array.from(typed).map((ch, i) => ch === want[i] ? esc(ch) : `<u>${esc(ch)}</u>`).join("");
-            return `あなた：${marked}`;
+            return t("answer.yours", { answer: marked });
         }
 
         function maybeAutoCheck() {

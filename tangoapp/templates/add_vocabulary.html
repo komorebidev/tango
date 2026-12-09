@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8">
+{% include "_i18n.html" %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>追加 | 単語</title>
+  <title>{{ t("nav.addWords") }} | Tango</title>
   <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,30 +127,30 @@
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
 </defs></svg>
 <main>
-  <a class="back-link" href="/">← 単語カードに戻る</a>
+  <a class="back-link" href="/">← {{ t("add.back") }}</a>
   <p class="eyebrow">TANGO / VOCABULARY</p>
-  <h1>単語を追加</h1>
+  <h1>{{ t("nav.addWords") }}</h1>
 {% if accounts_enabled %}
-  <p class="deck-picker-label" id="deck-picker-label">保存先のデッキ</p>
+  <p class="deck-picker-label" id="deck-picker-label">{{ t("add.deck") }}</p>
   <div class="deck-picker" id="deck-picker" role="radiogroup" aria-labelledby="deck-picker-label"></div>
 {% endif %}
-  <p class="muted intro">AI、Jisho、または手動入力で単語カードを作成できます。</p>
+  <p class="muted intro">{{ t("add.intro") }}</p>
   <section class="panel" aria-labelledby="generate-heading">
     <span class="section-kicker">STEP 1 · CREATE A DRAFT</span>
-    <h2 id="generate-heading">AIで単語を作成</h2>
+    <h2 id="generate-heading">{{ t("add.genHeading") }}</h2>
     <form id="generate-form">
       <div class="field">
-        <label for="word-input">日本語の単語</label>
-        <input id="word-input" name="word" type="text" required autocomplete="off" placeholder="例：意思表示">
+        <label for="word-input">{{ t("add.wordLabel") }}</label>
+        <input id="word-input" name="word" type="text" required autocomplete="off" placeholder="{{ t("add.wordPlaceholder") }}">
       </div>
       <div class="actions">
-        <button id="generate-button" class="primary" type="submit">AIで下書きを作成</button>
-        <button id="jisho-button" type="button">Jishoのみで検索</button>
-        <button id="manual-button" type="button">手動で入力</button>
+        <button id="generate-button" class="primary" type="submit">{{ t("add.genButton") }}</button>
+        <button id="jisho-button" type="button">{{ t("add.jishoButton") }}</button>
+        <button id="manual-button" type="button">{{ t("add.manualButton") }}</button>
       </div>
       <div id="generate-status" class="status" role="status" aria-live="polite"></div>
       <section id="ai-progress" class="ai-progress hidden" aria-live="polite">
-        <h3 id="ai-progress-title">AI処理の進捗</h3>
+        <h3 id="ai-progress-title">{{ t("add.aiProgress") }}</h3>
         <ol id="ai-progress-steps"></ol>
         <div class="tg-dots" id="ai-progress-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </section>
@@ -157,65 +158,65 @@
   </section>
   <section id="suggest-section" class="panel hidden" aria-labelledby="suggest-heading">
     <span class="section-kicker">ALTERNATIVE WORDS</span>
-    <h2 id="suggest-heading">もしかして、この単語ですか？</h2>
-    <p class="muted">入力された単語を特定できない場合、AIが考えられる候補を最大3件提案します。候補を選ぶと、その単語で下書きを作成します。</p>
+    <h2 id="suggest-heading">{{ t("add.suggestHeading") }}</h2>
+    <p class="muted">{{ t("add.suggestNote") }}</p>
     <div id="suggest-status" class="status" role="status" aria-live="polite"></div>
     <div id="suggest-results"></div>
   </section>
   <section id="jisho-section" class="panel hidden" aria-labelledby="jisho-heading">
     <span class="section-kicker">DICTIONARY REFERENCE</span>
-    <h2 id="jisho-heading">Jishoの検索結果</h2>
-    <p class="muted">入力欄に入力した文字列をそのままJishoで検索します。候補を選ぶと読み方と意味を反映します。この検索ではAIを呼び出しません。</p>
+    <h2 id="jisho-heading">{{ t("add.jishoHeading") }}</h2>
+    <p class="muted">{{ t("add.jishoNote") }}</p>
     <div id="jisho-status" class="status" role="status" aria-live="polite"></div>
     <div id="jisho-results"></div>
   </section>
   <section id="preview-section" class="panel hidden" aria-labelledby="preview-heading">
     <span class="section-kicker">STEP 2 · REVIEW</span>
-    <h2 id="preview-heading">内容を確認・編集</h2>
-    <p class="muted">以下の内容が保存されます。単語・読み方・意味は必須です。AIが利用できない場合、例文と英訳は空欄でも構いません。</p>
+    <h2 id="preview-heading">{{ t("add.reviewHeading") }}</h2>
+    <p class="muted">{{ t("add.reviewNote") }}</p>
     <form id="save-form">
       <div class="grid">
         <div class="field">
-          <label for="entry-word">単語</label>
+          <label for="entry-word">{{ t("add.word") }}</label>
           <input id="entry-word" name="word" required>
         </div>
         <div class="field">
-          <label for="entry-reading">読み方</label>
+          <label for="entry-reading">{{ t("add.reading") }}</label>
           <input id="entry-reading" name="reading" required>
         </div>
       </div>
       <div class="field">
-        <label for="entry-meaning">意味（英語）</label>
+        <label for="entry-meaning">{{ t("add.meaning") }}</label>
         <textarea id="entry-meaning" name="meaning" required></textarea>
       </div>
       <div class="field">
-        <label for="entry-example">例文（日本語）</label>
+        <label for="entry-example">{{ t("add.example") }}</label>
         <textarea id="entry-example" name="example"></textarea>
       </div>
       <div class="field">
-        <label for="entry-translation">例文の英訳</label>
+        <label for="entry-translation">{{ t("add.translation") }}</label>
         <textarea id="entry-translation" name="translation"></textarea>
       </div>
       <div class="actions">
-        <button class="primary" id="save-button" type="submit">確認して保存</button>
-        <button id="generate-jisho-example-button" type="button">AIで例文・英訳を作成</button>
-        <button id="discard-button" type="button">下書きを破棄</button>
+        <button class="primary" id="save-button" type="submit">{{ t("add.save") }}</button>
+        <button id="generate-jisho-example-button" type="button">{{ t("add.genExample") }}</button>
+        <button id="discard-button" type="button">{{ t("add.discard") }}</button>
       </div>
       <div id="save-status" class="status" role="status" aria-live="polite"></div>
     </form>
   </section>
   <section id="raw-section" class="panel hidden" aria-labelledby="raw-heading">
-    <h2 id="raw-heading">AIの元の出力</h2>
-    <p class="muted">AIモデルの回答を、入力欄に分割する前の状態で表示します。</p>
+    <h2 id="raw-heading">{{ t("add.rawHeading") }}</h2>
+    <p class="muted">{{ t("add.rawNote") }}</p>
     <textarea id="raw-output" class="raw-output" readonly spellcheck="false"></textarea>
   </section>
 </main>
-<nav class="tg-tabbar" aria-label="メインメニュー">
-  <a class="tg-tab" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録</a>
-  <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
-  <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
-  <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
-  <a class="tg-tab" href="/add-vocabulary" aria-current="page"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+<nav class="tg-tabbar" aria-label="{{ t("nav.main") }}">
+  <a class="tg-tab" href="/stats"><svg class="tg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{{ t("tab.stats") }}</a>
+  <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>{{ t("tab.reading") }}</a>
+  <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>{{ t("tab.home") }}</a>
+  <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>{{ t("tab.search") }}</a>
+  <a class="tg-tab" href="/add-vocabulary" aria-current="page"><svg class="tg-icon"><use href="#i-plus"/></svg>{{ t("tab.add") }}</a>
 </nav>
 <script src="/static/accounts.js"></script>
 <script>
@@ -264,12 +265,12 @@
   function existingWordMessage(entry) {
     // The server names the deck the word is in (My vocabulary, Common, School, 駅名).
     if (entry.message) return entry.message;
-    const details = [entry.reading, entry.meaning].filter(Boolean).join('：');
-    return `「${entry.word}」はすでに登録されています${details ? `（${details}）` : ''}。`;
+    const details = [entry.reading, entry.meaning].filter(Boolean).join(': ');
+    return t('add.exists', { word: entry.word }) + (details ? ` (${details})` : '');
   }
   // Stop before any AI or Jisho work if the word is already saved.
   async function stopIfAlreadySaved(word, statusElement) {
-    setStatus(statusElement, '登録済みかどうか確認しています…');
+    setStatus(statusElement, t("add.checking"));
     const existing = await findExistingWord(word);
     if (existing) {
       setStatus(statusElement, existingWordMessage(existing), 'error');
@@ -290,15 +291,16 @@
   const stageOrder = ['request', 'accepted', 'inference', 'response_received', 'completed'];
   let lastAiJobElapsed = 0;
   const stageLabels = {
-    request: 'ブラウザーからリクエストを送信',
-    accepted: 'サーバーでリクエストを受付',
-    inference: 'AI推論を実行中',
-    response_received: 'AI応答を受信',
-    completed: '結果を画面に反映'
+    request: t('ai.stage.sending'),
+    accepted: t('ai.stage.accepted'),
+    inference: t('ai.estage.inference'),
+    response_received: t('ai.stage.response'),
+    completed: t('add.stageDone')
   };
   function renderAiProgress(title, currentStage, elapsed, failed = false, failedAtStage = null) {
     aiProgress.classList.remove('hidden');
-    aiProgressTitle.textContent = failed ? `${title} — 失敗` : `${title}の進捗`;
+    aiProgress.classList.toggle('is-failed', Boolean(failed));
+    aiProgressTitle.textContent = failed ? t('add.progressFailed', { title }) : t('add.progressOf', { title });
     aiProgressSteps.replaceChildren();
     const displayStage = failed ? (failedAtStage || 'request') : currentStage;
     const currentIndex = stageOrder.indexOf(displayStage);
@@ -332,7 +334,7 @@
       });
       const started = await readResponse(response);
       if (!started.job_id || !started.status_url) {
-        throw new Error('サーバーから進捗ジョブ情報が返されませんでした。');
+        throw new Error(t("ai.noJob"));
       }
       lastStage = 'accepted';
       renderAiProgress(title, lastStage, (Date.now() - clientStartedAt) / 1000);
@@ -343,7 +345,7 @@
         const elapsed = status.elapsed_seconds ?? ((Date.now() - clientStartedAt) / 1000);
         if (status.status === 'failed') {
           renderAiProgress(title, 'failed', elapsed, true, status.failed_at_stage || 'inference');
-          const error = new Error(status.error || 'AI処理に失敗しました。');
+          const error = new Error(status.error || t('add.aiFailed'));
           error.suggestAvailable = Boolean(status.suggest_available);
           throw error;
         }
@@ -355,7 +357,7 @@
         renderAiProgress(title, lastStage, elapsed);
       }
     } catch (error) {
-      if (!aiProgressTitle.textContent.endsWith('失敗')) {
+      if (!aiProgress.classList.contains('is-failed')) {
         renderAiProgress(title, lastStage, (Date.now() - clientStartedAt) / 1000, true, lastStage);
       }
       throw error;
@@ -368,11 +370,11 @@
       ? alternatives.filter(item => item && typeof item.word === 'string' && item.word.trim()).slice(0, 3)
       : [];
     if (safeAlternatives.length === 0) {
-      setStatus(suggestStatus, `「${inputWord}」に近い候補を確信をもって見つけられませんでした。入力を確認するか、Jishoで検索してください。`);
+      setStatus(suggestStatus, t('add.noSuggest', { word: inputWord }));
       suggestSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       return;
     }
-    setStatus(suggestStatus, `「${inputWord}」の候補を${safeAlternatives.length}件表示しています。正しいと思うものを選んでください。`);
+    setStatus(suggestStatus, t('add.suggestions', { word: inputWord, n: safeAlternatives.length }));
     safeAlternatives.forEach((item, index) => {
       const card = document.createElement('article');
       card.className = 'suggestion-card';
@@ -381,11 +383,11 @@
       heading.textContent = `${index + 1}. ${item.word}${item.reading ? `（${item.reading}）` : ''}`;
       const meaning = document.createElement('p');
       meaning.className = 'meaning-text';
-      meaning.textContent = item.meaning || '意味の候補はありません。';
+      meaning.textContent = item.meaning || t("add.noMeaning");
       const choose = document.createElement('button');
       choose.type = 'button';
       choose.className = 'primary';
-      choose.textContent = 'この候補で下書きを作成';
+      choose.textContent = t("add.useSuggestion");
       choose.addEventListener('click', () => {
         wordInput.value = item.word;
         generateForm.requestSubmit();
@@ -397,7 +399,7 @@
   }
   async function preferJishoReading(entry) {
     try {
-      setStatus(generateStatus, 'Jishoで正確な読み方を確認しています…');
+      setStatus(generateStatus, t("add.jishoChecking"));
       const response = await fetch('/api/vocabulary/jisho', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -409,30 +411,30 @@
         : null;
       if (exact) {
         entry.reading = exact.exact_reading;
-        return '読み方はJishoの情報を使用しました。';
+        return t("add.readingFromJisho");
       }
-      return 'Jishoに完全一致する読み方がなかったため、AIの読み方を残しました。';
+      return t("add.readingKeptAi");
     } catch (error) {
       console.warn('Jisho reading lookup failed during draft generation:', error);
-      return 'Jishoから読み方を取得できなかったため、AIの読み方を残しました。';
+      return t("add.readingJishoFailed");
     }
   }
   async function requestAlternativeSuggestions(inputWord, reason) {
     suggestSection.classList.remove('hidden');
     suggestResults.replaceChildren();
-    setStatus(suggestStatus, `${reason} AIに代替候補を確認しています…`);
+    setStatus(suggestStatus, `${reason} ${t('add.askingAlternatives')}`);
     try {
       const data = await runTrackedAiJob(
         '/api/vocabulary/suggest/start',
         { word: inputWord },
-        '代替候補の提案'
+        t("add.altTitle")
       );
-      renderAiProgress('代替候補の提案', 'completed', lastAiJobElapsed);
+      renderAiProgress(t("add.altTitle"), 'completed', lastAiJobElapsed);
       renderSuggestionResults(inputWord, data.alternatives || []);
     } catch (error) {
       setStatus(
         suggestStatus,
-        `代替候補も取得できませんでした（${error.message || 'AI処理に失敗しました'}）。入力を確認するか、Jishoで検索してください。`,
+        t('add.altFailed', { detail: error.message || t('add.aiFailed') }),
         'error'
       );
     }
@@ -449,23 +451,23 @@
     }
     suggestSection.classList.add('hidden');
     suggestResults.replaceChildren();
-    setStatus(generateStatus, '単語データを生成しています…');
+    setStatus(generateStatus, t("add.generating"));
     setStatus(saveStatus);
     previewSection.classList.add('hidden');
     rawSection.classList.add('hidden');
     try {
-      const data = await runTrackedAiJob('/api/vocabulary/generate/start', { word }, '単語データの生成');
+      const data = await runTrackedAiJob('/api/vocabulary/generate/start', { word }, t("add.genTitle"));
       document.getElementById('raw-output').value = data.raw_output || '';
       const entry = data.entry || null;
       const hasUsableEntry = entry && entry.word && entry.reading && entry.meaning;
       if (data.matched === false || !hasUsableEntry) {
-        setStatus(generateStatus, `「${word}」に一致する単語を特定できませんでした。候補を確認してください。`);
+        setStatus(generateStatus, t('add.notIdentified', { word }));
         if (data.raw_output) rawSection.classList.remove('hidden');
         const alternatives = Array.isArray(data.alternatives) ? data.alternatives : [];
         if (alternatives.length) {
           renderSuggestionResults(word, alternatives);
         } else {
-          await requestAlternativeSuggestions(word, '単語を特定できませんでした。');
+          await requestAlternativeSuggestions(word, t("add.notIdentifiedShort"));
         }
         return;
       }
@@ -473,18 +475,18 @@
       for (const key of Object.keys(fields)) fields[key].value = entry[key] || '';
       rawSection.classList.toggle('hidden', !data.raw_output);
       previewSection.classList.remove('hidden');
-      renderAiProgress('単語データの生成', 'completed', lastAiJobElapsed);
-      setStatus(generateStatus, `下書きを作成しました。${readingNotice} 保存前に内容を確認してください。`, 'success');
+      renderAiProgress(t("add.genTitle"), 'completed', lastAiJobElapsed);
+      setStatus(generateStatus, t('add.drafted', { note: readingNotice }), 'success');
       setStatus(saveStatus);
       previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
-      setStatus(generateStatus, error.message || '下書きを作成できませんでした。', 'error');
+      setStatus(generateStatus, error.message || t("add.draftFailed"), 'error');
       if (!aiProgress.classList.contains('hidden')) {
-        aiProgressTitle.textContent = '単語データの生成 — 失敗';
+        aiProgressTitle.textContent = t('add.progressFailed', { title: t('add.genTitle') });
       }
       // If the model returned an unusable response, try a separate candidate search.
       if (error.suggestAvailable) {
-        await requestAlternativeSuggestions(word, 'AIが下書きを作成できませんでした。');
+        await requestAlternativeSuggestions(word, t("add.aiDraftFailed"));
       }
     } finally {
       generateButton.disabled = false;
@@ -494,22 +496,22 @@
     const word = fields.word.value.trim() || wordInput.value.trim();
     const reading = fields.reading.value.trim() || result.reading || '';
     const meaning = fields.meaning.value.trim() || result.meaning || '';
-    setStatus(saveStatus, 'Jishoの情報を反映しました。AIに例文を依頼しています…');
+    setStatus(saveStatus, t("add.askingExample"));
     try {
-      const data = await runTrackedAiJob('/api/vocabulary/enrich-example/start', { word, reading, meaning }, '例文・英訳の生成');
+      const data = await runTrackedAiJob('/api/vocabulary/enrich-example/start', { word, reading, meaning }, t("add.exampleTitle"));
       fields.example.value = data.example || '';
       fields.translation.value = data.translation || '';
-      renderAiProgress('例文・英訳の生成', 'completed', lastAiJobElapsed);
-      setStatus(saveStatus, 'Jishoの情報とAI生成の例文を反映しました。保存前に内容を確認してください。', 'success');
+      renderAiProgress(t("add.exampleTitle"), 'completed', lastAiJobElapsed);
+      setStatus(saveStatus, t("add.exampleDone"), 'success');
     } catch (error) {
       // Keep the selected Jisho values; AI example generation is best-effort.
-      setStatus(saveStatus, `Jishoの値は反映済みですが、AI例文を作成できませんでした（${error.message || 'リクエストに失敗しました'}）。例文と英訳を確認してください。`, 'error');
+      setStatus(saveStatus, t('add.exampleFailed', { detail: error.message || t('add.requestFailed') }), 'error');
     }
   }
   jishoButton.addEventListener('click', async () => {
     const word = wordInput.value.trim();
     if (!word) {
-      setStatus(jishoStatus, '先に日本語の単語を入力してください。', 'error');
+      setStatus(jishoStatus, t("add.enterWordFirst"), 'error');
       jishoSection.classList.remove('hidden');
       return;
     }
@@ -520,7 +522,7 @@
     }
     jishoSection.classList.remove('hidden');
     jishoResults.replaceChildren();
-    setStatus(jishoStatus, 'Jishoを検索しています…');
+    setStatus(jishoStatus, t("add.searchingJisho"));
     try {
       const response = await fetch('/api/vocabulary/jisho', {
         method: 'POST',
@@ -529,10 +531,10 @@
       });
       const data = await readResponse(response);
       if (!data.results || data.results.length === 0) {
-        setStatus(jishoStatus, `「${word}」の辞書候補が見つかりませんでした。手動入力でカードを作成できます。`);
+        setStatus(jishoStatus, t('add.jishoNone', { word }));
         return;
       }
-      setStatus(jishoStatus, `${data.results.length}件の候補が見つかりました。最も適切なものを選んでください。`);
+      setStatus(jishoStatus, t('add.jishoFound', { n: data.results.length }));
       data.results.forEach((result, index) => {
         const card = document.createElement('article');
         card.className = 'jisho-result';
@@ -545,7 +547,7 @@
         if (result.is_common) {
           const common = document.createElement('span');
           common.className = 'tag';
-          common.textContent = 'よく使われる単語';
+          common.textContent = t("add.common");
           heading.appendChild(common);
         }
         card.appendChild(heading);
@@ -561,57 +563,57 @@
         }
         const meaning = document.createElement('p');
         meaning.className = 'meaning-text';
-        meaning.textContent = result.meaning || '英語の意味は登録されていません。';
+        meaning.textContent = result.meaning || t("add.noEnglish");
         card.appendChild(meaning);
         const actions = document.createElement('div');
         actions.className = 'actions';
         const useReading = document.createElement('button');
         useReading.type = 'button';
-        useReading.textContent = '読み方を使う';
+        useReading.textContent = t("add.useReading");
         useReading.disabled = !result.reading;
         useReading.addEventListener('click', () => {
           fields.word.value = result.exact_word || result.word || word;
           fields.reading.value = result.exact_reading || result.reading || fields.reading.value;
           previewSection.classList.remove('hidden');
-          setStatus(saveStatus, 'Jishoの読み方を反映しました。AIは呼び出していません。');
+          setStatus(saveStatus, t("add.usedReading"));
           previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         const useMeaning = document.createElement('button');
         useMeaning.type = 'button';
-        useMeaning.textContent = '意味を使う';
+        useMeaning.textContent = t("add.useMeaning");
         useMeaning.disabled = !result.meaning;
         useMeaning.addEventListener('click', () => {
           fields.word.value = result.exact_word || result.word || word;
           fields.meaning.value = result.meaning || fields.meaning.value;
           previewSection.classList.remove('hidden');
-          setStatus(saveStatus, 'Jishoの意味を反映しました。AIは呼び出していません。');
+          setStatus(saveStatus, t("add.usedMeaning"));
           previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         const useBoth = document.createElement('button');
         useBoth.type = 'button';
         useBoth.className = 'primary';
-        useBoth.textContent = '両方を使う';
+        useBoth.textContent = t("add.useBoth");
         useBoth.disabled = !result.reading && !result.meaning;
         useBoth.addEventListener('click', () => {
           fields.word.value = result.exact_word || result.word || word;
           if (result.exact_reading || result.reading) fields.reading.value = result.exact_reading || result.reading;
           if (result.meaning) fields.meaning.value = result.meaning;
           previewSection.classList.remove('hidden');
-          setStatus(saveStatus, 'Jishoの読み方と意味を反映しました。AIは呼び出していません。');
+          setStatus(saveStatus, t("add.usedBoth"));
           previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         const link = document.createElement('a');
         link.href = result.url || `https\://jisho.org/search/${encodeURIComponent(word)}`;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = 'Jishoで開く ↗';
+        link.textContent = t("add.openJisho");
         link.style.alignSelf = 'center';
         actions.append(useReading, useMeaning, useBoth, link);
         card.appendChild(actions);
         jishoResults.appendChild(card);
       });
     } catch (error) {
-      setStatus(jishoStatus, error.message || 'Jishoの検索に失敗しました。', 'error');
+      setStatus(jishoStatus, error.message || t("add.jishoFailed"), 'error');
     } finally {
       jishoButton.disabled = false;
     }
@@ -620,7 +622,7 @@
     for (const element of Object.values(fields)) element.value = '';
     fields.word.value = wordInput.value.trim();
     if (!fields.word.value) {
-      setStatus(generateStatus, '先に日本語の単語を入力してください。', 'error');
+      setStatus(generateStatus, t("add.enterWordFirst"), 'error');
       wordInput.focus();
       return;
     }
@@ -630,13 +632,13 @@
     }
     previewSection.classList.remove('hidden');
     rawSection.classList.add('hidden');
-    setStatus(saveStatus, '手動入力モードです。読み方と意味を入力して保存してください。AIもJishoも呼び出していません。');
+    setStatus(saveStatus, t("add.manualMode"));
     previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   jishoExampleButton.addEventListener('click', async () => {
     const word = fields.word.value.trim();
     if (!word) {
-      setStatus(saveStatus, '先に単語を入力してください。', 'error');
+      setStatus(saveStatus, t("add.enterWord"), 'error');
       return;
     }
     jishoExampleButton.disabled = true;
@@ -684,7 +686,7 @@
       Object.entries(fields).map(([key, element]) => [key, element.value.trim()])
     );
     saveButton.disabled = true;
-    setStatus(saveStatus, '単語を保存しています…');
+    setStatus(saveStatus, t("add.saving"));
     try {
       const response = await fetch('/api/vocabulary/save', {
         method: 'POST',
@@ -693,19 +695,19 @@
       });
       const data = await readResponse(response);
       const destination = data.destination === 'account'
-        ? `「${(TangoAccount.decks().find(deck => deck.id === data.deck) || {}).name || 'デッキ'}」`
-        : data.destination === 'github' ? 'GitHub' : 'ローカルデータベース';
+        ? `“${(TangoAccount.decks().find(deck => deck.id === data.deck) || {}).name || t('home.decks')}”`
+        : data.destination === 'github' ? 'GitHub' : t('add.localDb');
       const hasExample = Boolean(entry.example && entry.translation);
-      setStatus(saveStatus, `${destination}に保存しました。${hasExample ? '' : ' 例文または英訳が入力されていません。'}`, 'success');
+      setStatus(saveStatus, t('add.saved', { where: destination }) + (hasExample ? '' : ' ' + t('add.noExample')), 'success');
       if (new URLSearchParams(location.search).get('source') === 'reading') advanceReadingQueue(entry.word);
     } catch (error) {
-      setStatus(saveStatus, error.message || '単語を保存できませんでした。', 'error');
+      setStatus(saveStatus, error.message || t("add.saveFailed"), 'error');
     } finally {
       saveButton.disabled = false;
     }
   });
   document.getElementById('discard-button').addEventListener('click', () => {
-    if (!confirm('この下書きを破棄しますか？')) return;
+    if (!confirm(t("add.discardConfirm"))) return;
     for (const element of Object.values(fields)) element.value = '';
     document.getElementById('raw-output').value = '';
     previewSection.classList.add('hidden');
@@ -726,7 +728,7 @@
       entry = JSON.parse(stored);
       sessionStorage.removeItem('tango-jisho-prefill-v1');
     } catch (error) {
-      setStatus(generateStatus, '検索ページからの単語データを読み込めませんでした。', 'error');
+      setStatus(generateStatus, t("add.fromSearchFailed"), 'error');
       return;
     }
     if (!entry || typeof entry !== 'object' || !entry.word) return;
@@ -738,8 +740,8 @@
     rawSection.classList.add('hidden');
     suggestSection.classList.add('hidden');
     jishoSection.classList.add('hidden');
-    setStatus(generateStatus, '検索ページから単語情報を読み込みました。保存前に内容を確認してください。', 'success');
-    setStatus(saveStatus, '必要に応じて内容を編集してから保存してください。');
+    setStatus(generateStatus, t("add.fromSearch"), 'success');
+    setStatus(saveStatus, t("add.editThenSave"));
     previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     findExistingWord(entry.word).then(existing => {
       if (existing) setStatus(generateStatus, existingWordMessage(existing), 'error');
@@ -753,7 +755,7 @@
     sessionStorage.setItem('tango-reading-queue-v1', JSON.stringify(queue));
     let next = document.getElementById('reading-next-button');
     if (!next) { next = document.createElement('button'); next.type = 'button'; next.id = 'reading-next-button'; next.className = 'primary'; saveForm.querySelector('.actions').append(next); }
-    next.textContent = queue.length ? `次の単語を確認（残り${queue.length}語）` : '読解練習に戻る';
+    next.textContent = queue.length ? t('add.nextQueued', { n: queue.length }) : t('add.backToReading');
     next.onclick = () => { location.href = queue.length ? '/add-vocabulary?source=reading' : '/reading'; };
   }
   function applyReadingPrefill() {
@@ -765,11 +767,11 @@
     wordInput.value = item.word || '';
     for (const key of Object.keys(fields)) fields[key].value = typeof item[key] === 'string' ? item[key] : '';
     previewSection.classList.remove('hidden');
-    setStatus(generateStatus, '読解練習で選んだ単語です。Jishoで読み方と意味を確認し、保存前に編集してください。', 'success');
-    setStatus(saveStatus, '必要に応じてAIで下書きを作成するか、Jishoで検索してください。');
+    setStatus(generateStatus, t("add.fromReading"), 'success');
+    setStatus(saveStatus, t("add.fromReadingNext"));
     findExistingWord(item.word || '').then(existing => {
       if (!existing) return;
-      setStatus(generateStatus, `${existingWordMessage(existing)}保存せずに次の単語へ進めます。`, 'error');
+      setStatus(generateStatus, `${existingWordMessage(existing)} ${t('add.skipNext')}`, 'error');
       advanceReadingQueue(item.word);
     });
   }

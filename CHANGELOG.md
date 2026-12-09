@@ -9,6 +9,20 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-09 · English interface (follows the phone's language)
+
+- **Idea:** Show Tango in the phone's language. Does that mean translating every language and every asset?
+- **Asked for:** English and Japanese only, English as the fallback. AI hints and explanations stay in Japanese. Everything else goes through a language file.
+- **Changed:**
+  - **Language files:** all interface text (about 540 pieces, every page, script and server message) moved into `tangoapp/i18n/en.json` and `ja.json`.
+  - **How the language is picked:** from the phone's language. Japanese phones get Japanese, every other language gets English.
+  - **Stays Japanese:** AI hints and explanations, your deck words, readings and meanings, and station names.
+  - **Line names:** English shows them as "Ginza Line"; the small chips show just "Ginza".
+  - **Deleting your account in English:** you type DELETE instead of 削除.
+  - **Plurals:** English says "1 word" and "2 words".
+  - **Checks:** both languages were checked on phone sizes from the SE to 393×852, and nothing scrolls except 記録 (stats), as before. The offline cache was renamed (v6) so phones pick up the language files.
+  - **House rules:** `CLAUDE.md` now says new text must go into both language files.
+
 ## 2026-12-09 · Typing modes: your answer decides; mascot shows first
 
 - **Idea:**

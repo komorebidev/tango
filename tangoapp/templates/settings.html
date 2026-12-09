@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
+{% include "_i18n.html" %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>設定 | Tango</title>
+    <title>{{ t("nav.settings") }} | Tango</title>
     <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -87,7 +88,7 @@
             .has-account #mascot-sub { display: none; }
             .has-account main > h1 { font-size: 24px; line-height: 30px; margin-bottom: 4px; }
             .has-account .account-avatar { display: none; }
-            .has-account section[aria-label="アカウント"] { padding: 6px 8px 6px 16px !important; }
+            .has-account section.account-card { padding: 6px 8px 6px 16px !important; }
             .has-account .card { padding-top: 10px !important; padding-bottom: 10px !important; }
             .has-account .mascot-card { min-height: 0 !important; }
             /* Short phones: 削除 sits in the title row instead of under everything. */
@@ -137,71 +138,71 @@
     </svg>
 
     <main class="container">
-        <h1>設定</h1>
+        <h1>{{ t("nav.settings") }}</h1>
 {% if accounts_enabled %}
-        <section class="card" aria-label="アカウント">
+        <section class="card account-card" aria-label="{{ t("settings.account") }}">
             <div class="account-row">
                 <span class="account-avatar" id="account-avatar" aria-hidden="true">?</span>
                 <div style="flex:1;min-width:0">
                     <p class="account-email" id="account-email">…</p>
-                    <span class="account-sync" id="account-sync">同期中…</span>
+                    <span class="account-sync" id="account-sync">{{ t("settings.syncing") }}</span>
                 </div>
-                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/logout">ログアウト</a>
+                <a class="tg-btn tg-btn-outline tg-btn-sm" href="/logout">{{ t("settings.logout") }}</a>
             </div>
         </section>
 {% endif %}
 
-        <a class="card mascot-card" href="/mascot" aria-label="マスコットを変える">
+        <a class="card mascot-card" href="/mascot" aria-label="{{ t("settings.changeMascot") }}">
             <span class="mascot-art" id="mascot-art" aria-hidden="true"></span>
             <span>
-                <span class="mascot-kicker">マスコット</span><br>
-                <span class="mascot-name" id="mascot-name">ランダム</span><br>
+                <span class="mascot-kicker">{{ t("settings.mascot") }}</span><br>
+                <span class="mascot-name" id="mascot-name">{{ t("mascot.random") }}</span><br>
                 <span class="card-sub" id="mascot-sub"></span>
             </span>
-            <span class="mascot-go" aria-hidden="true">変更 ›</span>
+            <span class="mascot-go" aria-hidden="true">{{ t("settings.change") }} ›</span>
         </a>
 
         <section class="card" aria-labelledby="sound-title">
             <div class="card-row">
-                <div><p class="card-title" id="sound-title">効果音</p><p class="card-sub">ころころ</p></div>
+                <div><p class="card-title" id="sound-title">{{ t("settings.sound") }}</p><p class="card-sub">{{ t("settings.soundSet") }}</p></div>
                 <label class="switch"><input type="checkbox" id="sound-toggle" role="switch" aria-labelledby="sound-title"><span></span></label>
             </div>
             <div class="volume" id="volume-row">
-                <small aria-hidden="true">小</small>
-                <input type="range" id="volume" min="0" max="100" step="5" aria-label="音量">
-                <small aria-hidden="true">大</small>
-                <button type="button" class="test-button" id="test-sound" aria-label="音を試す"><svg class="tg-icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+                <small aria-hidden="true">{{ t("settings.quiet") }}</small>
+                <input type="range" id="volume" min="0" max="100" step="5" aria-label="{{ t("settings.volume") }}">
+                <small aria-hidden="true">{{ t("settings.loud") }}</small>
+                <button type="button" class="test-button" id="test-sound" aria-label="{{ t("settings.testSound") }}"><svg class="tg-icon" aria-hidden="true"><use href="#i-play"/></svg></button>
             </div>
-            <p class="card-sub">iPhoneのマナーモードがオンだと鳴らないことがあります。</p>
+            <p class="card-sub">{{ t("settings.silentNote") }}</p>
         </section>
 
         <section class="card" aria-labelledby="goal-title">
-            <p class="card-title" id="goal-title">1日の目標</p>
-            <p class="card-sub">ホームのマスコットのまわりの輪が、この枚数でいっぱいになります。</p>
+            <p class="card-title" id="goal-title">{{ t("settings.goal") }}</p>
+            <p class="card-sub">{{ t("settings.goalSub") }}</p>
             <div class="segment" role="radiogroup" aria-labelledby="goal-title" id="goal"></div>
         </section>
 
         <section class="card" aria-labelledby="missed-time-title">
-            <p class="card-title" id="missed-time-title">まちがえた単語の表示時間</p>
-            <p class="card-sub">「もう一回」のあと、答えのカードが消えるまでの秒数。タップすると止まります。</p>
+            <p class="card-title" id="missed-time-title">{{ t("settings.missedTime") }}</p>
+            <p class="card-sub">{{ t("settings.missedTimeSub") }}</p>
             <div class="segment" role="radiogroup" aria-labelledby="missed-time-title" id="missed-time"></div>
         </section>
 
         <section class="card card-row" aria-labelledby="season-title">
-            <div><p class="card-title" id="season-title">季節の飾り</p><p class="card-sub">マスコットが季節の小物をつけて、ホームに花びらや雪がちらつきます。</p></div>
+            <div><p class="card-title" id="season-title">{{ t("settings.seasons") }}</p><p class="card-sub">{{ t("settings.seasonsSub") }}</p></div>
             <label class="switch"><input type="checkbox" id="season-toggle" role="switch" aria-labelledby="season-title"><span></span></label>
         </section>
 {% if accounts_enabled %}
-        <button type="button" class="account-delete" id="account-delete">アカウントを削除</button>
+        <button type="button" class="account-delete" id="account-delete">{{ t("settings.deleteAccount") }}</button>
 {% endif %}
     </main>
 
-    <nav class="tg-tabbar" aria-label="メインメニュー">
-        <a class="tg-tab" href="/stats"><svg class="tg-icon"><use href="#i-chart"/></svg>記録</a>
-        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
-        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
-        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
-        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    <nav class="tg-tabbar" aria-label="{{ t("nav.main") }}">
+        <a class="tg-tab" href="/stats"><svg class="tg-icon"><use href="#i-chart"/></svg>{{ t("tab.stats") }}</a>
+        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>{{ t("tab.reading") }}</a>
+        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>{{ t("tab.home") }}</a>
+        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>{{ t("tab.search") }}</a>
+        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>{{ t("tab.add") }}</a>
     </nav>
 
     <script src="/static/settings.js"></script>
@@ -219,8 +220,8 @@
                 document.getElementById("account-avatar").textContent = me.email.slice(0, 1).toUpperCase();
                 const st = TangoAccount.state;
                 syncLabel.classList.toggle("is-ok", Boolean(st.lastSync) && !st.offline);
-                syncLabel.textContent = st.offline ? "オフライン（あとで同期）"
-                    : st.lastSync ? `同期済み · ${TangoAccount.ui.relativeTime(st.lastSync)}` : "同期中…";
+                syncLabel.textContent = st.offline ? t("settings.offlineSync")
+                    : st.lastSync ? t("settings.synced", { when: TangoAccount.ui.relativeTime(st.lastSync) }) : t("settings.syncing");
             }
             TangoAccount.ready.then(renderAccount);
             TangoAccount.onChange(renderAccount);
@@ -232,42 +233,42 @@
 
             document.getElementById("account-delete").addEventListener("click", () => {
                 const { element, close } = TangoAccount.ui.dialog(`
-                    <h2>アカウントを削除しますか？</h2>
-                    <p>デッキ・単語・学習記録がすべて消え、元に戻せません。<br>先に各デッキをエクスポートしておくと安心です。</p>
-                    <label class="tg-field-label" for="delete-confirm" style="text-align:left">確認のため「削除」と入力</label>
+                    <h2>${t("settings.deleteTitle")}</h2>
+                    <p>${t("settings.deleteBody1")}<br>${t("settings.deleteBody2")}</p>
+                    <label class="tg-field-label" for="delete-confirm" style="text-align:left">${t("settings.deleteType", { word: t("settings.deleteWord") })}</label>
                     <input class="tg-input" id="delete-confirm" autocomplete="off">
-                    <button type="button" class="tg-btn tg-btn-danger" data-go disabled>削除する</button>
-                    <button type="button" class="tg-btn tg-btn-ghost" data-cancel>キャンセル</button>`, { label: "アカウントの削除" });
+                    <button type="button" class="tg-btn tg-btn-danger" data-go disabled>${t("settings.deleteGo")}</button>
+                    <button type="button" class="tg-btn tg-btn-ghost" data-cancel>${t("common.cancel")}</button>`, { label: t("settings.deleteAccount") });
                 const input = element.querySelector("#delete-confirm");
                 const go = element.querySelector("[data-go]");
-                input.addEventListener("input", () => { go.disabled = input.value.trim() !== "削除"; });
+                input.addEventListener("input", () => { go.disabled = input.value.trim() !== t("settings.deleteWord"); });
                 element.querySelector("[data-cancel]").addEventListener("click", close);
                 go.addEventListener("click", async () => {
                     go.disabled = true;
-                    const response = await fetch("/api/account", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: "削除" }) });
+                    const response = await fetch("/api/account", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: t("settings.deleteWord") }) });
                     if (response.ok) {
                         Object.keys(localStorage).filter(key => key.startsWith("tango-")).forEach(key => localStorage.removeItem(key));
                         location.href = "/logout";
                     } else {
                         close();
-                        TangoAccount.ui.toast("削除できませんでした");
+                        TangoAccount.ui.toast(t("err.delete"));
                     }
                 });
             });
         }
 
-        const SEASON_NAMES = { spring: "春のさくら", summer: "夏のむぎわら帽子", autumn: "秋のもみじ", winter: "冬のマフラー" };
+        const SEASON_NAMES = { spring: t("season.spring"), summer: t("season.summer"), autumn: t("season.autumn"), winter: t("season.winter") };
 
         function renderMascot() {
             const choice = TangoMascot.getChoice();
             const id = TangoMascot.current();
             document.getElementById("mascot-art").innerHTML = id ? TangoMascot.svg(id, "cheer", 92) : "";
             document.getElementById("mascot-name").textContent =
-                choice === "none" ? "なし" : choice === "random" ? "ランダム" : TangoMascot.info(id).name;
+                choice === "none" ? t("mascot.none") : choice === "random" ? t("mascot.random") : TangoMascot.info(id).name;
             const parts = [];
-            if (choice === "random" && id) parts.push(`今日は ${TangoMascot.info(id).name}`);
+            if (choice === "random" && id) parts.push(t("mascot.today", { name: TangoMascot.info(id).name }));
             if (id && TangoMascot.seasonalOn()) parts.push(SEASON_NAMES[TangoMascot.season()]);
-            document.getElementById("mascot-sub").textContent = parts.join(" · ") || "表示しない";
+            document.getElementById("mascot-sub").textContent = parts.join(" · ") || t("mascot.hidden");
         }
 
         const soundToggle = document.getElementById("sound-toggle");
@@ -298,7 +299,7 @@
             button.type = "button";
             button.setAttribute("role", "radio");
             button.dataset.value = value;
-            button.textContent = `${value}枚`;
+            button.textContent = t("settings.nCards", { n: value });
             button.addEventListener("click", () => {
                 TangoSettings.set("goal", value);
                 renderGoal();
@@ -318,7 +319,7 @@
             button.type = "button";
             button.setAttribute("role", "radio");
             button.dataset.value = value;
-            button.textContent = `${value}秒`;
+            button.textContent = t("settings.nSeconds", { n: value });
             button.addEventListener("click", () => {
                 TangoSettings.set("missedSeconds", value);
                 renderMissedTime();

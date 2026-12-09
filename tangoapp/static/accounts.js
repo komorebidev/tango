@@ -172,7 +172,7 @@
                 rawSetItem.call(localStorage, BASE_KEY, JSON.stringify({ user: state.me.id, keys: merged.keys, etag }));
                 state.lastSync = Date.now();
                 state.offline = false;
-                if (firstUpload) toast("この端末の記録をアカウントに引き継ぎました", "連続記録・苦手・設定");
+                if (firstUpload) toast(t("sync.moved"), t("sync.movedSub"));
                 if (changedHere) window.dispatchEvent(new CustomEvent("tango:synced"));
                 break;
             }
@@ -289,9 +289,9 @@
 
     function relativeTime(ms) {
         const seconds = Math.round((Date.now() - ms) / 1000);
-        if (seconds < 60) return "たった今";
-        if (seconds < 3600) return `${Math.floor(seconds / 60)}分前`;
-        return `${Math.floor(seconds / 3600)}時間前`;
+        if (seconds < 60) return t("time.now");
+        if (seconds < 3600) return t("time.minutes", { n: Math.floor(seconds / 60) });
+        return t("time.hours", { n: Math.floor(seconds / 3600) });
     }
 
     window.TangoAccount = {

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
+{% include "_i18n.html" %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>マスコット | Tango</title>
+    <title>{{ t("settings.mascot") }} | Tango</title>
     <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -132,8 +133,8 @@
     </svg>
 
     <main class="container">
-        <a class="back-link" href="/settings">← 設定</a>
-        <h1>マスコット</h1>
+        <a class="back-link" href="/settings">← {{ t("nav.settings") }}</a>
+        <h1>{{ t("settings.mascot") }}</h1>
 
         <div class="preview" aria-live="polite">
             <div class="preview-art" id="preview-art"></div>
@@ -141,18 +142,18 @@
             <p class="preview-desc" id="preview-desc"></p>
         </div>
 
-        <p class="grid-label" id="grid-label">えらぶ</p>
+        <p class="grid-label" id="grid-label">{{ t("mascot.pick") }}</p>
         <div class="grid" role="radiogroup" aria-labelledby="grid-label" id="grid"></div>
 
-        <p class="note">ホーム画面と学習のまとめに登場します。タップするとぴょんと跳ねます。選んだマスコットはこの端末に保存され、いつでも変えられます。</p>
+        <p class="note">{{ t("mascot.note") }}</p>
     </main>
 
-    <nav class="tg-tabbar" aria-label="メインメニュー">
-        <a class="tg-tab" href="/stats" aria-current="page"><svg class="tg-icon"><use href="#i-chart"/></svg>記録</a>
-        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
-        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
-        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
-        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    <nav class="tg-tabbar" aria-label="{{ t("nav.main") }}">
+        <a class="tg-tab" href="/stats" aria-current="page"><svg class="tg-icon"><use href="#i-chart"/></svg>{{ t("tab.stats") }}</a>
+        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>{{ t("tab.reading") }}</a>
+        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>{{ t("tab.home") }}</a>
+        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>{{ t("tab.search") }}</a>
+        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>{{ t("tab.add") }}</a>
     </nav>
 
     <script src="/static/settings.js"></script>
@@ -167,17 +168,17 @@
             const id = TangoMascot.current();
             const art = document.getElementById("preview-art");
             if (!id) {
-                art.innerHTML = '<div class="preview-none">表示しない</div>';
-                document.getElementById("preview-name").textContent = "なし";
-                document.getElementById("preview-desc").textContent = "マスコットを表示しません。";
+                art.innerHTML = `<div class="preview-none">${t("mascot.hidden")}</div>`;
+                document.getElementById("preview-name").textContent = t("mascot.none");
+                document.getElementById("preview-desc").textContent = t("mascot.noneDesc");
                 return;
             }
             const info = TangoMascot.info(id);
             art.innerHTML = TangoMascot.svg(id, "cheer", 170);
             document.getElementById("preview-name").textContent =
-                choice === "random" ? `ランダム · 今日は${info.name}` : info.name;
+                choice === "random" ? `${t("mascot.random")} · ${t("mascot.today", { name: info.name })}` : info.name;
             document.getElementById("preview-desc").textContent =
-                choice === "random" ? "毎日ちがうマスコットが出てきます。" : info.desc;
+                choice === "random" ? t("mascot.randomDesc") : info.desc;
         }
 
         function select(value) {
@@ -211,8 +212,8 @@
         });
 
         TangoMascot.LIST.forEach(item => addChoice(item.id, TangoMascot.svg(item.id, "happy", 60), item.name));
-        addChoice("random", '<span class="choice-icon"><svg class="tg-icon" aria-hidden="true"><use href="#i-shuffle"/></svg></span>', "ランダム", "毎日かわる", true);
-        addChoice("none", '<span class="choice-icon"><svg class="tg-icon" aria-hidden="true"><use href="#i-none"/></svg></span>', "なし", "表示しない", true);
+        addChoice("random", '<span class="choice-icon"><svg class="tg-icon" aria-hidden="true"><use href="#i-shuffle"/></svg></span>', t("mascot.random"), t("mascot.daily"), true);
+        addChoice("none", '<span class="choice-icon"><svg class="tg-icon" aria-hidden="true"><use href="#i-none"/></svg></span>', t("mascot.none"), t("mascot.hidden"), true);
         select(TangoMascot.getChoice());
 
         if ("serviceWorker" in navigator) {

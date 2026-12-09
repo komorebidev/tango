@@ -19,10 +19,12 @@ from azure.core.exceptions import (
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobClient
 from flask import Flask, jsonify, render_template, request, send_from_directory
+from i18n import t, current_lang
 
 from cloudflare_ai import run_ai
 from ai_fallback import run_ai_with_fallback
 import accounts
+import i18n
 from azure_ai import run_azure_ai
 
 app = Flask(__name__)
@@ -377,6 +379,7 @@ def extract_ai_json(ai_result):
 
 
 # Accounts (sign-in, private decks, synced progress). Off unless ACCOUNTS_ENABLED=true.
+i18n.init_app(app)
 accounts.init_app(app, legacy_reader=lambda deck: read_vocabulary(deck))
 
 
@@ -449,7 +452,7 @@ def api_vocabulary():
     if user is not None:
         deck_id = (request.args.get("deck") or "main").strip()
         if accounts.get_deck(user["id"], deck_id) is None:
-            return jsonify({"error": "デッキが見つかりません。"}), 404
+            return jsonify({"error": t("err.deckNotFound")}), 404
         try:
             return jsonify(accounts.list_words(user["id"], deck_id))
         except Exception as exc:
@@ -517,17 +520,12 @@ def existing_word_message(deck, existing, fallback_word=""):
     details = "：".join(
         part for part in (existing.get("reading", ""), existing.get("meaning", "")) if part
     )
-    return (
-        f'「{existing.get("word", fallback_word)}」はすでに「{DECK_NAMES[deck]}」に登録されています'
-        + (f"（{details}）" if details else "")
-        + "。"
-    )
+    return t("add.existsIn", word=existing.get("word", fallback_word), deck=DECK_NAMES[deck]) + (f" ({details})" if details else "")
 
 
 def account_existing_message(deck, existing, fallback_word=""):
     details = "：".join(part for part in (existing.get("reading", ""), existing.get("meaning", "")) if part)
-    return (f'「{existing.get("word", fallback_word)}」はすでに「{deck["name"]}」に登録されています'
-            + (f"（{details}）" if details else "") + "。")
+    return t("add.existsIn", word=existing.get("word", fallback_word), deck=deck["name"]) + (f" ({details})" if details else "")
 
 
 @app.route("/api/vocabulary/exists", methods=["GET"])
@@ -1004,14 +1002,14 @@ def search_vocabulary_database_first():
     data = request.get_json(silent=True) or {}
     word = str(data.get("word", "")).strip()
     if not word:
-        return jsonify({"error": "検索する単語を入力してください。"}), 400
+        return jsonify({"error": t("search.enterWord")}), 400
 
     try:
         vocabulary = read_vocabulary("main")
     except (requests.RequestException, ValueError, OSError, KeyError) as exc:
         app.logger.exception("Could not check the main vocabulary database")
         return jsonify({
-            "error": "My vocabularyを確認できませんでした。データベースへの接続を確認して、もう一度お試しください。",
+            "error": t("search.dbFailed"),
             "detail": str(exc),
         }), 502
 
@@ -1047,14 +1045,14 @@ def search_vocabulary_database_first():
     except requests.Timeout:
         return jsonify({
             "source": "jisho_error",
-            "error": "Jishoへの接続がタイムアウトしました。",
+            "error": t("search.jishoTimeout"),
             "ai_fallback_available": True,
         })
     except (requests.RequestException, ValueError) as exc:
         app.logger.exception("Jisho failed during vocabulary search")
         return jsonify({
             "source": "jisho_error",
-            "error": f"Jishoを検索できませんでした: {exc}",
+            "error": t("search.jishoError", detail=exc),
             "ai_fallback_available": True,
         })
 
@@ -1102,7 +1100,7 @@ def _run_tutor_job(job_id, data):
         _set_tutor_job(job_id, status="completed", stage="completed", stage_label="解説を表示できます", explanation=explanation, finished_at=time.time())
     except Exception as exc:
         app.logger.exception("Vocabulary explanation failed for %s", word)
-        _set_tutor_job(job_id, status="failed", stage="failed", stage_label="AI推論に失敗しました", error="解説を生成できませんでした。設定・接続を確認して再試行してください。", finished_at=time.time())
+        _set_tutor_job(job_id, status="failed", stage="failed", stage_label="AI推論に失敗しました", error=t("ai.explainFailedServer", lang=data.get("_lang")), finished_at=time.time())
 
 
 @app.route("/api/vocabulary/explain", methods=["POST"])
@@ -1121,6 +1119,7 @@ def start_vocabulary_explanation():
             if job.get("finished_at", now) < now - 900:
                 tutor_jobs.pop(old_id, None)
         tutor_jobs[job_id] = {"status": "running", "stage": "accepted", "stage_label": "サーバーでリクエストを受付", "created_at": now, "stage_started": now}
+    data = dict(data, _lang=current_lang())
     threading.Thread(target=_run_tutor_job, args=(job_id, data), daemon=True).start()
     return jsonify({"job_id": job_id, "status_url": f"/api/vocabulary/explain/{job_id}"}), 202
 
@@ -1160,7 +1159,7 @@ def save_vocabulary_entry():
         deck_id = str(data.get("deck") or "main").strip()
         target = accounts.get_deck(user["id"], deck_id)
         if target is None:
-            return jsonify({"error": "保存先のデッキが見つかりません。"}), 404
+            return jsonify({"error": t("err.saveDeckNotFound")}), 404
         try:
             with vocabulary_lock:
                 deck, existing = accounts.find_word_in_decks(user["id"], entry["word"])

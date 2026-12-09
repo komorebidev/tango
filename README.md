@@ -4,6 +4,7 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 
 ## Features
 
+- **Japanese or English** — The app follows your phone's language: Japanese phones get Japanese, every other language gets English. Your words, readings, meanings and AI hints and explanations stay in Japanese either way.
 - **Flashcards** — Study randomized vocabulary with multiple session sizes, progress tracking, and missed-word reviews.
 - **JLPT Reading Practice** — Generate N3–N1 Japanese reading passages using vocabulary from your database.
 - **AI Vocabulary Assistance** — Generate example sentences, translations, and vocabulary explanations.
@@ -60,7 +61,7 @@ Azure authentication uses Microsoft Entra managed identity.
 
 ## Design
 
-Colors, fonts and shared components live in `tangoapp/static/tango.css`. They follow the **Tango design system** (a separate Claude design system page): use its colour names, never raw colour codes, and no text smaller than 12px. Study log: `static/study-log.js`. Mascots: `static/mascot.js`. Settings: `static/settings.js`. Sounds: `static/sound.js`. Subway lines: `static/lines.js`. Offline: `static/sw.js`.
+Colors, fonts and shared components live in `tangoapp/static/tango.css`. They follow the **Tango design system** (a separate Claude design system page): use its colour names, never raw colour codes, and no text smaller than 12px. All interface text lives in `tangoapp/i18n/en.json` and `ja.json` (same keys): pages use `{{ t("key") }}`, scripts use `t("key")`. Add new text to both files. Study log: `static/study-log.js`. Mascots: `static/mascot.js`. Settings: `static/settings.js`. Sounds: `static/sound.js`. Subway lines: `static/lines.js`. Offline: `static/sw.js`.
 
 ## Deployment
 

@@ -141,12 +141,12 @@
     }
 
     const LIST = [
-        { id: "bunny", name: "もち うさぎ", desc: "まるくて、もちもち。耳にさくらの花びら。" },
-        { id: "tanuki", name: "たぬき", desc: "頭に葉っぱ。学んで変わる、の意味。" },
-        { id: "shiba", name: "しば", desc: "元気で人なつっこい。連続記録の応援係。" },
-        { id: "owl", name: "ふくろう", desc: "ミルクティー色。落ち着いた勉強の相棒。" },
-        { id: "hamster", name: "はむすたー", desc: "ほっぺに単語をためこむ。" },
-        { id: "neko", name: "ねこ", desc: "まるい白ねこ。ときどきお昼寝。" }
+        { id: "bunny", name: t("mascot.bunny"), desc: t("mascot.bunnyDesc") },
+        { id: "tanuki", name: t("mascot.tanuki"), desc: t("mascot.tanukiDesc") },
+        { id: "shiba", name: t("mascot.shiba"), desc: t("mascot.shibaDesc") },
+        { id: "owl", name: t("mascot.owl"), desc: t("mascot.owlDesc") },
+        { id: "hamster", name: t("mascot.hamster"), desc: t("mascot.hamsterDesc") },
+        { id: "neko", name: t("mascot.neko"), desc: t("mascot.nekoDesc") }
     ];
 
     function getChoice() {

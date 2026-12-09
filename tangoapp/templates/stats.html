@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
+{% include "_i18n.html" %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>記録 | Tango</title>
+    <title>{{ t("tab.stats") }} | Tango</title>
     <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -130,67 +131,67 @@
 
     <main class="container">
         <header class="stats-header">
-            <h1>記録</h1>
-            <a class="tg-btn tg-btn-outline tg-btn-sm tg-desktop-only" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホームへ</a>
+            <h1>{{ t("tab.stats") }}</h1>
+            <a class="tg-btn tg-btn-outline tg-btn-sm tg-desktop-only" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>{{ t("stats.home") }}</a>
         </header>
 
         <div class="streak-banner">
             <span class="streak-flame"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
             <div>
-                <div class="streak-value" id="streak-value">0日連続</div>
+                <div class="streak-value" id="streak-value">{{ t("stats.streak", n=0) }}</div>
                 <div class="streak-sub" id="streak-sub"></div>
             </div>
         </div>
-        {% if visit_count is not none %}<p class="visit-total">学習完了回数（全体）：<strong>{{ visit_count }}</strong>回</p>{% endif %}
+        {% if visit_count is not none %}<p class="visit-total">{{ t("stats.visits") }}<strong>{{ visit_count }}</strong></p>{% endif %}
 
         <section class="panel" aria-labelledby="week-heading">
-            <div class="panel-head"><h2 id="week-heading">今週の正答率</h2><span id="week-total"></span></div>
+            <div class="panel-head"><h2 id="week-heading">{{ t("stats.week") }}</h2><span id="week-total"></span></div>
             <div class="week-bars" id="week-bars" role="img"></div>
         </section>
 
         <section class="panel" aria-labelledby="weak-heading">
             <div class="panel-head">
-                <h2 id="weak-heading">苦手な単語</h2>
-                <a class="tg-btn tg-btn-secondary tg-btn-sm hidden" id="weak-practice" href="/?deck=weak">練習する</a>
+                <h2 id="weak-heading">{{ t("stats.weak") }}</h2>
+                <a class="tg-btn tg-btn-secondary tg-btn-sm hidden" id="weak-practice" href="/?deck=weak">{{ t("stats.practice") }}</a>
             </div>
             <div class="weak-words" id="weak-words"></div>
         </section>
 
         <section class="panel" aria-labelledby="heat-heading">
-            <div class="panel-head"><h2 id="heat-heading">学習した日</h2><span id="heat-range"></span></div>
+            <div class="panel-head"><h2 id="heat-heading">{{ t("stats.days") }}</h2><span id="heat-range"></span></div>
             <div class="heatmap" id="heatmap" role="img"></div>
-            <div class="heat-legend" aria-hidden="true">少<span class="heat-day"></span><span class="heat-day l1"></span><span class="heat-day l2"></span><span class="heat-day l3"></span><span class="heat-day l4"></span>多</div>
+            <div class="heat-legend" aria-hidden="true">{{ t("stats.less") }}<span class="heat-day"></span><span class="heat-day l1"></span><span class="heat-day l2"></span><span class="heat-day l3"></span><span class="heat-day l4"></span>{{ t("stats.more") }}</div>
         </section>
 
         <section class="panel" aria-labelledby="deck-heading">
-            <div class="panel-head"><h2 id="deck-heading">覚えた単語</h2><span>2回以上正解し、最後も正解</span></div>
+            <div class="panel-head"><h2 id="deck-heading">{{ t("stats.learned") }}</h2><span>{{ t("stats.learnedSub") }}</span></div>
             <div class="deck-rows" id="deck-rows"></div>
         </section>
 
         <a class="panel mascot-row" href="/settings">
             <span class="mascot-row-art" id="mascot-row-art" aria-hidden="true"></span>
-            <span class="mascot-row-text"><strong>設定</strong><span id="mascot-row-name">マスコット・効果音・目標</span></span>
-            <span class="mascot-row-go" aria-hidden="true">開く →</span>
+            <span class="mascot-row-text"><strong>{{ t("nav.settings") }}</strong><span id="mascot-row-name">{{ t("stats.settingsSub") }}</span></span>
+            <span class="mascot-row-go" aria-hidden="true">{{ t("common.open") }} →</span>
         </a>
 
         <section class="panel" aria-labelledby="backup-heading">
-            <div class="panel-head"><h2 id="backup-heading">バックアップ</h2></div>
+            <div class="panel-head"><h2 id="backup-heading">{{ t("stats.backup") }}</h2></div>
             <div class="backup">
-                <button type="button" class="tg-btn tg-btn-outline tg-btn-sm" id="export-button">記録を保存</button>
-                <label class="tg-btn tg-btn-outline tg-btn-sm" for="import-input">記録を読み込む</label>
+                <button type="button" class="tg-btn tg-btn-outline tg-btn-sm" id="export-button">{{ t("stats.export") }}</button>
+                <label class="tg-btn tg-btn-outline tg-btn-sm" for="import-input">{{ t("stats.import") }}</label>
                 <input type="file" id="import-input" accept="application/json,.json" class="hidden">
             </div>
             <p class="backup-status" id="backup-status" role="status"></p>
-            <p class="backup-note">記録はこの端末（ホーム画面のTango）だけに保存されています。アイコンを削除すると記録も消えるので、ときどき保存しておくと安心です。</p>
+            <p class="backup-note">{{ t("stats.backupNote") }}</p>
         </section>
     </main>
 
-    <nav class="tg-tabbar" aria-label="メインメニュー">
-        <a class="tg-tab" href="/stats" aria-current="page"><svg class="tg-icon"><use href="#i-chart"/></svg>記録</a>
-        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>読解</a>
-        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>ホーム</a>
-        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>検索</a>
-        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>追加</a>
+    <nav class="tg-tabbar" aria-label="{{ t("nav.main") }}">
+        <a class="tg-tab" href="/stats" aria-current="page"><svg class="tg-icon"><use href="#i-chart"/></svg>{{ t("tab.stats") }}</a>
+        <a class="tg-tab" href="/reading"><svg class="tg-icon"><use href="#i-book"/></svg>{{ t("tab.reading") }}</a>
+        <a class="tg-tab" href="/"><svg class="tg-icon"><use href="#i-home"/></svg>{{ t("tab.home") }}</a>
+        <a class="tg-tab" href="/vocabulary-search"><svg class="tg-icon"><use href="#i-search"/></svg>{{ t("tab.search") }}</a>
+        <a class="tg-tab" href="/add-vocabulary"><svg class="tg-icon"><use href="#i-plus"/></svg>{{ t("tab.add") }}</a>
     </nav>
 
     <script src="/static/study-log.js"></script>
@@ -206,12 +207,16 @@
             { id: "stations", name: "駅名", color: "var(--deck-cocoa)" }
         ];
 
+        function monthName(date) {
+            return date.toLocaleDateString(TANGO_LANG === "ja" ? "ja-JP" : "en-US", { month: "short" });
+        }
+
         function renderStreak() {
             const streak = TangoLog.streak();
-            document.getElementById("streak-value").textContent = `${streak.current}日連続`;
+            document.getElementById("streak-value").textContent = t("stats.streak", { n: streak.current });
             const parts = [];
-            if (streak.best > 0) parts.push(`最長 ${streak.best}日`);
-            parts.push(streak.studiedToday ? "今日はもう学習済み" : "今日はまだ学習していません");
+            if (streak.best > 0) parts.push(t("stats.best", { n: streak.best }));
+            parts.push(streak.studiedToday ? t("stats.today") : t("stats.notToday"));
             document.getElementById("streak-sub").textContent = parts.join(" · ");
         }
 
@@ -222,7 +227,7 @@
             today.setHours(0, 0, 0, 0);
             const monday = new Date(today);
             monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
-            const names = ["月", "火", "水", "木", "金", "土", "日"];
+            const names = t("stats.weekdays").split(",");
             const perDay = names.map(() => ({ right: 0, total: 0 }));
             answers.forEach(a => {
                 const day = Math.floor((a[0] - monday.getTime()) / 86400000);
@@ -249,10 +254,10 @@
                 column.querySelector(".week-fill").style.height = `${pct || 0}%`;
                 column.querySelector(".week-label").textContent = names[index];
                 bars.appendChild(column);
-                labels.push(`${names[index]} ${pct === null ? "なし" : pct + "%"}`);
+                labels.push(`${names[index]} ${pct === null ? t("mascot.none") : pct + "%"}`);
             });
-            bars.setAttribute("aria-label", `曜日ごとの正答率：${labels.join("、")}`);
-            document.getElementById("week-total").textContent = total ? `${Math.round(right / total * 100)}% · ${total}枚` : "まだ学習なし";
+            bars.setAttribute("aria-label", t("stats.weekA11y", { list: labels.join(", ") }));
+            document.getElementById("week-total").textContent = total ? t("stats.weekTotal", { pct: Math.round(right / total * 100), n: total }) : t("stats.none");
         }
 
         function renderHeatmap() {
@@ -283,15 +288,15 @@
                         if (count) studiedDays++;
                         const level = count === 0 ? 0 : count < 10 ? 1 : count < 25 ? 2 : count < 50 ? 3 : 4;
                         if (level) cell.classList.add(`l${level}`);
-                        cell.title = `${date.getMonth() + 1}/${date.getDate()}：${count}枚`;
+                        cell.title = t("stats.dayTitle", { m: date.getMonth() + 1, d: date.getDate(), n: count });
                     }
                     column.appendChild(cell);
                 }
                 map.appendChild(column);
             }
-            map.setAttribute("aria-label", `過去${weeks}週間で${studiedDays}日学習しました`);
+            map.setAttribute("aria-label", t("stats.heatA11y", { weeks, days: studiedDays }));
             document.getElementById("heat-range").textContent =
-                `${start.getMonth() + 1}月〜${today.getMonth() + 1}月`;
+                `${monthName(start)}–${monthName(today)}`;
         }
 
         async function renderDecks() {
@@ -313,7 +318,7 @@
                 row.querySelector(".deck-row-dot").style.background = deck.color;
                 row.querySelector(".deck-row-label").textContent = deck.name;
                 row.querySelector(".deck-bar span").style.background = deck.color;
-                row.querySelector(".deck-row-count").textContent = `${learned}語`;
+                row.querySelector(".deck-row-count").textContent = t("count.words", { n: learned });
                 row.querySelector(".deck-bar span").style.width = "0%";
                 rows.appendChild(row);
 
@@ -339,11 +344,11 @@
             if (!items.length) {
                 const empty = document.createElement("p");
                 empty.className = "empty";
-                empty.textContent = "苦手な単語はまだありません。よく間違える単語がここに集まります。";
+                empty.textContent = t("stats.weakEmpty");
                 box.appendChild(empty);
                 return;
             }
-            document.getElementById("weak-heading").textContent = `苦手な単語 · ${items.length}語`;
+            document.getElementById("weak-heading").textContent = `${t("stats.weak")} · ${t("count.words", { n: items.length })}`;
             items.slice(0, 12).forEach(item => {
                 const chip = document.createElement("span");
                 chip.className = "weak-word";
@@ -394,10 +399,10 @@
             if (!file) return;
             try {
                 const total = TangoLog.importJson(await file.text());
-                status.textContent = `読み込みました（合計${total}件の回答）。`;
+                status.textContent = t("stats.imported", { n: total });
                 renderAll();
             } catch (error) {
-                status.textContent = `読み込めませんでした：${error.message}`;
+                status.textContent = t("stats.importFailed", { detail: error.message });
             }
             event.target.value = "";
         });

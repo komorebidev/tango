@@ -184,7 +184,7 @@
 
     function importJson(text) {
         const incoming = JSON.parse(text);
-        if (!incoming || !Array.isArray(incoming.answers)) throw new Error("Tangoの記録ファイルではありません。");
+        if (!incoming || !Array.isArray(incoming.answers)) throw new Error(window.t ? t("log.notTango") : "Not a Tango progress file.");
         const log = read();
         const seen = new Set(log.answers.map(a => `${a[0]}|${a[1]}|${a[2]}`));
         incoming.answers.forEach(a => {
