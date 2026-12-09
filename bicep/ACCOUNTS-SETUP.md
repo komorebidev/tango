@@ -22,6 +22,15 @@
 
 `setup-accounts.ps1` = **Bicep redeploy → save secrets and sign-in values to Key Vault → restart the app.** It does **not** upload the app code; that only comes from GitHub Actions.
 
+**A Bicep redeploy never touches the app code.** It updates the existing resources in place (settings, sign-in, tables), so the running Tango stays exactly as it was. Your decks in Cosmos DB and progress in Blob are kept too.
+
+**The one exception: a brand-new web app.** If `tangoapp-<suffix>` (or the whole `tango-<suffix>` resource group) is deleted and the Bicep creates it again, it starts **empty**: you see Azure's default "your app service is up and running" page instead of Tango. To put the code back:
+
+1. If the whole resource group was deleted, first run `setup-github-deploy.ps1` again (GitHub's permission to deploy lived there).
+2. Repo on GitHub → **Actions** → **Deploy to Azure** → **Run workflow** (or push anything to `main`). It finds the new app by its `github-repo` tag, which the Bicep sets.
+
+(Deleting Cosmos DB loses the decks unless restored: see *Restoring decks* below.)
+
 **Order doesn't matter.** If the script runs first, the new code reads the new settings when its deploy finishes. If the code deploys first, the script's restart picks up the settings. The only catch: if both touch the web app at the same moment, one can fail with a *conflict* error. Then wait for the green tick in the repo's **Actions** tab and re-run the script.
 
 ## Quick reference (after the first setup)
