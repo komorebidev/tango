@@ -267,6 +267,36 @@ To reopen: the same command with `-SignupMode Open`. To add someone in invite-on
 | Strangers could sign up but only saw 招待されていません | The first version was invite-only, with no way to open it | Added `-SignupMode Open` / `InviteOnly` (open is the default). See *Quick reference* |
 | Worried the failed run lost the secrets | The old Bicep used to blank them | The secrets were saved to Key Vault; a re-run keeps them |
 
+## Checking the Cosmos DB backup
+
+Backups are automatic and continuous (free 7-day tier, set in `cosmos.bicep`). There is nothing to start or schedule; these checks just confirm it's working. Run in `pwsh` signed in to your normal Azure account (`$suffix` = the last 4 of your subscription ID, e.g. `d3c0`).
+
+**1. The backup mode is on:**
+
+```powershell
+az cosmosdb show -g "tango-$suffix" -n "tangocosmos-$suffix" --query "backupPolicy.{type:type, tier:continuousModeProperties.tier}" -o table
+```
+
+You want `Continuous` and `Continuous7Days`.
+
+**2. How far back you can restore** (the 7-day window):
+
+```powershell
+az cosmosdb restorable-database-account list --account-name "tangocosmos-$suffix" --query "[].{created:creationTime, oldest:oldestRestorableTime}" -o table
+```
+
+`oldest` is the earliest time you can restore to (UTC). It moves forward every day once the account is older than 7 days.
+
+**3. The latest moment that is safely backed up, per table** (`users`, `decks`, `words`):
+
+```powershell
+az cosmosdb table retrieve-latest-backup-time -g "tango-$suffix" -a "tangocosmos-$suffix" -n words -l japaneast
+```
+
+The time is UTC (Japan = UTC + 9). It is normally within a few minutes of now. A date in 1970 means that table has new data that hasn't been backed up yet; check again in a few minutes.
+
+**In the portal:** **tangocosmos-<suffix>** → **Settings** → **Backup & Restore** (or **Point In Time Restore**) shows the backup policy and the time range you can restore from.
+
 ## Restoring decks (Cosmos DB backup)
 
 Azure portal → **tangocosmos-<suffix>** → **Point In Time Restore** → pick a time in the last 7 days → restore into a new account. Then set the web app setting `COSMOS_TABLE_ENDPOINT` to the new account's Table endpoint and give the app's identity the *Cosmos DB Built-in Data Contributor* role on it (same as `cosmos.bicep`).
