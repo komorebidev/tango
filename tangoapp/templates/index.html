@@ -1839,6 +1839,21 @@
             letter-spacing: 0.08em;
             animation: splash-fade .6s ease .8s both;
         }
+        .splash-greet {
+            position: absolute;
+            top: calc(64px + env(safe-area-inset-top, 0px));
+            left: var(--space-4, 16px);
+            right: var(--space-4, 16px);
+            margin: 0;
+            text-align: center;
+            font-family: var(--font-jp);
+            font-size: 20px;
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            animation: splash-fade .6s ease .5s both;
+        }
         @keyframes splash-ink { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
         @keyframes splash-fade { from { opacity: 0; } to { opacity: .9; } }
     </style>
@@ -1850,6 +1865,7 @@
         <div class="splash-kanji"><span>単</span><span>語</span></div>
         <p class="splash-reading">たんご</p>
         <p class="splash-name">Tango</p>
+        {% if given_name %}<p class="splash-greet" id="splash-greet" data-name="{{ given_name }}"></p>{% endif %}
     </div>
     <script>
         (function () {
@@ -1858,6 +1874,13 @@
             try { seen = sessionStorage.getItem("tango-splash-seen") === "1"; } catch (e) {}
             if (seen) { splash.remove(); return; }
             try { sessionStorage.setItem("tango-splash-seen", "1"); } catch (e) {}
+            // First name from the External ID account (given_name claim), greeted by time of day.
+            const greet = document.getElementById("splash-greet");
+            if (greet && greet.dataset.name) {
+                const hour = new Date().getHours();
+                const word = hour >= 4 && hour < 11 ? "おはよう" : hour >= 11 && hour < 18 ? "こんにちは" : "こんばんは";
+                greet.textContent = word + "、" + greet.dataset.name + "さん";
+            }
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             function leave() {
                 if (!splash.isConnected || splash.classList.contains("is-leaving")) return;

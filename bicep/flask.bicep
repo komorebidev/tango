@@ -162,6 +162,8 @@ resource webAppAuth 'Microsoft.Web/sites/config@2024-04-01' = {
           ]
         }
         login: {
+          // 'profile' + the given_name optional claim on the app registration = first name for the splash.
+          // 'email' + the email optional claim = the allowed-list check.
           loginParameters: [
             'scope=openid profile email offline_access'
           ]

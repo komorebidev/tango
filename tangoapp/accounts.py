@@ -87,7 +87,10 @@ def _decode_principal(header_value):
 
 
 def current_user():
-    """The signed-in person as {"id", "email"}, or None."""
+    """The signed-in person as {"id", "email", "given_name"}, or None.
+
+    given_name is the first name saved on the account in the External ID tenant
+    (optional claim on the ID token). It is "" when the account has none."""
     if "tango_user" in g:
         return g.tango_user
     user = None
@@ -107,12 +110,25 @@ def current_user():
             or claims.get("preferred_username")
             or request.headers.get("X-MS-CLIENT-PRINCIPAL-NAME", "")
         )
+        given_name = (
+            claims.get("given_name")
+            or claims.get("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname")
+            or ""
+        )
         if user_id:
-            user = {"id": _safe_key(user_id), "email": str(email or "").strip().lower()}
+            user = {"id": _safe_key(user_id), "email": str(email or "").strip().lower(),
+                    "given_name": _clean_name(given_name)}
     elif DEV_USER_EMAIL:
-        user = {"id": "dev-" + hashlib.sha1(DEV_USER_EMAIL.encode()).hexdigest()[:16], "email": DEV_USER_EMAIL}
+        user = {"id": "dev-" + hashlib.sha1(DEV_USER_EMAIL.encode()).hexdigest()[:16], "email": DEV_USER_EMAIL,
+                "given_name": _clean_name(os.getenv("DEV_USER_GIVEN_NAME", ""))}
     g.tango_user = user
     return user
+
+
+def _clean_name(value):
+    # One line, no control characters, short enough for the splash.
+    name = re.sub(r"[\x00-\x1f\x7f]", "", str(value or "")).strip()
+    return name[:40]
 
 
 def is_allowed(user):
@@ -629,6 +645,7 @@ def api_me():
         "allowed": True,
         "id": user["id"],
         "email": user["email"],
+        "givenName": user.get("given_name", ""),
         "owner": is_owner(user),
         "decks": list_decks(user["id"], with_counts=True),
     })
@@ -658,6 +675,7 @@ def api_health_whoami():
         "sign_in": True,
         "signed_in": user is not None,
         "email": (user or {}).get("email", ""),
+        "given_name": (user or {}).get("given_name", ""),
         "allowed": is_allowed(user),
         "claim_types": sorted(claims.keys()),
     })
@@ -836,4 +854,9 @@ def init_app(app, legacy_reader):
 
     @app.context_processor
     def accounts_context():
-        return {"accounts_enabled": ACCOUNTS_ENABLED}
+        given_name = ""
+        if ACCOUNTS_ENABLED:
+            user = current_user()
+            if user and is_allowed(user):
+                given_name = user.get("given_name", "")
+        return {"accounts_enabled": ACCOUNTS_ENABLED, "given_name": given_name}

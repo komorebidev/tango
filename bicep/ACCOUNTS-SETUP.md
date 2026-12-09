@@ -31,14 +31,15 @@ You need: about 30 minutes, the Azure portal, and Azure Cloud Shell (PowerShell)
 5. In that app registration:
    - **Authentication** → under *Implicit grant and hybrid flows* tick **ID tokens** → **Save**.
    - **Certificates & secrets**: skip for now (no client secret, see the ⚠️ FUTURE WORK note at the top).
-   - **Token configuration** → **Add optional claim** → **ID** → tick **email** → **Add** (tick the Graph permission box if asked). Tango needs the email to check the allowed list.
+   - **Token configuration** → **Add optional claim** → **ID** → tick **email** and **given_name** → **Add** (tick the Graph permission box if asked). Tango needs the email to check the allowed list, and shows the first name on the splash (おかえり、〇〇さん).
    - **Overview** → **Endpoints** → copy **OpenID Connect metadata document**, and delete `/.well-known/openid-configuration` from the end. That is the **Issuer URL**. It looks like `https://tangousers.ciamlogin.com/<tenant-id>/v2.0`.
 6. **Entra ID** → **External Identities** → **User flows** → **New user flow**
    - Name: `signin-email`
    - Identity providers: **Email one-time passcode** only
-   - User attributes: **Email Address**
+   - User attributes: **Email Address** and **Given Name** (sign-up asks for the first name once)
    - **Create**, then open the flow → **Applications** → **Add application** → **Tango** → **Select**.
-7. Optional: **Company branding** → add the Tango icon and pink background colour so the sign-in page looks like Tango.
+7. **First names live here, not in Tango.** People who signed up before you ticked Given Name have none: **Entra ID** → **Users** → pick the person → **Edit properties** → **First name** → **Save**. They see it after their next sign-in. No name = the normal splash.
+8. Optional: **Company branding** → add the Tango icon and pink background colour so the sign-in page looks like Tango.
 
 ## 2. Get the repo into Cloud Shell
 
@@ -80,7 +81,7 @@ Notes:
    If `storage_ok` is false, wait 5 minutes (new permissions take time) and reload.
 2. Open Tango on your iPhone Home Screen app → **メールでログイン** → enter your email → enter the 6-digit code from Mail.
 3. The first time **you** (the owner) sign in, your four decks are copied from GitHub into your account, and this device's streaks and history are moved into your account.
-4. If you see 招待されていません, open `/api/health/whoami` while signed in: it shows the email Tango received. If it's empty, check the **email** optional claim in step 1.5.
+4. If you see 招待されていません, open `/api/health/whoami` while signed in: it shows the email Tango received. If it's empty, check the **email** optional claim in step 1.5. `given_name` there is the name on the splash; if it's empty, check the **given_name** claim and the person's First name (step 1.7).
 5. Sign in on the iPad and in Safari too. Their history is merged in.
 
 ## 5. Optional: close sign-up
