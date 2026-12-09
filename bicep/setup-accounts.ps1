@@ -114,7 +114,9 @@ az deployment sub create `
         authUseClientSecret=$useSecret `
         adminPrincipalId=$me `
     --output none
-Write-Host "Deployed."
+$deployOk = ($LASTEXITCODE -eq 0)
+if ($deployOk) { Write-Host "Deployed." }
+else { Write-Host "Deployment FAILED (see the error above). Saving secrets to Key Vault anyway so nothing is lost..." -ForegroundColor Red }
 
 # 4. Secrets into Key Vault (new permissions can take a minute or two to apply: retry).
 foreach ($key in $secrets.Keys) {
@@ -134,6 +136,11 @@ foreach ($key in $secrets.Keys) {
     }
     if ($saved) { Write-Host "  saved $key in Key Vault" }
     else { Write-Host "  could not save $key yet: run this script again in a few minutes" -ForegroundColor Yellow }
+}
+
+if (-not $deployOk) {
+    Write-Host "Stopped before restarting the app. Fix the error above, then run this script again (it is safe to re-run)." -ForegroundColor Red
+    exit 1
 }
 
 # 5. Restart so the app reads the secrets from Key Vault.

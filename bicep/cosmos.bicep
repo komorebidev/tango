@@ -73,7 +73,8 @@ resource wordsTable 'Microsoft.DocumentDB/databaseAccounts/tables@2024-05-15' = 
   }
 }
 
-resource appDataAccess 'Microsoft.DocumentDB/databaseAccounts/tableRoleAssignments@2023-04-15' = {
+// Table RBAC needs a preview API newer than 2024-08-15 (2023-04-15 is rejected with BadRequest).
+resource appDataAccess 'Microsoft.DocumentDB/databaseAccounts/tableRoleAssignments@2024-12-01-preview' = {
   parent: account
   name: guid(account.id, webAppPrincipalId, dataContributorRoleId)
   properties: {
