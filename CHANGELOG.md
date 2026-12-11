@@ -9,6 +9,17 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-11 · Prompt log and handover
+
+- **Idea:** Work is moving from a Claude chat to Claude Code, and the app should stay easy to maintain.
+- **Asked for:** A handover document, a file with one line for every prompt and what Claude did, kept up for every change, and the same habit in every repo. Save the test scripts so nothing is lost, and push.
+- **Changed:**
+  - **`PROMPTS.md`:** every prompt from this chat so far, one line each.
+  - **`HANDOVER.md`:** IDs, how deploys work, rules that are easy to miss, the mode-change pick that's waiting, parked ideas, and the text for a rule that applies to every repo.
+  - **`CLAUDE.md`:** new rules to log every prompt and keep the handover current. README and `LEARNINGS.md` mention both.
+  - **`dev/`:** everything from the chat workspace that wasn't in the repo: test servers and suites, test accounts, every mockup and screenshot, the language-file and station builders, design system copies, and the `app-build-learnings` skill. Changes in `dev/` don't deploy.
+  - **`CLAUDE.md`** tells any new session to read `HANDOVER.md` first.
+
 ## 2026-12-09 · Server answers several requests at once; learnings file
 
 - **Idea:** After checking why Tango sometimes feels slow (it's start-ups after deploys and sleep, not the code), the question was whether more threads would help with one user, and whether more users use more memory.

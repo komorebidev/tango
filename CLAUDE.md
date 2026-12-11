@@ -2,8 +2,11 @@
 
 House rules from the owner. Follow them on every request.
 
+**New session or new tool? Read `HANDOVER.md` first.** It has the IDs, where things stand, what's waiting on the owner and where every file lives.
+
 ## Every request
 
+- **Log the prompt.** Add one line to `PROMPTS.md` under today's date for every prompt, questions included: `what was asked → what Claude did` ("→ explained …", or say nothing changed). Commit it with the next push.
 - **Update the documentation every time.** Change the docs a request affects as part of that request, without being asked:
   - `README.md` (very short, simple wording)
   - `bicep/ACCOUNTS-SETUP.md` and `bicep/README.md` for anything about Azure or accounts
@@ -15,11 +18,15 @@ House rules from the owner. Follow them on every request.
 - **Don't add properties to `stations.json`.**
 - **Interface text goes in both language files.** Never write text directly into a page or script: add a key to `tangoapp/i18n/ja.json` and `tangoapp/i18n/en.json`, then use `{{ t("key") }}` (templates), `t("key")` (scripts) or `t("key")` from `i18n` (Python). English plurals use `"1 word|{n} words"`. Japanese phones get Japanese; everything else gets English. AI hints and explanations, deck content and station names stay Japanese. Check that both languages fit without scrolling.
 
+## Moving between tools
+
+- `HANDOVER.md` describes where things stand (IDs, what's waiting on the owner, parked ideas). Update it when that changes.
+
 ## Every push
 
 - Push straight to `main` (no branches). Ask before pushing unless the owner says "push".
 - **Add an entry to `CHANGELOG.md` in the same push**, at the top: date and title, then **Idea / Asked for / Changed** in a few plain lines.
 - Before committing, restore `tangoapp/__pycache__/` and `tangoapp/visits.json` (`git checkout -- …`).
 - `bicep/main.bicep`, `bicep/blob.bicep` and `bicep/README.md` use CRLF line endings. Keep them that way.
-- Root `*.md` and `*.json` changes don't trigger a deploy. Everything else deploys the app through GitHub Actions.
+- Root `*.md` and `*.json` changes, and anything in `dev/`, don't trigger a deploy. Everything else deploys the app through GitHub Actions.
 - Bicep and Azure settings are deployed only by `bicep/setup-accounts.ps1`, which the owner runs. Never deploy `main.bicep` any other way.

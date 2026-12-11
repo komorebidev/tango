@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Neko mascot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&amp;family=Noto+Sans+JP:wght@400;700;900&amp;display=swap">
+<style>
+body{margin:0}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(1.02,.98)}}
+@media (prefers-reduced-motion: reduce){.bob{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 560px; box-sizing: border-box; padding: 24px 20px; background: #FFFFFF; color: #1F1A1C; font-family: 'Inter Tight', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div><h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">ねこ</h1><p style="margin: 0; font-size: 13px; color: #6B5A5E">Neko</p></div>
+    
+  </div>
+  <div style="height: 236px; border-radius: 24px; background: #FFF5F5; display: flex; align-items: center; justify-content: center">
+    <div class="bob"><svg width="220" height="220" viewBox="0 0 200 200" role="img" aria-label="ねこ：うれしい"><path d="M46 84 L54 38 L88 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M154 84 L146 38 L112 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M56 74 L59 50 L77 64Z" fill="#F7C9D1"/><path d="M144 74 L141 50 L123 64Z" fill="#F7C9D1"/><ellipse cx="100" cy="118" rx="68" ry="56" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M80 76 q6 8 0 16 M100 72 v18 M120 76 q-6 8 0 16" stroke="#D9B8C0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 122 h22 M36 132 h20 M144 122 h22 M144 132 h20" stroke="#3A2E31" stroke-width="2" stroke-linecap="round"/><path d="M72 116 Q78 108 84 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><path d="M116 116 Q122 108 128 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="69" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="131" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><path d="M94 127 Q97 132 100 128 Q103 132 106 127" fill="none" stroke="#3A2E31" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div style="display: flex; gap: 8px">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 10px; border-radius: 18px; background: #FFF5F5">
+        <svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="ねこ：やったね"><path d="M46 84 L54 38 L88 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M154 84 L146 38 L112 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M56 74 L59 50 L77 64Z" fill="#F7C9D1"/><path d="M144 74 L141 50 L123 64Z" fill="#F7C9D1"/><ellipse cx="100" cy="118" rx="68" ry="56" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M80 76 q6 8 0 16 M100 72 v18 M120 76 q-6 8 0 16" stroke="#D9B8C0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 122 h22 M36 132 h20 M144 122 h22 M144 132 h20" stroke="#3A2E31" stroke-width="2" stroke-linecap="round"/><path d="M72 116 Q78 108 84 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><path d="M116 116 Q122 108 128 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="69" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="131" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><path d="M93 126 Q100 138 107 126 Z" fill="#E0707F" stroke="#3A2E31" stroke-width="2.6" stroke-linejoin="round"/><path d="M168 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F5C542"/><path d="M32 46 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F2A7B4"/></svg>
+        <span style="font-size: 12px; font-weight: 600; color: #6B5A5E">やったね</span>
+      </div>      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 10px; border-radius: 18px; background: #FFF5F5">
+        <svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="ねこ：がんばろ"><path d="M46 84 L54 38 L88 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M154 84 L146 38 L112 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M56 74 L59 50 L77 64Z" fill="#F7C9D1"/><path d="M144 74 L141 50 L123 64Z" fill="#F7C9D1"/><ellipse cx="100" cy="118" rx="68" ry="56" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M80 76 q6 8 0 16 M100 72 v18 M120 76 q-6 8 0 16" stroke="#D9B8C0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 122 h22 M36 132 h20 M144 122 h22 M144 132 h20" stroke="#3A2E31" stroke-width="2" stroke-linecap="round"/><circle cx="78" cy="114" r="4.5" fill="#3A2E31"/><circle cx="79.6" cy="112.2" r="1.5" fill="#FFFFFF"/><circle cx="122" cy="114" r="4.5" fill="#3A2E31"/><circle cx="123.6" cy="112.2" r="1.5" fill="#FFFFFF"/><ellipse cx="69" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="131" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><path d="M95 128 Q100 133 105 128" fill="none" stroke="#3A2E31" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 600; color: #6B5A5E">がんばろ</span>
+      </div>      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 10px; border-radius: 18px; background: #FFF5F5">
+        <svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="ねこ：おねむ"><path d="M46 84 L54 38 L88 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M154 84 L146 38 L112 64Z" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M56 74 L59 50 L77 64Z" fill="#F7C9D1"/><path d="M144 74 L141 50 L123 64Z" fill="#F7C9D1"/><ellipse cx="100" cy="118" rx="68" ry="56" fill="#F6F1F2" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M80 76 q6 8 0 16 M100 72 v18 M120 76 q-6 8 0 16" stroke="#D9B8C0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 122 h22 M36 132 h20 M144 122 h22 M144 132 h20" stroke="#3A2E31" stroke-width="2" stroke-linecap="round"/><path d="M72 115 Q78 119 84 115" fill="none" stroke="#3A2E31" stroke-width="3" stroke-linecap="round"/><path d="M116 115 Q122 119 128 115" fill="none" stroke="#3A2E31" stroke-width="3" stroke-linecap="round"/><ellipse cx="69" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="131" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="100" cy="129" rx="3" ry="2.4" fill="none" stroke="#3A2E31" stroke-width="2.4"/><text x="162" y="48" font-family="Inter Tight, sans-serif" font-size="20" font-weight="700" fill="#8D7A7F">z</text><text x="176" y="34" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700" fill="#8D7A7F">z</text></svg>
+        <span style="font-size: 12px; font-weight: 600; color: #6B5A5E">おねむ</span>
+      </div>
+  </div>
+  <p style="margin: 0; font-size: 14px; line-height: 21px; color: #3A2E31">まるい白ねこ。オフライン時は丸まって寝る。</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

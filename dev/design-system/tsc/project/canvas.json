@@ -1,0 +1,935 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T05:20:00Z"
+ },
+ "title": "Tango splash screen + study screen",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "study",
+   "name": "Splash & study screen"
+  },
+  {
+   "id": "next",
+   "name": "Next features"
+  },
+  {
+   "id": "mascot",
+   "name": "Mascot ideas"
+  },
+  {
+   "id": "palette",
+   "name": "Colour options"
+  },
+  {
+   "id": "loading",
+   "name": "Home loading"
+  },
+  {
+   "id": "round2",
+   "name": "Settings, goal, quiz, seasons, stations"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Splash A · Icon + deck dots",
+   "radius": 44
+  },
+  "SplashFan.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Splash B · Deck fans open",
+   "radius": 44
+  },
+  "SplashKanji.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Splash C · 単語 type-led",
+   "radius": 44
+  },
+  "SplashFlip.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Splash D · Card flips to Tango",
+   "radius": 44
+  },
+  "StudyType.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Study 1 · Typing the reading (try it)",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "StudyCorrect.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Study 2 · Correct → card flips",
+   "radius": 44
+  },
+  "StudyWrong.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Study 3 · Wrong → difference shown",
+   "radius": 44
+  },
+  "StudySwipe.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Study 4 · Swipe right = 覚えた",
+   "radius": 44
+  },
+  "EnterA.dc.html": {
+   "x": 0,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Enter A · Key-cap hint under the tiles",
+   "radius": 44
+  },
+  "EnterB.dc.html": {
+   "x": 470,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Enter B · Check button while typing",
+   "radius": 44
+  },
+  "EnterC.dc.html": {
+   "x": 940,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Enter C · Return button at the end of the tiles",
+   "radius": 44
+  },
+  "EnterD.dc.html": {
+   "x": 1410,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Enter D · Point at the keyboard's 改行 key",
+   "radius": 44
+  },
+  "MissA.dc.html": {
+   "x": 0,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Missed A · Strip above the next card",
+   "radius": 44
+  },
+  "MissB.dc.html": {
+   "x": 470,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Missed B · Last card docks in the corner",
+   "radius": 44
+  },
+  "MissC.dc.html": {
+   "x": 940,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Missed C · Small pill under the tiles",
+   "radius": 44
+  },
+  "MissD.dc.html": {
+   "x": 1410,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Missed D · Tap the strip → full answer",
+   "radius": 44
+  },
+  "ModePick.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mode A · Pick a mode before the size",
+   "radius": 44,
+   "page": "next"
+  },
+  "RandomSlot.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Random A · Slot reel lands on a mode",
+   "radius": 44,
+   "page": "next"
+  },
+  "RandomCards.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Random B · Three cards shuffle, one flips",
+   "radius": 44,
+   "page": "next"
+  },
+  "RandomDots.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Random C · Deck dots spin and settle",
+   "radius": 44,
+   "page": "next"
+  },
+  "RevMeaning.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Reverse · 意味から: English → type the reading",
+   "radius": 44,
+   "page": "next"
+  },
+  "RevKanji.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Reverse · 漢字: reading → pick the kanji",
+   "radius": 44,
+   "page": "next"
+  },
+  "RevKanjiResult.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Reverse · 漢字: answer picked",
+   "radius": 44,
+   "page": "next"
+  },
+  "RepeatQueued.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Repeat · Missed card is queued",
+   "radius": 44,
+   "page": "next"
+  },
+  "RepeatBack.dc.html": {
+   "x": 1880,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Repeat · It comes back a few cards later",
+   "radius": 44,
+   "page": "next"
+  },
+  "SummaryRing.dc.html": {
+   "x": 0,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Summary A · Accuracy ring + missed words",
+   "radius": 44,
+   "page": "next"
+  },
+  "SummaryCards.dc.html": {
+   "x": 470,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Summary B · Missed words as a card stack",
+   "radius": 44,
+   "page": "next"
+  },
+  "StatsA.dc.html": {
+   "x": 940,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Stats A · Streak, heatmap, decks",
+   "radius": 44,
+   "page": "next"
+  },
+  "StatsB.dc.html": {
+   "x": 1410,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Stats B · Week view + 苦手 list",
+   "radius": 44,
+   "page": "next"
+  },
+  "HomeStreak.dc.html": {
+   "x": 1880,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Home · Streak + 苦手 deck",
+   "radius": 44,
+   "page": "next"
+  },
+  "OfflineHome.dc.html": {
+   "x": 0,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Offline · Banner + what still works",
+   "radius": 44,
+   "page": "next"
+  },
+  "OfflineStudy.dc.html": {
+   "x": 470,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Offline · AI button explains itself",
+   "radius": 44,
+   "page": "next"
+  },
+  "MascotBunny.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 560,
+   "title": "Mochi bunny",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotTanuki.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 560,
+   "title": "Study tanuki",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotShiba.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 560,
+   "title": "Shiba pup",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotOwl.dc.html": {
+   "x": 0,
+   "y": 680,
+   "w": 390,
+   "h": 560,
+   "title": "Owl chick",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotHamster.dc.html": {
+   "x": 470,
+   "y": 680,
+   "w": 390,
+   "h": 560,
+   "title": "Hamster",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotNeko.dc.html": {
+   "x": 940,
+   "y": 680,
+   "w": 390,
+   "h": 560,
+   "title": "Neko",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotMochi.dc.html": {
+   "x": 0,
+   "y": 1660,
+   "w": 390,
+   "h": 560,
+   "title": "Sakura mochi",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotPetal.dc.html": {
+   "x": 470,
+   "y": 1660,
+   "w": 390,
+   "h": 560,
+   "title": "Petal sprite",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "MascotCard.dc.html": {
+   "x": 940,
+   "y": 1660,
+   "w": 390,
+   "h": 560,
+   "title": "Card-chan",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "PickSheet.dc.html": {
+   "x": 0,
+   "y": 2640,
+   "w": 390,
+   "h": 844,
+   "title": "Mascot picker A · Bottom sheet (from 記録)",
+   "radius": 44,
+   "page": "mascot"
+  },
+  "PickPage.dc.html": {
+   "x": 470,
+   "y": 2640,
+   "w": 390,
+   "h": 844,
+   "title": "Mascot picker B · Settings page with preview",
+   "radius": 44,
+   "page": "mascot"
+  },
+  "SumMascotHi.dc.html": {
+   "x": 940,
+   "y": 2640,
+   "w": 390,
+   "h": 844,
+   "title": "Summary with mascot · good score",
+   "radius": 44,
+   "page": "mascot"
+  },
+  "SumMascotLo.dc.html": {
+   "x": 1410,
+   "y": 2640,
+   "w": 390,
+   "h": 844,
+   "title": "Summary with mascot · low score, other mascot",
+   "radius": 44,
+   "page": "mascot"
+  },
+  "OwlColors.dc.html": {
+   "x": 1880,
+   "y": 2640,
+   "w": 900,
+   "h": 770,
+   "title": "Owl colour options",
+   "radius": 24,
+   "page": "mascot"
+  },
+  "HomeWordA.dc.html": {
+   "x": 0,
+   "y": 3904,
+   "w": 390,
+   "h": 844,
+   "title": "Home · Mascot says today's word",
+   "radius": 44,
+   "page": "mascot"
+  },
+  "HomeWordB.dc.html": {
+   "x": 470,
+   "y": 3904,
+   "w": 390,
+   "h": 844,
+   "title": "Home · Word card with mascot peeking (tap to reveal)",
+   "radius": 44,
+   "page": "mascot"
+  },
+  "PalCurrent.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "いまの配色 · Current",
+   "radius": 44,
+   "page": "palette"
+  },
+  "PalHojicha.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "ほうじ茶 · Hojicha",
+   "radius": 44,
+   "page": "palette"
+  },
+  "PalTerracotta.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "テラコッタ · Terracotta",
+   "radius": 44,
+   "page": "palette"
+  },
+  "PalPersimmon.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "かき · Autumn persimmon",
+   "radius": 44,
+   "page": "palette"
+  },
+  "PalRosewood.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "ローズウッド · Dusty rose",
+   "radius": 44,
+   "page": "palette"
+  },
+  "LoadSkeleton.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Load A · Reserved spot with a shimmer",
+   "radius": 44,
+   "page": "loading"
+  },
+  "LoadThinking.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Load B · Mascot thinks, then the word pops in",
+   "radius": 44,
+   "page": "loading"
+  },
+  "LoadStagger.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Load C · Everything rises in together",
+   "radius": 44,
+   "page": "loading"
+  },
+  "LoadSplash.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Load D · Splash waits for the word (first open only)",
+   "radius": 44,
+   "page": "loading"
+  },
+  "MascotIdle.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 900,
+   "h": 640,
+   "title": "Mascot idle animations",
+   "radius": 24,
+   "page": "loading",
+   "is_interactive": true
+  },
+  "SetList.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Settings A · Grouped list",
+   "radius": 44,
+   "page": "round2"
+  },
+  "SetCards.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Settings B · Mascot up top, cards below",
+   "radius": 44,
+   "page": "round2"
+  },
+  "GoalAround.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Goal A · Ring around the mascot",
+   "radius": 44,
+   "page": "round2"
+  },
+  "GoalHeader.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Goal B · Small ring in the header",
+   "radius": 44,
+   "page": "round2"
+  },
+  "GoalBar.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Goal C · Thin bar under the bubble",
+   "radius": 44,
+   "page": "round2"
+  },
+  "GoalDone.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Goal A · Goal reached",
+   "radius": 44,
+   "page": "round2"
+  },
+  "QuizHidden.dc.html": {
+   "x": 0,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Mini quiz A · Word only, tap to reveal",
+   "radius": 44,
+   "page": "round2"
+  },
+  "QuizRevealed.dc.html": {
+   "x": 470,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Mini quiz A · After the tap",
+   "radius": 44,
+   "page": "round2"
+  },
+  "QuizChoices.dc.html": {
+   "x": 940,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Mini quiz B · Pick the meaning (3 choices)",
+   "radius": 44,
+   "page": "round2"
+  },
+  "SeasonHomeA.dc.html": {
+   "x": 0,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Seasons A · Accessory only (spring)",
+   "radius": 44,
+   "page": "round2"
+  },
+  "SeasonHomeB.dc.html": {
+   "x": 470,
+   "y": 3792,
+   "w": 390,
+   "h": 844,
+   "title": "Seasons B · Accessory + a few falling petals",
+   "radius": 44,
+   "page": "round2"
+  },
+  "SeasonSheet.dc.html": {
+   "x": 940,
+   "y": 3792,
+   "w": 1100,
+   "h": 500,
+   "title": "Seasons · all four, four mascots",
+   "radius": 24,
+   "page": "round2"
+  },
+  "StaRing.dc.html": {
+   "x": 0,
+   "y": 5056,
+   "w": 390,
+   "h": 844,
+   "title": "Stations A · Round badges like station signs",
+   "radius": 44,
+   "page": "round2"
+  },
+  "StaPill.dc.html": {
+   "x": 470,
+   "y": 5056,
+   "w": 390,
+   "h": 844,
+   "title": "Stations B · Compact pill badges",
+   "radius": 44,
+   "page": "round2"
+  },
+  "StaLines.dc.html": {
+   "x": 940,
+   "y": 5056,
+   "w": 390,
+   "h": 844,
+   "title": "Stations · Pick a line, then how to study",
+   "radius": 44,
+   "page": "round2"
+  },
+  "StaNext.dc.html": {
+   "x": 1410,
+   "y": 5056,
+   "w": 390,
+   "h": 844,
+   "title": "Stations · 次の駅クイズ",
+   "radius": 44,
+   "page": "round2"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "SplashFan.dc.html",
+  "SplashKanji.dc.html",
+  "SplashFlip.dc.html",
+  "StudyType.dc.html",
+  "StudyCorrect.dc.html",
+  "StudyWrong.dc.html",
+  "StudySwipe.dc.html",
+  "EnterA.dc.html",
+  "EnterB.dc.html",
+  "EnterC.dc.html",
+  "EnterD.dc.html",
+  "MissA.dc.html",
+  "MissB.dc.html",
+  "MissC.dc.html",
+  "MissD.dc.html",
+  "ModePick.dc.html",
+  "RandomSlot.dc.html",
+  "RandomCards.dc.html",
+  "RandomDots.dc.html",
+  "RevMeaning.dc.html",
+  "RevKanji.dc.html",
+  "RevKanjiResult.dc.html",
+  "RepeatQueued.dc.html",
+  "RepeatBack.dc.html",
+  "SummaryRing.dc.html",
+  "SummaryCards.dc.html",
+  "StatsA.dc.html",
+  "StatsB.dc.html",
+  "HomeStreak.dc.html",
+  "OfflineHome.dc.html",
+  "OfflineStudy.dc.html",
+  "MascotBunny.dc.html",
+  "MascotTanuki.dc.html",
+  "MascotShiba.dc.html",
+  "MascotOwl.dc.html",
+  "MascotHamster.dc.html",
+  "MascotNeko.dc.html",
+  "MascotMochi.dc.html",
+  "MascotPetal.dc.html",
+  "MascotCard.dc.html",
+  "PickSheet.dc.html",
+  "PickPage.dc.html",
+  "SumMascotHi.dc.html",
+  "SumMascotLo.dc.html",
+  "OwlColors.dc.html",
+  "HomeWordA.dc.html",
+  "HomeWordB.dc.html",
+  "PalCurrent.dc.html",
+  "PalHojicha.dc.html",
+  "PalTerracotta.dc.html",
+  "PalPersimmon.dc.html",
+  "PalRosewood.dc.html",
+  "LoadSkeleton.dc.html",
+  "LoadThinking.dc.html",
+  "LoadStagger.dc.html",
+  "LoadSplash.dc.html",
+  "MascotIdle.dc.html",
+  "SetList.dc.html",
+  "SetCards.dc.html",
+  "GoalAround.dc.html",
+  "GoalHeader.dc.html",
+  "GoalBar.dc.html",
+  "GoalDone.dc.html",
+  "QuizHidden.dc.html",
+  "QuizRevealed.dc.html",
+  "QuizChoices.dc.html",
+  "SeasonHomeA.dc.html",
+  "SeasonHomeB.dc.html",
+  "SeasonSheet.dc.html",
+  "StaRing.dc.html",
+  "StaPill.dc.html",
+  "StaLines.dc.html",
+  "StaNext.dc.html"
+ ],
+ "notes": {
+  "splash": {
+   "x": 0,
+   "y": -300,
+   "text": "Splash screen candidates",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "study": {
+   "x": 0,
+   "y": 964,
+   "text": "Focused study screen",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "enter": {
+   "x": 0,
+   "y": 2228,
+   "text": "Making Enter clear (keyboard open)",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "missed": {
+   "x": 0,
+   "y": 3492,
+   "text": "After swiping left: answer on the next card",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "next0": {
+   "x": 0,
+   "y": -300,
+   "text": "Modes + random pick animation",
+   "kind": "title1",
+   "maxW": 2300,
+   "page": "next"
+  },
+  "next1": {
+   "x": 0,
+   "y": 964,
+   "text": "Reverse cards + short-term repetition",
+   "kind": "title1",
+   "maxW": 2300,
+   "page": "next"
+  },
+  "next2": {
+   "x": 0,
+   "y": 2228,
+   "text": "Summary, stats, streaks, 苦手",
+   "kind": "title1",
+   "maxW": 2300,
+   "page": "next"
+  },
+  "next3": {
+   "x": 0,
+   "y": 3492,
+   "text": "Offline mode",
+   "kind": "title1",
+   "maxW": 2300,
+   "page": "next"
+  },
+  "mascot0": {
+   "x": 0,
+   "y": -300,
+   "text": "Animal mascots",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "mascot"
+  },
+  "mascot2": {
+   "x": 0,
+   "y": 1360,
+   "text": "Not animals (first ideas)",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "mascot"
+  },
+  "picker": {
+   "x": 0,
+   "y": 2340,
+   "text": "Mascot picker + summary",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "mascot"
+  },
+  "homeword": {
+   "x": 0,
+   "y": 3604,
+   "text": "Home: mascot + today's word",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "mascot"
+  },
+  "palette": {
+   "x": 0,
+   "y": -300,
+   "text": "Warm earth palettes (sakura stays)",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "palette"
+  },
+  "palette-rules": {
+   "x": 2350,
+   "y": 0,
+   "w": 360,
+   "text": "How these follow the rules\n\n• Every deck colour keeps its text at 4.5:1 or more (WCAG AA). The number on each swatch is that contrast.\n• Neighbouring decks in the stack differ in lightness, not just hue, so they stay distinct for colour-blind eyes.\n• 正解 (green) and まちがい (red-brown) also differ in lightness, and wrong answers keep their border + shake, never colour alone.\n• Sakura stays the brand colour; the deck colours sit near it in warmth so nothing clashes.\n• Background, text and surface colours are unchanged, so dark mode keeps working.",
+   "fill": "orange",
+   "size": "s",
+   "page": "palette"
+  },
+  "loading": {
+   "x": 0,
+   "y": -300,
+   "text": "Home: hiding the late word",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "loading"
+  },
+  "r2-0": {
+   "x": 0,
+   "y": -300,
+   "text": "Settings (sound volume lives here)",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "round2"
+  },
+  "r2-1": {
+   "x": 0,
+   "y": 964,
+   "text": "Daily goal ring",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "round2"
+  },
+  "r2-2": {
+   "x": 0,
+   "y": 2228,
+   "text": "この単語、覚えてる？ as a mini quiz",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "round2"
+  },
+  "r2-3": {
+   "x": 0,
+   "y": 3492,
+   "text": "Seasonal touches",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "round2"
+  },
+  "r2-4": {
+   "x": 0,
+   "y": 4756,
+   "text": "Stations: line badges + study by line",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "round2"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Tango",
+   "namespace": "tango",
+   "artifact": "https://claude.ai/artifact/5CzGY58kAeofLmN1fQSPQS",
+   "version": null,
+   "copiedAt": "2026-12-05T05:20:00Z"
+  }
+ ]
+}

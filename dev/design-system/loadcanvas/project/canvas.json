@@ -1,0 +1,129 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-30T10:20:00Z"
+ },
+ "title": "Tango loading animations",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 420,
+   "h": 320,
+   "title": "A · Riffle"
+  },
+  "Cycle.dc.html": {
+   "x": 500,
+   "y": 0,
+   "w": 420,
+   "h": 320,
+   "title": "B · Top card to the back"
+  },
+  "Fan.dc.html": {
+   "x": 1000,
+   "y": 0,
+   "w": 420,
+   "h": 320,
+   "title": "C · Fan and gather"
+  },
+  "Hop.dc.html": {
+   "x": 1500,
+   "y": 0,
+   "w": 420,
+   "h": 320,
+   "title": "D · Deal from pile to pile"
+  },
+  "Swap.dc.html": {
+   "x": 2000,
+   "y": 0,
+   "w": 420,
+   "h": 320,
+   "title": "E · Shell-game swap"
+  },
+  "Flip.dc.html": {
+   "x": 0,
+   "y": 760,
+   "w": 420,
+   "h": 320,
+   "title": "F · Flipping card"
+  },
+  "Typing.dc.html": {
+   "x": 500,
+   "y": 760,
+   "w": 420,
+   "h": 320,
+   "title": "G · Writing the word"
+  },
+  "Petals.dc.html": {
+   "x": 1000,
+   "y": 760,
+   "w": 420,
+   "h": 320,
+   "title": "H · Falling sakura petals"
+  },
+  "Line.dc.html": {
+   "x": 1500,
+   "y": 760,
+   "w": 420,
+   "h": 320,
+   "title": "I · Subway line progress"
+  },
+  "Skeleton.dc.html": {
+   "x": 2000,
+   "y": 760,
+   "w": 420,
+   "h": 320,
+   "title": "J · Card skeleton shimmer"
+  },
+  "Dots.dc.html": {
+   "x": 2500,
+   "y": 760,
+   "w": 420,
+   "h": 320,
+   "title": "K · Deck-color dots"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Cycle.dc.html",
+  "Fan.dc.html",
+  "Hop.dc.html",
+  "Swap.dc.html",
+  "Flip.dc.html",
+  "Typing.dc.html",
+  "Petals.dc.html",
+  "Line.dc.html",
+  "Skeleton.dc.html",
+  "Dots.dc.html"
+ ],
+ "notes": {
+  "shuffle": {
+   "x": 0,
+   "y": -300,
+   "text": "Shuffling cards",
+   "kind": "title1",
+   "maxW": 2420
+  },
+  "other": {
+   "x": 0,
+   "y": 460,
+   "text": "Other ways to show waiting",
+   "kind": "title1",
+   "maxW": 2920
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Tango",
+   "namespace": "tango",
+   "artifact": "https://claude.ai/artifact/5CzGY58kAeofLmN1fQSPQS",
+   "version": "1795680832-f164",
+   "copiedAt": "2026-11-30T10:20:00Z"
+  }
+ ]
+}

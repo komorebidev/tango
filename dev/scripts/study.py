@@ -1,0 +1,50 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    br=p.chromium.launch(executable_path="/usr/bin/google-chrome"); errs=[]
+    ctx=br.new_context(viewport={"width":390,"height":844}, has_touch=True, is_mobile=True, device_scale_factor=2)
+    pg=ctx.new_page()
+    pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append("console:"+m.text) if m.type=="error" else None)
+    pg.on("dialog", lambda d: d.accept())
+    pg.route("**/fonts.googleapis.com/**", lambda r: r.abort()); pg.route("**/cdn.jsdelivr.net/**", lambda r: r.abort()); pg.goto("http://127.0.0.1:5055/"); pg.wait_for_timeout(500)
+    pg.screenshot(path="/tmp/preview/s1-splash.png")
+    pg.wait_for_timeout(1700)
+    print("splash gone", pg.query_selector("#splash") is None)
+    pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(1500)
+    pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(400)
+    pg.screenshot(path="/tmp/preview/s2-card.png")
+    item = pg.evaluate("currentDeck[currentIndex]")
+    print(item["word"], item["reading"])
+    pg.tap("#kana-input"); pg.wait_for_timeout(100)
+    pg.keyboard.type(item["reading"][:2]); pg.wait_for_timeout(200)
+    pg.screenshot(path="/tmp/preview/s3-typing.png")
+    # simulate keyboard open
+    pg.evaluate("document.documentElement.style.setProperty('--vv-h','470px'); document.body.classList.add('kb-open')")
+    pg.wait_for_timeout(300)
+    pg.screenshot(path="/tmp/preview/s4-kb.png")
+    pg.keyboard.type(item["reading"][2:]); pg.wait_for_timeout(500)
+    pg.screenshot(path="/tmp/preview/s5-kb-correct.png")
+    pg.evaluate("document.body.classList.remove('kb-open')"); pg.wait_for_timeout(200)
+    pg.screenshot(path="/tmp/preview/s6-correct.png")
+    pg.keyboard.press("Enter"); pg.wait_for_timeout(400)
+    item = pg.evaluate("currentDeck[currentIndex]"); print("next", item["word"], item["reading"])
+    wrong = item["reading"][:-1] + ("け" if item["reading"][-1]!="け" else "か")
+    pg.keyboard.type(wrong); pg.keyboard.press("Enter"); pg.wait_for_timeout(500)
+    pg.screenshot(path="/tmp/preview/s7-wrong.png")
+    print("missed", pg.evaluate("missedThisRound.map(x=>x.word)"))
+    pg.tap("#remembered-button"); pg.wait_for_timeout(300)  # ほぼ正解
+    print("after override missed", pg.evaluate("missedThisRound.map(x=>x.word)"), pg.evaluate("[...firstRoundRemembered]"))
+    # swipe drag mid-way screenshot
+    box = pg.query_selector("#flashcard").bounding_box()
+    cx, cy = box["x"]+box["width"]/2, box["y"]+box["height"]/2
+    cdp = ctx.new_cdp_session(pg)
+    def touch(t, x, y):
+        pts = [] if t=="touchEnd" else [{"x":x,"y":y}]
+        cdp.send("Input.dispatchTouchEvent", {"type":t, "touchPoints":pts})
+    touch("touchStart", cx, cy)
+    for dx in range(0, 90, 15): touch("touchMove", cx+dx, cy); pg.wait_for_timeout(20)
+    pg.screenshot(path="/tmp/preview/s8-drag.png")
+    for dx in range(90, 160, 15): touch("touchMove", cx+dx, cy)
+    touch("touchEnd", cx+150, cy); pg.wait_for_timeout(600)
+    pg.screenshot(path="/tmp/preview/s9-after-swipe.png")
+    print("idx", pg.evaluate("currentIndex"), "feedback", pg.evaluate("answerShownAsFeedback"))
+    print("errors", errs); br.close()

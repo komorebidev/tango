@@ -1,0 +1,77 @@
+from playwright.sync_api import sync_playwright
+import json
+R=[]
+def ok(n,c,e=""): R.append(bool(c)); print("PASS" if c else "FAIL", n, e)
+O="http://127.0.0.1:5071"
+with sync_playwright() as p:
+    br=p.chromium.launch(executable_path="/usr/bin/google-chrome")
+    ctx=br.new_context(locale="ja-JP", viewport={"width":393,"height":852}, has_touch=True, is_mobile=True, device_scale_factor=2, service_workers="block")
+    ctx.add_init_script("sessionStorage.setItem('tango-splash-seen','1')")
+    pg=ctx.new_page(); errs=[]; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: d.accept())
+    pg.goto(O+"/"); pg.wait_for_timeout(3000)
+    # menu row
+    pg.click(".deck-item:has(.tg-deck[data-deck='main']) [data-deck-more]"); pg.wait_for_timeout(400)
+    ok("menu has edit row", pg.is_visible("[data-act='words']"))
+    pg.screenshot(path="/tmp/dk-menu.png")
+    pg.click("[data-act='words']"); pg.wait_for_timeout(2000)
+    ok("deck page opens", pg.url.endswith("/deck/main") and pg.inner_text("#deck-name")=="My vocabulary", pg.url)
+    n=pg.evaluate("document.querySelectorAll('.word-row').length"); ok("rows listed", n>5, n)
+    ok("page itself doesn't scroll", pg.evaluate("document.documentElement.scrollHeight<=innerHeight+1"))
+    ok("list scrolls inside", pg.evaluate("(()=>{const l=document.getElementById('deck-list');return l.scrollHeight>l.clientHeight})()"))
+    pg.screenshot(path="/tmp/dk-list.png")
+    # search
+    first=pg.evaluate("document.querySelector('.word-row b').textContent")
+    pg.fill("#deck-search", first); pg.wait_for_timeout(200)
+    ok("search filters", pg.evaluate("document.querySelectorAll('.word-row').length")>=1 and first in pg.inner_text("#deck-list"))
+    pg.fill("#deck-search", "zzzqqq"); pg.wait_for_timeout(200); ok("no match message", "見つかりません" in pg.inner_text("#deck-list"))
+    pg.fill("#deck-search", ""); pg.click("[data-filter='noexample']"); pg.wait_for_timeout(200)
+    ne=pg.evaluate("document.querySelectorAll('.word-row').length"); ok("no-example filter runs", ne>=0, ne)
+    pg.click("[data-filter='all']")
+    # open edit, rename + edit meaning; seed a missed answer so history should follow
+    pg.evaluate(f"TangoLog.recordAnswer('main', {{word:{json.dumps(first)}, reading:'x', meaning:'y'}}, false, 'reading'); TangoLog.recordAnswer('main', {{word:{json.dumps(first)}}}, false, 'reading')")
+    ok("seeded as weak", pg.evaluate(f"TangoLog.strugglingWordSet('main').has({json.dumps(first)})"))
+    pg.click(".word-row >> nth=0"); pg.wait_for_timeout(400)
+    ok("edit sheet open", pg.is_visible(".edit-sheet"))
+    pg.screenshot(path="/tmp/dk-edit.png")
+    pg.fill("[name='word']", first+"X"); pg.fill("[name='meaning']", "edited meaning"); pg.fill("[name='example']", "")
+    pg.wait_for_timeout(100); ok("AI button shows when example empty", pg.is_visible("[data-ai]"))
+    pg.click("[data-save]"); pg.wait_for_timeout(800)
+    api=pg.evaluate("fetch('/api/decks/main/words').then(r=>r.json())")
+    words=[w['word'] for w in api['words']]
+    ok("renamed on server", first+"X" in words and first not in words)
+    ok("meaning saved", any(w['word']==first+"X" and w['meaning']=="edited meaning" for w in api['words']))
+    ok("history followed rename", pg.evaluate(f"TangoLog.strugglingWordSet('main').has({json.dumps(first+'X')})") and not pg.evaluate(f"TangoLog.strugglingWordSet('main').has({json.dumps(first)})"))
+    # duplicate check
+    second=api['words'][1]['word'] if api['words'][0]['word']==first+"X" else api['words'][0]['word']
+    pg.fill("#deck-search", first+"X"); pg.wait_for_timeout(200); pg.click(".word-row >> nth=0"); pg.wait_for_timeout(300)
+    pg.fill("[name='word']", second); pg.click("[data-save]"); pg.wait_for_timeout(600)
+    ok("duplicate refused", "すでに" in pg.inner_text("[data-status]"), pg.inner_text("[data-status]"))
+    pg.fill("[name='word']", first+"X")
+    # move to common
+    pg.click("[data-move]"); pg.wait_for_timeout(400)
+    pg.screenshot(path="/tmp/dk-move.png")
+    pg.click("[data-to='common']"); pg.wait_for_timeout(1000)
+    common=pg.evaluate("fetch('/api/decks/common/words').then(r=>r.json())")
+    ok("moved to common", any(w['word']==first+"X" for w in common['words']))
+    ok("history moved with it", pg.evaluate(f"TangoLog.strugglingWordSet('common').has({json.dumps(first+'X')})"))
+    cnt=pg.evaluate("fetch('/api/me').then(r=>r.json()).then(m=>Object.fromEntries(m.decks.map(d=>[d.id,d.count])))")
+    ok("counts updated", cnt['common']==common['deck']['count'], cnt)
+    # delete + undo
+    pg.fill("#deck-search",""); pg.wait_for_timeout(200)
+    third=pg.evaluate("document.querySelector('.word-row b').textContent")
+    before=pg.evaluate("document.querySelectorAll('.word-row').length")
+    pg.click(".word-row >> nth=0"); pg.wait_for_timeout(300); pg.click("[data-delete]"); pg.wait_for_timeout(700)
+    ok("deleted", pg.evaluate("document.querySelectorAll('.word-row').length")==before-1)
+    pg.click(".tg-toast button"); pg.wait_for_timeout(1200)
+    after=pg.evaluate("document.querySelectorAll('.word-row').length"); toast=pg.evaluate("document.querySelector('.tg-toast') && document.querySelector('.tg-toast').innerText")
+    ok("undo restores", after==before and third in pg.inner_text("#deck-list"), (before, after, third, toast))
+    ok("no errors", not errs, errs)
+    # english
+    ctx2=br.new_context(locale="en-US", viewport={"width":375,"height":667}, has_touch=True, is_mobile=True, device_scale_factor=2, service_workers="block")
+    p2=ctx2.new_page(); p2.goto(O+"/deck/main"); p2.wait_for_timeout(2500)
+    ok("english page", "All decks" in p2.inner_text("body") and "View" not in p2.inner_text("h1"), p2.inner_text(".deck-filters"))
+    ok("SE fits", p2.evaluate("document.documentElement.scrollHeight<=innerHeight+1"))
+    p2.click(".word-row >> nth=0"); p2.wait_for_timeout(400); p2.screenshot(path="/tmp/dk-edit-en.png")
+    ok("sheet fits SE", p2.evaluate("(()=>{const s=document.querySelector('.tg-sheet');return s.getBoundingClientRect().top>=0})()"))
+    br.close()
+print("SUMMARY", sum(R), "/", len(R))

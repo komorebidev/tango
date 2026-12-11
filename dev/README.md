@@ -1,0 +1,63 @@
+# dev
+
+Everything used while building Tango that isn't the app itself. Nothing here is deployed (`dev/**` is skipped by the deploy workflow).
+
+## scripts/ — test servers and tests
+
+They were written in a temporary cloud workspace, so many still have that machine's paths (`/usr/bin/google-chrome`, screenshots to `/tmp/preview/`, a server at `http://127.0.0.1:5055`). Change those before running somewhere else. Needs Python, Flask, `playwright` and a Chromium/Chrome.
+
+**Test servers** (no Azure needed; Azure libraries are faked):
+
+| Script | What | How |
+|---|---|---|
+| `serve.py` | Tango without accounts, port 5055 | `python dev/scripts/serve.py` |
+| `serve_acct.py` | Tango with accounts, one user per port | `python dev/scripts/serve_acct.py 5071 owner@example.com` (also 5072 `friend@example.com`, 5073 a stranger). Uses a temporary copy of `dev/test-data/acct-store` |
+| `serve_auth.py`, `serve_old.py` | Older variants | |
+
+Restart the server after editing templates (they are cached).
+
+**Main test suites** (Playwright, `locale="ja-JP"` unless noted; each prints PASS/FAIL):
+
+| Script | Checks |
+|---|---|
+| `full.py` | Whole study flow on the legacy server |
+| `r2test.py` | Short-term repetition (missed cards come back) |
+| `flip_test.py`, `autocard.py` | カード mode, flip and auto behaviour |
+| `inputmode.py`, `fieldtest.py` | Typing modes: answer decides, reading field |
+| `summary_test.py` | Summary screen fits at 4 phone sizes |
+| `mascot_test.py`, `mascotload.py` | Mascot, and mascot showing before data loads |
+| `acct_test.py` | Accounts: decks, import/export, invite-only, delete |
+| `decktest.py` | Deck page: search, filters, edit sheet, move, delete with undo, AI example |
+| `enscan.py`, `enacct.py` | English UI: no Japanese interface text left, accounts in English |
+| `measure.py`, `measure_en.py`, `small.py`, `small_en.py` | No scrolling and no overlap at 393×852 and smaller phones (arg = height), Japanese and English |
+| `modeprev.py` | Renders the change-mode options A/B/C on the real summary screen |
+
+The rest are one-off helpers from earlier changes (`patch_*.py`, `edit*.py` and similar edited files that are already in the repo), kept for the record.
+
+## test-data/
+
+`acct-store/` (sample accounts, decks and words for `serve_acct.py`) and the import files used by `acct_test.py`.
+
+## mockups/
+
+Screenshots of every option shown to the owner (e.g. `modeprev/` for changing mode after a lesson, `glass/`, `decks/`, `acct/`), plus before/after phone-size checks.
+
+## i18n-builder/
+
+How `tangoapp/i18n/en.json` and `ja.json` were first built: `strings.json` (key → [ja, en]) and helper scripts. **The two JSON files in `tangoapp/i18n/` are now the source of truth**; edit those directly.
+
+## design-system/
+
+Local copies of the Tango design system page and other canvases made in Claude (`ds`, `ds2`, `tds`, `tsc`, `canvas`, `loadcanvas`). The live design system is the "Tango design system" artifact in the owner's Claude account.
+
+## stations-builder/
+
+Scripts that built `stations.json` and `tangoapp/static/lines.js` (Tokyo Metro and Toei lines).
+
+## sounds/
+
+The page used to design the sound effects.
+
+## skills/app-build-learnings/
+
+The skill offered to the owner: Tango's `LEARNINGS.md` as a Claude skill for new apps. Upload it in Claude (or put the folder in `~/.claude/skills/` for Claude Code) to use it.

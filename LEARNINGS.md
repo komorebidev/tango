@@ -97,4 +97,6 @@ Each point: **what to do**, then *why* in a few words. Newest lessons are added 
 - **Change log per push:** date, title, then **Idea / Asked for / Changed**. *Easy to see later why something changed.*
 - **Update the docs in the same request**, including a "problems we hit and how we fixed them" table.
 - **Ask "check, don't touch" first** for performance and cost questions, then decide.
+- **Log every prompt in `PROMPTS.md`** (one line: what was asked → what Claude did), in every repo. *Changes alone don't show why they happened or what was only asked about; the log keeps the app maintainable.* Make it a user-level rule (`~/.claude/CLAUDE.md`) so new repos get it too.
+- **Write a `HANDOVER.md` before moving tools** (chat → Claude Code): IDs, current state, what's waiting on the owner, parked ideas, and anything that lived only in the old workspace (Tango's test scripts did).
 - **Add new lessons here** when something surprising happens.

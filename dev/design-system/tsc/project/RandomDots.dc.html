@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Random C · Deck dots spin and settle</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tango/components/bundle.css">
+<script src="ds/tango/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@300;400;500;700;900&amp;display=swap">
+<style>
+body{margin:0}
+.tg-root{--bg:#FFF5F5;--surface:#FFFFFF;--sunken:#FBECEF;--line:#EBD5D9;--ink:#1F1A1C;--ink-muted:#6B5A5E;--sakura:#C87985;--sakura-soft:#F2DDE0;--sakura-ink:#A84D5B;--lime:#DDF26B;--lilac:#D9B8F5;--cobalt:#3D4FD1;--tangerine:#F0603A;--font-sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif}
+.tg-root.is-dark{--bg:#161214;--surface:#221C1F;--sunken:#2B2326;--line:#3A3034;--ink:#F6EEF0;--ink-muted:#B8A8AC;--sakura-soft:#3E2A30;--sakura-ink:#E8A3AF}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.tile{width:46px;height:54px;box-sizing:border-box;border-radius:14px;border:2px solid var(--line);background:var(--sunken);display:flex;align-items:center;justify-content:center;font-family:"Noto Sans JP",sans-serif;font-size:22px}
+.pill{height:52px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.spin{animation:spin 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(1170deg)}}
+.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4) 1.4s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column; padding: 56px 20px 32px; position: relative; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+    <div style="position: relative; width: 200px; height: 200px">
+      <div class="spin" aria-hidden="true" style="position: absolute; inset: 0">
+        <span style="position: absolute; left: 50%; top: 0; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--sakura)"></span>
+        <span style="position: absolute; right: 13px; bottom: 40px; width: 22px; height: 22px; border-radius: 50%; background: var(--lime)"></span>
+        <span style="position: absolute; left: 13px; bottom: 40px; width: 22px; height: 22px; border-radius: 50%; background: var(--lilac)"></span>
+      </div>
+      <div class="pop" style="position: absolute; inset: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(168,77,91,.14); display: flex; align-items: center; justify-content: center">
+        <span class="jp" style="font-size: 30px; font-weight: 700">読み</span>
+      </div>
+    </div>
+    <div class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700">読みモード</h1>
+      <p style="margin: 0; font-size: 14px; color: var(--ink-muted)">漢字を見て、読みを入力</p>
+    </div>
+  </div>
+  <p style="margin: 0; text-align: center; font-size: 13px; color: var(--ink-muted)">タップでスキップ</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { rootClass: this.props.dark ? 'tg-root is-dark' : 'tg-root' };
+  }
+}
+</script>
+</body>
+</html>

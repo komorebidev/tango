@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Splash A · Icon + deck dots</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tango/components/bundle.css">
+<script src="ds/tango/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@300;400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+.tg-root{--bg:#FFF5F5;--surface:#FFFFFF;--line:#EBD5D9;--ink:#1F1A1C;--ink-muted:#6B5A5E;--sakura:#C87985;--sakura-soft:#F2DDE0;--deck-lilac:#D9B8F5;--deck-lime:#DDF26B;--deck-cobalt:#3D4FD1;--deck-tangerine:#F0603A;--font-sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif}
+.tg-root.is-dark{--bg:#161214;--surface:#221C1F;--line:#3A3034;--ink:#F6EEF0;--ink-muted:#B8A8AC;--sakura-soft:#3E2A30}
+.ic{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.wm{animation:rise .7s cubic-bezier(.2,.8,.2,1) .12s both}
+.dt{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(31,26,28,.12);animation:bob 1.2s ease-in-out var(--d) infinite}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){.ic,.wm,.dt{animation:none!important}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative">
+  <img class="ic" src="/_blob/c5ed0ab5f5c160ee9902b4f8204651c2" alt="" style="width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 32px rgba(168,77,91,.18)">
+  <div class="wm" style="margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <h1 style="margin: 0; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Tango</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 20px; color: var(--ink-muted); font-family: 'Noto Sans JP', sans-serif; font-weight: 400">単語を、毎日すこしずつ。</p>
+  </div>
+  <div aria-hidden="true" style="position: absolute; bottom: 96px; display: flex; gap: 10px">
+    <div class="dt" style="--d:0s; background: var(--sakura)"></div>
+    <div class="dt" style="--d:.15s; background: var(--deck-lilac)"></div>
+    <div class="dt" style="--d:.3s; background: var(--deck-lime)"></div>
+    <div class="dt" style="--d:.45s; background: var(--deck-cobalt)"></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { rootClass: this.props.dark ? 'tg-root is-dark' : 'tg-root' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Sakura mochi mascot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&amp;family=Noto+Sans+JP:wght@400;700;900&amp;display=swap">
+<style>
+body{margin:0}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(1.02,.98)}}
+@media (prefers-reduced-motion: reduce){.bob{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 560px; box-sizing: border-box; padding: 24px 20px; background: #FFFFFF; color: #1F1A1C; font-family: 'Inter Tight', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div><h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">さくらもち</h1><p style="margin: 0; font-size: 13px; color: #6B5A5E">Sakura mochi</p></div>
+    
+  </div>
+  <div style="height: 236px; border-radius: 24px; background: #FFF5F5; display: flex; align-items: center; justify-content: center">
+    <div class="bob"><svg width="220" height="220" viewBox="0 0 200 200" role="img" aria-label="さくらもち：うれしい"><path d="M32 134 C32 70 168 70 168 134 C168 170 32 170 32 134Z" fill="#F4C3CC" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 128 C36 184 164 184 174 128 C150 156 50 156 26 128Z" fill="#8DB466" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M100 150 L100 176 M100 160 L80 152 M100 166 L122 156" stroke="#5B7E3E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M96 74 q7 -12 14 -3 q-2 9 -14 3z" fill="#E7A0AE" stroke="#3A2E31" stroke-width="2"/><path d="M74 116 Q80 108 86 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><path d="M114 116 Q120 108 126 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="71" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="129" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><path d="M94 127 Q97 132 100 128 Q103 132 106 127" fill="none" stroke="#3A2E31" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div style="display: flex; gap: 8px">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 10px; border-radius: 18px; background: #FFF5F5">
+        <svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="さくらもち：やったね"><path d="M32 134 C32 70 168 70 168 134 C168 170 32 170 32 134Z" fill="#F4C3CC" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 128 C36 184 164 184 174 128 C150 156 50 156 26 128Z" fill="#8DB466" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M100 150 L100 176 M100 160 L80 152 M100 166 L122 156" stroke="#5B7E3E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M96 74 q7 -12 14 -3 q-2 9 -14 3z" fill="#E7A0AE" stroke="#3A2E31" stroke-width="2"/><path d="M74 116 Q80 108 86 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><path d="M114 116 Q120 108 126 116" fill="none" stroke="#3A2E31" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="71" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="129" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><path d="M93 126 Q100 138 107 126 Z" fill="#E0707F" stroke="#3A2E31" stroke-width="2.6" stroke-linejoin="round"/><path d="M168 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F5C542"/><path d="M32 46 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F2A7B4"/></svg>
+        <span style="font-size: 12px; font-weight: 600; color: #6B5A5E">やったね</span>
+      </div>      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 10px; border-radius: 18px; background: #FFF5F5">
+        <svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="さくらもち：がんばろ"><path d="M32 134 C32 70 168 70 168 134 C168 170 32 170 32 134Z" fill="#F4C3CC" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 128 C36 184 164 184 174 128 C150 156 50 156 26 128Z" fill="#8DB466" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M100 150 L100 176 M100 160 L80 152 M100 166 L122 156" stroke="#5B7E3E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M96 74 q7 -12 14 -3 q-2 9 -14 3z" fill="#E7A0AE" stroke="#3A2E31" stroke-width="2"/><circle cx="80" cy="114" r="4.5" fill="#3A2E31"/><circle cx="81.6" cy="112.2" r="1.5" fill="#FFFFFF"/><circle cx="120" cy="114" r="4.5" fill="#3A2E31"/><circle cx="121.6" cy="112.2" r="1.5" fill="#FFFFFF"/><ellipse cx="71" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="129" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><path d="M95 128 Q100 133 105 128" fill="none" stroke="#3A2E31" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span style="font-size: 12px; font-weight: 600; color: #6B5A5E">がんばろ</span>
+      </div>      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 10px; border-radius: 18px; background: #FFF5F5">
+        <svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="さくらもち：おねむ"><path d="M32 134 C32 70 168 70 168 134 C168 170 32 170 32 134Z" fill="#F4C3CC" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 128 C36 184 164 184 174 128 C150 156 50 156 26 128Z" fill="#8DB466" stroke="#3A2E31" stroke-width="3.2" stroke-linejoin="round"/><path d="M100 150 L100 176 M100 160 L80 152 M100 166 L122 156" stroke="#5B7E3E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M96 74 q7 -12 14 -3 q-2 9 -14 3z" fill="#E7A0AE" stroke="#3A2E31" stroke-width="2"/><path d="M74 115 Q80 119 86 115" fill="none" stroke="#3A2E31" stroke-width="3" stroke-linecap="round"/><path d="M114 115 Q120 119 126 115" fill="none" stroke="#3A2E31" stroke-width="3" stroke-linecap="round"/><ellipse cx="71" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="129" cy="123" rx="7" ry="4.5" fill="#F2A7B4" opacity=".8"/><ellipse cx="100" cy="129" rx="3" ry="2.4" fill="none" stroke="#3A2E31" stroke-width="2.4"/><text x="162" y="48" font-family="Inter Tight, sans-serif" font-size="20" font-weight="700" fill="#8D7A7F">z</text><text x="176" y="34" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700" fill="#8D7A7F">z</text></svg>
+        <span style="font-size: 12px; font-weight: 600; color: #6B5A5E">おねむ</span>
+      </div>
+  </div>
+  <p style="margin: 0; font-size: 14px; line-height: 21px; color: #3A2E31">動物ではないけれど、色がTangoにぴったり。</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

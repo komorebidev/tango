@@ -1,0 +1,78 @@
+# Prompts
+
+One line for every prompt the owner gave Claude, and what Claude did about it. Newest at the bottom of each day.
+
+Format: `date · what was asked → what Claude did`. Questions count too ("→ explained …"). If nothing changed, say so.
+
+Older history (before 2026-12-09, accounts work) is in `CHANGELOG.md`. The 2026-12-09 lines up to "Push (deck editing)" were written afterwards from a summary of the chat, so they are shortened.
+
+---
+
+## 2026-12-09
+
+- Does the `given_name` claim grab my name or ask for one? Splash idea: "welcome given_name" → explained that it comes from the External ID profile, nothing to type in Tango.
+- No name field in 設定; I'll add the claim; update code and Bicep; show mockups → `accounts.py` reads `given_name`; docs updated; showed splash greeting mockups.
+- I like C, push; can the user-preferred-language claim set the UI language? → pushed splash greeting C (おはよう/こんにちは/こんばんは + name); explained `xms_pl`.
+- Which optional claims fill themselves in? → explained which claims need no manual entry.
+- Park the language idea; only `email` and `given_name` → kept just those two claims.
+- What do I do about "claims require OpenID Connect scopes"? → told to tick the box, add, and grant admin consent.
+- Help with the remaining steps, starting with endpoints → walked through Endpoints and the issuer URL.
+- Cloud Shell or Codespace? Bicep not deployed yet → either works; run the setup script, don't deploy the Bicep by hand.
+- How do I check the signed-in az account? → gave `az account show`.
+- BCP081 warning → harmless, explained.
+- `tableRoleAssignments` BadRequest → `cosmos.bicep` moved to API `2024-12-01-preview`; script now fails loudly instead of printing "Deployed."
+- Document every issue and the manual External ID tenant steps → wrote the tenant steps and the "problems we hit" table in `bicep/ACCOUNTS-SETUP.md`.
+- BCP329 warning, then "Deployed." → harmless; how to check it worked.
+- Is the health endpoint public? → explained.
+- Health result (accounts true, storage Cosmos DB…) → confirmed everything was set up.
+- "This account does not exist" at sign-in → explained the sign-up flow fix.
+- Signed in; would a friend who signs up get a whole profile? → explained invite-only mode.
+- Make open sign-up the default, with a way to close it later → added `-SignupMode Open/InviteOnly` (open by default).
+- Push and document; run the script with `-SignupMode Open` after? → pushed; quick reference added to the guide.
+- Save the client ID and issuer URL in Key Vault → script saves and reads them from Key Vault.
+- Push first, I'll run the script after → pushed.
+- Wait for the app deploy before running the script? → no, order doesn't matter.
+- Does the script redeploy Bicep and the app in one? → explained the two separate deploys and documented them.
+- So a Bicep redeploy doesn't change the code unless the app is recreated? → yes; added that note.
+- Add how to see the Cosmos DB backup status → added to `bicep/ACCOUNTS-SETUP.md`.
+- One reading field instead of split boxes; show mockups → showed options.
+- Review my design system → reviewed it.
+- Use B for the reading field; update docs every time; record idea/asked/changed per push → built reading field B, cleaned up the design system, started `CHANGELOG.md` and the `CLAUDE.md` rules.
+- Push; were some texts small on purpose for small phones? → pushed; checked 4 phone sizes, fixed the score ring label.
+- Train mode off for new accounts; can the mascot load first?; last change didn't deploy → train picker only for station decks; explained mascot loading; fixed the offline cache showing old versions.
+- In typing modes, swiping right shouldn't repeat the answer; show a pop-up when wrong → planned the change.
+- No 覚えた button for direct input → your answer decides in typing modes.
+- Mascot messages while loading; suggest some → suggested lines.
+- Take the suggestion, push → pushed typing-mode changes and loading talk.
+- Device-language UI: do I need translations for everything? → explained.
+- Hints stay Japanese; everything else in language files; fallback English; push → built `i18n/en.json` + `ja.json` (571 keys); pushed.
+- Edit decks and cards in Tango now that it's Cosmos DB → proposed options.
+- A / yes / what about the AI example button? → explained.
+- Yes I want it → built the deck page (search, filters, edit sheet, AI example, move, delete with undo).
+- Push (deck editing) → pushed.
+- Is it all Python? Is my code or the tier slow? Check, don't touch → investigated, reported; nothing changed.
+- No (don't apply fixes) → nothing changed.
+- One request at a time can't be changed? → explained threads.
+- How many gunicorn threads? Is there an Azure MCP? → explained; suggested the Azure MCP server.
+- The Azure MCP is installed → read-only metrics check: code fast, slowness is start-ups, memory tight on B1.
+- What are B2 and P0v3? → explained.
+- Search the pricing → found prices (B1 ~$13, B2 ~$26, P0v3 ~$57/month).
+- Free tier or B1 now? → B1.
+- Which Bicep settings does Free not allow? → corrected myself: none; the limits are CPU minutes and memory.
+- So no need to change threads? → explained they still help.
+- I don't do other things while waiting for AI anyway? → listed when threads help.
+- Do more users use more memory, with a database? → explained: very little.
+- Increase threads; note all this as learnings for future apps → `tangoapp/gunicorn.conf.py` (1 worker, 4 threads), `LEARNINGS.md`, skill proposal.
+- I didn't change the server size, just threads? → confirmed.
+- Push; does the conf file change 1 thread to 4? → pushed (deploy OK); explained how gunicorn reads the file.
+- Pictures in hints without cost? (brainstorm) → options: emoji, Wikipedia, stock photos, AI pictures.
+- I don't want to keep or maintain pictures → emoji + live Wikipedia lookup, nothing stored.
+
+## 2026-12-11
+
+- Set Tango to the free tier for now → couldn't change it from here; gave the command; drafted doc updates.
+- No, cancel → reverted the doc edits; nothing changed.
+- Can't change modes after finishing a lesson; mock up ways → showed three options.
+- Use my design system → rendered A, B, C in the real app (light, dark, small phone); recommended B; waiting for a pick.
+- Make a handover document for Claude Code; log every prompt in a file; make it a standard everywhere → `HANDOVER.md`, this `PROMPTS.md`, `CLAUDE.md` rule, `LEARNINGS.md` note, text for a global rule.
+- Push; save the test scripts; make sure Claude Code only needs the handover and nothing is lost → saved scripts, test data, mockups, builders, design copies and the skill in `dev/` (not deployed); `CLAUDE.md` now says to read `HANDOVER.md` first; pushed.

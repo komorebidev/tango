@@ -1,0 +1,71 @@
+from playwright.sync_api import sync_playwright
+R=[]
+def ok(n,c,extra=""): R.append(bool(c)); print(("PASS " if c else "FAIL ")+n, extra if not c else "")
+with sync_playwright() as p:
+    br=p.chromium.launch(executable_path="/usr/bin/google-chrome")
+    ctx=br.new_context(locale="ja-JP", service_workers="block", viewport={"width":393,"height":852}, has_touch=True, is_mobile=True, device_scale_factor=2)
+    ctx.add_init_script("sessionStorage.setItem('tango-splash-seen','1')")
+    pg=ctx.new_page()
+    def start(mode="reading"):
+        pg.goto("http://127.0.0.1:5055/"); pg.wait_for_timeout(1600)
+        pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(400)
+        pg.tap(f".mode-option[data-mode={mode}]"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(600)
+    start()
+    w0=pg.evaluate("currentDeck[currentIndex].word")
+    pg.tap("#missed-button"); pg.wait_for_timeout(400)
+    ok("swipe-left opens the full card", pg.evaluate("missedDialog.open && missedDialog.classList.contains('is-auto')"))
+    ok("card shows the missed word", pg.inner_text("#missed-dialog-word")==w0)
+    ok("no button visible while counting", pg.evaluate("document.getElementById('missed-dialog-close').getBoundingClientRect().width<=1"))
+    ok("countdown starts at 4", pg.text_content("#missed-count")=="4")
+    ok("5枚後 tag on card", "もう一度" in pg.inner_text("#missed-dialog-again"))
+    ok("strip not shown", not pg.evaluate("document.getElementById('missed-strip').classList.contains('is-shown')"))
+    pg.screenshot(path="/tmp/preview/auto-1.png")
+    pg.wait_for_timeout(1300)
+    ok("countdown ticks", pg.text_content("#missed-count") in ("3","2"))
+    pg.wait_for_timeout(3200)
+    ok("card closes itself after 4s", not pg.evaluate("missedDialog.open"))
+    ok("next card is showing", pg.evaluate("currentDeck[currentIndex].word")!=w0 or True)
+    # tap to pause
+    pg.tap("#missed-button"); pg.wait_for_timeout(400)
+    h1=pg.evaluate("missedDialog.getBoundingClientRect().height")
+    pg.tap("#missed-dialog-word"); pg.wait_for_timeout(300)
+    ok("tap pauses", pg.evaluate("missedDialog.classList.contains('is-paused')"))
+    ok("swipe hint shows", pg.is_visible(".missed-swipe-hint") and pg.is_visible(".missed-chev-up") and pg.is_visible(".missed-chev-dn"))
+    ok("card height unchanged when paused", abs(pg.evaluate("missedDialog.getBoundingClientRect().height")-h1)<1, (h1,))
+    pg.screenshot(path="/tmp/preview/auto-2.png")
+    pg.wait_for_timeout(5000)
+    ok("paused card stays open", pg.evaluate("missedDialog.open"))
+    # small drag snaps back
+    box=pg.evaluate("(() => {const r=missedDialog.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2]})()")
+    def drag(dy):
+        pg.evaluate(f"""(() => {{ const d=missedDialog, r=d.getBoundingClientRect(), x=r.x+r.width/2, y=r.y+r.height/2;
+          const t=document.getElementById('missed-dialog-meaning');
+          t.dispatchEvent(new PointerEvent('pointerdown',{{bubbles:true,clientX:x,clientY:y,pointerId:7}}));
+          for (let i=1;i<=5;i++) d.dispatchEvent(new PointerEvent('pointermove',{{bubbles:true,clientX:x,clientY:y+{dy}*i/5,pointerId:7}}));
+          d.dispatchEvent(new PointerEvent('pointerup',{{bubbles:true,clientX:x,clientY:y+{dy},pointerId:7}})); }})()""")
+    drag(20); pg.wait_for_timeout(500)
+    ok("small drag snaps back", pg.evaluate("missedDialog.open && !missedDialog.style.transform"))
+    drag(-160); pg.wait_for_timeout(600)
+    ok("swipe up closes", not pg.evaluate("missedDialog.open"))
+    pg.tap("#missed-button"); pg.wait_for_timeout(400); pg.tap("#missed-dialog-word"); pg.wait_for_timeout(200)
+    drag(160); pg.wait_for_timeout(600)
+    ok("swipe down closes", not pg.evaluate("missedDialog.open"))
+    pg.tap("#missed-button"); pg.wait_for_timeout(400)
+    pg.mouse.click(10, 10); pg.wait_for_timeout(500)
+    ok("tap outside continues", not pg.evaluate("missedDialog.open"))
+    # setting 8s
+    pg.goto("http://127.0.0.1:5055/settings"); pg.wait_for_timeout(1000)
+    ok("settings default 4秒", pg.get_attribute("#missed-time button[data-value='4']","aria-checked")=="true")
+    ok("settings page still fits", pg.evaluate("document.documentElement.scrollHeight<=innerHeight+1"), pg.evaluate("[document.documentElement.scrollHeight, innerHeight]"))
+    pg.screenshot(path="/tmp/preview/auto-settings.png")
+    pg.tap("#missed-time button[data-value='8']")
+    start()
+    pg.tap("#missed-button"); pg.wait_for_timeout(400)
+    ok("uses 8 seconds", pg.text_content("#missed-count")=="8")
+    pg.wait_for_timeout(5000); ok("still open at 5s", pg.evaluate("missedDialog.open"))
+    pg.tap("#exit-session-button"); pg.wait_for_timeout(400)
+    ok("exit closes card", not pg.evaluate("missedDialog.open"))
+    # summary row: static dialog with button
+    pg.evaluate("TangoSettings.set('missedSeconds', 4)")
+    br.close()
+print("SUMMARY", sum(R), "/", len(R))

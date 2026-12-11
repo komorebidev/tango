@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T07:50:00Z"
+ },
+ "title": "Tango",
+ "namespace": "Tango",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Icons"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "tango-app-icon.png"
+   ],
+   "files": {
+    "tango-app-icon.png": {
+     "name": "tango-app-icon.png",
+     "blob": "2e5b6a221c037a88575191b3324d3244",
+     "size": 246900,
+     "type": "image/png"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "xs",
+   "order": [
+    "arrow-right.svg",
+    "book.svg",
+    "bookmark.svg",
+    "bulb.svg",
+    "chevron-down.svg",
+    "home.svg",
+    "plus.svg",
+    "repeat.svg",
+    "search.svg",
+    "speaker.svg"
+   ],
+   "files": {
+    "arrow-right.svg": {
+     "name": "arrow-right.svg",
+     "blob": "a3c8b7a85b9f281fa46c32f05557b9bb",
+     "size": 201,
+     "type": "image/svg+xml"
+    },
+    "book.svg": {
+     "name": "book.svg",
+     "blob": "d633ca02f0e7f8a17fe595cbf80750a9",
+     "size": 311,
+     "type": "image/svg+xml"
+    },
+    "bookmark.svg": {
+     "name": "bookmark.svg",
+     "blob": "2ad319d9336472be39c83e38da4540ce",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "bulb.svg": {
+     "name": "bulb.svg",
+     "blob": "99c65c80561981e904da7c387cb963c4",
+     "size": 291,
+     "type": "image/svg+xml"
+    },
+    "chevron-down.svg": {
+     "name": "chevron-down.svg",
+     "blob": "fd608dcf7ef376729674764d58463a5b",
+     "size": 192,
+     "type": "image/svg+xml"
+    },
+    "home.svg": {
+     "name": "home.svg",
+     "blob": "03da7e4f278e02acf39acf45ac5144d9",
+     "size": 242,
+     "type": "image/svg+xml"
+    },
+    "plus.svg": {
+     "name": "plus.svg",
+     "blob": "b5f65867cd06ad36396c1a88d98806c4",
+     "size": 196,
+     "type": "image/svg+xml"
+    },
+    "repeat.svg": {
+     "name": "repeat.svg",
+     "blob": "2527fde325b63d1cdc8c6842856cca10",
+     "size": 270,
+     "type": "image/svg+xml"
+    },
+    "search.svg": {
+     "name": "search.svg",
+     "blob": "2530babf080010dbd88dd84fe73cea7e",
+     "size": 223,
+     "type": "image/svg+xml"
+    },
+    "speaker.svg": {
+     "name": "speaker.svg",
+     "blob": "d8a0e97eb0df8d38a91c760e4adf379c",
+     "size": 260,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-11-26T07:50:00Z",
+  "via": "Claude chat",
+  "note": "First version, built from komorebidev/tango and six reference screens."
+ }
+}

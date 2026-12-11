@@ -1,0 +1,20 @@
+{
+ "v": 3,
+ "createdOnFiles": {"v": 1, "at": "2026-11-26T07:58:00Z"},
+ "title": "Tango home — app icon + wordmark",
+ "launch": {"view": "canvas"},
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "A · Side-by-side lockup (recommended)", "radius": 40},
+  "Stacked.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "B · Stacked hero", "radius": 40},
+  "Compact.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "C · Compact app bar", "radius": 40},
+  "Desktop.dc.html": {"x": 0, "y": 964, "w": 1280, "h": 720, "title": "A on desktop"}
+ },
+ "order": ["Main.dc.html", "Stacked.dc.html", "Compact.dc.html", "Desktop.dc.html"],
+ "notes": {
+  "heading": {"x": 0, "y": -300, "text": "App icon next to the Tango wordmark", "kind": "title1", "maxW": 1330}
+ },
+ "designSystems": [
+  {"title": "Tango", "namespace": "tango", "artifact": "https://claude.ai/artifact/5CzGY58kAeofLmN1fQSPQS", "version": "1795679562-1497", "copiedAt": "2026-11-26T07:58:00Z"}
+ ]
+}

@@ -1,0 +1,1514 @@
+[
+  {
+    "word": "渋谷",
+    "reading": "しぶや",
+    "meaning": "Shibuya — Ginza Line, Hanzomon Line, Fukutoshin Line",
+    "example": "渋谷駅のハチ公前で友達と待ち合わせをした。",
+    "translation": "I met my friend in front of the Hachiko statue at Shibuya Station."
+  },
+  {
+    "word": "表参道",
+    "reading": "おもてさんどう",
+    "meaning": "Omote-sando — Ginza Line, Chiyoda Line, Hanzomon Line",
+    "example": "表参道駅で降りて、おしゃれなカフェに入った。",
+    "translation": "I got off at Omote-sando Station and went into a stylish café."
+  },
+  {
+    "word": "外苑前",
+    "reading": "がいえんまえ",
+    "meaning": "Gaiemmae — Ginza Line",
+    "example": "外苑前駅から神宮球場まで歩いて野球を見に行った。",
+    "translation": "I walked from Gaiemmae Station to Jingu Stadium to watch a baseball game."
+  },
+  {
+    "word": "青山一丁目",
+    "reading": "あおやまいっちょうめ",
+    "meaning": "Aoyama-itchome — Ginza Line, Hanzomon Line, Toei Oedo Line",
+    "example": "青山一丁目駅で大江戸線に乗り換えます。",
+    "translation": "I transfer to the Toei Oedo Line at Aoyama-itchome Station."
+  },
+  {
+    "word": "赤坂見附",
+    "reading": "あかさかみつけ",
+    "meaning": "Akasaka-mitsuke — Ginza Line, Marunouchi Line",
+    "example": "次は赤坂見附です。",
+    "translation": "The next stop is Akasaka-mitsuke."
+  },
+  {
+    "word": "溜池山王",
+    "reading": "ためいけさんのう",
+    "meaning": "Tameike-sanno — Ginza Line, Namboku Line",
+    "example": "溜池山王駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Tameike-sanno Station."
+  },
+  {
+    "word": "虎ノ門",
+    "reading": "とらのもん",
+    "meaning": "Toranomon — Ginza Line",
+    "example": "虎ノ門駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Toranomon Station."
+  },
+  {
+    "word": "新橋",
+    "reading": "しんばし",
+    "meaning": "Shimbashi — Ginza Line, Toei Asakusa Line",
+    "example": "新橋駅のSL広場で同僚と待ち合わせた。",
+    "translation": "I met my coworkers at the SL Square outside Shimbashi Station."
+  },
+  {
+    "word": "銀座",
+    "reading": "ぎんざ",
+    "meaning": "Ginza — Ginza Line, Marunouchi Line, Hibiya Line",
+    "example": "週末は銀座駅の近くで買い物をした。",
+    "translation": "I went shopping near Ginza Station on the weekend."
+  },
+  {
+    "word": "京橋",
+    "reading": "きょうばし",
+    "meaning": "Kyobashi — Ginza Line",
+    "example": "京橋駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Kyobashi Station."
+  },
+  {
+    "word": "日本橋",
+    "reading": "にほんばし",
+    "meaning": "Nihombashi — Ginza Line, Tozai Line, Toei Asakusa Line",
+    "example": "日本橋は江戸時代、五街道の起点だった。",
+    "translation": "In the Edo period, Nihombashi was the starting point of the Five Routes."
+  },
+  {
+    "word": "三越前",
+    "reading": "みつこしまえ",
+    "meaning": "Mitsukoshimae — Ginza Line, Hanzomon Line",
+    "example": "三越前駅は日本橋三越本店のすぐ前にある。",
+    "translation": "Mitsukoshimae Station is right in front of the Nihombashi Mitsukoshi main store."
+  },
+  {
+    "word": "神田",
+    "reading": "かんだ",
+    "meaning": "Kanda — Ginza Line",
+    "example": "昨日は神田駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Kanda Station."
+  },
+  {
+    "word": "末広町",
+    "reading": "すえひろちょう",
+    "meaning": "Suehirocho — Ginza Line",
+    "example": "末広町駅からでも秋葉原の電気街に歩いて行ける。",
+    "translation": "You can also walk to Akihabara's electronics district from Suehirocho Station."
+  },
+  {
+    "word": "上野広小路",
+    "reading": "うえのひろこうじ",
+    "meaning": "Ueno-hirokoji — Ginza Line",
+    "example": "上野広小路駅まであと何駅ですか。",
+    "translation": "How many more stops until Ueno-hirokoji Station?"
+  },
+  {
+    "word": "上野",
+    "reading": "うえの",
+    "meaning": "Ueno — Ginza Line, Hibiya Line",
+    "example": "上野駅で降りて、上野公園の美術館に行った。",
+    "translation": "I got off at Ueno Station and went to a museum in Ueno Park."
+  },
+  {
+    "word": "稲荷町",
+    "reading": "いなりちょう",
+    "meaning": "Inaricho — Ginza Line",
+    "example": "稲荷町駅の周りには仏具の店がたくさん並んでいる。",
+    "translation": "There are many Buddhist altar shops around Inaricho Station."
+  },
+  {
+    "word": "田原町",
+    "reading": "たわらまち",
+    "meaning": "Tawaramachi — Ginza Line",
+    "example": "田原町駅から合羽橋道具街まですぐです。",
+    "translation": "Kappabashi Kitchen Street is just a short walk from Tawaramachi Station."
+  },
+  {
+    "word": "浅草",
+    "reading": "あさくさ",
+    "meaning": "Asakusa — Ginza Line, Toei Asakusa Line",
+    "example": "浅草駅で降りて、雷門を見に行った。",
+    "translation": "I got off at Asakusa Station and went to see the Kaminarimon Gate."
+  },
+  {
+    "word": "荻窪",
+    "reading": "おぎくぼ",
+    "meaning": "Ogikubo — Marunouchi Line",
+    "example": "荻窪駅は丸ノ内線の終点で、ラーメンの店が多い。",
+    "translation": "Ogikubo Station is the end of the Marunouchi Line, and it has lots of ramen shops."
+  },
+  {
+    "word": "南阿佐ケ谷",
+    "reading": "みなみあさがや",
+    "meaning": "Minami-asagaya — Marunouchi Line",
+    "example": "寝てしまって、南阿佐ケ谷駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Minami-asagaya Station."
+  },
+  {
+    "word": "新高円寺",
+    "reading": "しんこうえんじ",
+    "meaning": "Shin-koenji — Marunouchi Line",
+    "example": "新高円寺駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Shin-koenji Station and got a little lost."
+  },
+  {
+    "word": "東高円寺",
+    "reading": "ひがしこうえんじ",
+    "meaning": "Higashi-koenji — Marunouchi Line",
+    "example": "明日は九時に東高円寺駅に集合です。",
+    "translation": "Tomorrow we meet at Higashi-koenji Station at nine."
+  },
+  {
+    "word": "新中野",
+    "reading": "しんなかの",
+    "meaning": "Shin-nakano — Marunouchi Line",
+    "example": "会社は新中野駅のすぐ近くにあります。",
+    "translation": "My office is right near Shin-nakano Station."
+  },
+  {
+    "word": "中野坂上",
+    "reading": "なかのさかうえ",
+    "meaning": "Nakano-sakaue — Marunouchi Line, Toei Oedo Line",
+    "example": "中野坂上駅で大江戸線に乗り換えます。",
+    "translation": "I transfer to the Toei Oedo Line at Nakano-sakaue Station."
+  },
+  {
+    "word": "西新宿",
+    "reading": "にししんじゅく",
+    "meaning": "Nishi-shinjuku — Marunouchi Line",
+    "example": "次は西新宿です。",
+    "translation": "The next stop is Nishi-shinjuku."
+  },
+  {
+    "word": "新宿",
+    "reading": "しんじゅく",
+    "meaning": "Shinjuku — Marunouchi Line, Toei Shinjuku Line, Toei Oedo Line",
+    "example": "新宿駅は世界で一番利用者が多い駅だと言われている。",
+    "translation": "Shinjuku Station is said to be the busiest station in the world."
+  },
+  {
+    "word": "新宿三丁目",
+    "reading": "しんじゅくさんちょうめ",
+    "meaning": "Shinjuku-sanchome — Marunouchi Line, Fukutoshin Line, Toei Shinjuku Line",
+    "example": "新宿三丁目駅で新宿線に乗り換えます。",
+    "translation": "I transfer to the Toei Shinjuku Line at Shinjuku-sanchome Station."
+  },
+  {
+    "word": "新宿御苑前",
+    "reading": "しんじゅくぎょえんまえ",
+    "meaning": "Shinjuku-gyoemmae — Marunouchi Line",
+    "example": "新宿御苑前駅から新宿御苑に花見に行った。",
+    "translation": "We went from Shinjuku-gyoemmae Station to Shinjuku Gyoen to see the cherry blossoms."
+  },
+  {
+    "word": "四谷三丁目",
+    "reading": "よつやさんちょうめ",
+    "meaning": "Yotsuya-sanchome — Marunouchi Line",
+    "example": "四谷三丁目駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Yotsuya-sanchome Station."
+  },
+  {
+    "word": "四ツ谷",
+    "reading": "よつや",
+    "meaning": "Yotsuya — Marunouchi Line, Namboku Line",
+    "example": "四ツ谷駅のすぐ近くに上智大学がある。",
+    "translation": "Sophia University is right next to Yotsuya Station."
+  },
+  {
+    "word": "国会議事堂前",
+    "reading": "こっかいぎじどうまえ",
+    "meaning": "Kokkai-gijidomae — Marunouchi Line, Chiyoda Line",
+    "example": "国会議事堂前駅で降りて、国会議事堂を見学した。",
+    "translation": "I got off at Kokkai-gijidomae Station and toured the National Diet Building."
+  },
+  {
+    "word": "霞ケ関",
+    "reading": "かすみがせき",
+    "meaning": "Kasumigaseki — Marunouchi Line, Hibiya Line, Chiyoda Line",
+    "example": "霞ケ関駅の周りには中央官庁がたくさん集まっている。",
+    "translation": "Many central government ministries are clustered around Kasumigaseki Station."
+  },
+  {
+    "word": "東京",
+    "reading": "とうきょう",
+    "meaning": "Tokyo — Marunouchi Line",
+    "example": "丸ノ内線の東京駅から新幹線に乗り換えた。",
+    "translation": "I transferred from the Marunouchi Line at Tokyo Station to the shinkansen."
+  },
+  {
+    "word": "大手町",
+    "reading": "おおてまち",
+    "meaning": "Otemachi — Marunouchi Line, Tozai Line, Chiyoda Line, Hanzomon Line, Toei Mita Line",
+    "example": "大手町駅は五つの地下鉄路線が集まる大きな駅だ。",
+    "translation": "Otemachi Station is a big station where five subway lines meet."
+  },
+  {
+    "word": "淡路町",
+    "reading": "あわじちょう",
+    "meaning": "Awajicho — Marunouchi Line",
+    "example": "淡路町駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Awajicho Station."
+  },
+  {
+    "word": "御茶ノ水",
+    "reading": "おちゃのみず",
+    "meaning": "Ochanomizu — Marunouchi Line",
+    "example": "御茶ノ水駅の近くには楽器店がたくさんある。",
+    "translation": "There are many musical instrument shops near Ochanomizu Station."
+  },
+  {
+    "word": "本郷三丁目",
+    "reading": "ほんごうさんちょうめ",
+    "meaning": "Hongo-sanchome — Marunouchi Line, Toei Oedo Line",
+    "example": "本郷三丁目駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Hongo-sanchome Station."
+  },
+  {
+    "word": "後楽園",
+    "reading": "こうらくえん",
+    "meaning": "Korakuen — Marunouchi Line, Namboku Line",
+    "example": "後楽園駅で降りて、東京ドームで野球を見た。",
+    "translation": "I got off at Korakuen Station and watched baseball at Tokyo Dome."
+  },
+  {
+    "word": "茗荷谷",
+    "reading": "みょうがだに",
+    "meaning": "Myogadani — Marunouchi Line",
+    "example": "茗荷谷駅の近くにはいくつも大学がある。",
+    "translation": "There are several universities near Myogadani Station."
+  },
+  {
+    "word": "新大塚",
+    "reading": "しんおおつか",
+    "meaning": "Shin-otsuka — Marunouchi Line",
+    "example": "昨日は新大塚駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Shin-otsuka Station."
+  },
+  {
+    "word": "池袋",
+    "reading": "いけぶくろ",
+    "meaning": "Ikebukuro — Marunouchi Line, Yurakucho Line, Fukutoshin Line",
+    "example": "池袋駅は出口が多くて、よく迷ってしまう。",
+    "translation": "Ikebukuro Station has so many exits that I often get lost."
+  },
+  {
+    "word": "中野新橋",
+    "reading": "なかのしんばし",
+    "meaning": "Nakano-shimbashi — Marunouchi Line",
+    "example": "中野新橋駅まであと何駅ですか。",
+    "translation": "How many more stops until Nakano-shimbashi Station?"
+  },
+  {
+    "word": "中野富士見町",
+    "reading": "なかのふじみちょう",
+    "meaning": "Nakano-fujimicho — Marunouchi Line",
+    "example": "寝てしまって、中野富士見町駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Nakano-fujimicho Station."
+  },
+  {
+    "word": "方南町",
+    "reading": "ほうなんちょう",
+    "meaning": "Honancho — Marunouchi Line",
+    "example": "方南町駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Honancho Station and got a little lost."
+  },
+  {
+    "word": "中目黒",
+    "reading": "なかめぐろ",
+    "meaning": "Naka-meguro — Hibiya Line",
+    "example": "春になると、中目黒駅の近くの目黒川で桜が咲く。",
+    "translation": "In spring, cherry blossoms bloom along the Meguro River near Naka-meguro Station."
+  },
+  {
+    "word": "恵比寿",
+    "reading": "えびす",
+    "meaning": "Ebisu — Hibiya Line",
+    "example": "恵比寿駅から恵比寿ガーデンプレイスまで歩いた。",
+    "translation": "I walked from Ebisu Station to Yebisu Garden Place."
+  },
+  {
+    "word": "広尾",
+    "reading": "ひろお",
+    "meaning": "Hiro-o — Hibiya Line",
+    "example": "広尾駅の近くの有栖川宮記念公園で散歩した。",
+    "translation": "I took a walk in Arisugawa-no-miya Memorial Park near Hiro-o Station."
+  },
+  {
+    "word": "六本木",
+    "reading": "ろっぽんぎ",
+    "meaning": "Roppongi — Hibiya Line, Toei Oedo Line",
+    "example": "六本木駅で降りて、六本木ヒルズに行った。",
+    "translation": "I got off at Roppongi Station and went to Roppongi Hills."
+  },
+  {
+    "word": "神谷町",
+    "reading": "かみやちょう",
+    "meaning": "Kamiyacho — Hibiya Line",
+    "example": "明日は九時に神谷町駅に集合です。",
+    "translation": "Tomorrow we meet at Kamiyacho Station at nine."
+  },
+  {
+    "word": "虎ノ門ヒルズ",
+    "reading": "とらのもんひるず",
+    "meaning": "Toranomon Hills — Hibiya Line",
+    "example": "虎ノ門ヒルズ駅は二〇二〇年に開業した新しい駅だ。",
+    "translation": "Toranomon Hills Station is a new station that opened in 2020."
+  },
+  {
+    "word": "日比谷",
+    "reading": "ひびや",
+    "meaning": "Hibiya — Hibiya Line, Chiyoda Line, Toei Mita Line",
+    "example": "日比谷駅で降りて、日比谷公園を散歩した。",
+    "translation": "I got off at Hibiya Station and took a walk in Hibiya Park."
+  },
+  {
+    "word": "東銀座",
+    "reading": "ひがしぎんざ",
+    "meaning": "Higashi-ginza — Hibiya Line, Toei Asakusa Line",
+    "example": "東銀座駅は歌舞伎座と地下でつながっている。",
+    "translation": "Higashi-ginza Station is connected underground to the Kabukiza Theatre."
+  },
+  {
+    "word": "築地",
+    "reading": "つきじ",
+    "meaning": "Tsukiji — Hibiya Line",
+    "example": "築地駅の出口を出ると、築地本願寺が見える。",
+    "translation": "When you come out of Tsukiji Station, you can see Tsukiji Hongwanji Temple."
+  },
+  {
+    "word": "八丁堀",
+    "reading": "はっちょうぼり",
+    "meaning": "Hatchobori — Hibiya Line",
+    "example": "会社は八丁堀駅のすぐ近くにあります。",
+    "translation": "My office is right near Hatchobori Station."
+  },
+  {
+    "word": "茅場町",
+    "reading": "かやばちょう",
+    "meaning": "Kayabacho — Hibiya Line, Tozai Line",
+    "example": "次は茅場町です。",
+    "translation": "The next stop is Kayabacho."
+  },
+  {
+    "word": "人形町",
+    "reading": "にんぎょうちょう",
+    "meaning": "Ningyocho — Hibiya Line, Toei Asakusa Line",
+    "example": "人形町駅の近くの甘酒横丁を歩いた。",
+    "translation": "I walked along Amazake Yokocho near Ningyocho Station."
+  },
+  {
+    "word": "小伝馬町",
+    "reading": "こでんまちょう",
+    "meaning": "Kodemmacho — Hibiya Line",
+    "example": "小伝馬町駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Kodemmacho Station."
+  },
+  {
+    "word": "秋葉原",
+    "reading": "あきはばら",
+    "meaning": "Akihabara — Hibiya Line",
+    "example": "秋葉原駅を出ると、電気街が広がっている。",
+    "translation": "When you leave Akihabara Station, the electronics district spreads out before you."
+  },
+  {
+    "word": "仲御徒町",
+    "reading": "なかおかちまち",
+    "meaning": "Naka-okachimachi — Hibiya Line",
+    "example": "仲御徒町駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Naka-okachimachi Station."
+  },
+  {
+    "word": "入谷",
+    "reading": "いりや",
+    "meaning": "Iriya — Hibiya Line",
+    "example": "夏には入谷駅の近くで朝顔まつりが開かれる。",
+    "translation": "In summer, a morning glory festival is held near Iriya Station."
+  },
+  {
+    "word": "三ノ輪",
+    "reading": "みのわ",
+    "meaning": "Minowa — Hibiya Line",
+    "example": "三ノ輪駅で降りて、都電荒川線に乗った。",
+    "translation": "I got off at Minowa Station and rode the Toden Arakawa Line."
+  },
+  {
+    "word": "南千住",
+    "reading": "みなみせんじゅ",
+    "meaning": "Minami-senju — Hibiya Line",
+    "example": "南千住駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Minami-senju Station."
+  },
+  {
+    "word": "北千住",
+    "reading": "きたせんじゅ",
+    "meaning": "Kita-senju — Hibiya Line, Chiyoda Line",
+    "example": "北千住駅はたくさんの路線が乗り入れる大きな駅だ。",
+    "translation": "Kita-senju Station is a large station served by many lines."
+  },
+  {
+    "word": "中野",
+    "reading": "なかの",
+    "meaning": "Nakano — Tozai Line",
+    "example": "中野駅から中野ブロードウェイまで歩いた。",
+    "translation": "I walked from Nakano Station to Nakano Broadway."
+  },
+  {
+    "word": "落合",
+    "reading": "おちあい",
+    "meaning": "Ochiai — Tozai Line",
+    "example": "昨日は落合駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Ochiai Station."
+  },
+  {
+    "word": "高田馬場",
+    "reading": "たかだのばば",
+    "meaning": "Takadanobaba — Tozai Line",
+    "example": "高田馬場駅の周りは学生でにぎわっている。",
+    "translation": "The area around Takadanobaba Station is lively with students."
+  },
+  {
+    "word": "早稲田",
+    "reading": "わせだ",
+    "meaning": "Waseda — Tozai Line",
+    "example": "早稲田駅で降りて、早稲田大学のキャンパスに行った。",
+    "translation": "I got off at Waseda Station and went to the Waseda University campus."
+  },
+  {
+    "word": "神楽坂",
+    "reading": "かぐらざか",
+    "meaning": "Kagurazaka — Tozai Line",
+    "example": "神楽坂駅の周りには石畳の細い路地がある。",
+    "translation": "There are narrow cobblestone alleys around Kagurazaka Station."
+  },
+  {
+    "word": "飯田橋",
+    "reading": "いいだばし",
+    "meaning": "Iidabashi — Tozai Line, Yurakucho Line, Namboku Line, Toei Oedo Line",
+    "example": "飯田橋駅で大江戸線に乗り換えます。",
+    "translation": "I transfer to the Toei Oedo Line at Iidabashi Station."
+  },
+  {
+    "word": "九段下",
+    "reading": "くだんした",
+    "meaning": "Kudanshita — Tozai Line, Hanzomon Line, Toei Shinjuku Line",
+    "example": "九段下駅から日本武道館のコンサートに行った。",
+    "translation": "I went from Kudanshita Station to a concert at the Nippon Budokan."
+  },
+  {
+    "word": "竹橋",
+    "reading": "たけばし",
+    "meaning": "Takebashi — Tozai Line",
+    "example": "竹橋駅の近くの東京国立近代美術館に行った。",
+    "translation": "I went to the National Museum of Modern Art, Tokyo, near Takebashi Station."
+  },
+  {
+    "word": "門前仲町",
+    "reading": "もんぜんなかちょう",
+    "meaning": "Monzen-nakacho — Tozai Line, Toei Oedo Line",
+    "example": "門前仲町駅の近くには富岡八幡宮がある。",
+    "translation": "Tomioka Hachimangu Shrine is near Monzen-nakacho Station."
+  },
+  {
+    "word": "木場",
+    "reading": "きば",
+    "meaning": "Kiba — Tozai Line",
+    "example": "木場駅で降りて、木場公園で子どもと遊んだ。",
+    "translation": "I got off at Kiba Station and played with my kids in Kiba Park."
+  },
+  {
+    "word": "東陽町",
+    "reading": "とうようちょう",
+    "meaning": "Toyocho — Tozai Line",
+    "example": "東陽町駅まであと何駅ですか。",
+    "translation": "How many more stops until Toyocho Station?"
+  },
+  {
+    "word": "南砂町",
+    "reading": "みなみすなまち",
+    "meaning": "Minami-sunamachi — Tozai Line",
+    "example": "寝てしまって、南砂町駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Minami-sunamachi Station."
+  },
+  {
+    "word": "西葛西",
+    "reading": "にしかさい",
+    "meaning": "Nishi-kasai — Tozai Line",
+    "example": "西葛西駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Nishi-kasai Station and got a little lost."
+  },
+  {
+    "word": "葛西",
+    "reading": "かさい",
+    "meaning": "Kasai — Tozai Line",
+    "example": "葛西駅のそばには地下鉄博物館がある。",
+    "translation": "The Subway Museum is right next to Kasai Station."
+  },
+  {
+    "word": "浦安",
+    "reading": "うらやす",
+    "meaning": "Urayasu — Tozai Line; Chiba Prefecture",
+    "example": "浦安駅は千葉県にある東西線の駅だ。",
+    "translation": "Urayasu Station is a Tozai Line station in Chiba Prefecture."
+  },
+  {
+    "word": "南行徳",
+    "reading": "みなみぎょうとく",
+    "meaning": "Minami-gyotoku — Tozai Line; Chiba Prefecture",
+    "example": "明日は九時に南行徳駅に集合です。",
+    "translation": "Tomorrow we meet at Minami-gyotoku Station at nine."
+  },
+  {
+    "word": "行徳",
+    "reading": "ぎょうとく",
+    "meaning": "Gyotoku — Tozai Line; Chiba Prefecture",
+    "example": "会社は行徳駅のすぐ近くにあります。",
+    "translation": "My office is right near Gyotoku Station."
+  },
+  {
+    "word": "妙典",
+    "reading": "みょうでん",
+    "meaning": "Myoden — Tozai Line; Chiba Prefecture",
+    "example": "次は妙典です。",
+    "translation": "The next stop is Myoden."
+  },
+  {
+    "word": "原木中山",
+    "reading": "ばらきなかやま",
+    "meaning": "Baraki-nakayama — Tozai Line; Chiba Prefecture",
+    "example": "原木中山駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Baraki-nakayama Station."
+  },
+  {
+    "word": "西船橋",
+    "reading": "にしふなばし",
+    "meaning": "Nishi-funabashi — Tozai Line; Chiba Prefecture",
+    "example": "西船橋駅で東西線からJRに乗り換えた。",
+    "translation": "I changed from the Tozai Line to JR at Nishi-funabashi Station."
+  },
+  {
+    "word": "代々木上原",
+    "reading": "よよぎうえはら",
+    "meaning": "Yoyogi-uehara — Chiyoda Line",
+    "example": "代々木上原駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Yoyogi-uehara Station."
+  },
+  {
+    "word": "代々木公園",
+    "reading": "よよぎこうえん",
+    "meaning": "Yoyogi-koen — Chiyoda Line",
+    "example": "代々木公園駅を出ると、すぐ代々木公園に着く。",
+    "translation": "Yoyogi Park is right outside Yoyogi-koen Station."
+  },
+  {
+    "word": "明治神宮前",
+    "reading": "めいじじんぐうまえ",
+    "meaning": "Meiji-jingumae (Harajuku) — Chiyoda Line, Fukutoshin Line",
+    "example": "明治神宮前駅で降りて、明治神宮にお参りした。",
+    "translation": "I got off at Meiji-jingumae Station and visited Meiji Shrine."
+  },
+  {
+    "word": "乃木坂",
+    "reading": "のぎざか",
+    "meaning": "Nogizaka — Chiyoda Line",
+    "example": "乃木坂駅は国立新美術館と直結している。",
+    "translation": "Nogizaka Station is directly connected to the National Art Center, Tokyo."
+  },
+  {
+    "word": "赤坂",
+    "reading": "あかさか",
+    "meaning": "Akasaka — Chiyoda Line",
+    "example": "赤坂駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Akasaka Station."
+  },
+  {
+    "word": "二重橋前",
+    "reading": "にじゅうばしまえ",
+    "meaning": "Nijubashimae (Marunouchi) — Chiyoda Line",
+    "example": "二重橋前駅から皇居外苑まで歩いた。",
+    "translation": "I walked from Nijubashimae Station to the Imperial Palace Outer Garden."
+  },
+  {
+    "word": "新御茶ノ水",
+    "reading": "しんおちゃのみず",
+    "meaning": "Shin-ochanomizu — Chiyoda Line",
+    "example": "新御茶ノ水駅は小川町駅や淡路町駅と地下でつながっている。",
+    "translation": "Shin-ochanomizu Station is connected underground to Ogawamachi and Awajicho stations."
+  },
+  {
+    "word": "湯島",
+    "reading": "ゆしま",
+    "meaning": "Yushima — Chiyoda Line",
+    "example": "湯島駅の近くの湯島天神で合格をお祈りした。",
+    "translation": "I prayed to pass my exams at Yushima Tenjin near Yushima Station."
+  },
+  {
+    "word": "根津",
+    "reading": "ねづ",
+    "meaning": "Nezu — Chiyoda Line",
+    "example": "根津駅で降りて、根津神社のつつじを見た。",
+    "translation": "I got off at Nezu Station and saw the azaleas at Nezu Shrine."
+  },
+  {
+    "word": "千駄木",
+    "reading": "せんだぎ",
+    "meaning": "Sendagi — Chiyoda Line",
+    "example": "千駄木は「谷根千」と呼ばれる下町エリアの一部だ。",
+    "translation": "Sendagi is part of the old-town area known as Yanesen."
+  },
+  {
+    "word": "西日暮里",
+    "reading": "にしにっぽり",
+    "meaning": "Nishi-nippori — Chiyoda Line",
+    "example": "西日暮里駅で千代田線からJRに乗り換えた。",
+    "translation": "I changed from the Chiyoda Line to JR at Nishi-nippori Station."
+  },
+  {
+    "word": "町屋",
+    "reading": "まちや",
+    "meaning": "Machiya — Chiyoda Line",
+    "example": "町屋駅の前から都電荒川線に乗れる。",
+    "translation": "You can catch the Toden Arakawa Line right in front of Machiya Station."
+  },
+  {
+    "word": "綾瀬",
+    "reading": "あやせ",
+    "meaning": "Ayase — Chiyoda Line",
+    "example": "昨日は綾瀬駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Ayase Station."
+  },
+  {
+    "word": "北綾瀬",
+    "reading": "きたあやせ",
+    "meaning": "Kita-ayase — Chiyoda Line",
+    "example": "北綾瀬駅まであと何駅ですか。",
+    "translation": "How many more stops until Kita-ayase Station?"
+  },
+  {
+    "word": "和光市",
+    "reading": "わこうし",
+    "meaning": "Wakoshi — Yurakucho Line, Fukutoshin Line; Saitama Prefecture",
+    "example": "和光市駅は埼玉県にある唯一の東京メトロの駅だ。",
+    "translation": "Wakoshi Station is the only Tokyo Metro station in Saitama Prefecture."
+  },
+  {
+    "word": "地下鉄成増",
+    "reading": "ちかてつなります",
+    "meaning": "Chikatetsu-narimasu — Yurakucho Line, Fukutoshin Line",
+    "example": "地下鉄成増駅で副都心線に乗り換えます。",
+    "translation": "I transfer to the Fukutoshin Line at Chikatetsu-narimasu Station."
+  },
+  {
+    "word": "地下鉄赤塚",
+    "reading": "ちかてつあかつか",
+    "meaning": "Chikatetsu-akatsuka — Yurakucho Line, Fukutoshin Line",
+    "example": "寝てしまって、地下鉄赤塚駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Chikatetsu-akatsuka Station."
+  },
+  {
+    "word": "平和台",
+    "reading": "へいわだい",
+    "meaning": "Heiwadai — Yurakucho Line, Fukutoshin Line",
+    "example": "平和台駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Heiwadai Station and got a little lost."
+  },
+  {
+    "word": "氷川台",
+    "reading": "ひかわだい",
+    "meaning": "Hikawadai — Yurakucho Line, Fukutoshin Line",
+    "example": "氷川台駅で副都心線に乗り換えます。",
+    "translation": "I transfer to the Fukutoshin Line at Hikawadai Station."
+  },
+  {
+    "word": "小竹向原",
+    "reading": "こたけむかいはら",
+    "meaning": "Kotake-mukaihara — Yurakucho Line, Fukutoshin Line",
+    "example": "明日は九時に小竹向原駅に集合です。",
+    "translation": "Tomorrow we meet at Kotake-mukaihara Station at nine."
+  },
+  {
+    "word": "千川",
+    "reading": "せんかわ",
+    "meaning": "Senkawa — Yurakucho Line, Fukutoshin Line",
+    "example": "会社は千川駅のすぐ近くにあります。",
+    "translation": "My office is right near Senkawa Station."
+  },
+  {
+    "word": "要町",
+    "reading": "かなめちょう",
+    "meaning": "Kanamecho — Yurakucho Line, Fukutoshin Line",
+    "example": "要町駅で副都心線に乗り換えます。",
+    "translation": "I transfer to the Fukutoshin Line at Kanamecho Station."
+  },
+  {
+    "word": "東池袋",
+    "reading": "ひがしいけぶくろ",
+    "meaning": "Higashi-ikebukuro — Yurakucho Line",
+    "example": "東池袋駅からサンシャインシティまで歩いた。",
+    "translation": "I walked from Higashi-ikebukuro Station to Sunshine City."
+  },
+  {
+    "word": "護国寺",
+    "reading": "ごこくじ",
+    "meaning": "Gokokuji — Yurakucho Line",
+    "example": "護国寺駅の出口のすぐそばに護国寺がある。",
+    "translation": "Gokokuji Temple is right by the exit of Gokokuji Station."
+  },
+  {
+    "word": "江戸川橋",
+    "reading": "えどがわばし",
+    "meaning": "Edogawabashi — Yurakucho Line",
+    "example": "次は江戸川橋です。",
+    "translation": "The next stop is Edogawabashi."
+  },
+  {
+    "word": "市ケ谷",
+    "reading": "いちがや",
+    "meaning": "Ichigaya — Yurakucho Line, Namboku Line, Toei Shinjuku Line",
+    "example": "市ケ谷駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Ichigaya Station."
+  },
+  {
+    "word": "麹町",
+    "reading": "こうじまち",
+    "meaning": "Kojimachi — Yurakucho Line",
+    "example": "麹町駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Kojimachi Station."
+  },
+  {
+    "word": "永田町",
+    "reading": "ながたちょう",
+    "meaning": "Nagatacho — Yurakucho Line, Hanzomon Line, Namboku Line",
+    "example": "永田町は日本の政治の中心地として知られている。",
+    "translation": "Nagatacho is known as the center of Japanese politics."
+  },
+  {
+    "word": "桜田門",
+    "reading": "さくらだもん",
+    "meaning": "Sakuradamon — Yurakucho Line",
+    "example": "桜田門駅の近くには警視庁がある。",
+    "translation": "The Metropolitan Police Department headquarters is near Sakuradamon Station."
+  },
+  {
+    "word": "有楽町",
+    "reading": "ゆうらくちょう",
+    "meaning": "Yurakucho — Yurakucho Line",
+    "example": "有楽町駅で降りて、東京国際フォーラムに行った。",
+    "translation": "I got off at Yurakucho Station and went to the Tokyo International Forum."
+  },
+  {
+    "word": "銀座一丁目",
+    "reading": "ぎんざいっちょうめ",
+    "meaning": "Ginza-itchome — Yurakucho Line",
+    "example": "銀座一丁目駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Ginza-itchome Station."
+  },
+  {
+    "word": "新富町",
+    "reading": "しんとみちょう",
+    "meaning": "Shintomicho — Yurakucho Line",
+    "example": "昨日は新富町駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Shintomicho Station."
+  },
+  {
+    "word": "月島",
+    "reading": "つきしま",
+    "meaning": "Tsukishima — Yurakucho Line, Toei Oedo Line",
+    "example": "月島駅の近くでもんじゃ焼きを食べた。",
+    "translation": "I ate monjayaki near Tsukishima Station."
+  },
+  {
+    "word": "豊洲",
+    "reading": "とよす",
+    "meaning": "Toyosu — Yurakucho Line",
+    "example": "豊洲駅でゆりかもめに乗り換えた。",
+    "translation": "I transferred to the Yurikamome at Toyosu Station."
+  },
+  {
+    "word": "辰巳",
+    "reading": "たつみ",
+    "meaning": "Tatsumi — Yurakucho Line",
+    "example": "辰巳駅まであと何駅ですか。",
+    "translation": "How many more stops until Tatsumi Station?"
+  },
+  {
+    "word": "新木場",
+    "reading": "しんきば",
+    "meaning": "Shin-kiba — Yurakucho Line",
+    "example": "新木場駅で有楽町線からりんかい線に乗り換えた。",
+    "translation": "I changed from the Yurakucho Line to the Rinkai Line at Shin-kiba Station."
+  },
+  {
+    "word": "半蔵門",
+    "reading": "はんぞうもん",
+    "meaning": "Hanzomon — Hanzomon Line",
+    "example": "半蔵門駅の名前は皇居の門の名前から来ている。",
+    "translation": "Hanzomon Station is named after one of the gates of the Imperial Palace."
+  },
+  {
+    "word": "神保町",
+    "reading": "じんぼうちょう",
+    "meaning": "Jimbocho — Hanzomon Line, Toei Mita Line, Toei Shinjuku Line",
+    "example": "神保町駅の周りには古本屋がたくさんある。",
+    "translation": "There are many secondhand bookshops around Jimbocho Station."
+  },
+  {
+    "word": "水天宮前",
+    "reading": "すいてんぐうまえ",
+    "meaning": "Suitengumae — Hanzomon Line",
+    "example": "水天宮前駅で降りて、水天宮に安産のお参りをした。",
+    "translation": "I got off at Suitengumae Station and prayed for a safe delivery at Suitengu Shrine."
+  },
+  {
+    "word": "清澄白河",
+    "reading": "きよすみしらかわ",
+    "meaning": "Kiyosumi-shirakawa — Hanzomon Line, Toei Oedo Line",
+    "example": "清澄白河駅の近くには清澄庭園がある。",
+    "translation": "Kiyosumi Gardens is near Kiyosumi-shirakawa Station."
+  },
+  {
+    "word": "住吉",
+    "reading": "すみよし",
+    "meaning": "Sumiyoshi — Hanzomon Line, Toei Shinjuku Line",
+    "example": "寝てしまって、住吉駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Sumiyoshi Station."
+  },
+  {
+    "word": "錦糸町",
+    "reading": "きんしちょう",
+    "meaning": "Kinshicho — Hanzomon Line",
+    "example": "錦糸町駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Kinshicho Station and got a little lost."
+  },
+  {
+    "word": "押上",
+    "reading": "おしあげ",
+    "meaning": "Oshiage (Skytree) — Hanzomon Line, Toei Asakusa Line",
+    "example": "押上駅は東京スカイツリーの最寄り駅だ。",
+    "translation": "Oshiage Station is the closest station to Tokyo Skytree."
+  },
+  {
+    "word": "目黒",
+    "reading": "めぐろ",
+    "meaning": "Meguro — Namboku Line, Toei Mita Line",
+    "example": "明日は九時に目黒駅に集合です。",
+    "translation": "Tomorrow we meet at Meguro Station at nine."
+  },
+  {
+    "word": "白金台",
+    "reading": "しろかねだい",
+    "meaning": "Shirokanedai — Namboku Line, Toei Mita Line",
+    "example": "会社は白金台駅のすぐ近くにあります。",
+    "translation": "My office is right near Shirokanedai Station."
+  },
+  {
+    "word": "白金高輪",
+    "reading": "しろかねたかなわ",
+    "meaning": "Shirokane-takanawa — Namboku Line, Toei Mita Line",
+    "example": "白金高輪駅で三田線に乗り換えます。",
+    "translation": "I transfer to the Toei Mita Line at Shirokane-takanawa Station."
+  },
+  {
+    "word": "麻布十番",
+    "reading": "あざぶじゅうばん",
+    "meaning": "Azabu-juban — Namboku Line, Toei Oedo Line",
+    "example": "麻布十番駅の近くの商店街でたい焼きを買った。",
+    "translation": "I bought taiyaki at the shopping street near Azabu-juban Station."
+  },
+  {
+    "word": "六本木一丁目",
+    "reading": "ろっぽんぎいっちょうめ",
+    "meaning": "Roppongi-itchome — Namboku Line",
+    "example": "次は六本木一丁目です。",
+    "translation": "The next stop is Roppongi-itchome."
+  },
+  {
+    "word": "東大前",
+    "reading": "とうだいまえ",
+    "meaning": "Todaimae — Namboku Line",
+    "example": "東大前駅は東京大学のすぐそばにある。",
+    "translation": "Todaimae Station is right next to the University of Tokyo."
+  },
+  {
+    "word": "本駒込",
+    "reading": "ほんこまごめ",
+    "meaning": "Hon-komagome — Namboku Line",
+    "example": "本駒込駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Hon-komagome Station."
+  },
+  {
+    "word": "駒込",
+    "reading": "こまごめ",
+    "meaning": "Komagome — Namboku Line",
+    "example": "駒込駅から六義園まで歩いて紅葉を見た。",
+    "translation": "I walked from Komagome Station to Rikugien Garden to see the autumn leaves."
+  },
+  {
+    "word": "西ケ原",
+    "reading": "にしがはら",
+    "meaning": "Nishigahara — Namboku Line",
+    "example": "西ケ原駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Nishigahara Station."
+  },
+  {
+    "word": "王子",
+    "reading": "おうじ",
+    "meaning": "Oji — Namboku Line",
+    "example": "王子駅の近くの飛鳥山公園で花見をした。",
+    "translation": "We had a cherry blossom picnic in Asukayama Park near Oji Station."
+  },
+  {
+    "word": "王子神谷",
+    "reading": "おうじかみや",
+    "meaning": "Oji-kamiya — Namboku Line",
+    "example": "王子神谷駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Oji-kamiya Station."
+  },
+  {
+    "word": "志茂",
+    "reading": "しも",
+    "meaning": "Shimo — Namboku Line",
+    "example": "昨日は志茂駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Shimo Station."
+  },
+  {
+    "word": "赤羽岩淵",
+    "reading": "あかばねいわぶち",
+    "meaning": "Akabane-iwabuchi — Namboku Line",
+    "example": "赤羽岩淵駅まであと何駅ですか。",
+    "translation": "How many more stops until Akabane-iwabuchi Station?"
+  },
+  {
+    "word": "雑司が谷",
+    "reading": "ぞうしがや",
+    "meaning": "Zoshigaya — Fukutoshin Line",
+    "example": "雑司が谷駅で降りて、鬼子母神堂にお参りした。",
+    "translation": "I got off at Zoshigaya Station and visited the Kishimojin Temple."
+  },
+  {
+    "word": "西早稲田",
+    "reading": "にしわせだ",
+    "meaning": "Nishi-waseda — Fukutoshin Line",
+    "example": "西早稲田駅から早稲田大学の理工学部まで歩いた。",
+    "translation": "I walked from Nishi-waseda Station to Waseda University's science and engineering campus."
+  },
+  {
+    "word": "東新宿",
+    "reading": "ひがししんじゅく",
+    "meaning": "Higashi-shinjuku — Fukutoshin Line, Toei Oedo Line",
+    "example": "寝てしまって、東新宿駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Higashi-shinjuku Station."
+  },
+  {
+    "word": "北参道",
+    "reading": "きたさんどう",
+    "meaning": "Kita-sando — Fukutoshin Line",
+    "example": "北参道駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Kita-sando Station and got a little lost."
+  },
+  {
+    "word": "西馬込",
+    "reading": "にしまごめ",
+    "meaning": "Nishi-magome — Toei Asakusa Line",
+    "example": "西馬込駅は浅草線の終点だ。",
+    "translation": "Nishi-magome Station is the end of the Asakusa Line."
+  },
+  {
+    "word": "馬込",
+    "reading": "まごめ",
+    "meaning": "Magome — Toei Asakusa Line",
+    "example": "明日は九時に馬込駅に集合です。",
+    "translation": "Tomorrow we meet at Magome Station at nine."
+  },
+  {
+    "word": "中延",
+    "reading": "なかのぶ",
+    "meaning": "Nakanobu — Toei Asakusa Line",
+    "example": "会社は中延駅のすぐ近くにあります。",
+    "translation": "My office is right near Nakanobu Station."
+  },
+  {
+    "word": "戸越",
+    "reading": "とごし",
+    "meaning": "Togoshi — Toei Asakusa Line",
+    "example": "戸越駅の近くには長い商店街の戸越銀座がある。",
+    "translation": "Near Togoshi Station is Togoshi Ginza, a long shopping street."
+  },
+  {
+    "word": "五反田",
+    "reading": "ごたんだ",
+    "meaning": "Gotanda — Toei Asakusa Line",
+    "example": "次は五反田です。",
+    "translation": "The next stop is Gotanda."
+  },
+  {
+    "word": "高輪台",
+    "reading": "たかなわだい",
+    "meaning": "Takanawadai — Toei Asakusa Line",
+    "example": "高輪台駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Takanawadai Station."
+  },
+  {
+    "word": "泉岳寺",
+    "reading": "せんがくじ",
+    "meaning": "Sengakuji — Toei Asakusa Line",
+    "example": "泉岳寺駅の近くの泉岳寺には赤穂浪士の墓がある。",
+    "translation": "Sengakuji Temple, near Sengakuji Station, has the graves of the 47 ronin."
+  },
+  {
+    "word": "三田",
+    "reading": "みた",
+    "meaning": "Mita — Toei Asakusa Line, Toei Mita Line",
+    "example": "三田駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Mita Station."
+  },
+  {
+    "word": "大門",
+    "reading": "だいもん",
+    "meaning": "Daimon — Toei Asakusa Line, Toei Oedo Line",
+    "example": "大門駅から増上寺まで歩いた。",
+    "translation": "I walked from Daimon Station to Zojoji Temple."
+  },
+  {
+    "word": "宝町",
+    "reading": "たからちょう",
+    "meaning": "Takaracho — Toei Asakusa Line",
+    "example": "宝町駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Takaracho Station."
+  },
+  {
+    "word": "東日本橋",
+    "reading": "ひがしにほんばし",
+    "meaning": "Higashi-nihombashi — Toei Asakusa Line",
+    "example": "昨日は東日本橋駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Higashi-nihombashi Station."
+  },
+  {
+    "word": "浅草橋",
+    "reading": "あさくさばし",
+    "meaning": "Asakusabashi — Toei Asakusa Line",
+    "example": "浅草橋駅の周りには人形やビーズの問屋が多い。",
+    "translation": "There are many wholesale shops for dolls and beads around Asakusabashi Station."
+  },
+  {
+    "word": "蔵前",
+    "reading": "くらまえ",
+    "meaning": "Kuramae — Toei Asakusa Line, Toei Oedo Line",
+    "example": "蔵前駅で大江戸線に乗り換えます。",
+    "translation": "I transfer to the Toei Oedo Line at Kuramae Station."
+  },
+  {
+    "word": "本所吾妻橋",
+    "reading": "ほんじょあづまばし",
+    "meaning": "Honjo-azumabashi — Toei Asakusa Line",
+    "example": "本所吾妻橋駅まであと何駅ですか。",
+    "translation": "How many more stops until Honjo-azumabashi Station?"
+  },
+  {
+    "word": "芝公園",
+    "reading": "しばこうえん",
+    "meaning": "Shibakoen — Toei Mita Line",
+    "example": "寝てしまって、芝公園駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Shibakoen Station."
+  },
+  {
+    "word": "御成門",
+    "reading": "おなりもん",
+    "meaning": "Onarimon — Toei Mita Line",
+    "example": "御成門駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Onarimon Station and got a little lost."
+  },
+  {
+    "word": "内幸町",
+    "reading": "うちさいわいちょう",
+    "meaning": "Uchisaiwaicho — Toei Mita Line",
+    "example": "明日は九時に内幸町駅に集合です。",
+    "translation": "Tomorrow we meet at Uchisaiwaicho Station at nine."
+  },
+  {
+    "word": "水道橋",
+    "reading": "すいどうばし",
+    "meaning": "Suidobashi — Toei Mita Line",
+    "example": "会社は水道橋駅のすぐ近くにあります。",
+    "translation": "My office is right near Suidobashi Station."
+  },
+  {
+    "word": "春日",
+    "reading": "かすが",
+    "meaning": "Kasuga — Toei Mita Line, Toei Oedo Line",
+    "example": "春日駅で大江戸線に乗り換えます。",
+    "translation": "I transfer to the Toei Oedo Line at Kasuga Station."
+  },
+  {
+    "word": "白山",
+    "reading": "はくさん",
+    "meaning": "Hakusan — Toei Mita Line",
+    "example": "次は白山です。",
+    "translation": "The next stop is Hakusan."
+  },
+  {
+    "word": "千石",
+    "reading": "せんごく",
+    "meaning": "Sengoku — Toei Mita Line",
+    "example": "千石駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Sengoku Station."
+  },
+  {
+    "word": "巣鴨",
+    "reading": "すがも",
+    "meaning": "Sugamo — Toei Mita Line",
+    "example": "巣鴨は「おばあちゃんの原宿」と呼ばれている。",
+    "translation": "Sugamo is called the \"Harajuku for grandmothers.\""
+  },
+  {
+    "word": "西巣鴨",
+    "reading": "にしすがも",
+    "meaning": "Nishi-sugamo — Toei Mita Line",
+    "example": "西巣鴨駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Nishi-sugamo Station."
+  },
+  {
+    "word": "新板橋",
+    "reading": "しんいたばし",
+    "meaning": "Shin-itabashi — Toei Mita Line",
+    "example": "新板橋駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Shin-itabashi Station."
+  },
+  {
+    "word": "板橋区役所前",
+    "reading": "いたばしくやくしょまえ",
+    "meaning": "Itabashikuyakushomae — Toei Mita Line",
+    "example": "昨日は板橋区役所前駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Itabashikuyakushomae Station."
+  },
+  {
+    "word": "板橋本町",
+    "reading": "いたばしほんちょう",
+    "meaning": "Itabashihoncho — Toei Mita Line",
+    "example": "板橋本町駅まであと何駅ですか。",
+    "translation": "How many more stops until Itabashihoncho Station?"
+  },
+  {
+    "word": "本蓮沼",
+    "reading": "もとはすぬま",
+    "meaning": "Motohasunuma — Toei Mita Line",
+    "example": "寝てしまって、本蓮沼駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Motohasunuma Station."
+  },
+  {
+    "word": "志村坂上",
+    "reading": "しむらさかうえ",
+    "meaning": "Shimura-sakaue — Toei Mita Line",
+    "example": "志村坂上駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Shimura-sakaue Station and got a little lost."
+  },
+  {
+    "word": "志村三丁目",
+    "reading": "しむらさんちょうめ",
+    "meaning": "Shimura-sanchome — Toei Mita Line",
+    "example": "明日は九時に志村三丁目駅に集合です。",
+    "translation": "Tomorrow we meet at Shimura-sanchome Station at nine."
+  },
+  {
+    "word": "蓮根",
+    "reading": "はすね",
+    "meaning": "Hasune — Toei Mita Line",
+    "example": "会社は蓮根駅のすぐ近くにあります。",
+    "translation": "My office is right near Hasune Station."
+  },
+  {
+    "word": "西台",
+    "reading": "にしだい",
+    "meaning": "Nishidai — Toei Mita Line",
+    "example": "次は西台です。",
+    "translation": "The next stop is Nishidai."
+  },
+  {
+    "word": "高島平",
+    "reading": "たかしまだいら",
+    "meaning": "Takashimadaira — Toei Mita Line",
+    "example": "高島平駅の周りには大きな団地が広がっている。",
+    "translation": "A large housing complex spreads out around Takashimadaira Station."
+  },
+  {
+    "word": "新高島平",
+    "reading": "しんたかしまだいら",
+    "meaning": "Shin-takashimadaira — Toei Mita Line",
+    "example": "新高島平駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Shin-takashimadaira Station."
+  },
+  {
+    "word": "西高島平",
+    "reading": "にしたかしまだいら",
+    "meaning": "Nishi-takashimadaira — Toei Mita Line",
+    "example": "西高島平駅は三田線の終点だ。",
+    "translation": "Nishi-takashimadaira Station is the end of the Mita Line."
+  },
+  {
+    "word": "曙橋",
+    "reading": "あけぼのばし",
+    "meaning": "Akebonobashi — Toei Shinjuku Line",
+    "example": "曙橋駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Akebonobashi Station."
+  },
+  {
+    "word": "小川町",
+    "reading": "おがわまち",
+    "meaning": "Ogawamachi — Toei Shinjuku Line",
+    "example": "小川町駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Ogawamachi Station."
+  },
+  {
+    "word": "岩本町",
+    "reading": "いわもとちょう",
+    "meaning": "Iwamotocho — Toei Shinjuku Line",
+    "example": "昨日は岩本町駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Iwamotocho Station."
+  },
+  {
+    "word": "馬喰横山",
+    "reading": "ばくろよこやま",
+    "meaning": "Bakuro-yokoyama — Toei Shinjuku Line",
+    "example": "馬喰横山駅の周りは昔から問屋街として知られている。",
+    "translation": "The area around Bakuro-yokoyama Station has long been known for its wholesale shops."
+  },
+  {
+    "word": "浜町",
+    "reading": "はまちょう",
+    "meaning": "Hamacho — Toei Shinjuku Line",
+    "example": "浜町駅まであと何駅ですか。",
+    "translation": "How many more stops until Hamacho Station?"
+  },
+  {
+    "word": "森下",
+    "reading": "もりした",
+    "meaning": "Morishita — Toei Shinjuku Line, Toei Oedo Line",
+    "example": "森下駅で大江戸線に乗り換えます。",
+    "translation": "I transfer to the Toei Oedo Line at Morishita Station."
+  },
+  {
+    "word": "菊川",
+    "reading": "きくかわ",
+    "meaning": "Kikukawa — Toei Shinjuku Line",
+    "example": "寝てしまって、菊川駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Kikukawa Station."
+  },
+  {
+    "word": "西大島",
+    "reading": "にしおおじま",
+    "meaning": "Nishi-ojima — Toei Shinjuku Line",
+    "example": "西大島駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Nishi-ojima Station and got a little lost."
+  },
+  {
+    "word": "大島",
+    "reading": "おおじま",
+    "meaning": "Ojima — Toei Shinjuku Line",
+    "example": "明日は九時に大島駅に集合です。",
+    "translation": "Tomorrow we meet at Ojima Station at nine."
+  },
+  {
+    "word": "東大島",
+    "reading": "ひがしおおじま",
+    "meaning": "Higashi-ojima — Toei Shinjuku Line",
+    "example": "会社は東大島駅のすぐ近くにあります。",
+    "translation": "My office is right near Higashi-ojima Station."
+  },
+  {
+    "word": "船堀",
+    "reading": "ふなぼり",
+    "meaning": "Funabori — Toei Shinjuku Line",
+    "example": "次は船堀です。",
+    "translation": "The next stop is Funabori."
+  },
+  {
+    "word": "一之江",
+    "reading": "いちのえ",
+    "meaning": "Ichinoe — Toei Shinjuku Line",
+    "example": "一之江駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Ichinoe Station."
+  },
+  {
+    "word": "瑞江",
+    "reading": "みずえ",
+    "meaning": "Mizue — Toei Shinjuku Line",
+    "example": "瑞江駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Mizue Station."
+  },
+  {
+    "word": "篠崎",
+    "reading": "しのざき",
+    "meaning": "Shinozaki — Toei Shinjuku Line",
+    "example": "篠崎駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Shinozaki Station."
+  },
+  {
+    "word": "本八幡",
+    "reading": "もとやわた",
+    "meaning": "Motoyawata — Toei Shinjuku Line; Chiba Prefecture",
+    "example": "本八幡駅は千葉県市川市にある。",
+    "translation": "Motoyawata Station is in Ichikawa, Chiba Prefecture."
+  },
+  {
+    "word": "新宿西口",
+    "reading": "しんじゅくにしぐち",
+    "meaning": "Shinjuku-nishiguchi — Toei Oedo Line",
+    "example": "昨日は新宿西口駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Shinjuku-nishiguchi Station."
+  },
+  {
+    "word": "若松河田",
+    "reading": "わかまつかわだ",
+    "meaning": "Wakamatsu-kawada — Toei Oedo Line",
+    "example": "若松河田駅まであと何駅ですか。",
+    "translation": "How many more stops until Wakamatsu-kawada Station?"
+  },
+  {
+    "word": "牛込柳町",
+    "reading": "うしごめやなぎちょう",
+    "meaning": "Ushigome-yanagicho — Toei Oedo Line",
+    "example": "寝てしまって、牛込柳町駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Ushigome-yanagicho Station."
+  },
+  {
+    "word": "牛込神楽坂",
+    "reading": "うしごめかぐらざか",
+    "meaning": "Ushigome-kagurazaka — Toei Oedo Line",
+    "example": "牛込神楽坂駅の出口が分からなくて、少し迷った。",
+    "translation": "I couldn't find the exit at Ushigome-kagurazaka Station and got a little lost."
+  },
+  {
+    "word": "上野御徒町",
+    "reading": "うえのおかちまち",
+    "meaning": "Ueno-okachimachi — Toei Oedo Line",
+    "example": "上野御徒町駅で降りて、アメ横で買い物をした。",
+    "translation": "I got off at Ueno-okachimachi Station and went shopping in Ameyoko."
+  },
+  {
+    "word": "新御徒町",
+    "reading": "しんおかちまち",
+    "meaning": "Shin-okachimachi — Toei Oedo Line",
+    "example": "明日は九時に新御徒町駅に集合です。",
+    "translation": "Tomorrow we meet at Shin-okachimachi Station at nine."
+  },
+  {
+    "word": "両国",
+    "reading": "りょうごく",
+    "meaning": "Ryogoku — Toei Oedo Line",
+    "example": "両国駅から国技館まで歩いて相撲を見に行った。",
+    "translation": "I walked from Ryogoku Station to the Kokugikan to watch sumo."
+  },
+  {
+    "word": "勝どき",
+    "reading": "かちどき",
+    "meaning": "Kachidoki — Toei Oedo Line",
+    "example": "勝どき駅から勝鬨橋まで歩いた。",
+    "translation": "I walked from Kachidoki Station to Kachidoki Bridge."
+  },
+  {
+    "word": "築地市場",
+    "reading": "つきじしじょう",
+    "meaning": "Tsukijishijo — Toei Oedo Line",
+    "example": "築地市場駅で降りて、場外市場で寿司を食べた。",
+    "translation": "I got off at Tsukijishijo Station and ate sushi at the outer market."
+  },
+  {
+    "word": "汐留",
+    "reading": "しおどめ",
+    "meaning": "Shiodome — Toei Oedo Line",
+    "example": "汐留駅は新橋駅のすぐ近くにある。",
+    "translation": "Shiodome Station is very close to Shimbashi Station."
+  },
+  {
+    "word": "赤羽橋",
+    "reading": "あかばねばし",
+    "meaning": "Akabanebashi — Toei Oedo Line",
+    "example": "赤羽橋駅を出ると、東京タワーが目の前に見える。",
+    "translation": "When you leave Akabanebashi Station, Tokyo Tower is right in front of you."
+  },
+  {
+    "word": "国立競技場",
+    "reading": "こくりつきょうぎじょう",
+    "meaning": "Kokuritsu-kyogijo — Toei Oedo Line",
+    "example": "国立競技場駅で降りて、サッカーの試合を見に行った。",
+    "translation": "I got off at Kokuritsu-kyogijo Station and went to see a soccer match."
+  },
+  {
+    "word": "代々木",
+    "reading": "よよぎ",
+    "meaning": "Yoyogi — Toei Oedo Line",
+    "example": "会社は代々木駅のすぐ近くにあります。",
+    "translation": "My office is right near Yoyogi Station."
+  },
+  {
+    "word": "都庁前",
+    "reading": "とちょうまえ",
+    "meaning": "Tochomae — Toei Oedo Line",
+    "example": "都庁前駅で降りて、東京都庁の展望室に上った。",
+    "translation": "I got off at Tochomae Station and went up to the Tokyo Metropolitan Government Building observation deck."
+  },
+  {
+    "word": "西新宿五丁目",
+    "reading": "にししんじゅくごちょうめ",
+    "meaning": "Nishi-shinjuku-gochome — Toei Oedo Line",
+    "example": "次は西新宿五丁目です。",
+    "translation": "The next stop is Nishi-shinjuku-gochome."
+  },
+  {
+    "word": "東中野",
+    "reading": "ひがしなかの",
+    "meaning": "Higashi-nakano — Toei Oedo Line",
+    "example": "東中野駅の改札で待ち合わせしよう。",
+    "translation": "Let's meet at the ticket gate at Higashi-nakano Station."
+  },
+  {
+    "word": "中井",
+    "reading": "なかい",
+    "meaning": "Nakai — Toei Oedo Line",
+    "example": "中井駅から歩いて十分ほどの所に住んでいます。",
+    "translation": "I live about a ten-minute walk from Nakai Station."
+  },
+  {
+    "word": "落合南長崎",
+    "reading": "おちあいみなみながさき",
+    "meaning": "Ochiai-minami-nagasaki — Toei Oedo Line",
+    "example": "落合南長崎駅に着いたら電話してください。",
+    "translation": "Please call me when you get to Ochiai-minami-nagasaki Station."
+  },
+  {
+    "word": "新江古田",
+    "reading": "しんえごた",
+    "meaning": "Shin-egota — Toei Oedo Line",
+    "example": "昨日は新江古田駅の近くで晩ご飯を食べた。",
+    "translation": "Yesterday I had dinner near Shin-egota Station."
+  },
+  {
+    "word": "練馬",
+    "reading": "ねりま",
+    "meaning": "Nerima — Toei Oedo Line",
+    "example": "練馬駅まであと何駅ですか。",
+    "translation": "How many more stops until Nerima Station?"
+  },
+  {
+    "word": "豊島園",
+    "reading": "としまえん",
+    "meaning": "Toshimaen — Toei Oedo Line",
+    "example": "豊島園駅の近くにハリー・ポッターのスタジオツアーがある。",
+    "translation": "The Harry Potter studio tour is near Toshimaen Station."
+  },
+  {
+    "word": "練馬春日町",
+    "reading": "ねりまかすがちょう",
+    "meaning": "Nerima-kasugacho — Toei Oedo Line",
+    "example": "寝てしまって、練馬春日町駅まで乗り過ごした。",
+    "translation": "I fell asleep and rode past my stop to Nerima-kasugacho Station."
+  },
+  {
+    "word": "光が丘",
+    "reading": "ひかりがおか",
+    "meaning": "Hikarigaoka — Toei Oedo Line",
+    "example": "光が丘駅は大江戸線の終点で、近くに大きな公園がある。",
+    "translation": "Hikarigaoka Station is the end of the Oedo Line, and there is a big park nearby."
+  }
+]

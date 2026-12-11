@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Mode A · Pick a mode before the size</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tango/components/bundle.css">
+<script src="ds/tango/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@300;400;500;700;900&amp;display=swap">
+<style>
+body{margin:0}
+.tg-root{--bg:#FFF5F5;--surface:#FFFFFF;--sunken:#FBECEF;--line:#EBD5D9;--ink:#1F1A1C;--ink-muted:#6B5A5E;--sakura:#C87985;--sakura-soft:#F2DDE0;--sakura-ink:#A84D5B;--lime:#DDF26B;--lilac:#D9B8F5;--cobalt:#3D4FD1;--tangerine:#F0603A;--font-sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif}
+.tg-root.is-dark{--bg:#161214;--surface:#221C1F;--sunken:#2B2326;--line:#3A3034;--ink:#F6EEF0;--ink-muted:#B8A8AC;--sakura-soft:#3E2A30;--sakura-ink:#E8A3AF}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.tile{width:46px;height:54px;box-sizing:border-box;border-radius:14px;border:2px solid var(--line);background:var(--sunken);display:flex;align-items:center;justify-content:center;font-family:"Noto Sans JP",sans-serif;font-size:22px}
+.pill{height:52px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column; padding: 56px 20px 32px; position: relative; overflow: hidden">
+  <button style="align-self: flex-start; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 14px; font-weight: 600">← デッキ一覧</button>
+  <p style="margin: 12px 0 0; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-muted)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--cobalt)"></span>駅名 · 216語</p>
+  <h1 style="margin: 4px 0 16px; font-size: 28px; line-height: 34px; font-weight: 700">どう練習する？</h1>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+      <button style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); font-family: inherit; color: var(--ink); text-align: left; display: flex; align-items: center; gap: 12px" aria-pressed="false">
+        <span class="jp" style="min-width: 36px; height: 36px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: var(--sunken); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">漢→あ</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">読み</strong><span style="font-size: 13px; color: var(--ink-muted)">漢字を見て、読みを入力</span></span>
+      </button>
+      <button style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); font-family: inherit; color: var(--ink); text-align: left; display: flex; align-items: center; gap: 12px" aria-pressed="false">
+        <span class="jp" style="min-width: 36px; height: 36px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: var(--sunken); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">A→あ</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">意味から</strong><span style="font-size: 13px; color: var(--ink-muted)">英語を見て、日本語を思い出す</span></span>
+      </button>
+      <button style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); font-family: inherit; color: var(--ink); text-align: left; display: flex; align-items: center; gap: 12px" aria-pressed="false">
+        <span class="jp" style="min-width: 36px; height: 36px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: var(--sunken); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">あ→漢</span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">漢字</strong><span style="font-size: 13px; color: var(--ink-muted)">読みを見て、漢字を選ぶ</span></span>
+      </button>
+      <button style="width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 2px solid var(--sakura-ink); background: var(--surface); font-family: inherit; color: var(--ink); text-align: left; display: flex; align-items: center; gap: 12px" aria-pressed="true">
+        <span style="width: 36px; height: 36px; border-radius: 12px; background: var(--sakura-soft); color: var(--sakura-ink); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">ランダム</strong><span style="font-size: 13px; color: var(--ink-muted)">毎回どれかを自動で選ぶ</span></span>
+      </button>
+  </div>
+  <p style="margin: 20px 0 10px; font-size: 13px; font-weight: 600; color: var(--ink-muted)">単語数</p>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+    <button class="pill" style="height: 48px; border: 1px solid var(--line); background: var(--surface); color: var(--ink)">10</button>
+    <button class="pill" style="height: 48px; border: 0; background: var(--ink); color: var(--bg)">20</button>
+    <button class="pill" style="height: 48px; border: 1px solid var(--line); background: var(--surface); color: var(--ink)">40</button>
+    <button class="pill" style="height: 48px; border: 1px solid var(--line); background: var(--surface); color: var(--ink)">80</button>
+  </div>
+  <button class="pill" style="margin-top: auto; border: 0; background: var(--sakura-ink); color: #FFFFFF; font-size: 16px">はじめる</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { rootClass: this.props.dark ? 'tg-root is-dark' : 'tg-root' };
+  }
+}
+</script>
+</body>
+</html>

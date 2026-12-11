@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tango sound options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+    :root {
+        --bg: #FFF5F5; --surface: #FFFFFF; --sunken: #FBECEF; --line: #EBD5D9;
+        --ink: #1F1A1C; --ink-muted: #6B5A5E; --sakura: #C87985; --sakura-soft: #F2DDE0; --sakura-ink: #A84D5B;
+        --peach: #EDB298; --sand: #E6D5BC; --cocoa: #6E4B3E; --ok: #B7BD8C;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root { --bg: #161214; --surface: #221C1F; --sunken: #2B2326; --line: #3A3034; --ink: #F6EEF0; --ink-muted: #B8A8AC; --sakura-soft: #3E2A30; --sakura-ink: #E8A3AF; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter Tight", "Noto Sans JP", system-ui, sans-serif; }
+    main { width: min(100% - 32px, 720px); margin: 0 auto; padding: 32px 0 56px; }
+    h1 { margin: 0; font-size: 30px; line-height: 36px; letter-spacing: -0.02em; }
+    .lead { margin: 6px 0 20px; color: var(--ink-muted); font-size: 15px; line-height: 22px; }
+    .volume { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+    .volume input { flex: 1; max-width: 240px; accent-color: var(--sakura-ink); }
+    .sets { display: grid; gap: 12px; }
+    .set { padding: 16px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+    .set-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .set h2 { margin: 0; font-size: 19px; line-height: 24px; }
+    .set h2 span { color: var(--ink-muted); font-size: 13px; font-weight: 500; margin-left: 6px; }
+    .badge { flex: none; padding: 2px 10px; border-radius: 999px; background: var(--sakura-ink); color: #FFFFFF; font-size: 12px; font-weight: 700; }
+    .set p { margin: 4px 0 12px; color: var(--ink-muted); font-size: 13px; line-height: 19px; }
+    .buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    button.play {
+        min-height: 56px; padding: 6px 8px; border-radius: 16px; border: 1px solid var(--line);
+        background: var(--sunken); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+        touch-action: manipulation;
+    }
+    button.play small { color: var(--ink-muted); font-size: 11px; font-weight: 500; }
+    button.play.ok { background: var(--ok); border-color: var(--ok); color: #1F1A1C; }
+    button.play.ok small { color: #3A3420; }
+    button.play:active { transform: scale(.97); }
+    button.play:focus-visible { outline: 3px solid var(--sakura); outline-offset: 2px; }
+    button.play.is-playing { box-shadow: 0 0 0 3px var(--sakura-soft); }
+    .note { margin-top: 20px; color: var(--ink-muted); font-size: 12px; line-height: 18px; }
+    @media (max-width: 520px) { .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main>
+    <h1>Tango の効果音</h1>
+    <p class="lead">5つの候補です。ボタンを押すと鳴ります。どれも音声ファイルなしでアプリの中で作る音なので、オフラインでも鳴ります。</p>
+
+    <label class="volume">音量 <input type="range" id="volume" min="0" max="100" value="60" aria-label="音量"></label>
+
+    <div class="sets" id="sets"></div>
+
+    <p class="note">iPhoneでは、マナーモード（消音スイッチ）がオンだと鳴らないことがあります。アプリでは設定で「効果音 オン／オフ」を選べるようにします。</p>
+</main>
+
+<script>
+    let ctx = null;
+    let master = null;
+
+    function audio() {
+        if (!ctx) {
+            ctx = new (window.AudioContext || window.webkitAudioContext)();
+            master = ctx.createGain();
+            master.connect(ctx.destination);
+        }
+        if (ctx.state === "suspended") ctx.resume();
+        master.gain.value = (document.getElementById("volume").value / 100) * 0.9;
+        return ctx;
+    }
+
+    // A single soft note: oscillator → gain envelope (fast attack, gentle decay).
+    function note(freq, start, { type = "sine", dur = 0.35, vol = 0.35, attack = 0.008, detune = 0, to = null } = {}) {
+        const c = audio();
+        const t = c.currentTime + start;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        if (to) osc.frequency.exponentialRampToValueAtTime(to, t + dur * 0.8);
+        osc.detune.value = detune;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol, t + attack);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+    }
+
+    // Short filtered noise burst, for wooden "pop" textures.
+    function tick(start, { freq = 1800, q = 6, dur = 0.06, vol = 0.4 } = {}) {
+        const c = audio();
+        const t = c.currentTime + start;
+        const buffer = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 3;
+        const src = c.createBufferSource();
+        src.buffer = buffer;
+        const filter = c.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = freq;
+        filter.Q.value = q;
+        const gain = c.createGain();
+        gain.gain.value = vol;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+        src.start(t);
+    }
+
+    // Marimba-ish: fundamental + quieter 4th harmonic, quick decay.
+    function mallet(freq, start, vol = 0.4) {
+        note(freq, start, { dur: 0.45, vol, attack: 0.004 });
+        note(freq * 4, start, { dur: 0.12, vol: vol * 0.25, attack: 0.002 });
+    }
+
+    // Wind chime: bright partials with a long tail and a slight shimmer.
+    function chime(freq, start, vol = 0.22, dur = 1.6) {
+        note(freq, start, { dur, vol, attack: 0.003 });
+        note(freq * 2.76, start, { dur: dur * 0.6, vol: vol * 0.35, attack: 0.003, detune: 6 });
+        note(freq * 5.4, start, { dur: dur * 0.3, vol: vol * 0.15, attack: 0.002, detune: -8 });
+    }
+
+    const N = { C4: 261.63, E4: 329.63, G4: 392, A4: 440, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5, D6: 1174.66, E6: 1318.5, G6: 1568 };
+
+    const SETS = [
+        {
+            id: "soft", name: "やわらかベル", en: "Soft bell", recommend: true,
+            desc: "まるいベルの音。いちばん控えめで、毎回聞いても疲れにくい。",
+            correct: () => { note(N.C6, 0, { dur: 0.35, vol: 0.28 }); note(N.E6, 0.09, { dur: 0.5, vol: 0.28 }); },
+            wrong: () => { note(N.E4, 0, { type: "triangle", dur: 0.28, vol: 0.3 }); note(N.C4, 0.1, { type: "triangle", dur: 0.4, vol: 0.28 }); },
+            done: () => { [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => note(f, i * 0.11, { dur: 0.6, vol: 0.24 })); },
+            hop: () => note(N.G5, 0, { dur: 0.22, vol: 0.22, to: N.D6 })
+        },
+        {
+            id: "pop", name: "ぽん", en: "Wooden pop",
+            desc: "木の実がはじけるような短い音。軽くて、テンポよく進めたい人向け。",
+            correct: () => { tick(0, { freq: 2200, vol: 0.5 }); note(N.A5, 0, { dur: 0.12, vol: 0.25, to: N.E6 }); },
+            wrong: () => { tick(0, { freq: 700, q: 4, vol: 0.55, dur: 0.09 }); note(N.A4, 0, { type: "triangle", dur: 0.16, vol: 0.2, to: N.E4 }); },
+            done: () => { [0, 0.09, 0.18].forEach((t, i) => { tick(t, { freq: 1600 + i * 500, vol: 0.45 }); note([N.E5, N.G5, N.C6][i], t, { dur: 0.15, vol: 0.2 }); }); },
+            hop: () => { tick(0, { freq: 2600, vol: 0.4, dur: 0.04 }); note(N.C6, 0, { dur: 0.1, vol: 0.18, to: N.G6 }); }
+        },
+        {
+            id: "furin", name: "風鈴", en: "Wind chime",
+            desc: "夏の風鈴のような澄んだ音。余韻が長く、落ち着いた雰囲気。",
+            correct: () => chime(N.E6, 0, 0.2, 1.4),
+            wrong: () => chime(N.A4, 0, 0.22, 1.0),
+            done: () => { chime(N.C6, 0, 0.16); chime(N.E6, 0.18, 0.14); chime(N.G6, 0.36, 0.12); },
+            hop: () => chime(N.G6, 0, 0.1, 0.6)
+        },
+        {
+            id: "marimba", name: "マリンバ", en: "Marimba",
+            desc: "木琴のあたたかい音。テラコッタの配色ともよく合う、いちばん「楽器」らしい音。",
+            correct: () => { mallet(N.G5, 0); mallet(N.C6, 0.1); },
+            wrong: () => { mallet(N.E4, 0, 0.35); mallet(N.C4, 0.12, 0.35); },
+            done: () => { [N.C5, N.E5, N.G5, N.C6, N.E6].forEach((f, i) => mallet(f, i * 0.09, 0.32)); },
+            hop: () => mallet(N.A5, 0, 0.28)
+        },
+        {
+            id: "koro", name: "ころころ", en: "Pentatonic pluck",
+            desc: "和風の五音階（ドレミソラ）でころころ鳴る。少しゲームっぽく、楽しい感じ。",
+            correct: () => { note(N.D6, 0, { type: "triangle", dur: 0.2, vol: 0.25 }); note(N.G6, 0.07, { type: "triangle", dur: 0.3, vol: 0.22 }); },
+            wrong: () => { note(N.A4, 0, { type: "triangle", dur: 0.22, vol: 0.28 }); note(N.G4, 0.09, { type: "triangle", dur: 0.3, vol: 0.26 }); },
+            done: () => { [N.C5, N.D5, N.E5, N.G5, N.A5, N.C6].forEach((f, i) => note(f, i * 0.07, { type: "triangle", dur: 0.25, vol: 0.2 })); },
+            hop: () => note(N.E6, 0, { type: "triangle", dur: 0.14, vol: 0.2, to: N.A5 * 2 })
+        }
+    ];
+
+    const LABELS = [
+        ["correct", "正解", "覚えた"],
+        ["wrong", "まちがい", "もう一回"],
+        ["done", "セッション完了", "まとめ画面"],
+        ["hop", "マスコット", "タップ"]
+    ];
+
+    const holder = document.getElementById("sets");
+    SETS.forEach(set => {
+        const section = document.createElement("section");
+        section.className = "set";
+        section.setAttribute("aria-label", set.name);
+        section.innerHTML = `
+            <div class="set-head"><h2></h2>${set.recommend ? '<span class="badge">おすすめ</span>' : ""}</div>
+            <p></p>
+            <div class="buttons"></div>`;
+        section.querySelector("h2").innerHTML = `${set.name}<span>${set.en}</span>`;
+        section.querySelector("p").textContent = set.desc;
+        const buttons = section.querySelector(".buttons");
+        LABELS.forEach(([key, label, sub]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "play" + (key === "correct" ? " ok" : "");
+            button.innerHTML = `<span></span><small></small>`;
+            button.querySelector("span").textContent = `▶ ${label}`;
+            button.querySelector("small").textContent = sub;
+            button.setAttribute("aria-label", `${set.name}：${label}の音を鳴らす`);
+            button.addEventListener("click", () => {
+                set[key]();
+                button.classList.add("is-playing");
+                setTimeout(() => button.classList.remove("is-playing"), 400);
+            });
+            buttons.appendChild(button);
+        });
+        holder.appendChild(section);
+    });
+</script>
+</body>
+</html>

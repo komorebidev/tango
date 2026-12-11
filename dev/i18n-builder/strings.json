@@ -1,0 +1,2286 @@
+{
+ "home.subtitle": [
+  "復習アプリ",
+  "Vocabulary review"
+ ],
+ "home.streakDays": [
+  "日連続",
+  " day streak"
+ ],
+ "tab.stats": [
+  "記録",
+  "Stats"
+ ],
+ "nav.readingPractice": [
+  "読解練習",
+  "Reading practice"
+ ],
+ "nav.searchWords": [
+  "単語を検索",
+  "Search words"
+ ],
+ "nav.addWords": [
+  "単語を追加",
+  "Add words"
+ ],
+ "nav.settings": [
+  "設定",
+  "Settings"
+ ],
+ "home.visits": [
+  "学習完了回数：",
+  "Sessions completed:"
+ ],
+ "study.exit": [
+  "学習を終了",
+  "End session"
+ ],
+ "study.progress": [
+  "学習の進捗",
+  "Session progress"
+ ],
+ "study.review": [
+  "復習",
+  "Review"
+ ],
+ "home.offline": [
+  "オフライン · 保存済みのデッキで学習できます",
+  "Offline · you can study saved decks"
+ ],
+ "bubble.label": [
+  "この単語、覚えてる？",
+  "Remember this word?"
+ ],
+ "a11y.speak": [
+  "発音を聞く",
+  "Play pronunciation"
+ ],
+ "bubble.another": [
+  "別の単語",
+  "Another word"
+ ],
+ "bubble.empty": [
+  "あとでまた見てね",
+  "Come back later"
+ ],
+ "bubble.pickMeaning": [
+  "意味をえらぶ",
+  "Pick the meaning"
+ ],
+ "weak.title": [
+  "苦手",
+  "Tricky words"
+ ],
+ "weak.sub": [
+  "よく間違える単語",
+  "Words you often miss"
+ ],
+ "weak.go": [
+  "練習",
+  "Practice"
+ ],
+ "home.decks": [
+  "デッキ",
+  "Decks"
+ ],
+ "nav.allDecks": [
+  "デッキ一覧",
+  "All decks"
+ ],
+ "setup.heading": [
+  "どう練習する？",
+  "How do you want to practise?"
+ ],
+ "setup.line": [
+  "路線",
+  "Line"
+ ],
+ "setup.lineOptional": [
+  "（えらばなくてもOK）",
+  "(optional)"
+ ],
+ "setup.lineStyle": [
+  "この路線の練習方法",
+  "How to practise this line"
+ ],
+ "line.order": [
+  "順番に",
+  "In order"
+ ],
+ "line.next": [
+  "次の駅クイズ",
+  "Next-station quiz"
+ ],
+ "line.nextDesc": [
+  "「〇〇の次は？」を4択で",
+  "“What comes after…?” with 4 choices"
+ ],
+ "line.shuffle": [
+  "シャッフル",
+  "Shuffle"
+ ],
+ "line.shuffleDesc": [
+  "この路線の駅をランダムに",
+  "This line's stations in random order"
+ ],
+ "setup.mode": [
+  "モードをえらぶ",
+  "Choose a mode"
+ ],
+ "mode.reading": [
+  "読み",
+  "Reading"
+ ],
+ "mode.readingDesc": [
+  "漢字 → 読みを入力",
+  "Type the reading"
+ ],
+ "mode.meaning": [
+  "意味から",
+  "Meaning"
+ ],
+ "mode.meaningDesc": [
+  "英語 → 日本語",
+  "English → reading"
+ ],
+ "mode.kanji": [
+  "漢字",
+  "Kanji"
+ ],
+ "mode.kanjiDesc": [
+  "読み → 漢字を選ぶ",
+  "Pick the kanji"
+ ],
+ "mode.flip": [
+  "カード",
+  "Cards"
+ ],
+ "mode.flipDesc": [
+  "めくってスワイプ",
+  "Flip and swipe"
+ ],
+ "setup.start": [
+  "はじめる",
+  "Start"
+ ],
+ "setup.count": [
+  "単語数",
+  "Number of words"
+ ],
+ "setup.nWords": [
+  "{n}語",
+  "{n} words"
+ ],
+ "level.light": [
+  "ライト",
+  "Light"
+ ],
+ "level.standard": [
+  "スタンダード",
+  "Standard"
+ ],
+ "level.focus": [
+  "集中",
+  "Focus"
+ ],
+ "level.challenge": [
+  "チャレンジ",
+  "Challenge"
+ ],
+ "setup.recommended": [
+  "おすすめ",
+  "Best"
+ ],
+ "setup.randomA11y": [
+  "おまかせで開始（モードも単語数もランダム）",
+  "Surprise me (random mode and word count)"
+ ],
+ "setup.random": [
+  "またはおまかせで開始",
+  "Or surprise me"
+ ],
+ "setup.note": [
+  "単語はランダムな順番で出題され、学習済みのセッションを完了してから次の単語へ進みます。同じ単語が一巡する前に繰り返し出にくくなります。",
+  "Words come in random order. A word won't come back until you've gone through the others."
+ ],
+ "study.loading": [
+  "単語を読み込んでいます…",
+  "Loading words…"
+ ],
+ "missed.stripA11y": [
+  "さっきの単語を詳しく見る",
+  "See the last missed word"
+ ],
+ "missed.label": [
+  "さっきの単語",
+  "Just missed"
+ ],
+ "missed.more": [
+  "詳しく",
+  "More"
+ ],
+ "card.a11y": [
+  "単語カード。タップで答えを表示、左右にスワイプで回答",
+  "Word card. Swipe to answer."
+ ],
+ "answer.remembered": [
+  "覚えた",
+  "Got it"
+ ],
+ "answer.again": [
+  "もう一回",
+  "Again"
+ ],
+ "card.repeat": [
+  "もう一度",
+  "Again"
+ ],
+ "a11y.speakExample": [
+  "例文を聞く",
+  "Play the example"
+ ],
+ "ai.hintButton": [
+  "AIで例文ヒントを生成",
+  "AI example hint"
+ ],
+ "ai.hintTitle": [
+  "例文ヒント",
+  "Example hint"
+ ],
+ "ai.showTranslation": [
+  "英訳を見る",
+  "Show English"
+ ],
+ "ai.explainButton": [
+  "AIに解説してもらう",
+  "AI explanation"
+ ],
+ "ai.explainTitle": [
+  "単語の解説",
+  "About this word"
+ ],
+ "common.retry": [
+  "再試行",
+  "Try again"
+ ],
+ "ai.offline": [
+  "AIヒントはオンライン時のみ",
+  "AI hints need a connection"
+ ],
+ "field.label": [
+  "読みをひらがなで",
+  "Type the reading in hiragana"
+ ],
+ "field.placeholder": [
+  "タップして入力",
+  "Tap to type"
+ ],
+ "field.check": [
+  "答え合わせ",
+  "Check"
+ ],
+ "choice.kanji": [
+  "正しい漢字をえらぶ",
+  "Pick the right kanji"
+ ],
+ "random.kicker": [
+  "おまかせ",
+  "Surprise"
+ ],
+ "random.skip": [
+  "タップでスキップ",
+  "Tap to skip"
+ ],
+ "missed.tapToStop": [
+  "タップでとめる",
+  "Tap to stop"
+ ],
+ "missed.swipeHint": [
+  "上か下にスワイプで続ける",
+  "Swipe up or down to continue"
+ ],
+ "missed.close": [
+  "閉じて続ける",
+  "Close and continue"
+ ],
+ "summary.title": [
+  "おつかれさま！",
+  "Well done!"
+ ],
+ "summary.firstTry": [
+  "1回目で正解",
+  "right first time"
+ ],
+ "summary.words": [
+  "単語",
+  "Words"
+ ],
+ "summary.time": [
+  "かかった時間",
+  "Time"
+ ],
+ "summary.missed": [
+  "まちがえた",
+  "Missed"
+ ],
+ "summary.missedWords": [
+  "まちがえた単語",
+  "Missed words"
+ ],
+ "summary.tapForAnswer": [
+  "（タップで答え）",
+  "(tap for the answer)"
+ ],
+ "summary.review": [
+  "まちがえた単語を復習",
+  "Review missed words"
+ ],
+ "summary.again": [
+  "もう一度",
+  "Again"
+ ],
+ "tab.reading": [
+  "読解",
+  "Reading"
+ ],
+ "tab.home": [
+  "ホーム",
+  "Home"
+ ],
+ "tab.search": [
+  "検索",
+  "Search"
+ ],
+ "tab.add": [
+  "追加",
+  "Add"
+ ],
+ "nav.main": [
+  "メインメニュー",
+  "Main menu"
+ ],
+ "splash.morning": [
+  "おはよう、{name}さん",
+  "Good morning, {name}"
+ ],
+ "splash.afternoon": [
+  "こんにちは、{name}さん",
+  "Hello, {name}"
+ ],
+ "splash.evening": [
+  "こんばんは、{name}さん",
+  "Good evening, {name}"
+ ],
+ "ai.stage.sending": [
+  "ヒントのリクエストを送信",
+  "Sending the request"
+ ],
+ "ai.stage.accepted": [
+  "サーバーでリクエストを受付",
+  "Server accepted the request"
+ ],
+ "ai.stage.inference": [
+  "AIが例文を生成中",
+  "AI is writing an example"
+ ],
+ "ai.stage.response": [
+  "AI応答を受信",
+  "Got the AI reply"
+ ],
+ "ai.stage.completed": [
+  "例文ヒントを表示",
+  "Showing the hint"
+ ],
+ "ai.estage.sending": [
+  "解説リクエストを送信",
+  "Sending the request"
+ ],
+ "ai.estage.inference": [
+  "AI推論を実行中",
+  "AI is thinking"
+ ],
+ "ai.estage.completed": [
+  "解説を画面に表示",
+  "Showing the explanation"
+ ],
+ "ai.empty": [
+  "解説が空でした。",
+  "The explanation was empty."
+ ],
+ "ai.error": [
+  "エラーが発生しました",
+  "Something went wrong"
+ ],
+ "ai.hintFailed": [
+  "例文ヒントの生成に失敗しました",
+  "Couldn't make a hint"
+ ],
+ "ai.hintWorking": [
+  "例文ヒントを生成中…",
+  "Making a hint…"
+ ],
+ "ai.requestFailed": [
+  "リクエストに失敗しました（HTTP {status}）。",
+  "The request failed (HTTP {status})."
+ ],
+ "ai.noJob": [
+  "進捗確認用の情報がサーバーから返されませんでした。",
+  "The server didn't return a job to track."
+ ],
+ "ai.statusFailed": [
+  "進捗を取得できませんでした（HTTP {status}）。",
+  "Couldn't get progress (HTTP {status})."
+ ],
+ "ai.noSentence": [
+  "AI応答に例文が含まれていませんでした。",
+  "The AI reply had no example."
+ ],
+ "ai.maskedLater": [
+  "（答えが入るため、例文は答えのあとで表示します）",
+  "(This example contains the answer, so it shows after you answer.)"
+ ],
+ "ai.another": [
+  "別の例文を生成",
+  "Another example"
+ ],
+ "ai.inferenceFailed": [
+  "AI推論に失敗しました。",
+  "The AI failed."
+ ],
+ "ai.failed": [
+  "失敗：{detail}",
+  "Failed: {detail}"
+ ],
+ "ai.unknown": [
+  "不明なエラー",
+  "unknown error"
+ ],
+ "ai.hideTranslation": [
+  "英訳を隠す",
+  "Hide English"
+ ],
+ "ai.explainWorking": [
+  "解説をリクエスト中…",
+  "Asking the AI…"
+ ],
+ "ai.emptyRetry": [
+  "解説が空でした。もう一度お試しください。",
+  "The explanation was empty. Please try again."
+ ],
+ "ai.explainAgain": [
+  "もう一度解説してもらう",
+  "Explain again"
+ ],
+ "ai.explainFailed": [
+  "解説を取得できませんでした。接続状態とサーバーログを確認して再試行してください。",
+  "Couldn't get an explanation. Check your connection and try again."
+ ],
+ "mode.readingLong": [
+  "漢字を見て、読みを入力",
+  "See the kanji, type the reading"
+ ],
+ "mode.meaningLong": [
+  "英語を見て、日本語を思い出す",
+  "See the English, recall the Japanese"
+ ],
+ "mode.kanjiLong": [
+  "読みを見て、漢字を選ぶ",
+  "See the reading, pick the kanji"
+ ],
+ "mode.flipLong": [
+  "漢字を見て、スワイプで答える",
+  "See the kanji, swipe to answer"
+ ],
+ "again.next": [
+  "次にもう一度",
+  "Again next"
+ ],
+ "again.later": [
+  "{n}枚後にもう一度",
+  "Again in {n} card|Again in {n} cards"
+ ],
+ "line.first": [
+  "始発",
+  "First stop"
+ ],
+ "line.last": [
+  "終点",
+  "Last stop"
+ ],
+ "line.allDot": [
+  "全",
+  "All"
+ ],
+ "line.all": [
+  "全路線",
+  "All lines"
+ ],
+ "line.start": [
+  "{line}をはじめる（{n}駅）",
+  "Start {line} ({n} stations)"
+ ],
+ "line.nextPrompt": [
+  "次の駅は？（{line}）",
+  "Next station? ({line})"
+ ],
+ "answer.correct": [
+  "正解！",
+  "Correct!"
+ ],
+ "answer.correctIs": [
+  "正しくは「{answer}」",
+  "It’s “{answer}”"
+ ],
+ "answer.yours": [
+  "あなた：{answer}",
+  "You: {answer}"
+ ],
+ "random.modeCount": [
+  "{mode}モード · {n}語",
+  "{mode} · {n} words"
+ ],
+ "random.mode": [
+  "{mode}モード",
+  "{mode}"
+ ],
+ "answer.dontKnow": [
+  "わからない",
+  "Don't know"
+ ],
+ "hint.input": [
+  "わからない時は「わからない」か、カードを左にスワイプ（←キー）。",
+  "Stuck? Tap “Don't know” or swipe the card left (← key)."
+ ],
+ "hint.flip": [
+  "カードを左右にスワイプ（←／→キー）して答えられます。",
+  "Swipe the card left or right (← / → keys) to answer."
+ ],
+ "answer.next": [
+  "次へ",
+  "Next"
+ ],
+ "count.notStudied": [
+  "未学習",
+  "Not studied"
+ ],
+ "count.words": [
+  "{n}語",
+  "{n} word|{n} words"
+ ],
+ "deck.pctTitle": [
+  "今の周回で学習済みの割合",
+  "Share studied in this round"
+ ],
+ "deck.open": [
+  "{deck}を開く",
+  "Open {deck}"
+ ],
+ "card.answer": [
+  "答え：{reading} {meaning}",
+  "Answer: {reading} {meaning}"
+ ],
+ "study.reviewN": [
+  "復習 {n}",
+  "Review {n}"
+ ],
+ "mode.next": [
+  "次の駅",
+  "Next station"
+ ],
+ "card.pickKanji": [
+  "正しい漢字をえらんでください",
+  "Pick the right kanji"
+ ],
+ "card.tapToSee": [
+  "タップで答えを見る",
+  "Tap to see the answer"
+ ],
+ "card.typeReading": [
+  "読みを入力してください",
+  "Type the reading"
+ ],
+ "missed.paused": [
+  "止めました。上か下にスワイプで続けます",
+  "Paused. Swipe up or down to continue."
+ ],
+ "summary.great": [
+  "やったね！",
+  "You did it!"
+ ],
+ "summary.good": [
+  "いい調子！",
+  "Nice going!"
+ ],
+ "summary.next": [
+  "つぎは覚えられるよ",
+  "You'll get them next time"
+ ],
+ "goal.done": [
+  "達成！",
+  "Done!"
+ ],
+ "goal.doneA11y": [
+  "今日の目標{goal}枚を達成",
+  "Today's goal of {goal} cards reached"
+ ],
+ "goal.a11y": [
+  "今日の目標 {goal}枚中{count}枚",
+  "{count} of today's {goal} cards"
+ ],
+ "talk.n1": [
+  "単語を準備中…",
+  "Getting your words ready…"
+ ],
+ "talk.n2": [
+  "ちょっと待っててね",
+  "Hang on a moment"
+ ],
+ "talk.n3": [
+  "カードをシャッフル中…",
+  "Shuffling your cards…"
+ ],
+ "talk.n4": [
+  "今日の単語を探してるよ",
+  "Looking for today's word"
+ ],
+ "talk.n5": [
+  "ノートを開いてるところ…",
+  "Opening my notebook…"
+ ],
+ "talk.s1": [
+  "もう少しだけ…",
+  "Just a little longer…"
+ ],
+ "talk.s2": [
+  "サーバーが起きるのを\n待ってるよ",
+  "Waiting for the server\nto wake up"
+ ],
+ "talk.s3": [
+  "お茶でも飲んで\n待とうか",
+  "Shall we have some tea\nwhile we wait?"
+ ],
+ "talk.f1": [
+  "記録を持ってきてるよ",
+  "Fetching your progress"
+ ],
+ "talk.f2": [
+  "はじめまして！\n準備するね",
+  "Nice to meet you!\nGetting set up"
+ ],
+ "bubble.wrong": [
+  "ざんねん、正しくはこちら",
+  "Not quite — here it is"
+ ],
+ "summary.rowA11y": [
+  "{word}の答えを見る",
+  "See the answer for {word}"
+ ],
+ "weak.count": [
+  "よく間違える{n}語",
+  "{n} word you often miss|{n} words you often miss"
+ ],
+ "summary.perfect": [
+  "すばらしい！1回目で全部正解でした。",
+  "Brilliant! All right on the first try."
+ ],
+ "summary.partial": [
+  "{total}語中{remembered}語を1回目で正解。間違えた単語も最後には覚えました。",
+  "{remembered} of {total} right on the first try, and you got the rest in the end."
+ ],
+ "summary.reviewN": [
+  "まちがえた{n}語を復習",
+  "Review {n} missed word|Review {n} missed words"
+ ],
+ "err.recordSession": [
+  "学習完了を記録できませんでした。",
+  "Couldn't record the session."
+ ],
+ "study.exitConfirm": [
+  "現在の学習を終了して、レベル選択に戻りますか？\nこのセッションは完了として記録されません。",
+  "End this session and go back?\nIt won't count as completed."
+ ],
+ "err.noWords": [
+  "学習できる単語がありません。単語データを確認してください。",
+  "There are no words to study. Check the word list."
+ ],
+ "err.loadDetail": [
+  "単語を読み込めませんでした（{detail}）。",
+  "Couldn't load the words ({detail})."
+ ],
+ "study.loadingDeck": [
+  "{deck}を読み込んでいます…",
+  "Loading {deck}…"
+ ],
+ "err.emptyDeck": [
+  "「{deck}」にはまだ単語がありません。追加 から入れるか、⋯ メニューからインポートしてください。",
+  "“{deck}” has no words yet. Add some from Add, or import from the ⋯ menu."
+ ],
+ "err.emptyFile": [
+  "{deck}デッキに単語がありません。JSONファイルを確認してください。",
+  "The {deck} deck has no words. Check the JSON file."
+ ],
+ "err.duplicate": [
+  "単語データに同じ単語が重複しています。単語データベースを確認してください。",
+  "The word list has the same word twice. Check the word list."
+ ],
+ "setup.deckLabel": [
+  "デッキ：{deck}",
+  "Deck: {deck}"
+ ],
+ "err.load": [
+  "単語を読み込めませんでした：{detail}",
+  "Couldn't load the words: {detail}"
+ ],
+ "study.switchConfirm": [
+  "デッキを切り替えると、現在のセッションは終了します。切り替えますか？",
+  "Switching decks ends this session. Switch?"
+ ],
+ "setup.startWith": [
+  "{mode}で{n}語はじめる",
+  "Start {n} words · {mode}"
+ ],
+ "choice.next": [
+  "次の駅をえらぶ",
+  "Pick the next station"
+ ],
+ "field.labelMeaning": [
+  "日本語の読みを入力",
+  "Type the Japanese reading"
+ ],
+ "flip.front": [
+  "タップでめくる",
+  "Tap to flip"
+ ],
+ "flip.back": [
+  "← もう一回 ／ 覚えた →",
+  "← Again / Got it →"
+ ],
+ "field.howToCheck": [
+  "⏎ を押すか、キーボードの改行で答え合わせ",
+  "Tap ⏎ or press return to check"
+ ],
+ "field.count": [
+  "{n} 文字",
+  "{n} letter|{n} letters"
+ ],
+ "field.countOf": [
+  "{typed} / {n} 文字",
+  "{typed} / {n} letters"
+ ],
+ "color.sakura": [
+  "さくら",
+  "Sakura"
+ ],
+ "color.peach": [
+  "ピーチ",
+  "Peach"
+ ],
+ "color.sand": [
+  "サンド",
+  "Sand"
+ ],
+ "color.cocoa": [
+  "ココア",
+  "Cocoa"
+ ],
+ "deck.menu": [
+  "{deck}のメニュー",
+  "{deck} menu"
+ ],
+ "deck.new": [
+  "新しいデッキ",
+  "New deck"
+ ],
+ "deck.emptyHint1": [
+  "まだ単語がありません。",
+  "No words yet."
+ ],
+ "deck.emptyHint2": [
+  "から最初の単語を入れてみよう。",
+  "your first word to get started."
+ ],
+ "deck.color": [
+  "色",
+  "Colour"
+ ],
+ "deck.rename": [
+  "名前と色を変える",
+  "Rename and colour"
+ ],
+ "deck.lineMode": [
+  "路線モード",
+  "Train line mode"
+ ],
+ "deck.lineModeSub": [
+  "路線バッジ・路線えらび・次の駅",
+  "Line badges, line picker, next station"
+ ],
+ "deck.export": [
+  "エクスポート",
+  "Export"
+ ],
+ "deck.exportSub": [
+  "JSONファイルで保存（AIで編集できる）",
+  "Save as a JSON file (you can edit it with AI)"
+ ],
+ "deck.import": [
+  "インポート",
+  "Import"
+ ],
+ "deck.importSub": [
+  "編集したJSONで更新（反映前に確認）",
+  "Update from an edited JSON (preview first)"
+ ],
+ "deck.delete": [
+  "デッキを削除",
+  "Delete deck"
+ ],
+ "deck.deleteSub": [
+  "先にバックアップを自動で保存",
+  "Saves a backup first"
+ ],
+ "err.save": [
+  "保存できませんでした",
+  "Couldn't save"
+ ],
+ "err.export": [
+  "エクスポートできませんでした",
+  "Couldn't export"
+ ],
+ "deck.nameColor": [
+  "名前と色",
+  "Name and colour"
+ ],
+ "deck.name": [
+  "名前",
+  "Name"
+ ],
+ "common.save": [
+  "保存",
+  "Save"
+ ],
+ "deck.namePlaceholder": [
+  "例：N2 文法",
+  "e.g. N2 grammar"
+ ],
+ "deck.create": [
+  "作成",
+  "Create"
+ ],
+ "deck.fromFile": [
+  "JSONファイルから作る",
+  "Create from a JSON file"
+ ],
+ "deck.needName": [
+  "名前を入れてください",
+  "Enter a name"
+ ],
+ "deck.created": [
+  "「{deck}」を作りました",
+  "Created “{deck}”"
+ ],
+ "err.create": [
+  "作れませんでした",
+  "Couldn't create it"
+ ],
+ "json.line": [
+  "{n}行目あたり",
+  "around line {n}"
+ ],
+ "json.bad": [
+  "JSONとして読めません",
+  "Can't read this as JSON"
+ ],
+ "json.badAt": [
+  "{where}の書き方がおかしいようです。",
+  "Something looks wrong {where}."
+ ],
+ "json.badFile": [
+  "ファイルの書き方がおかしいようです。",
+  "Something in the file looks wrong."
+ ],
+ "json.nothingChanged": [
+  "何も変更していません。",
+  "Nothing was changed."
+ ],
+ "common.close": [
+  "閉じる",
+  "Close"
+ ],
+ "json.more": [
+  "…ほか{n}件",
+  "…and {n} more"
+ ],
+ "json.problems": [
+  "ファイルに問題があります",
+  "The file has problems"
+ ],
+ "json.problemsSub": [
+  "何も変更していません。直してからもう一度どうぞ。",
+  "Nothing was changed. Fix them and try again."
+ ],
+ "import.none": [
+  "（なし）",
+  "(none)"
+ ],
+ "import.added": [
+  "{field}を追加",
+  "Added {field}"
+ ],
+ "field.example": [
+  "例文",
+  "example"
+ ],
+ "field.translation": [
+  "英訳",
+  "translation"
+ ],
+ "field.meaning": [
+  "意味",
+  "meaning"
+ ],
+ "field.reading": [
+  "読み",
+  "reading"
+ ],
+ "import.other": [
+  "その他の項目を変更",
+  "Other fields changed"
+ ],
+ "err.check": [
+  "確認できませんでした",
+  "Couldn't check the file"
+ ],
+ "import.title": [
+  "インポートの確認",
+  "Check the import"
+ ],
+ "import.nChanged": [
+  "{n} 変更",
+  "{n} changed"
+ ],
+ "import.nAdded": [
+  "{n} 追加",
+  "{n} added"
+ ],
+ "import.nMissing": [
+  "{n} ファイルにない",
+  "{n} not in file"
+ ],
+ "import.nSame": [
+  "{n} そのまま",
+  "{n} unchanged"
+ ],
+ "import.changed": [
+  "変更",
+  "Changed"
+ ],
+ "import.addedSec": [
+  "追加",
+  "Added"
+ ],
+ "import.missingSec": [
+  "ファイルにない（チェックした単語だけ削除）",
+  "Not in the file (only ticked words are deleted)"
+ ],
+ "import.noChanges": [
+  "変更はありません。",
+  "No changes."
+ ],
+ "import.undoNote": [
+  "反映前の状態を保存します。あとで元に戻せます。",
+  "The current deck is saved first, so you can undo."
+ ],
+ "import.apply": [
+  "反映する（{n}語）",
+  "Apply ({n} word)|Apply ({n} words)"
+ ],
+ "import.applied": [
+  "反映しました（{n}語）",
+  "Applied ({n} word)|Applied ({n} words)"
+ ],
+ "import.undo": [
+  "元に戻す",
+  "Undo"
+ ],
+ "err.apply": [
+  "反映できませんでした",
+  "Couldn't apply"
+ ],
+ "import.undone": [
+  "元に戻しました（{n}語）",
+  "Undone ({n} word)|Undone ({n} words)"
+ ],
+ "err.undo": [
+  "元に戻せませんでした",
+  "Couldn't undo"
+ ],
+ "line.suggestTitle": [
+  "路線モードをオンにする？",
+  "Turn on train line mode?"
+ ],
+ "line.suggestBody1": [
+  "このデッキの単語は、ほとんどが東京の駅名です。",
+  "Most words in this deck are Tokyo station names."
+ ],
+ "line.suggestBody2": [
+  "路線バッジや「次の駅」クイズが使えます。",
+  "You get line badges and the next-station quiz."
+ ],
+ "line.turnOn": [
+  "オンにする",
+  "Turn on"
+ ],
+ "common.later": [
+  "あとで",
+  "Later"
+ ],
+ "deck.deleteTitle": [
+  "「{deck}」を削除しますか？",
+  "Delete “{deck}”?"
+ ],
+ "deck.deleteBody": [
+  "{n}語が消えます。",
+  "{n} word will be removed.|{n} words will be removed."
+ ],
+ "deck.deleteBackup": [
+  "削除の前に {file} を自動で保存します。",
+  "{file} is saved first."
+ ],
+ "deck.deleteConfirm": [
+  "バックアップして削除",
+  "Back up and delete"
+ ],
+ "common.cancel": [
+  "キャンセル",
+  "Cancel"
+ ],
+ "deck.deleted": [
+  "「{deck}」を削除しました",
+  "Deleted “{deck}”"
+ ],
+ "deck.backupSaved": [
+  "バックアップを保存しました",
+  "Backup saved"
+ ],
+ "err.delete": [
+  "削除できませんでした",
+  "Couldn't delete"
+ ],
+ "settings.account": [
+  "アカウント",
+  "Account"
+ ],
+ "settings.syncing": [
+  "同期中…",
+  "Syncing…"
+ ],
+ "settings.logout": [
+  "ログアウト",
+  "Sign out"
+ ],
+ "settings.changeMascot": [
+  "マスコットを変える",
+  "Change mascot"
+ ],
+ "settings.mascot": [
+  "マスコット",
+  "Mascot"
+ ],
+ "mascot.random": [
+  "ランダム",
+  "Random"
+ ],
+ "settings.change": [
+  "変更",
+  "Change"
+ ],
+ "settings.sound": [
+  "効果音",
+  "Sounds"
+ ],
+ "settings.soundSet": [
+  "ころころ",
+  "Korokoro"
+ ],
+ "settings.quiet": [
+  "小",
+  "Soft"
+ ],
+ "settings.volume": [
+  "音量",
+  "Volume"
+ ],
+ "settings.loud": [
+  "大",
+  "Loud"
+ ],
+ "settings.testSound": [
+  "音を試す",
+  "Test sound"
+ ],
+ "settings.silentNote": [
+  "iPhoneのマナーモードがオンだと鳴らないことがあります。",
+  "Sounds may not play when your iPhone is on silent."
+ ],
+ "settings.goal": [
+  "1日の目標",
+  "Daily goal"
+ ],
+ "settings.goalSub": [
+  "ホームのマスコットのまわりの輪が、この枚数でいっぱいになります。",
+  "The ring around your mascot fills up at this many cards."
+ ],
+ "settings.missedTime": [
+  "まちがえた単語の表示時間",
+  "Missed-word card time"
+ ],
+ "settings.missedTimeSub": [
+  "「もう一回」のあと、答えのカードが消えるまでの秒数。タップすると止まります。",
+  "Seconds before the answer card fades after a miss. Tap it to stop."
+ ],
+ "settings.seasons": [
+  "季節の飾り",
+  "Seasonal touches"
+ ],
+ "settings.seasonsSub": [
+  "マスコットが季節の小物をつけて、ホームに花びらや雪がちらつきます。",
+  "Your mascot wears seasonal accessories, and petals or snow drift across home."
+ ],
+ "settings.deleteAccount": [
+  "アカウントを削除",
+  "Delete account"
+ ],
+ "settings.offlineSync": [
+  "オフライン（あとで同期）",
+  "Offline (syncs later)"
+ ],
+ "settings.synced": [
+  "同期済み · {when}",
+  "Synced · {when}"
+ ],
+ "settings.deleteTitle": [
+  "アカウントを削除しますか？",
+  "Delete your account?"
+ ],
+ "settings.deleteBody1": [
+  "デッキ・単語・学習記録がすべて消え、元に戻せません。",
+  "All decks, words and progress are removed. This can't be undone."
+ ],
+ "settings.deleteBody2": [
+  "先に各デッキをエクスポートしておくと安心です。",
+  "Export your decks first to keep a copy."
+ ],
+ "settings.deleteType": [
+  "確認のため「{word}」と入力",
+  "Type “{word}” to confirm"
+ ],
+ "settings.deleteWord": [
+  "削除",
+  "DELETE"
+ ],
+ "settings.deleteGo": [
+  "削除する",
+  "Delete"
+ ],
+ "season.spring": [
+  "春のさくら",
+  "Spring sakura"
+ ],
+ "season.summer": [
+  "夏のむぎわら帽子",
+  "Summer straw hat"
+ ],
+ "season.autumn": [
+  "秋のもみじ",
+  "Autumn maple"
+ ],
+ "season.winter": [
+  "冬のマフラー",
+  "Winter scarf"
+ ],
+ "mascot.none": [
+  "なし",
+  "None"
+ ],
+ "mascot.today": [
+  "今日は {name}",
+  "Today: {name}"
+ ],
+ "mascot.hidden": [
+  "表示しない",
+  "Hidden"
+ ],
+ "settings.nCards": [
+  "{n}枚",
+  "{n}"
+ ],
+ "settings.nSeconds": [
+  "{n}秒",
+  "{n}s"
+ ],
+ "stats.home": [
+  "ホームへ",
+  "Home"
+ ],
+ "stats.streak": [
+  "{n}日連続",
+  "{n}-day streak"
+ ],
+ "stats.visits": [
+  "学習完了回数（全体）：",
+  "Sessions completed (everyone):"
+ ],
+ "stats.week": [
+  "今週の正答率",
+  "This week's accuracy"
+ ],
+ "stats.weak": [
+  "苦手な単語",
+  "Tricky words"
+ ],
+ "stats.practice": [
+  "練習する",
+  "Practise"
+ ],
+ "stats.days": [
+  "学習した日",
+  "Days studied"
+ ],
+ "stats.less": [
+  "少",
+  "Less"
+ ],
+ "stats.more": [
+  "多",
+  "More"
+ ],
+ "stats.learned": [
+  "覚えた単語",
+  "Learned words"
+ ],
+ "stats.learnedSub": [
+  "2回以上正解し、最後も正解",
+  "Right 2+ times, including the last"
+ ],
+ "stats.settingsSub": [
+  "マスコット・効果音・目標",
+  "Mascot, sounds, goal"
+ ],
+ "common.open": [
+  "開く",
+  "Open"
+ ],
+ "stats.backup": [
+  "バックアップ",
+  "Backup"
+ ],
+ "stats.export": [
+  "記録を保存",
+  "Save progress"
+ ],
+ "stats.import": [
+  "記録を読み込む",
+  "Load progress"
+ ],
+ "stats.backupNote": [
+  "記録はこの端末（ホーム画面のTango）だけに保存されています。アイコンを削除すると記録も消えるので、ときどき保存しておくと安心です。",
+  "Progress is saved only on this device (the Tango Home Screen app). Removing the icon removes it too, so save a copy now and then."
+ ],
+ "stats.best": [
+  "最長 {n}日",
+  "Best {n} day|Best {n} days"
+ ],
+ "stats.today": [
+  "今日はもう学習済み",
+  "Studied today"
+ ],
+ "stats.notToday": [
+  "今日はまだ学習していません",
+  "Not studied yet today"
+ ],
+ "stats.weekdays": [
+  "月,火,水,木,金,土,日",
+  "M,T,W,T,F,S,S"
+ ],
+ "stats.weekA11y": [
+  "曜日ごとの正答率：{list}",
+  "Accuracy by day: {list}"
+ ],
+ "stats.none": [
+  "まだ学習なし",
+  "Nothing yet"
+ ],
+ "stats.weekTotal": [
+  "{pct}% · {n}枚",
+  "{pct}% · {n} card|{pct}% · {n} cards"
+ ],
+ "stats.dayTitle": [
+  "{m}/{d}：{n}枚",
+  "{m}/{d}: {n} card|{m}/{d}: {n} cards"
+ ],
+ "stats.heatA11y": [
+  "過去{weeks}週間で{days}日学習しました",
+  "Studied on {days} days in the last {weeks} weeks"
+ ],
+ "stats.weakEmpty": [
+  "苦手な単語はまだありません。よく間違える単語がここに集まります。",
+  "No tricky words yet. Words you often miss collect here."
+ ],
+ "stats.imported": [
+  "読み込みました（合計{n}件の回答）。",
+  "Loaded ({n} answers in total)."
+ ],
+ "stats.importFailed": [
+  "読み込めませんでした：{detail}",
+  "Couldn't load: {detail}"
+ ],
+ "add.back": [
+  "単語カードに戻る",
+  "Back to cards"
+ ],
+ "add.deck": [
+  "保存先のデッキ",
+  "Save to deck"
+ ],
+ "add.intro": [
+  "AI、Jisho、または手動入力で単語カードを作成できます。",
+  "Make a card with AI, Jisho, or by hand."
+ ],
+ "add.genHeading": [
+  "AIで単語を作成",
+  "Create with AI"
+ ],
+ "add.wordLabel": [
+  "日本語の単語",
+  "Japanese word"
+ ],
+ "add.wordPlaceholder": [
+  "例：意思表示",
+  "e.g. 意思表示"
+ ],
+ "add.genButton": [
+  "AIで下書きを作成",
+  "Draft with AI"
+ ],
+ "add.jishoButton": [
+  "Jishoのみで検索",
+  "Search Jisho only"
+ ],
+ "add.manualButton": [
+  "手動で入力",
+  "Enter by hand"
+ ],
+ "add.aiProgress": [
+  "AI処理の進捗",
+  "AI progress"
+ ],
+ "add.suggestHeading": [
+  "もしかして、この単語ですか？",
+  "Did you mean one of these?"
+ ],
+ "add.suggestNote": [
+  "入力された単語を特定できない場合、AIが考えられる候補を最大3件提案します。候補を選ぶと、その単語で下書きを作成します。",
+  "If the word isn't clear, AI suggests up to 3 options. Pick one to draft it."
+ ],
+ "add.jishoHeading": [
+  "Jishoの検索結果",
+  "Jisho results"
+ ],
+ "add.jishoNote": [
+  "入力欄に入力した文字列をそのままJishoで検索します。候補を選ぶと読み方と意味を反映します。この検索ではAIを呼び出しません。",
+  "Searches Jisho for exactly what you typed. Pick a result to use its reading and meaning. No AI is used."
+ ],
+ "add.reviewHeading": [
+  "内容を確認・編集",
+  "Check and edit"
+ ],
+ "add.reviewNote": [
+  "以下の内容が保存されます。単語・読み方・意味は必須です。AIが利用できない場合、例文と英訳は空欄でも構いません。",
+  "This is what will be saved. Word, reading and meaning are required. Example and translation can stay empty if AI is unavailable."
+ ],
+ "add.word": [
+  "単語",
+  "Word"
+ ],
+ "add.reading": [
+  "読み方",
+  "Reading"
+ ],
+ "add.meaning": [
+  "意味（英語）",
+  "Meaning (English)"
+ ],
+ "add.example": [
+  "例文（日本語）",
+  "Example (Japanese)"
+ ],
+ "add.translation": [
+  "例文の英訳",
+  "Example translation"
+ ],
+ "add.save": [
+  "確認して保存",
+  "Save"
+ ],
+ "add.genExample": [
+  "AIで例文・英訳を作成",
+  "Add example with AI"
+ ],
+ "add.discard": [
+  "下書きを破棄",
+  "Discard draft"
+ ],
+ "add.rawHeading": [
+  "AIの元の出力",
+  "Raw AI output"
+ ],
+ "add.rawNote": [
+  "AIモデルの回答を、入力欄に分割する前の状態で表示します。",
+  "The AI's reply before it was split into the fields."
+ ],
+ "add.exists": [
+  "「{word}」はすでに登録されています。",
+  "“{word}” is already saved."
+ ],
+ "add.checking": [
+  "登録済みかどうか確認しています…",
+  "Checking whether it is already saved…"
+ ],
+ "add.stageDone": [
+  "結果を画面に反映",
+  "Showing the result"
+ ],
+ "add.progressFailed": [
+  "{title} — 失敗",
+  "{title} — failed"
+ ],
+ "add.progressOf": [
+  "{title}の進捗",
+  "{title}: progress"
+ ],
+ "add.aiFailed": [
+  "AI処理に失敗しました。",
+  "AI processing failed."
+ ],
+ "add.noSuggest": [
+  "「{word}」に近い候補を確信をもって見つけられませんでした。入力を確認するか、Jishoで検索してください。",
+  "Couldn't find a confident match for “{word}”. Check what you typed, or search Jisho."
+ ],
+ "add.suggestions": [
+  "「{word}」の候補を{n}件表示しています。正しいと思うものを選んでください。",
+  "{n} options for “{word}”. Pick the right one."
+ ],
+ "add.noMeaning": [
+  "意味の候補はありません。",
+  "No meaning suggested."
+ ],
+ "add.useSuggestion": [
+  "この候補で下書きを作成",
+  "Draft this one"
+ ],
+ "add.jishoChecking": [
+  "Jishoで正確な読み方を確認しています…",
+  "Checking the reading on Jisho…"
+ ],
+ "add.readingFromJisho": [
+  "読み方はJishoの情報を使用しました。",
+  "Reading taken from Jisho."
+ ],
+ "add.readingKeptAi": [
+  "Jishoに完全一致する読み方がなかったため、AIの読み方を残しました。",
+  "Jisho had no exact match, so the AI's reading was kept."
+ ],
+ "add.readingJishoFailed": [
+  "Jishoから読み方を取得できなかったため、AIの読み方を残しました。",
+  "Couldn't reach Jisho, so the AI's reading was kept."
+ ],
+ "add.askingAlternatives": [
+  "AIに代替候補を確認しています…",
+  "Asking AI for alternatives…"
+ ],
+ "add.altTitle": [
+  "代替候補の提案",
+  "Alternative suggestions"
+ ],
+ "add.altFailed": [
+  "代替候補も取得できませんでした（{detail}）。入力を確認するか、Jishoで検索してください。",
+  "Couldn't get alternatives either ({detail}). Check what you typed, or search Jisho."
+ ],
+ "add.generating": [
+  "単語データを生成しています…",
+  "Creating the card…"
+ ],
+ "add.genTitle": [
+  "単語データの生成",
+  "Card creation"
+ ],
+ "add.notIdentified": [
+  "「{word}」に一致する単語を特定できませんでした。候補を確認してください。",
+  "Couldn't identify “{word}”. Check the suggestions."
+ ],
+ "add.notIdentifiedShort": [
+  "単語を特定できませんでした。",
+  "Couldn't identify the word."
+ ],
+ "add.drafted": [
+  "下書きを作成しました。{note} 保存前に内容を確認してください。",
+  "Draft ready. {note} Check it before saving."
+ ],
+ "add.draftFailed": [
+  "下書きを作成できませんでした。",
+  "Couldn't create a draft."
+ ],
+ "add.aiDraftFailed": [
+  "AIが下書きを作成できませんでした。",
+  "AI couldn't create a draft."
+ ],
+ "add.askingExample": [
+  "Jishoの情報を反映しました。AIに例文を依頼しています…",
+  "Jisho info added. Asking AI for an example…"
+ ],
+ "add.exampleTitle": [
+  "例文・英訳の生成",
+  "Example creation"
+ ],
+ "add.exampleDone": [
+  "Jishoの情報とAI生成の例文を反映しました。保存前に内容を確認してください。",
+  "Jisho info and an AI example added. Check before saving."
+ ],
+ "add.exampleFailed": [
+  "Jishoの値は反映済みですが、AI例文を作成できませんでした（{detail}）。例文と英訳を確認してください。",
+  "Jisho info was added, but AI couldn't make an example ({detail}). Check the example and translation."
+ ],
+ "add.requestFailed": [
+  "リクエストに失敗しました",
+  "request failed"
+ ],
+ "add.enterWordFirst": [
+  "先に日本語の単語を入力してください。",
+  "Type a Japanese word first."
+ ],
+ "add.searchingJisho": [
+  "Jishoを検索しています…",
+  "Searching Jisho…"
+ ],
+ "add.jishoNone": [
+  "「{word}」の辞書候補が見つかりませんでした。手動入力でカードを作成できます。",
+  "No Jisho results for “{word}”. You can enter it by hand."
+ ],
+ "add.jishoFound": [
+  "{n}件の候補が見つかりました。最も適切なものを選んでください。",
+  "{n} results found. Pick the best one."
+ ],
+ "add.common": [
+  "よく使われる単語",
+  "Common word"
+ ],
+ "add.noEnglish": [
+  "英語の意味は登録されていません。",
+  "No English meaning listed."
+ ],
+ "add.useReading": [
+  "読み方を使う",
+  "Use reading"
+ ],
+ "add.usedReading": [
+  "Jishoの読み方を反映しました。AIは呼び出していません。",
+  "Used the Jisho reading. No AI was used."
+ ],
+ "add.useMeaning": [
+  "意味を使う",
+  "Use meaning"
+ ],
+ "add.usedMeaning": [
+  "Jishoの意味を反映しました。AIは呼び出していません。",
+  "Used the Jisho meaning. No AI was used."
+ ],
+ "add.useBoth": [
+  "両方を使う",
+  "Use both"
+ ],
+ "add.usedBoth": [
+  "Jishoの読み方と意味を反映しました。AIは呼び出していません。",
+  "Used the Jisho reading and meaning. No AI was used."
+ ],
+ "add.openJisho": [
+  "Jishoで開く ↗",
+  "Open in Jisho ↗"
+ ],
+ "add.jishoFailed": [
+  "Jishoの検索に失敗しました。",
+  "The Jisho search failed."
+ ],
+ "add.manualMode": [
+  "手動入力モードです。読み方と意味を入力して保存してください。AIもJishoも呼び出していません。",
+  "Manual entry: type the reading and meaning, then save. No AI or Jisho is used."
+ ],
+ "add.enterWord": [
+  "先に単語を入力してください。",
+  "Type a word first."
+ ],
+ "add.saving": [
+  "単語を保存しています…",
+  "Saving…"
+ ],
+ "add.localDb": [
+  "ローカルデータベース",
+  "the local database"
+ ],
+ "add.saved": [
+  "{where}に保存しました。",
+  "Saved to {where}."
+ ],
+ "add.noExample": [
+  "例文または英訳が入力されていません。",
+  "No example or translation."
+ ],
+ "add.saveFailed": [
+  "単語を保存できませんでした。",
+  "Couldn't save the word."
+ ],
+ "add.discardConfirm": [
+  "この下書きを破棄しますか？",
+  "Discard this draft?"
+ ],
+ "add.fromSearchFailed": [
+  "検索ページからの単語データを読み込めませんでした。",
+  "Couldn't load the word from search."
+ ],
+ "add.fromSearch": [
+  "検索ページから単語情報を読み込みました。保存前に内容を確認してください。",
+  "Loaded the word from search. Check it before saving."
+ ],
+ "add.editThenSave": [
+  "必要に応じて内容を編集してから保存してください。",
+  "Edit if needed, then save."
+ ],
+ "add.nextQueued": [
+  "次の単語を確認（残り{n}語）",
+  "Next word ({n} left)"
+ ],
+ "add.backToReading": [
+  "読解練習に戻る",
+  "Back to reading practice"
+ ],
+ "add.fromReading": [
+  "読解練習で選んだ単語です。Jishoで読み方と意味を確認し、保存前に編集してください。",
+  "A word you picked in reading practice. Check the reading and meaning on Jisho, then edit before saving."
+ ],
+ "add.fromReadingNext": [
+  "必要に応じてAIで下書きを作成するか、Jishoで検索してください。",
+  "Draft it with AI or search Jisho if needed."
+ ],
+ "add.skipNext": [
+  "保存せずに次の単語へ進めます。",
+  "You can skip to the next word without saving."
+ ],
+ "search.back": [
+  "復習に戻る",
+  "Back to studying"
+ ],
+ "search.intro": [
+  "My vocabularyを先に検索します。登録されていない場合はJishoで検索し、見つからなければAIに調べてもらえます。",
+  "Searches your words first, then Jisho, and if there's still nothing, AI can look it up."
+ ],
+ "search.label": [
+  "検索する単語・読み方・英語の意味",
+  "Word, reading or English meaning"
+ ],
+ "search.button": [
+  "検索",
+  "Search"
+ ],
+ "search.notFound": [
+  "辞書で見つかりませんでした",
+  "Not in the dictionary"
+ ],
+ "search.notFoundNote": [
+  "Jishoで一致する結果がありませんでした。AIに調べてもらうことができます。",
+  "Jisho had no match. AI can look it up for you."
+ ],
+ "search.askAi": [
+  "AIに調べてもらう",
+  "Ask AI"
+ ],
+ "search.selected": [
+  "選択した単語",
+  "Selected word"
+ ],
+ "search.genExample": [
+  "AIで例文を生成",
+  "Make an example with AI"
+ ],
+ "search.sendToAdd": [
+  "この単語を追加ページに送る",
+  "Send to Add"
+ ],
+ "search.noJob": [
+  "AIジョブ情報が返されませんでした。",
+  "The server didn't return an AI job."
+ ],
+ "search.noMeaning": [
+  "意味の情報がありません。",
+  "No meaning available."
+ ],
+ "search.hasExample": [
+  "例文も用意されています。必要なら別の例文を生成できます。",
+  "An example is ready. You can make another one if you like."
+ ],
+ "search.exampleFirst": [
+  "AIで例文を作成してから、単語追加ページに送れます。",
+  "Make an example with AI, then send it to Add."
+ ],
+ "search.reading": [
+  "読み方：{reading}",
+  "Reading: {reading}"
+ ],
+ "search.none": [
+  "登録なし",
+  "none"
+ ],
+ "search.noMeaningListed": [
+  "意味の登録がありません。",
+  "No meaning listed."
+ ],
+ "search.choose": [
+  "この候補を選択",
+  "Choose this"
+ ],
+ "search.aiNothing": [
+  "AIも候補を特定できませんでした。入力を確認してください。",
+  "AI couldn't find it either. Check what you typed."
+ ],
+ "search.aiSuggested": [
+  "AIが{n}件の候補を提案しました。正しいと思うものを選択してください。",
+  "AI suggested {n} options. Pick the right one."
+ ],
+ "search.unknown": [
+  "不明",
+  "unknown"
+ ],
+ "search.aiOption": [
+  "AIの候補",
+  "AI suggestion"
+ ],
+ "search.checking": [
+  "My vocabularyを確認しています…",
+  "Checking your words…"
+ ],
+ "search.foundMine": [
+  "My vocabularyで{n}件見つかりました。",
+  "Found {n} in your words."
+ ],
+ "search.foundJisho": [
+  "My vocabularyにはありませんでした。Jishoで{n}件見つかりました。",
+  "Not in your words. Found {n} on Jisho."
+ ],
+ "search.nowhere": [
+  "「{word}」はMy vocabularyにもJishoにも見つかりませんでした。",
+  "“{word}” is not in your words or on Jisho."
+ ],
+ "search.askAiNote": [
+  "辞書で見つからなかったため、AIに読み方と意味を調べてもらえます。",
+  "It's not in the dictionary, so AI can look up the reading and meaning."
+ ],
+ "search.failed": [
+  "単語の検索に失敗しました。",
+  "The search failed."
+ ],
+ "search.aiChecking": [
+  "AIに読み方と意味を確認しています…",
+  "Asking AI for the reading and meaning…"
+ ],
+ "search.aiLookup": [
+  "AI単語検索",
+  "AI lookup"
+ ],
+ "search.aiSearch": [
+  "AI検索",
+  "AI search"
+ ],
+ "search.aiMade": [
+  "AIが単語情報を作成しました。内容を確認してください。",
+  "AI filled in the word. Check it."
+ ],
+ "search.aiFailed": [
+  "AI検索に失敗しました。",
+  "The AI search failed."
+ ],
+ "search.askingExample": [
+  "AIに例文を依頼しています…",
+  "Asking AI for an example…"
+ ],
+ "search.exampleJob": [
+  "AI例文生成",
+  "AI example"
+ ],
+ "search.noExample": [
+  "AIから例文または英訳が返されませんでした。",
+  "AI didn't return an example or translation."
+ ],
+ "search.exampleMade": [
+  "例文を作成しました。内容を確認して単語追加ページに送れます。",
+  "Example ready. Check it, then send it to Add."
+ ],
+ "search.exampleFailed": [
+  "AI例文の生成に失敗しました。",
+  "Couldn't make an AI example."
+ ],
+ "search.storageFailed": [
+  "単語データを次のページに渡せませんでした。ブラウザーのストレージ設定を確認してください。",
+  "Couldn't pass the word to the next page. Check your browser's storage settings."
+ ],
+ "mascot.bunny": [
+  "もち うさぎ",
+  "Mochi bunny"
+ ],
+ "mascot.bunnyDesc": [
+  "まるくて、もちもち。耳にさくらの花びら。",
+  "Round and squishy, with a sakura petal on one ear."
+ ],
+ "mascot.tanuki": [
+  "たぬき",
+  "Tanuki"
+ ],
+ "mascot.tanukiDesc": [
+  "頭に葉っぱ。学んで変わる、の意味。",
+  "A leaf on its head: learning changes you."
+ ],
+ "mascot.shiba": [
+  "しば",
+  "Shiba"
+ ],
+ "mascot.shibaDesc": [
+  "元気で人なつっこい。連続記録の応援係。",
+  "Cheerful and friendly. Your streak cheerleader."
+ ],
+ "mascot.owl": [
+  "ふくろう",
+  "Owl"
+ ],
+ "mascot.owlDesc": [
+  "ミルクティー色。落ち着いた勉強の相棒。",
+  "Milk-tea coloured. A calm study buddy."
+ ],
+ "mascot.hamster": [
+  "はむすたー",
+  "Hamster"
+ ],
+ "mascot.hamsterDesc": [
+  "ほっぺに単語をためこむ。",
+  "Stuffs words into its cheeks."
+ ],
+ "mascot.neko": [
+  "ねこ",
+  "Cat"
+ ],
+ "mascot.nekoDesc": [
+  "まるい白ねこ。ときどきお昼寝。",
+  "A round white cat. Naps now and then."
+ ],
+ "sync.moved": [
+  "この端末の記録をアカウントに引き継ぎました",
+  "This device's progress was moved into your account"
+ ],
+ "sync.movedSub": [
+  "連続記録・苦手・設定",
+  "Streak, tricky words, settings"
+ ],
+ "time.now": [
+  "たった今",
+  "just now"
+ ],
+ "time.minutes": [
+  "{n}分前",
+  "{n} min ago"
+ ],
+ "time.hours": [
+  "{n}時間前",
+  "{n} h ago"
+ ],
+ "log.notTango": [
+  "Tangoの記録ファイルではありません。",
+  "This isn't a Tango progress file."
+ ],
+ "mascot.pick": [
+  "えらぶ",
+  "Choose"
+ ],
+ "mascot.note": [
+  "ホーム画面と学習のまとめに登場します。タップするとぴょんと跳ねます。選んだマスコットはこの端末に保存され、いつでも変えられます。",
+  "Appears on the home screen and the session summary. Tap it to make it hop. Your choice is saved and you can change it any time."
+ ],
+ "mascot.noneDesc": [
+  "マスコットを表示しません。",
+  "No mascot is shown."
+ ],
+ "mascot.randomDesc": [
+  "毎日ちがうマスコットが出てきます。",
+  "A different mascot every day."
+ ],
+ "mascot.daily": [
+  "毎日かわる",
+  "Changes daily"
+ ],
+ "login.title": [
+  "ログイン",
+  "Sign in"
+ ],
+ "login.tagline": [
+  "単語と記録を、どの端末でも。",
+  "Your words and progress, on every device."
+ ],
+ "login.button": [
+  "メールでログイン",
+  "Sign in with email"
+ ],
+ "login.note1": [
+  "メールに届く6桁のコードで入れます。",
+  "Sign in with a 6-digit code sent to your email."
+ ],
+ "login.note2": [
+  "パスワードはいりません。",
+  "No password needed."
+ ],
+ "invite.title": [
+  "招待されていません",
+  "Not invited"
+ ],
+ "invite.heading": [
+  "まだ招待されていません",
+  "You haven't been invited yet"
+ ],
+ "invite.email": [
+  "{email} は Tango を使えません。",
+  "{email} can't use Tango."
+ ],
+ "invite.account": [
+  "このアカウントは Tango を使えません。",
+  "This account can't use Tango."
+ ],
+ "invite.ask": [
+  "オーナーに招待してもらってください。",
+  "Ask the owner to invite you."
+ ],
+ "invite.other": [
+  "別のメールでログイン",
+  "Sign in with another email"
+ ],
+ "read.intro": [
+  "My vocabulary の単語を自然な文章で復習します。",
+  "Review your words in natural Japanese passages."
+ ],
+ "read.create": [
+  "読解練習を作成",
+  "Create a passage"
+ ],
+ "read.level": [
+  "JLPT レベル",
+  "JLPT level"
+ ],
+ "read.length": [
+  "文章の長さ",
+  "Length"
+ ],
+ "read.short": [
+  "短い（約300字）",
+  "Short (~300 characters)"
+ ],
+ "read.medium": [
+  "普通（約600字）",
+  "Medium (~600 characters)"
+ ],
+ "read.long": [
+  "長い（約1,000字）",
+  "Long (~1,000 characters)"
+ ],
+ "read.note": [
+  "使う単語数は自動で決まります。文章には自然な日本語の表現も含まれます。",
+  "The number of words is chosen for you. Passages also use other natural Japanese."
+ ],
+ "read.generate": [
+  "文章を生成する",
+  "Generate passage"
+ ],
+ "read.preparing": [
+  "準備中…",
+  "Preparing…"
+ ],
+ "read.textSize": [
+  "文字サイズ",
+  "Text size"
+ ],
+ "read.smaller": [
+  "文字を小さく",
+  "Smaller text"
+ ],
+ "read.larger": [
+  "文字を大きく",
+  "Larger text"
+ ],
+ "read.finish": [
+  "読解完了 — 分からなかった単語を選ぶ",
+  "Done — pick words you didn't know"
+ ],
+ "read.addHeading": [
+  "新しい単語を追加",
+  "Add new words"
+ ],
+ "read.addNote": [
+  "分からなかった単語にチェックしてください。すでに My vocabulary にある単語は除外しています。候補にない単語も追加できます。",
+  "Tick the words you didn't know. Words already in your list are left out. You can add others too."
+ ],
+ "read.extraPlaceholder": [
+  "候補にない単語を入力",
+  "Type another word"
+ ],
+ "read.addExtra": [
+  "候補に追加",
+  "Add to list"
+ ],
+ "read.review": [
+  "選択した単語を確認・追加",
+  "Check and add selected"
+ ],
+ "read.again": [
+  "別の文章を読む",
+  "Read another passage"
+ ],
+ "read.stAccepted": [
+  "リクエストを受付",
+  "Request accepted"
+ ],
+ "read.stVocab": [
+  "単語データベースを読み込み",
+  "Loading your words"
+ ],
+ "read.stInference": [
+  "AIが文章を生成中",
+  "AI is writing the passage"
+ ],
+ "read.stValidating": [
+  "AI応答を確認",
+  "Checking the AI reply"
+ ],
+ "read.stDone": [
+  "読解文章の準備完了",
+  "Passage ready"
+ ],
+ "read.working": [
+  "AI処理中…",
+  "AI working…"
+ ],
+ "read.sending": [
+  "リクエストを送信中",
+  "Sending the request"
+ ],
+ "read.startFailed": [
+  "生成を開始できませんでした",
+  "Couldn't start"
+ ],
+ "read.noStatus": [
+  "進捗確認用URLがありません",
+  "No progress URL"
+ ],
+ "read.statusFailed": [
+  "進捗確認に失敗しました",
+  "Couldn't check progress"
+ ],
+ "read.failed": [
+  "文章を生成できませんでした",
+  "Couldn't generate the passage"
+ ],
+ "read.timeout": [
+  "生成がタイムアウトしました",
+  "It took too long"
+ ],
+ "read.done": [
+  "文章を生成しました。",
+  "Passage ready."
+ ],
+ "read.pickWords": [
+  "単語を選んでください。",
+  "Pick some words."
+ ],
+ "err.deckNotFound": [
+  "デッキが見つかりません。",
+  "Deck not found."
+ ],
+ "add.existsIn": [
+  "「{word}」はすでに「{deck}」に登録されています。",
+  "“{word}” is already in “{deck}”."
+ ],
+ "search.enterWord": [
+  "検索する単語を入力してください。",
+  "Type a word to search."
+ ],
+ "search.dbFailed": [
+  "My vocabularyを確認できませんでした。データベースへの接続を確認して、もう一度お試しください。",
+  "Couldn't check your words. Check the connection and try again."
+ ],
+ "search.jishoTimeout": [
+  "Jishoへの接続がタイムアウトしました。",
+  "Jisho took too long to answer."
+ ],
+ "search.jishoError": [
+  "Jishoを検索できませんでした: {detail}",
+  "Couldn't search Jisho: {detail}"
+ ],
+ "ai.explainFailedServer": [
+  "解説を生成できませんでした。設定・接続を確認して再試行してください。",
+  "Couldn't generate an explanation. Check the settings and connection, then try again."
+ ],
+ "err.saveDeckNotFound": [
+  "保存先のデッキが見つかりません。",
+  "The deck to save to wasn't found."
+ ],
+ "auth.signIn": [
+  "ログインしてください。",
+  "Please sign in."
+ ],
+ "auth.notInvited": [
+  "このアカウントは招待されていません。",
+  "This account hasn't been invited."
+ ],
+ "deck.max": [
+  "デッキは{n}個までです。",
+  "You can have up to {n} decks."
+ ],
+ "json.mustList": [
+  "ファイルの中身は単語のリスト（[ ... ]）である必要があります。",
+  "The file must contain a list of words ([ ... ])."
+ ],
+ "json.tooMany": [
+  "単語は{max}語までです（このファイルは{n}語）。",
+  "Up to {max} words (this file has {n})."
+ ],
+ "json.notEntry": [
+  "{i}番目：単語のデータ（{ ... }）ではありません。",
+  "#{i}: not a word entry ({ ... })."
+ ],
+ "json.missing": [
+  "{i}番目{label}：{fields} がありません。",
+  "#{i}{label}: missing {fields}."
+ ],
+ "json.duplicate": [
+  "{i}番目：「{word}」が{other}番目と重複しています。",
+  "#{i}: “{word}” duplicates #{other}."
+ ],
+ "import.nothingToUndo": [
+  "元に戻せる変更がありません。",
+  "Nothing to undo."
+ ],
+ "sync.tooBig": [
+  "記録が大きすぎます。",
+  "The progress data is too large."
+ ],
+ "settings.confirmWrong": [
+  "確認の文字が違います。",
+  "The confirmation word doesn't match."
+ ],
+ "edit.pageTitle": [
+  "単語の編集",
+  "Edit words"
+ ],
+ "edit.search": [
+  "単語・読み・意味で検索",
+  "Search word, reading or meaning"
+ ],
+ "edit.filter": [
+  "絞り込み",
+  "Filter"
+ ],
+ "edit.all": [
+  "すべて",
+  "All"
+ ],
+ "edit.noExample": [
+  "例文なし",
+  "No example"
+ ],
+ "edit.title": [
+  "単語を編集",
+  "Edit word"
+ ],
+ "edit.ai": [
+  "AIで例文を作成",
+  "Add example with AI"
+ ],
+ "edit.aiWorking": [
+  "例文を作成中…",
+  "Writing an example…"
+ ],
+ "edit.aiOffline": [
+  "オンライン時のみ",
+  "Needs a connection"
+ ],
+ "edit.aiFailed": [
+  "例文を作れませんでした",
+  "Couldn't make an example"
+ ],
+ "edit.aiDone": [
+  "例文を入れました。確認して保存してください。",
+  "Example added. Check it, then save."
+ ],
+ "edit.move": [
+  "別のデッキへ移動",
+  "Move to another deck"
+ ],
+ "edit.moveTitle": [
+  "移動先のデッキ",
+  "Move to"
+ ],
+ "edit.moved": [
+  "「{deck}」に移動しました",
+  "Moved to “{deck}”"
+ ],
+ "edit.noOtherDeck": [
+  "ほかのデッキがありません",
+  "No other decks"
+ ],
+ "edit.delete": [
+  "削除",
+  "Delete"
+ ],
+ "edit.deleted": [
+  "「{word}」を削除しました",
+  "Deleted “{word}”"
+ ],
+ "edit.saved": [
+  "保存しました",
+  "Saved"
+ ],
+ "edit.required": [
+  "単語・読み・意味は必須です。",
+  "Word, reading and meaning are required."
+ ],
+ "edit.duplicate": [
+  "「{word}」はすでに「{deck}」にあります。",
+  "“{word}” is already in “{deck}”."
+ ],
+ "edit.notFound": [
+  "この単語が見つかりません。",
+  "This word wasn't found."
+ ],
+ "edit.empty": [
+  "まだ単語がありません。",
+  "No words yet."
+ ],
+ "edit.noMatch": [
+  "見つかりませんでした。",
+  "No matches."
+ ],
+ "edit.loadFailed": [
+  "読み込めませんでした：{detail}",
+  "Couldn't load: {detail}"
+ ],
+ "edit.menu": [
+  "単語を見る・編集",
+  "View and edit words"
+ ],
+ "edit.menuSub": [
+  "検索・修正・移動・削除",
+  "Search, fix, move, delete"
+ ]
+}

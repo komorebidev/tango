@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "assetGroups": {
+  "Icons": {
+   "files": {
+    "arrow-right.svg": {
+     "blob": "a3c8b7a85b9f281fa46c32f05557b9bb",
+     "name": "arrow-right.svg",
+     "size": 201,
+     "type": "image/svg+xml"
+    },
+    "book.svg": {
+     "blob": "d633ca02f0e7f8a17fe595cbf80750a9",
+     "name": "book.svg",
+     "size": 311,
+     "type": "image/svg+xml"
+    },
+    "bookmark.svg": {
+     "blob": "2ad319d9336472be39c83e38da4540ce",
+     "name": "bookmark.svg",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "bulb.svg": {
+     "blob": "99c65c80561981e904da7c387cb963c4",
+     "name": "bulb.svg",
+     "size": 291,
+     "type": "image/svg+xml"
+    },
+    "chevron-down.svg": {
+     "blob": "fd608dcf7ef376729674764d58463a5b",
+     "name": "chevron-down.svg",
+     "size": 192,
+     "type": "image/svg+xml"
+    },
+    "home.svg": {
+     "blob": "03da7e4f278e02acf39acf45ac5144d9",
+     "name": "home.svg",
+     "size": 242,
+     "type": "image/svg+xml"
+    },
+    "plus.svg": {
+     "blob": "b5f65867cd06ad36396c1a88d98806c4",
+     "name": "plus.svg",
+     "size": 196,
+     "type": "image/svg+xml"
+    },
+    "repeat.svg": {
+     "blob": "2527fde325b63d1cdc8c6842856cca10",
+     "name": "repeat.svg",
+     "size": 270,
+     "type": "image/svg+xml"
+    },
+    "search.svg": {
+     "blob": "2530babf080010dbd88dd84fe73cea7e",
+     "name": "search.svg",
+     "size": 223,
+     "type": "image/svg+xml"
+    },
+    "speaker.svg": {
+     "blob": "d8a0e97eb0df8d38a91c760e4adf379c",
+     "name": "speaker.svg",
+     "size": 260,
+     "type": "image/svg+xml"
+    }
+   },
+   "name": "Icons",
+   "order": [
+    "arrow-right.svg",
+    "book.svg",
+    "bookmark.svg",
+    "bulb.svg",
+    "chevron-down.svg",
+    "home.svg",
+    "plus.svg",
+    "repeat.svg",
+    "search.svg",
+    "speaker.svg"
+   ],
+   "tile": "xs"
+  },
+  "Logos": {
+   "files": {
+    "tango-app-icon.png": {
+     "blob": "2e5b6a221c037a88575191b3324d3244",
+     "name": "tango-app-icon.png",
+     "size": 246900,
+     "type": "image/png"
+    }
+   },
+   "name": "Logos",
+   "order": [
+    "tango-app-icon.png"
+   ],
+   "tile": "l"
+  }
+ },
+ "blobs": {},
+ "createdOnFiles": {
+  "at": "2026-11-26T07:50:00Z",
+  "v": 1
+ },
+ "docs": {
+  "sections": []
+ },
+ "groups": [
+  "Logos",
+  "Icons"
+ ],
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-11-26T07:55:00Z",
+  "via": "Claude chat",
+  "note": "Tab bar is a light surface pill in light mode instead of black."
+ },
+ "layout": "files",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "namespace": "Tango",
+ "sections": {},
+ "title": "Tango"
+}

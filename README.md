@@ -70,6 +70,10 @@ Every push to `main` deploys to Azure automatically (`.github/workflows/deploy.y
 
 To set up the same for another Flask app, run `setup-github-deploy.ps1` once.
 
+## Prompts and handover
+
+`PROMPTS.md` has one line for every request made to Claude and what it did. `HANDOVER.md` says where things stand, for whoever picks up the work next. Test scripts, mockups and builders are in `dev/` (never deployed).
+
 ## Learnings
 
 `LEARNINGS.md` collects what building Tango taught (hosting size and speed, deploys, folder layout, sign-in, design), so the next app can start from it.

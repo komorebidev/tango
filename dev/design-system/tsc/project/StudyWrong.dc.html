@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Study 3 · Wrong</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tango/components/bundle.css">
+<script src="ds/tango/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@300;400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+.tg-root{--bg:#FFF5F5;--surface:#FFFFFF;--sunken:#FBECEF;--line:#EBD5D9;--ink:#1F1A1C;--ink-muted:#6B5A5E;--sakura:#C87985;--lime:#DDF26B;--cobalt:#3D4FD1;--tangerine:#F0603A;--tangerine-ink:#B23A16;--font-sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif}
+.tg-root.is-dark{--bg:#161214;--surface:#221C1F;--sunken:#2B2326;--line:#3A3034;--ink:#F6EEF0;--ink-muted:#B8A8AC}
+.sl{width:56px;height:64px;border-radius:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans JP",sans-serif;font-size:26px;background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+.sl.bad{border-color:var(--tangerine);color:var(--tangerine-ink);animation:shake .4s ease both}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.fix{color:var(--tangerine-ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--tangerine);text-decoration-thickness:2px;text-underline-offset:6px}
+.ib{width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--ink-muted);display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion: reduce){.sl{animation:none}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column; padding: 56px 20px 32px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <button class="ib" aria-label="学習を終了"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div aria-hidden="true" style="flex: 1; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden"><div style="width: 40%; height: 100%; background: var(--sakura)"></div></div>
+    <span style="font-size: 13px; color: var(--ink-muted)">12 / 30</span>
+  </div>
+
+  <div style="margin-top: 28px; height: 420px; box-sizing: border-box; border-radius: 28px; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 16px 40px rgba(168,77,91,.10); position: relative; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 20px">
+    <span style="position: absolute; top: 20px; left: 20px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-muted)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--cobalt)"></span>駅名</span>
+    <button class="ib" aria-label="発音を聞く" style="position: absolute; top: 8px; right: 8px; color: var(--ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"></path></svg></button>
+    <span lang="ja" style="font-family: 'Noto Sans JP', sans-serif; font-size: 72px; line-height: 80px; font-weight: 700">押上</span>
+    <span lang="ja" style="margin-top: 4px; font-family: 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 300; letter-spacing: 0.25em; color: var(--ink-muted)">おしあ<span class="fix">げ</span></span>
+    <div style="margin-top: 16px; text-align: center">
+      <p style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Oshiage (Skytree)</p>
+      <p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted)">Hanzomon Line · Toei Asakusa Line</p>
+    </div>
+    <div style="margin-top: auto; width: 100%; box-sizing: border-box; border-radius: 16px; background: var(--sunken); padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start">
+      <button class="ib" aria-label="例文を聞く" style="width: 32px; height: 32px; flex: none; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 010 7"></path></svg></button>
+      <div>
+        <p lang="ja" style="margin: 0; font-family: 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 22px">押上駅で降りて、スカイツリーに行きました。</p>
+        <p style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted)">I got off at Oshiage and went to the Skytree.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+    <div aria-label="入力：おしあけ" style="display: flex; gap: 10px">
+      <div class="sl">お</div><div class="sl">し</div><div class="sl">あ</div><div class="sl bad">け</div>
+    </div>
+    <p role="status" style="margin: 0; font-size: 15px; font-weight: 600; color: var(--tangerine-ink)">おしい！「け」ではなく「げ」</p>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; gap: 12px">
+      <button style="flex: 1; height: 52px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>もう一回</button>
+      <button style="flex: 1; height: 52px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); font-family: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px">ほぼ正解<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+    <p style="margin: 0; text-align: center; font-size: 12px; color: var(--ink-muted)">左右にスワイプしても選べます</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { rootClass: this.props.dark ? 'tg-root is-dark' : 'tg-root' };
+  }
+}
+</script>
+</body>
+</html>

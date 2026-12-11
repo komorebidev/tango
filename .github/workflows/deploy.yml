@@ -19,6 +19,7 @@ on:
     paths-ignore:
       - "*.json"   # data files at the repo root (e.g. word lists the app commits)
       - "*.md"
+      - "dev/**"   # test scripts, mockups and builders (never deployed)
   workflow_dispatch: {}   # "Run workflow" button for manual deploys
 
 permissions:
