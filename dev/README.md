@@ -54,6 +54,8 @@ How `tangoapp/i18n/en.json` and `ja.json` were first built: `strings.json` (key 
 
 Local copies of the Tango design system page and other canvases made in Claude (`ds`, `ds2`, `tds`, `tsc`, `canvas`, `loadcanvas`). The live design system is the "Tango design system" artifact in the owner's Claude account.
 
+**`current/`** is an exact backup of the live design system's own files (taken 2026-12-12, version `1797058038-8143`); see `current/BACKUP.md`. The other folders are older working copies.
+
 ## stations-builder/
 
 Scripts that built `stations.json` and `tangoapp/static/lines.js` (Tokyo Metro and Toei lines).
