@@ -1,0 +1,12 @@
+<!-- @dsCard group="Study" height=560 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Flashcard — preview</title></head>
+<body>
+<div id="root" class="tg-stage"></div>
+<script>
+  var T = window.Tango, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render((function(){ var S=React.useState; function Demo(){var r=S(true); return h('div',{style:{maxWidth:440}}, h(T.Flashcard,{word:'東京',reading:'とうきょう',meaning:'Tokyo',revealed:r[0],onFlip:function(){r[1](!r[0]);},onSpeak:function(){},example:{ja:'来週私は仕事で東京にいます。',en:"I'll be in Tokyo on business next week."}}));} return h(Demo); })());
+</script>
+</body>
+</html>

@@ -93,3 +93,5 @@ Older history (before 2026-12-09, accounts work) is in `CHANGELOG.md`. The 2026-
 - In the Bicep is Always On set to false? → confirmed: yes, only in `bicep/flask.bicep` line 60; nothing changed.
 - Is there a command that sets Always On temporarily? → yes, `az webapp config set … --always-on true` (stays until setup-accounts.ps1 runs again); added on/off/check commands to `bicep/README.md`.
 - Do the changes waiting to push need a Bicep redeploy? (Always On set to true by hand.) If not, push → no redeploy needed (only `bicep/README.md` notes changed); noted the manual Always On in HANDOVER; pushed to main.
+- If I delete this chat, does the design system artifact stay? → probably not (deleting a chat deletes its artifacts); offered a backup in the repo.
+- Back up the design system into the repo, but check the repo first and change nothing; Claude Code should know the design from the repo → checked the repo (up to date with GitHub, nothing local); saved the artifact's 36 files to `dev/design-system/current/`; added pointer lines in `CLAUDE.md`, `HANDOVER.md`, `dev/README.md`; no existing content changed; pushed.

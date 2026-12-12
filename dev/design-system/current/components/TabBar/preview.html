@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=100 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>TabBar — preview</title></head>
+<body>
+<div id="root" class="tg-stage"></div>
+<script>
+  var T = window.Tango, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render((function(){ var S=React.useState; function Demo(){var a=S('home'); return h(T.TabBar,{active:a[0],onChange:a[1]});} return h(Demo); })());
+</script>
+</body>
+</html>

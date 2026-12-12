@@ -9,6 +9,14 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-12 · Design system backed up in the repo
+
+- **Idea:** Deleting the chat would probably delete the design system artifact with it.
+- **Asked for:** Save the design system in the repo without changing anything else, so Claude Code knows how Tango should look from the repo alone.
+- **Changed:**
+  - **`dev/design-system/current/`:** exact copy of the artifact's own files (README, `patterns.md`, `tokens.json`, `design-system.json`, component READMEs, previews, `bundle.css`/`bundle.js`), checked by fingerprint against the live version `1797050014-f254`.
+  - One new pointer line each in `CLAUDE.md`, `HANDOVER.md` and `dev/README.md`. Nothing existing was edited or removed, and nothing deploys.
+
 ## 2026-12-12 · Swipe between tabs; tabs never wait for the server
 
 - **Idea:** Tabs still felt slow, and swiping would be quicker than tapping the tab bar.

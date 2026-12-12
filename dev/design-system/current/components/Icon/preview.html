@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=72 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Icon — preview</title></head>
+<body>
+<div id="root" class="tg-stage"></div>
+<script>
+  var T = window.Tango, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null, ['arrow-left','arrow-right','book','search','plus','speaker','home','bulb','repeat','bookmark','chevron-down'].map(function(n){return h(T.Icon,{key:n,name:n,size:24});})));
+</script>
+</body>
+</html>

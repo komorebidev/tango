@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=140 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Button — preview</title></head>
+<body>
+<div id="root" class="tg-stage"></div>
+<script>
+  var T = window.Tango, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tg-col'},
+ h('div',{className:'tg-stage',style:{padding:0}}, h(T.Button,{variant:'primary'},'学習を始める'), h(T.Button,{variant:'secondary'},'別のデッキ'), h(T.Button,{variant:'outline',icon:'search'},'単語を検索'), h(T.Button,{variant:'ghost',icon:'repeat'},'もう一度')),
+ h('div',{className:'tg-stage',style:{padding:0}}, h(T.Button,{variant:'primary',size:'sm',icon:'plus'},'単語を追加'), h(T.Button,{variant:'secondary',size:'sm',iconRight:'chevron-down'},'別のデッキ'), h(T.Button,{variant:'outline',icon:'speaker','aria-label':'発音を聞く'}), h(T.Button,{variant:'primary',disabled:true},'保存中…'))));
+</script>
+</body>
+</html>

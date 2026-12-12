@@ -1,0 +1,57 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tango</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .sakura { fill:var(--sakura); }
+  .peach { fill:var(--deck-peach); }
+  .sand { fill:var(--deck-sand); }
+  .cocoa { fill:var(--deck-cocoa); }
+  .anchor { fill:var(--inverse); }
+  .petal { fill:var(--sakura); }
+  .deck { rx:var(--radius-xl); }
+  .words { position:absolute; left:var(--space-8); right:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-size:120px; line-height:.92; font-weight:600; letter-spacing:-.04em; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 6px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      sakura, deck-peach, deck-sand, deck-cocoa — four 104-tall deck slabs, each bleeding off the right edge (cocoa off the bottom too), ≈40% of 960×288; inverse only as the four arrow discs
+  arrangement a staggered stack: each slab overlaps the one above by space-6 and steps right by space-8, exactly like DeckStack
+  pattern     discs, from "soft rounded shapes" and the radius-pill arrow disc: one inverse disc per deck plus a column of six sakura discs at a space-8 pitch, the rounds of a session
+  scales      slab height 104 (space-12 × 2 + space-2), stride 80, step space-8; corners radius-xl; discs radius-pill (r 18 and r 5)
+-->
+<rect class="sakura deck" x="48"  y="-16" width="480" height="104" rx="36"/>
+<rect class="peach deck"  x="80"  y="64"  width="480" height="104" rx="36"/>
+<rect class="sand deck"   x="112" y="144" width="480" height="104" rx="36"/>
+<rect class="cocoa deck" x="144" y="224" width="480" height="104" rx="36"/>
+<circle class="anchor" cx="436" cy="28"  r="18"/>
+<circle class="anchor" cx="436" cy="104" r="18"/>
+<circle class="anchor" cx="436" cy="184" r="18"/>
+<circle class="anchor" cx="436" cy="262" r="18"/>
+<circle class="petal" cx="20" cy="104" r="5"/>
+<circle class="petal" cx="20" cy="136" r="5"/>
+<circle class="petal" cx="20" cy="168" r="5"/>
+<circle class="petal" cx="20" cy="200" r="5"/>
+<circle class="petal" cx="20" cy="232" r="5"/>
+<circle class="petal" cx="20" cy="264" r="5"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Tango</h1>
+<p class="tag">One word at a time — soft ground, bold decks.</p>
+</div>
+</div>
+</body>
+</html>
