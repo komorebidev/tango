@@ -76,3 +76,7 @@ Older history (before 2026-12-09, accounts work) is in `CHANGELOG.md`. The 2026-
 - Use my design system → rendered A, B, C in the real app (light, dark, small phone); recommended B; waiting for a pick.
 - Make a handover document for Claude Code; log every prompt in a file; make it a standard everywhere → `HANDOVER.md`, this `PROMPTS.md`, `CLAUDE.md` rule, `LEARNINGS.md` note, text for a global rule.
 - Push; save the test scripts; make sure Claude Code only needs the handover and nothing is lost → saved scripts, test data, mockups, builders, design copies and the skill in `dev/` (not deployed); `CLAUDE.md` now says to read `HANDOVER.md` first; pushed.
+
+## 2026-12-12
+
+- Read HANDOVER.md and continue → read the handover; nothing half-built; showed the waiting mode-change options (A, B, C) again and asked for a pick.
