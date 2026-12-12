@@ -50,9 +50,12 @@ with sync_playwright() as p:
         check(f.evaluate("document.documentElement.classList.contains('nav-mode-frame')") and f.evaluate("getComputedStyle(document.querySelector('.tg-tabbar')).visibility") == "hidden", f"{slot}: page knows it is in a frame, its own tab bar hidden")
     pg.evaluate("""() => { window.__anims = []; const a = Element.prototype.animate;
         Element.prototype.animate = function (k, o) { window.__anims.push((this.tagName || '') + ' ' + JSON.stringify(k)); return a.call(this, k, o); }; }""")
-    pg.tap(".tg-tabbar a[href='/']"); pg.wait_for_timeout(500)
+    pg.tap(".tg-tabbar a[href='/']"); pg.wait_for_timeout(40)
+    ghost = pg.evaluate("[...document.querySelectorAll('#nav-stack iframe')].filter(f => getComputedStyle(f).visibility === 'visible').length")
+    pg.wait_for_timeout(460)
     anims = pg.evaluate("window.__anims")
     check(not any("translateX" in x for x in anims) and any(x.startswith("MAIN") for x in anims), f"ホーム tab fades in like the other tabs (no slide) {anims}")
+    check(ghost == 0, f"no ghost of the old page while Home rises ({ghost} frames still showing)")
     check(cur() == "home" and shown() == [] and pg.evaluate("window.__marker") == 42, "back to Home without reloading it")
     check(pg.evaluate("document.querySelector('main.container').hasAttribute('inert')") is False, "Home usable again (not inert)")
 

@@ -9,6 +9,13 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-12 · No ghost of the old page when tapping ホーム
+- **Idea:** the owner saw a faint after-image of the previous page (読解) while Home faded in.
+- **Asked for:** remove the flash.
+- **Changed:** the old page now disappears at once and Home rises in on its own (before, the page faded out while Home faded in, so both were see-through for a moment). Test added to `spatest.py`; lesson in `LEARNINGS.md` and `APP-FEEL.md`.
+
+---
+
 ## 2026-12-12 · ホーム fades like the other tabs; the app-feel standard written down
 - **Idea:** the owner was happy with how the app feels and wanted that standard kept; tapping ホーム played a slide-to-the-right that didn't match the other tabs.
 - **Asked for:** record the steps that made the site feel fast and app-like; make ホーム animate like the other tabs.

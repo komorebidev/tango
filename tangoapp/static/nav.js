@@ -395,9 +395,12 @@
             stack.classList.add("is-leaving");
             if (dir === "back") await leave(leaving.el, "back");
             else {
-                // Same as the other tabs: Home rises into view as the page fades away.
+                // Like the other tabs: Home rises into view. The old page goes at once;
+                // fading both together showed a see-through ghost of the old page.
                 const home = document.querySelector("main");
-                await Promise.all([leave(leaving.el, "fade"), home ? enter(home, "fade") : null]);
+                const rising = home ? enter(home, "fade") : null;   // starts invisible this frame
+                show(leaving.el, false);
+                await rising;
             }
             stack.classList.remove("is-leaving");
             if (current === "home") frames.forEach(entry => show(entry.el, false));

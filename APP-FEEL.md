@@ -63,6 +63,7 @@ Each step lists the problem it fixed. They build on each other; do them in this 
 ### 5. Transitions that show direction
 *Problem: pages just appeared, so it felt stiff.*
 - Web Animations API, `cubic-bezier(.2,.8,.2,1)`: push 260 ms slide, back 260 ms slide away, tabs 180 ms fade-and-rise (Home included).
+- Going to Home, the old page disappears at once and Home rises on its own. Never fade two pages out and in at the same time: both go see-through and the old page shows as a ghost.
 - Which one is decided by `direction()` in `nav.js` from each page's parent and depth; the five tabs always fade.
 - Home's own screens (home, どう練習する？, lesson, results) use the matching CSS `nav-push-in`/`nav-back-in` in `tango.css`.
 - `prefers-reduced-motion` shortens everything to a quick fade.
