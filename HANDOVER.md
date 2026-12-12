@@ -49,11 +49,11 @@ All are in `CLAUDE.md`. The ones that bit before:
 
 ## Waiting on the owner
 
-- **Changing mode after a lesson.** On the summary screen you can't switch modes. Three options were rendered on the real app (screenshots were in the chat, not in the repo):
-  - **A:** four mode chips under 「まちがえた単語を復習」; tap one to start. Doesn't fit on 375×667 (cuts off デッキ一覧).
-  - **B (recommended):** 「もう一度」 + 「モードを変える」 side by side, 「デッキ一覧」 as a quiet text button below. モードを変える opens this deck's どう練習する？ screen. Fits everywhere.
-  - **C:** 「もう一度 · カード ▾」 opens a sheet of mode cards. Overflows on 375×667.
-  - Buttons today: `#review-button`, `#repeat-level-button` (`repeatSameLevel`), `#restart-button` (`returnToLevelSelection`) in `tangoapp/templates/index.html`. New labels need keys in both language files.
+- **Straight-line navigation (replaces the A/B/C mode-change options, 2026-12-12).** The owner wants every screen to go one step forward or one step back (ホーム → どう練習する？ → lesson → results), and every screen to have a way back to Home. Checked: only the lesson has no way home; its × and the results screen's デッキ一覧 jump to Home and skip a step; the back buttons say デッキ一覧 but go to Home. Options rendered on the real app (`dev/mockups/navprev/`, made by `dev/scripts/navprev.py`):
+  - **D:** back (‹) at the top left of every step, a Home icon at the top right in the lesson and on the results screen. Results: 復習 + 「もう一度（同じ設定）」; ‹ どう練習する？ is the way to change the mode.
+  - **E:** a step trail at the top (ホーム › 設定 › 練習 › 結果); tap an earlier step to go back. Results: 復習, 「‹ 設定を変える」 + 「もう一度」.
+  - **F:** like D, but the tab bar stays visible in the lesson too, so Home is always in the same place.
+  - All fit on 393×852 and 375×667 without scrolling. Buttons today: `#exit-session-button`, `#review-button`, `#repeat-level-button`, `#restart-button`, `#back-to-decks` in `tangoapp/templates/index.html`. New labels need keys in both language files.
 
 ## Ideas parked (not asked to build)
 
