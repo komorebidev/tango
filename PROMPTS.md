@@ -90,3 +90,4 @@ Older history (before 2026-12-09, accounts work) is in `CHANGELOG.md`. The 2026-
 - A; it still takes forever to switch tabs → found why (pages still came from the server first, background loading waited for the server); whole app now kept on the phone (versioned, updates on next open), pages load in the background right away, stale pages update behind; built swiping between the five tabs; tested with a deliberately slow server (tabs 0.1–0.3 s); docs and design system updated; committed, waiting for "push".
 - Is Always On really off in my Bicep? → yes: `bicep/flask.bicep` sets `alwaysOn: false` on a B1 plan (which allows it at no extra cost); explained; nothing changed.
 - In flask.bicep is it B1 or free tier? → explained: flask.bicep sets no tier; it uses the plan from serviceplan.bicep, which is B1 (Basic); nothing changed.
+- In the Bicep is Always On set to false? → confirmed: yes, only in `bicep/flask.bicep` line 60; nothing changed.
