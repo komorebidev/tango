@@ -31,6 +31,7 @@ Restart the server after editing templates (they are cached).
 | `enscan.py`, `enacct.py` | English UI: no Japanese interface text left, accounts in English |
 | `measure.py`, `measure_en.py`, `small.py`, `small_en.py` | No scrolling and no overlap at 393×852 and smaller phones (arg = height), Japanese and English |
 | `modeprev.py` | Renders the change-mode options A/B/C on the real summary screen |
+| `navtest.py` | Straight-line navigation: back goes one step, Home from every step, no scrolling (JA/EN, 852 and 667) |
 | `navprev.py` | Renders the straight-line navigation options D/E/F on the setup, lesson and summary screens (`python dev/scripts/navprev.py 852`; uses the built-in Chromium) |
 
 The rest are one-off helpers from earlier changes (`patch_*.py`, `edit*.py` and similar edited files that are already in the repo), kept for the record.

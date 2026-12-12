@@ -9,6 +9,16 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-12 · Straight-line navigation
+
+- **Idea:** After a lesson you couldn't change the mode, and some buttons jumped straight to Home, skipping a step.
+- **Asked for:** New mockups where all navigation goes in a straight line and every screen has a way back to Home. Picked D (back at the top left, Home icon at the top right).
+- **Changed:**
+  - **Lesson:** × is now ‹, which goes back to どう練習する？ (asks first). A new ⌂ button goes Home (also asks first).
+  - **Results:** ‹ どう練習する？ at the top left (the last mode and word count are still picked, so changing the mode is one step back) and ⌂ at the top right. Buttons: まちがえた単語を復習 and もう一度（同じ設定）. デッキ一覧 is gone.
+  - **Back buttons** on どう練習する？ and the deck page now say ホーム, because that's where they go.
+  - Text in both language files; old keys removed. Tested in Japanese and English on 393×852 and 375×667: no scrolling (`dev/scripts/navtest.py`). Design system page has a new Navigation pattern.
+
 ## 2026-12-11 · Prompt log and handover
 
 - **Idea:** Work is moving from a Claude chat to Claude Code, and the app should stay easy to maintain.

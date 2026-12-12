@@ -81,3 +81,4 @@ Older history (before 2026-12-09, accounts work) is in `CHANGELOG.md`. The 2026-
 
 - Read HANDOVER.md and continue → read the handover; nothing half-built; showed the waiting mode-change options (A, B, C) again and asked for a pick.
 - Suggest a different mockup; all navigation should go in a straight line; every menu needs a way back to home → checked every screen (only the lesson has no way home; the lesson's × and the results screen's デッキ一覧 skip a step); rendered options D (back + home at the top), E (step trail), F (tab bar always shown) on the real app in `dev/mockups/navprev/`; waiting for a pick.
+- D; push → built straight-line navigation (lesson ‹ back to setup + ⌂ Home, results ‹ どう練習する？ + ⌂, もう一度（同じ設定）, back buttons say ホーム); tested JA/EN at two phone sizes; updated README, CHANGELOG, HANDOVER, LEARNINGS and the design system page; pushed.

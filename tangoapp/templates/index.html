@@ -811,6 +811,15 @@
             box-shadow: var(--shadow-card);
             text-align: center;
         }
+        /* One step back (どう練習する？) on the left, Home on the right. */
+        .summary-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-3)) var(--space-1);
+        }
+        .summary-back { color: var(--ink-muted); gap: 2px; padding-left: var(--space-1); }
+        .back-button { gap: 2px; }
         .summary-streak {
             display: inline-flex;
             align-items: center;
@@ -1969,8 +1978,8 @@
         </p>
 
         <div class="session-header hidden" id="session-header">
-            <button type="button" class="icon-button" id="exit-session-button" aria-label="{{ t("study.exit") }}">
-                <svg class="tg-icon" aria-hidden="true"><use href="#i-close"/></svg>
+            <button type="button" class="icon-button" id="exit-session-button" aria-label="{{ t("study.back") }}">
+                <svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
             </button>
             <div
                 class="progress-track"
@@ -1985,6 +1994,9 @@
             </div>
             <span class="round-chip hidden" id="round-label">{{ t("study.review") }}</span>
             <span class="progress-count" id="progress-label">0 / 0</span>
+            <button type="button" class="icon-button" id="session-home-button" aria-label="{{ t("nav.home") }}">
+                <svg class="tg-icon" aria-hidden="true"><use href="#i-home"/></svg>
+            </button>
         </div>
 
         <div class="season-decor hidden" id="season-decor" aria-hidden="true"></div>
@@ -2071,7 +2083,7 @@
         </section>
 
         <section id="level-section" class="level-picker hidden" aria-labelledby="level-heading">
-            <button type="button" class="tg-btn tg-btn-ghost tg-btn-sm back-button" id="back-to-decks">← {{ t("nav.allDecks") }}</button>
+            <button type="button" class="tg-btn tg-btn-ghost tg-btn-sm back-button" id="back-to-decks"><svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>{{ t("nav.home") }}</button>
             <p class="active-deck-label" id="active-deck-label"></p>
             <h2 id="level-heading">{{ t("setup.heading") }}</h2>
 
@@ -2323,6 +2335,10 @@
         </dialog>
 
         <section id="summary-section" class="summary hidden" aria-labelledby="summary-title">
+            <div class="summary-nav">
+                <button type="button" class="tg-btn tg-btn-ghost tg-btn-sm summary-back" id="summary-back-button"><svg class="tg-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>{{ t("setup.heading") }}</button>
+                <button type="button" class="icon-button" id="summary-home-button" aria-label="{{ t("nav.home") }}"><svg class="tg-icon" aria-hidden="true"><use href="#i-home"/></svg></button>
+            </div>
             <p class="summary-streak hidden" id="summary-streak"><svg class="tg-icon" aria-hidden="true"><use href="#i-flame"/></svg><span id="summary-streak-count">0</span>{{ t("home.streakDays") }}</p>
             <div class="summary-hero" id="summary-hero">
                 <div class="summary-mascot" id="summary-mascot" aria-hidden="true"></div>
@@ -2356,10 +2372,7 @@
 
             <div class="summary-actions">
                 <button type="button" class="tg-btn tg-btn-primary summary-review" id="review-button">{{ t("summary.review") }}</button>
-                <div class="summary-actions-row">
-                    <button type="button" class="tg-btn tg-btn-outline" id="repeat-level-button">{{ t("summary.again") }}</button>
-                    <button type="button" class="tg-btn tg-btn-outline" id="restart-button">{{ t("nav.allDecks") }}</button>
-                </div>
+                <button type="button" class="tg-btn tg-btn-outline" id="repeat-level-button">{{ t("summary.againSame") }}</button>
             </div>
         </section>
     </main>
@@ -3415,7 +3428,6 @@
             }
         }
         const reviewButton = document.getElementById("review-button");
-        const restartButton = document.getElementById("restart-button");
         const repeatLevelButton = document.getElementById("repeat-level-button");
         const deckStack = document.getElementById("deck-stack");
         const activeDeckLabel = document.getElementById("active-deck-label");
@@ -4646,27 +4658,20 @@
             window.scrollTo({ top: 0 });
         }
 
-        function returnToLevelSelection() {
-            showHome();
-        }
-
-        function exitSessionEarly() {
+        // Leaving a lesson: ‹ goes one step back (どう練習する？), the home icon goes Home.
+        function leaveSession(goTo, confirmKey) {
             if (sessionFinished || !currentDeck.length) {
-                returnToLevelSelection();
+                goTo();
                 return;
             }
-
-            const confirmed = window.confirm(
-                t("study.exitConfirm")
-            );
-            if (!confirmed) return;
+            if (!window.confirm(t(confirmKey))) return;
 
             // Do not count this as a completed session or advance the shuffle bag.
             sessionFinished = true;
             currentDeck = [];
             sessionDeck = [];
             currentIndex = 0;
-            returnToLevelSelection();
+            goTo();
         }
 
         function startSession(size, preset = null, forcedMode = null) {
@@ -4842,7 +4847,8 @@
             await loadVocabulary(deckId, { openDeck: true });
         }
 
-        exitSessionButton.addEventListener("click", exitSessionEarly);
+        exitSessionButton.addEventListener("click", () => leaveSession(showLevels, "study.exitConfirm"));
+        document.getElementById("session-home-button").addEventListener("click", () => leaveSession(showHome, "study.homeConfirm"));
         document.getElementById("back-to-decks").addEventListener("click", showHome);
 
         deckStack.addEventListener("click", event => {
@@ -4858,7 +4864,8 @@
         missedButton.addEventListener("click", markMissed);
         rememberedButton.addEventListener("click", markRemembered);
         reviewButton.addEventListener("click", startReviewAgain);
-        restartButton.addEventListener("click", returnToLevelSelection);
+        document.getElementById("summary-back-button").addEventListener("click", showLevels);
+        document.getElementById("summary-home-button").addEventListener("click", showHome);
         repeatLevelButton.addEventListener("click", repeatSameLevel);
 
         // Step 2 only picks the size; the big button starts.

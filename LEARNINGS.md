@@ -88,6 +88,7 @@ Each point: **what to do**, then *why* in a few words. Newest lessons are added 
 - **Don't tie the first paint to the database.** *The mascot used to wait for decks to load; now it shows at once and talks while data loads.*
 - **New users get the simplest defaults** (Tango: train mode off, the train picker only when the deck has station names). *A test account showed a confusing first screen.*
 - **Let the answer decide in typing modes:** no "I remembered it" button where the app can check the answer.
+- **Navigation goes in a straight line.** Every screen has one back button that goes exactly one step back, and a way Home (tab bar, or a Home icon where the tab bar is hidden). Don't add shortcut buttons that skip steps; put "change settings" one step back instead. *Tango's results screen jumped to Home and had no way to change the mode.*
 
 ---
 

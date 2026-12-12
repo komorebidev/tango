@@ -42,18 +42,15 @@ All are in `CLAUDE.md`. The ones that bit before:
 - All interface text in `tangoapp/i18n/ja.json` + `en.json`. AI hints, deck content and station names stay Japanese.
 - Restart the Flask server after editing templates when testing (templates are cached).
 
-## Current state (2026-12-11)
+## Current state (2026-12-12)
 
-- App code last changed in `80cb6c3` (threads + `LEARNINGS.md`), deployed and working. Later commits are docs and `dev/` only (see `git log`).
+- App code last changed with straight-line navigation (option D, see `CHANGELOG.md`). Mockups in `dev/mockups/navprev/`, test in `dev/scripts/navtest.py`.
+- Claude Code **can** reach the Tango design system artifact (slug `22110757-a0f3-453e-80af-87c88e8b84ff`); edit `project/patterns.md` there and update `lastChange` in `project/design-system.json`.
 - Nothing half-built in the code.
 
 ## Waiting on the owner
 
-- **Straight-line navigation (replaces the A/B/C mode-change options, 2026-12-12).** The owner wants every screen to go one step forward or one step back (ホーム → どう練習する？ → lesson → results), and every screen to have a way back to Home. Checked: only the lesson has no way home; its × and the results screen's デッキ一覧 jump to Home and skip a step; the back buttons say デッキ一覧 but go to Home. Options rendered on the real app (`dev/mockups/navprev/`, made by `dev/scripts/navprev.py`):
-  - **D:** back (‹) at the top left of every step, a Home icon at the top right in the lesson and on the results screen. Results: 復習 + 「もう一度（同じ設定）」; ‹ どう練習する？ is the way to change the mode.
-  - **E:** a step trail at the top (ホーム › 設定 › 練習 › 結果); tap an earlier step to go back. Results: 復習, 「‹ 設定を変える」 + 「もう一度」.
-  - **F:** like D, but the tab bar stays visible in the lesson too, so Home is always in the same place.
-  - All fit on 393×852 and 375×667 without scrolling. Buttons today: `#exit-session-button`, `#review-button`, `#repeat-level-button`, `#restart-button`, `#back-to-decks` in `tangoapp/templates/index.html`. New labels need keys in both language files.
+- Nothing right now.
 
 ## Ideas parked (not asked to build)
 
@@ -66,7 +63,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 ## Tools and tips
 
 - **Azure MCP server** works for read-only checks (metrics, deploys, settings). Pass `tenant: b021614f-bc20-4b53-b919-2a753834fa6f` on every call, or it signs in to the wrong tenant. It can't read process-level diagnostics or change the plan size.
-- **Design system:** the "Tango design system" page in the owner's Claude artifacts (tokens, patterns, components). Update it for anything visual. Claude Code may not be able to reach it; if not, tell the owner what changed so they can update it.
+- **Design system:** the "Tango design system" page in the owner's Claude artifacts (tokens, patterns, components). Update it for anything visual. Claude Code can reach it with the artifacts tools (see Current state).
 - **Tests:** in `dev/scripts/` (see `dev/README.md`). Start a test server with `python dev/scripts/serve.py` (port 5055, no accounts) or `python dev/scripts/serve_acct.py 5071 owner@example.com` (accounts). The Playwright suites still have the old workspace's Chrome path and `/tmp/preview/` screenshot folder; adjust before running.
 - **Skill:** `app-build-learnings` (Tango's lessons for new apps) is in `dev/skills/app-build-learnings/SKILL.md`. To use it in Claude Code everywhere, copy that folder to `~/.claude/skills/`.
 
