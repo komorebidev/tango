@@ -124,6 +124,17 @@ $p=(az webapp show -n tangoapp-d3c0 -g tango-d3c0 --query serverFarmId -o tsv).S
 ```powershell
 $p=(az webapp show -n tangoapp-d3c0 -g tango-d3c0 --query serverFarmId -o tsv).Split('/')[-1]; az appservice plan update -n $p -g tango-d3c0 --sku B1
 ```
+
+## Turn Always On on or off (until the next setup run)
+
+Needs B1 (not free tier). `setup-accounts.ps1` puts it back to what `flask.bicep` says (`false`). Check with the last line.
+
+```powershell
+az webapp config set -n tangoapp-d3c0 -g tango-d3c0 --always-on true
+az webapp config set -n tangoapp-d3c0 -g tango-d3c0 --always-on false
+az webapp config show -n tangoapp-d3c0 -g tango-d3c0 --query alwaysOn
+```
+
 ## Cleanup
 
 ```powershell

@@ -91,3 +91,4 @@ Older history (before 2026-12-09, accounts work) is in `CHANGELOG.md`. The 2026-
 - Is Always On really off in my Bicep? → yes: `bicep/flask.bicep` sets `alwaysOn: false` on a B1 plan (which allows it at no extra cost); explained; nothing changed.
 - In flask.bicep is it B1 or free tier? → explained: flask.bicep sets no tier; it uses the plan from serviceplan.bicep, which is B1 (Basic); nothing changed.
 - In the Bicep is Always On set to false? → confirmed: yes, only in `bicep/flask.bicep` line 60; nothing changed.
+- Is there a command that sets Always On temporarily? → yes, `az webapp config set … --always-on true` (stays until setup-accounts.ps1 runs again); added on/off/check commands to `bicep/README.md`.
