@@ -14,6 +14,9 @@ with sync_playwright() as p:
     ok("menu has edit row", pg.is_visible("[data-act='words']"))
     pg.screenshot(path="/tmp/dk-menu.png")
     pg.click("[data-act='words']"); pg.wait_for_timeout(2000)
+    # Since 2026-12-12 the deck page opens in a frame over Home; check that, then test it as its own page.
+    ok("deck page opens over Home", pg.evaluate("TangoNav.current()") == "deck", pg.url)
+    pg.goto(O + "/deck/main"); pg.wait_for_timeout(2000)
     ok("deck page opens", pg.url.endswith("/deck/main") and pg.inner_text("#deck-name")=="My vocabulary", pg.url)
     n=pg.evaluate("document.querySelectorAll('.word-row').length"); ok("rows listed", n>5, n)
     ok("page itself doesn't scroll", pg.evaluate("document.documentElement.scrollHeight<=innerHeight+1"))
@@ -69,7 +72,7 @@ with sync_playwright() as p:
     # english
     ctx2=br.new_context(locale="en-US", viewport={"width":375,"height":667}, has_touch=True, is_mobile=True, device_scale_factor=2, service_workers="block")
     p2=ctx2.new_page(); p2.goto(O+"/deck/main"); p2.wait_for_timeout(2500)
-    ok("english page", "All decks" in p2.inner_text("body") and "View" not in p2.inner_text("h1"), p2.inner_text(".deck-filters"))
+    ok("english page", "Home" in p2.inner_text(".deck-back") and "View" not in p2.inner_text("h1"), p2.inner_text(".deck-filters"))
     ok("SE fits", p2.evaluate("document.documentElement.scrollHeight<=innerHeight+1"))
     p2.click(".word-row >> nth=0"); p2.wait_for_timeout(400); p2.screenshot(path="/tmp/dk-edit-en.png")
     ok("sheet fits SE", p2.evaluate("(()=>{const s=document.querySelector('.tg-sheet');return s.getBoundingClientRect().top>=0})()"))

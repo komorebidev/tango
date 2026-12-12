@@ -64,4 +64,37 @@
     }
 
     window.TangoSound = { play };
+
+    // A small vibration on right and wrong answers (on even when sounds are off).
+    // Android phones have a vibration API. iPhones (iOS 18 and later) give a Taptic tick
+    // when a switch is flipped, so a hidden switch is flipped; iPhones follow
+    // Settings → Sounds & Haptics → System Haptics.
+    let switchLabel = null;
+    function iosTick() {
+        if (!switchLabel) {
+            switchLabel = document.createElement("label");
+            switchLabel.setAttribute("aria-hidden", "true");
+            switchLabel.style.cssText = "position:fixed;left:-100px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.setAttribute("switch", "");
+            input.tabIndex = -1;
+            switchLabel.appendChild(input);
+            document.body.appendChild(switchLabel);
+        }
+        // Never take the focus away from the answer field (that would close the keyboard).
+        const active = document.activeElement;
+        switchLabel.click();
+        if (active && active !== document.activeElement && active.focus) active.focus({ preventScroll: true });
+    }
+    function buzz(pattern) {
+        if (typeof navigator.vibrate === "function") {
+            try { if (navigator.vibrate(pattern)) return; } catch (error) {}
+        }
+        const ticks = Array.isArray(pattern) ? Math.ceil(pattern.length / 2) : 1;
+        for (let i = 0; i < ticks; i++) setTimeout(iosTick, i * 110);
+    }
+    window.TangoHaptics = {
+        answer(ok) { try { buzz(ok ? 14 : [26, 90, 26]); } catch (error) {} }
+    };
 })();

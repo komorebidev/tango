@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
 {% include "_i18n.html" %}
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
     <title>{{ t("edit.pageTitle") }} | Tango</title>
     <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
@@ -23,7 +23,7 @@
             height: calc(100dvh - var(--tabbar-space));
             display: flex;
             flex-direction: column;
-            padding-top: calc(var(--space-4) + env(safe-area-inset-top, 0px));
+            padding-top: calc(var(--space-4) + var(--sat, env(safe-area-inset-top, 0px)));
             box-sizing: border-box;
         }
         .deck-back { align-self: flex-start; color: var(--sakura-ink); font-size: 14px; font-weight: 700; text-decoration: none; padding: 4px 0; }

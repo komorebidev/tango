@@ -9,6 +9,20 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-12 · Tango works as one app
+
+- **Idea:** Tabs felt stiff: a tap waited for the server, nothing moved, then the page jumped.
+- **Asked for:** Step 6 (one-page app), plus buttons that shrink when pressed, swipe from the left edge to go back, small vibrations on right and wrong answers, no zooming, no stretching past the edge, and the app filling the whole screen. Push.
+- **Changed:**
+  - **One page:** new `static/nav.js`. Home is loaded once and never reloads. The other pages open in frames on top of Home and stay loaded, so tabs switch instantly and keep their place. The five main pages load in the background 2 seconds after Home. A page loads again when what it shows changed (記録 after a lesson, a deck after a word was saved), and Home catches up when you come back (deck counts, mascot, settings). The address still changes (`/stats` …), and the phone's back button and history work.
+  - **Movement:** pages fade in when you switch tabs and slide in from the right when you go deeper (設定, マスコット, a deck's words); going back slides them away. Home's own screens (どう練習する？, results) slide too.
+  - **Swipe back:** in the installed app, swipe from the left edge to go back one step (same place as ‹). A ‹ bubble follows your finger. Off during a lesson (the card uses swipes).
+  - **Pressed buttons shrink** a little; no grey flash.
+  - **Vibration** on right and wrong answers: Android uses the vibration API; iPhone (iOS 18+) uses a hidden switch trick. iPhones follow Settings → Sounds & Haptics → System Haptics.
+  - **No pinch or double-tap zoom, no bounce past the edge;** the app fills the whole screen (`viewport-fit=cover`), with the tab bar kept clear of the home bar.
+  - **Accounts:** a page in a frame uses Home's account and sync instead of starting its own.
+  - Tests: `dev/scripts/spatest.py` (new, passes in Japanese and English), `navtest.py`, `decktest.py`, `summary_test.py`, `measure.py` all pass. Not testable here: a real iPhone (keyboard inside frames, vibration).
+
 ## 2026-12-12 · Straight-line navigation
 
 - **Idea:** After a lesson you couldn't change the mode, and some buttons jumped straight to Home, skipping a step.

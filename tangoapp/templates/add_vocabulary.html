@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
 {% include "_i18n.html" %}
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <title>{{ t("nav.addWords") }} | Tango</title>
   <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
@@ -756,13 +756,13 @@
     let next = document.getElementById('reading-next-button');
     if (!next) { next = document.createElement('button'); next.type = 'button'; next.id = 'reading-next-button'; next.className = 'primary'; saveForm.querySelector('.actions').append(next); }
     next.textContent = queue.length ? t('add.nextQueued', { n: queue.length }) : t('add.backToReading');
-    next.onclick = () => { location.href = queue.length ? '/add-vocabulary?source=reading' : '/reading'; };
+    next.onclick = () => { TangoNav.go(queue.length ? '/add-vocabulary?source=reading' : '/reading'); };
   }
   function applyReadingPrefill() {
     if (new URLSearchParams(location.search).get('source') !== 'reading') return;
     let queue;
     try { queue = JSON.parse(sessionStorage.getItem('tango-reading-queue-v1') || '[]'); } catch (_) { queue = []; }
-    if (!queue.length) { location.href = '/reading'; return; }
+    if (!queue.length) { TangoNav.go('/reading'); return; }
     const item = queue[0];
     wordInput.value = item.word || '';
     for (const key of Object.keys(fields)) fields[key].value = typeof item[key] === 'string' ? item[key] : '';

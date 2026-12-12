@@ -115,7 +115,7 @@
             }
             close();
             if (act === "rename") openRename(deckId);
-            if (act === "words") { location.href = `/deck/${encodeURIComponent(deckId)}`; return; }
+            if (act === "words") { TangoNav.go(`/deck/${encodeURIComponent(deckId)}`); return; }
             if (act === "export") exportDeck(deckId).catch(error => ui().toast(t("err.export"), error.message));
             if (act === "import") pickFile(file => importIntoDeck(deckId, file));
             if (act === "delete") confirmDelete(deckId);

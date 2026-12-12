@@ -20,8 +20,15 @@
     ];
     const BAG_PREFIX = "tango-study-shuffle-bag-v1";
 
+    // Inside Home's frames (static/nav.js) a page uses Home's account and sync instead of
+    // asking the server again and running a second sync next to Home's.
+    let hostAccount = null;
+    try {
+        if (window.parent !== window && window.parent.TangoNav && window.parent.TangoNav.isShell) hostAccount = window.parent.TangoAccount || null;
+    } catch (error) { hostAccount = null; }
+
     const listeners = [];
-    const state = { me: null, syncing: false, lastSync: null, offline: false, pending: false };
+    const state = hostAccount ? hostAccount.state : { me: null, syncing: false, lastSync: null, offline: false, pending: false };
     const rawSetItem = Storage.prototype.setItem;
     const rawRemoveItem = Storage.prototype.removeItem;
 
@@ -46,11 +53,16 @@
         }
     }
 
-    const ready = loadMe().then(me => {
-        state.me = me;
-        if (me && me.accounts && me.allowed) startSync();
-        return me;
-    });
+    const ready = hostAccount
+        ? hostAccount.ready.then(me => {
+            if (me && me.accounts && me.allowed) watchSaves(() => hostAccount.scheduleSync());
+            return me;
+        })
+        : loadMe().then(me => {
+            state.me = me;
+            if (me && me.accounts && me.allowed) startSync();
+            return me;
+        });
 
     // ----- Sync -----
     function isTracked(key) {
@@ -201,16 +213,20 @@
         timer = setTimeout(() => syncNow(), delay);
     }
 
-    function startSync() {
-        // Watch this page's own saves to the tracked keys and sync shortly after.
+    // Watch this page's own saves to the tracked keys and sync shortly after.
+    function watchSaves(onSave) {
         Storage.prototype.setItem = function (key, value) {
             rawSetItem.call(this, key, value);
-            if (this === localStorage && isTracked(key)) schedule();
+            if (this === localStorage && isTracked(key)) onSave();
         };
         Storage.prototype.removeItem = function (key) {
             rawRemoveItem.call(this, key);
-            if (this === localStorage && isTracked(key)) schedule();
+            if (this === localStorage && isTracked(key)) onSave();
         };
+    }
+
+    function startSync() {
+        watchSaves(() => schedule());
         syncNow();
         document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "hidden") { clearTimeout(timer); syncNow({ keepalive: true }); }
@@ -307,8 +323,9 @@
     window.TangoAccount = {
         ready,
         state,
-        syncNow,
-        onChange(fn) { listeners.push(fn); },
+        syncNow: hostAccount ? hostAccount.syncNow : syncNow,
+        scheduleSync: hostAccount ? hostAccount.scheduleSync : schedule,
+        onChange(fn) { if (hostAccount) hostAccount.onChange(fn); else listeners.push(fn); },
         get me() { return state.me; },
         enabled() { return Boolean(state.me && state.me.accounts); },
         decks() {

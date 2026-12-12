@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
 {% include "_i18n.html" %}
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
     <title>Tango</title>
     <meta name="theme-color" content="#FFF5F5" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#161214" media="(prefers-color-scheme: dark)">
@@ -1711,7 +1711,7 @@
                 display: flex;
                 flex-direction: column;
                 overflow: hidden;
-                padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+                padding-bottom: calc(var(--space-3) + var(--sab, env(safe-area-inset-bottom, 0px)));
                 box-sizing: border-box;
             }
             body.in-session .session-header { flex: none; margin-bottom: var(--space-2); }
@@ -1871,7 +1871,7 @@
         }
         .splash-name {
             position: absolute;
-            bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(72px + var(--sab, env(safe-area-inset-bottom, 0px)));
             margin: 0;
             font-size: 20px;
             font-weight: 600;
@@ -1880,7 +1880,7 @@
         }
         .splash-greet {
             position: absolute;
-            top: calc(64px + env(safe-area-inset-top, 0px));
+            top: calc(64px + var(--sat, env(safe-area-inset-top, 0px)));
             left: var(--space-4, 16px);
             right: var(--space-4, 16px);
             margin: 0;
@@ -3045,6 +3045,7 @@
 
         function logAnswer(item, ok) {
             if (window.TangoSound) TangoSound.play(ok ? "correct" : "wrong");
+            if (window.TangoHaptics) TangoHaptics.answer(ok);
             if (!window.TangoLog || !item) return;
             TangoLog.recordAnswer(item.deck || activeDeckId, item, ok, cardMode);
             // A re-queued card answered right no longer needs the end-of-round review.
@@ -4335,6 +4336,7 @@
             result.className = `bubble-result ${ok ? "is-right" : "is-wrong"}`;
             fitBubbleText();
             if (window.TangoSound) TangoSound.play(ok ? "correct" : "wrong");
+            if (window.TangoHaptics) TangoHaptics.answer(ok);
             if (window.TangoLog) TangoLog.recordAnswer("main", item, ok, "quiz");
             const id = window.TangoMascot ? TangoMascot.current() : null;
             if (id) {
@@ -4610,7 +4612,18 @@
         // level starts the session.
         // Which main screen is showing: home, levels, study or summary (used to fit each one on the screen).
         function setScreen(name) {
+            const previous = document.body.dataset.screen;
             document.body.dataset.screen = name;
+            return previous;
+        }
+
+        // Home's screens slide like pages: forward from the right, back from the left.
+        function slideIn(element, dir) {
+            element.classList.remove("nav-push-in", "nav-back-in");
+            void element.offsetWidth;
+            const name = dir === "push" ? "nav-push-in" : "nav-back-in";
+            element.classList.add(name);
+            element.addEventListener("animationend", () => element.classList.remove(name), { once: true });
         }
 
         // Phones: if home still doesn't fit, make the deck rows a bit slimmer.
@@ -4631,7 +4644,8 @@
         window.addEventListener("resize", () => fitHome());
 
         function showHome() {
-            setScreen("home");
+            const previous = setScreen("home");
+            if (deckStale) { originalDeck = []; deckStale = false; }
             setSessionChrome(false);
             updateHomeStats();
             renderHomeMascot();
@@ -4641,11 +4655,12 @@
             levelSection.classList.add("hidden");
             errorMessage.classList.add("hidden");
             deckSection.classList.remove("hidden");
+            if (previous && previous !== "home") slideIn(deckSection, "back");
             resetTutorForNewCard();
         }
 
         function showLevels() {
-            setScreen("levels");
+            const previous = setScreen("levels");
             setSessionChrome(false);
             document.getElementById("season-decor").classList.add("hidden");
             renderLinePicker();
@@ -4654,6 +4669,7 @@
             errorMessage.classList.add("hidden");
             deckSection.classList.add("hidden");
             levelSection.classList.remove("hidden");
+            if (previous !== "levels") slideIn(levelSection, !previous || previous === "home" ? "push" : "back");
             resetTutorForNewCard();
             window.scrollTo({ top: 0 });
         }
@@ -5333,6 +5349,50 @@
             });
         }
 
+        // One-page app (static/nav.js): Home stays loaded while other pages open on top.
+        // When it comes back into view it catches up with what changed meanwhile.
+        var deckStale = false;   // var: showHome() may run before this line
+        function refreshHome(dirty) {
+            if (dirty.saved) {
+                updateHomeStats();
+                renderHomeMascot();
+                renderSeasonDecor();
+                renderDeckCards();
+            }
+            if (dirty.words) {
+                if (ACCOUNTS) {
+                    TangoDecksUI.refresh().then(() => { rebuildDeckNames(); renderDeckCards(); fitHome(); }).catch(() => {});
+                }
+                mainDeckPromise = null;
+                const screen = document.body.dataset.screen;
+                if (screen === "levels" && activeDeckId) loadVocabulary(activeDeckId, { openDeck: true });
+                else if (screen === "study" || screen === "summary") deckStale = true;
+                else { originalDeck = []; setupHomeWord(); }
+            }
+        }
+        if (window.TangoNav && TangoNav.isShell) {
+            const isDeck = id => id && Object.prototype.hasOwnProperty.call(deckNames, id);
+            TangoNav.setHome({
+                show({ deck, dirty }) {
+                    refreshHome(dirty);
+                    if (isDeck(deck)) switchVocabularyDeck(deck);
+                    else if (document.body.dataset.screen === "home") fitHome();
+                },
+                // The ホーム tab while already on Home: back to the deck list.
+                root({ deck }) {
+                    if (document.body.classList.contains("in-session")) return;
+                    if (isDeck(deck)) { switchVocabularyDeck(deck); return; }
+                    if (document.body.dataset.screen !== "home") showHome();
+                },
+                canGoBack() { return ["levels", "summary"].includes(document.body.dataset.screen); },
+                back() {
+                    const screen = document.body.dataset.screen;
+                    if (screen === "levels") document.getElementById("back-to-decks").click();
+                    else if (screen === "summary") document.getElementById("summary-back-button").click();
+                }
+            });
+        }
+
         function startHome() {
             renderDeckCards();
             updateHomeStats();
@@ -5350,6 +5410,8 @@
                 const first = homeDeckId();
                 if (first && TangoDecksUI.deckCount(first)) { activeDeckId = first; loadVocabulary(first); }
             }
+            // Get the other pages ready in the background so tabs open instantly.
+            if (window.TangoNav && TangoNav.preload) setTimeout(TangoNav.preload, 2000);
         }
 
         if (ACCOUNTS) {

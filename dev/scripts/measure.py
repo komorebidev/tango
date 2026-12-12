@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.evaluate("[...document.querySelectorAll('.bubble-choice')][0].click()"); pg.wait_for_timeout(300); sh("home-answered")
     pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(800); sh("levels")
     pg.tap(".mode-option[data-mode='reading']"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(400); sh("study")
-    pg.tap("#exit-session-button"); pg.wait_for_timeout(300); pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(800)
+    pg.tap("#exit-session-button"); pg.wait_for_timeout(800)   # ‹ goes back to どう練習する？ (2026-12-12)
     pg.tap(".mode-option[data-mode='flip']"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(400); sh("study-flip")
     pg.click("#remembered-button"); pg.wait_for_timeout(300); sh("study-answer")
     for _ in range(40):

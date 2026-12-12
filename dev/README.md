@@ -31,6 +31,7 @@ Restart the server after editing templates (they are cached).
 | `enscan.py`, `enacct.py` | English UI: no Japanese interface text left, accounts in English |
 | `measure.py`, `measure_en.py`, `small.py`, `small_en.py` | No scrolling and no overlap at 393×852 and smaller phones (arg = height), Japanese and English |
 | `modeprev.py` | Renders the change-mode options A/B/C on the real summary screen |
+| `spatest.py` | One-page app: tabs open in frames without reloading Home, back/edge swipe/history, refresh after changes, haptics, pressed buttons (accounts server on 5071; `python dev/scripts/spatest.py http://127.0.0.1:5071 en-US` for English) |
 | `navtest.py` | Straight-line navigation: back goes one step, Home from every step, no scrolling (JA/EN, 852 and 667) |
 | `navprev.py` | Renders the straight-line navigation options D/E/F on the setup, lesson and summary screens (`python dev/scripts/navprev.py 852`; uses the built-in Chromium) |
 
