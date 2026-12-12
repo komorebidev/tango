@@ -47,7 +47,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 ## Current state (2026-12-12)
 
 - App code last changed with straight-line navigation (option D, see `CHANGELOG.md`). Mockups in `dev/mockups/navprev/`, test in `dev/scripts/navtest.py`.
-- **Tango is a one-page app since 2026-12-12** (`tangoapp/static/nav.js`): Home is the shell and never reloads; other pages open in iframes over it (kept alive, max 6) and the tab bar is Home's. Watch for reports about the keyboard on 検索/追加/deck edit (inputs inside frames) and about vibration on iPhone; neither could be tested on a real phone here.
+- **Tango is a one-page app since 2026-12-12** (`tangoapp/static/nav.js`): Home is the shell and never reloads; other pages open in iframes over it (kept alive, max 6) and the tab bar is Home's. Since the second push that day the whole app is cached on the phone (`static/sw.js`, cache-first, versioned by `BUILD_NUMBER` in `app.py`): an update shows on the next open, not right away. Swiping sideways switches between the five main tabs. Watch for reports about the keyboard on 検索/追加/deck edit (inputs inside frames) and about vibration on iPhone; neither could be tested on a real phone here.
 - Claude Code **can** reach the Tango design system artifact (slug `22110757-a0f3-453e-80af-87c88e8b84ff`); edit `project/patterns.md` there and update `lastChange` in `project/design-system.json`.
 - Nothing half-built in the code.
 
@@ -67,7 +67,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 
 - **Azure MCP server** works for read-only checks (metrics, deploys, settings). Pass `tenant: b021614f-bc20-4b53-b919-2a753834fa6f` on every call, or it signs in to the wrong tenant. It can't read process-level diagnostics or change the plan size.
 - **Design system:** the "Tango design system" page in the owner's Claude artifacts (tokens, patterns, components). Update it for anything visual. Claude Code can reach it with the artifacts tools (see Current state).
-- **Tests:** in `dev/scripts/` (see `dev/README.md`). `spatest.py` covers the one-page navigation. Start a test server with `python dev/scripts/serve.py` (port 5055, no accounts) or `python dev/scripts/serve_acct.py 5071 owner@example.com` (accounts). The Playwright suites still have the old workspace's Chrome path and `/tmp/preview/` screenshot folder; adjust before running.
+- **Tests:** in `dev/scripts/` (see `dev/README.md`). `spatest.py` covers the one-page navigation; `speedtest.py` (with `serve_slow.py`) checks tabs stay instant on a slow server and tests the tab swipe. Start a test server with `python dev/scripts/serve.py` (port 5055, no accounts) or `python dev/scripts/serve_acct.py 5071 owner@example.com` (accounts). The Playwright suites still have the old workspace's Chrome path and `/tmp/preview/` screenshot folder; adjust before running.
 - **Skill:** `app-build-learnings` (Tango's lessons for new apps) is in `dev/skills/app-build-learnings/SKILL.md`. To use it in Claude Code everywhere, copy that folder to `~/.claude/skills/`.
 
 ## Where everything from the chat went

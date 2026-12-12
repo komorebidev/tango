@@ -41,9 +41,29 @@ def favicon():
 
 
 # Offline mode: the service worker must be served from the root so it covers every page.
+def _build_number():
+    """A short fingerprint of this deploy's app files. It goes into sw.js, so every deploy
+    makes phones download the new version of the app in the background."""
+    import hashlib
+    digest = hashlib.sha256()
+    root = Path(__file__).resolve().parent
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or "__pycache__" in path.parts or path.name in ("visits.json", "db.json"):
+            continue
+        if path.suffix not in (".py", ".html", ".js", ".css", ".json", ".png", ".ico"):
+            continue
+        digest.update(str(path.relative_to(root)).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
+
+
+BUILD_NUMBER = _build_number()
+
+
 @app.route("/sw.js")
 def service_worker():
-    response = send_from_directory(app.static_folder, "sw.js", mimetype="text/javascript")
+    source = (Path(app.static_folder) / "sw.js").read_text(encoding="utf-8")
+    response = app.response_class(source.replace("__TANGO_BUILD__", BUILD_NUMBER), mimetype="text/javascript")
     response.headers["Cache-Control"] = "no-cache"
     response.headers["Service-Worker-Allowed"] = "/"
     return response

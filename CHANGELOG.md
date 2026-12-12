@@ -9,6 +9,18 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-12 · Swipe between tabs; tabs never wait for the server
+
+- **Idea:** Tabs still felt slow, and swiping would be quicker than tapping the tab bar.
+- **Asked for:** Option A: swipe the page sideways to the next tab. Fix the slow tabs.
+- **Changed:**
+  - **Why it was slow:** every page still came from the server first, and the server is slow when it has been asleep. The pages loaded in the background only after Home had heard back from the server.
+  - **Whole app kept on the phone** (`static/sw.js`): pages, styles and scripts open from a saved copy, never waiting for the server. Each deploy has a build number (`app.py` puts it into `sw.js`), so phones download the new version in the background; it shows the next time the app opens, or when you come back after 5+ minutes and no lesson is open.
+  - **Pages load in the background** right after Home appears, without waiting for the server.
+  - **Out-of-date pages** (記録 after a lesson) show straight away and update behind the scenes, instead of making you wait.
+  - **Swipe between tabs** on 記録 · 読解 · ホーム · 検索 · 追加: the page follows your finger; let go past about a third (or flick) to switch, otherwise it springs back. Not on どう練習する？, in a lesson, on text boxes or while a sheet is open. Up-and-down scrolling never switches tabs. On those five pages a swipe from the left edge goes to the previous tab.
+  - Tests: new `dev/scripts/speedtest.py` with a deliberately slow server (`serve_slow.py`, 2.5 s per request): tabs open in 0.1–0.3 s. `spatest.py` (JA/EN), `navtest.py`, `decktest.py`, `summary_test.py` pass.
+
 ## 2026-12-12 · Tango works as one app
 
 - **Idea:** Tabs felt stiff: a tap waited for the server, nothing moved, then the page jumped.

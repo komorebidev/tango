@@ -5385,6 +5385,8 @@
                     if (document.body.dataset.screen !== "home") showHome();
                 },
                 canGoBack() { return ["levels", "summary"].includes(document.body.dataset.screen); },
+                // Swiping between tabs only from the deck list (not in a lesson or its setup).
+                atRoot() { return document.body.dataset.screen === "home" && !document.body.classList.contains("in-session"); },
                 back() {
                     const screen = document.body.dataset.screen;
                     if (screen === "levels") document.getElementById("back-to-decks").click();

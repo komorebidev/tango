@@ -71,36 +71,58 @@
     // iPhone only shows the :active (pressed) style when the page listens for touches.
     document.addEventListener("touchstart", () => {}, { passive: true });
 
-    // ----- Swipe from the left edge to go back -----
+    // ----- Sideways swipes -----
+    // On the five main pages (記録 · 読解 · ホーム · 検索 · 追加) a sideways swipe moves to the
+    // next or previous tab, following the finger. Everywhere else, in the installed app, a
+    // swipe from the left edge goes back one step (the same place as ‹).
     const EDGE = 24, GO = 80;
-    function edgeSwipe(onMove, onEnd) {
-        let start = null;
+    function swipeBlocked(target) {
+        if (!target || !target.closest) return false;
+        if (target.closest("input, textarea, select, [contenteditable], [data-no-tab-swipe], .tg-sheet, .tg-dialog, dialog")) return true;
+        if (document.querySelector(".tg-backdrop.is-open, dialog[open]")) return true;
+        for (let el = target; el && el !== document.body; el = el.parentElement) {
+            if (el.scrollWidth > el.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
+        }
+        return false;
+    }
+    // api: tabs(target) → may this touch switch tabs; tabMove(dx); tabEnd(dx, fast, cancelled);
+    //      edgeMove(dx, y, show); edgeEnd(go)
+    function gestures(api) {
+        let g = null;
         document.addEventListener("touchstart", event => {
-            start = null;
-            if (event.touches.length !== 1 || !standalone()) return;
+            g = null;
+            if (event.touches.length !== 1) return;
             const touch = event.touches[0];
-            if (touch.clientX > EDGE) return;
-            start = { x: touch.clientX, y: touch.clientY, t: Date.now(), active: false };
+            const atEdge = touch.clientX <= EDGE;
+            // In Safari (not the installed app) a swipe from the very edge is Safari's own back.
+            if (atEdge && !standalone()) return;
+            const kind = api.tabs(event.target) ? "tabs" : (atEdge ? "edge" : null);
+            if (!kind) return;
+            g = { x: touch.clientX, y: touch.clientY, t: Date.now(), kind, active: false, dx: 0 };
         }, { passive: true });
         document.addEventListener("touchmove", event => {
-            if (!start) return;
+            if (!g) return;
             const touch = event.touches[0];
-            const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
-            if (!start.active) {
-                if (Math.abs(dy) > 24 && Math.abs(dy) > dx) { start = null; onMove(0, 0, false); return; }
-                if (dx > 10) start.active = true; else return;
+            const dx = touch.clientX - g.x, dy = touch.clientY - g.y;
+            if (!g.active) {
+                if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { g = null; return; }
+                if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+                if (g.kind === "edge" && dx < 0) { g = null; return; }
+                g.active = true;
+                g.x += dx > 0 ? 12 : -12;   // start from here, so the page doesn't jump
             }
             event.preventDefault();
-            onMove(dx, touch.clientY, true);
+            g.dx = touch.clientX - g.x;
+            if (g.kind === "tabs") api.tabMove(g.dx); else api.edgeMove(g.dx, touch.clientY, true);
         }, { passive: false });
         const end = event => {
-            if (!start) return;
-            const touch = event.changedTouches[0];
-            const dx = touch.clientX - start.x;
-            const fast = dx > 40 && Date.now() - start.t < 250;
-            const go = start.active && event.type === "touchend" && (dx > GO || fast);
-            start = null;
-            onEnd(go);
+            if (!g) return;
+            const done = g; g = null;
+            if (!done.active) return;
+            const fast = Math.abs(done.dx) > 40 && Date.now() - done.t < 300;
+            const cancelled = event.type === "touchcancel";
+            if (done.kind === "tabs") api.tabEnd(done.dx, fast, cancelled);
+            else api.edgeEnd(!cancelled && (done.dx > GO || fast));
         };
         document.addEventListener("touchend", end, { passive: true });
         document.addEventListener("touchcancel", end, { passive: true });
@@ -148,7 +170,13 @@
             const isBack = link.matches("[data-nav-back], .back-link, .deck-back");
             host.go(url.href, isBack ? { dir: "back" } : {});
         });
-        edgeSwipe((dx, y, show) => host.edgeIndicator(dx, y, show), go => { host.edgeIndicator(0, 0, false); if (go) host.back(); });
+        gestures({
+            tabs: target => host.tabsAllowed() && !swipeBlocked(target),
+            tabMove: dx => host.tabMove(dx),
+            tabEnd: (dx, fast, cancelled) => host.tabEnd(dx, fast, cancelled),
+            edgeMove: (dx, y, show) => host.edgeIndicator(dx, y, show),
+            edgeEnd: go => { host.edgeIndicator(0, 0, false); if (go) host.back(); }
+        });
         return;
     }
 
@@ -162,7 +190,11 @@
             }
         };
         document.addEventListener("DOMContentLoaded", () => {
-            edgeSwipe(edgeIndicator, go => { edgeIndicator(0, 0, false); if (go) window.TangoNav.back(); });
+            gestures({
+                tabs: () => false,
+                edgeMove: edgeIndicator,
+                edgeEnd: go => { edgeIndicator(0, 0, false); if (go) window.TangoNav.back(); }
+            });
         });
         return;
     }
@@ -180,7 +212,7 @@
     const DURATION = 260;
 
     // Home tells the router what to do when it comes back into view (see index.html).
-    let homeHooks = { show() {}, root() {}, back() { return false; }, canGoBack() { return false; } };
+    let homeHooks = { show() {}, root() {}, back() { return false; }, canGoBack() { return false; }, atRoot() { return true; } };
 
     function setTab(slot) {
         const tab = TAB[slot] || null;
@@ -287,6 +319,22 @@
         return entry;
     }
 
+    // Load a page again behind the one on screen, then swap them (no waiting, no blank).
+    function refreshInPlace(entry) {
+        if (entry.refreshing) return;
+        entry.refreshing = true;
+        entry.stale = false;
+        const next = makeFrame(entry.slot, entry.url);
+        show(next.el, false);
+        stack.insertBefore(next.el, entry.el);
+        wait(next.ready, 8000).then(() => {
+            if (frames.get(entry.slot) !== entry) { next.el.remove(); return; }
+            frames.set(entry.slot, next);
+            if (current === entry.slot && !drag) show(next.el, true);
+            entry.el.remove();
+        });
+    }
+
     function dropFrame(entry) {
         if (frames.get(entry.slot) === entry) frames.delete(entry.slot);
         entry.el.remove();
@@ -358,7 +406,8 @@
         current = slot;
         setTab(slot);
         setHomeInert(true);
-        const fresh = !entry || entry.stale || entry.url !== path || url.search || options.reload;
+        const fresh = !entry || entry.url !== path || url.search || options.reload;
+        if (!fresh && entry.stale) refreshInPlace(entry);   // show the one we have now; the update swaps in
         if (fresh) {
             const old = entry;
             entry = makeFrame(slot, path);
@@ -377,15 +426,15 @@
             previous.el.style.zIndex = "2";
             await leave(previous.el, "back");
             previous.el.style.zIndex = "";
-            if (current === slot) show(previous.el, false);
+            if (current === slot && previous !== frames.get(slot)) show(previous.el, false);
         } else {
             entry.el.style.zIndex = "2";
             show(entry.el, true);
             await enter(entry.el, dir);
             entry.el.style.zIndex = "";
-            if (current === slot) frames.forEach(other => { if (other !== entry) show(other.el, false); });
+            if (current === slot) frames.forEach(other => { if (other !== frames.get(slot)) show(other.el, false); });
         }
-        try { entry.el.contentWindow.focus(); } catch (error) {}
+        try { frames.get(slot).el.contentWindow.focus(); } catch (error) {}
         evict();
     }
 
@@ -424,10 +473,103 @@
         go(target, { dir: "back" });
     }
 
+    // ----- Swiping between the five main tabs -----
+    const ORDER = ["stats", "reading", "home", "search", "add"];
+    const ONLINE_ONLY = new Set(["reading", "search", "add"]);
+    let drag = null;
+    function tabsAllowed() {
+        if (!ORDER.includes(current) || document.body.classList.contains("in-session")) return false;
+        if (current === "home") return homeHooks.atRoot();
+        return true;
+    }
+    function moveView(slot, x, animated) {
+        const els = slot === "home" ? homeParts() : (frames.get(slot) ? [frames.get(slot).el] : []);
+        els.forEach(el => {
+            el.style.transition = animated ? "translate .24s cubic-bezier(.2,.8,.2,1)" : "none";
+            el.style.translate = x ? `${x}px 0` : "";
+        });
+    }
+    function prepare(slot) {
+        if (slot === "home") return;      // Home is always underneath the frames
+        let entry = frames.get(slot);
+        if (!entry) { entry = makeFrame(slot, ROOT[slot]); frames.set(slot, entry); }
+        stack.classList.add("is-open");
+        entry.el.style.zIndex = "2";
+        show(entry.el, true);
+    }
+    function unprepare(slot) {
+        moveView(slot, 0, false);
+        if (slot === "home") return;
+        const entry = frames.get(slot);
+        if (entry) { entry.el.style.zIndex = ""; if (slot !== current) show(entry.el, false); }
+        if (current === "home") stack.classList.remove("is-open");
+    }
+    function tabMove(dx) {
+        if (!drag) drag = { from: current, index: ORDER.indexOf(current), to: null, width: window.innerWidth };
+        let to = ORDER[drag.index + (dx < 0 ? 1 : -1)] || null;
+        if (to && ONLINE_ONLY.has(to) && !navigator.onLine) to = null;
+        if (to !== drag.to) {
+            if (drag.to) unprepare(drag.to);
+            drag.to = to;
+            if (to) prepare(to);
+        }
+        const x = to ? dx : dx * 0.25;      // at the ends the page only gives a little
+        moveView(drag.from, x, false);
+        if (to) moveView(to, x + (dx < 0 ? drag.width : -drag.width), false);
+    }
+    function tabEnd(dx, fast, cancelled) {
+        if (!drag) return;
+        const { from, to, width } = drag;
+        const go = Boolean(to) && !cancelled && (Math.abs(dx) > width * 0.3 || fast);
+        if (go) {
+            moveView(from, dx < 0 ? -width : width, true);
+            moveView(to, 0, true);
+        } else {
+            moveView(from, 0, true);
+            if (to) moveView(to, dx < 0 ? width : -width, true);
+        }
+        setTimeout(() => {
+            drag = null;
+            if (go) commitTab(to);
+            unprepare(from);
+            if (to) unprepare(to);
+            if (go && to !== "home") show(frames.get(to).el, true);
+        }, 260);
+    }
+    // The swipe already moved the pages: just make the new one current.
+    function commitTab(slot) {
+        navId++;
+        setTab(slot);
+        history.pushState({ slot }, "", slot === "home" ? "/" : ROOT[slot]);
+        if (slot === "home") {
+            current = "home";
+            stack.classList.remove("is-open");
+            setHomeInert(false);
+            document.title = homeTitle;
+            const dirty = homeDirty;
+            homeDirty = { words: false, saved: false };
+            homeHooks.show({ deck: null, dirty, fromFrame: true });
+            frames.forEach(entry => show(entry.el, false));
+            return;
+        }
+        const entry = frames.get(slot);
+        current = slot;
+        entry.used = Date.now();
+        setHomeInert(true);
+        stack.classList.add("is-open");
+        frames.forEach(other => show(other.el, other === entry));
+        try { document.title = entry.el.contentDocument.title || document.title; } catch (error) {}
+        if (entry.stale) refreshInPlace(entry);
+        evict();
+    }
+
     function canGoBack() { return current !== "home" || homeHooks.canGoBack(); }
 
     // Load the main pages in the background so the first tap on a tab is instant.
+    let preloaded = false;
     function preload() {
+        if (preloaded) return;
+        preloaded = true;
         const queue = ["/stats", "/settings", "/vocabulary-search", "/add-vocabulary", "/reading"];
         const next = () => {
             if (!queue.length) return;
@@ -447,6 +589,9 @@
         go,
         back,
         edgeIndicator,
+        tabsAllowed,
+        tabMove,
+        tabEnd,
         setHome(hooks) { homeHooks = Object.assign(homeHooks, hooks); },
         current: () => current,
         frame: slot => { const entry = frames.get(slot); return entry ? entry.el : null; },
@@ -491,9 +636,33 @@
         });
         window.addEventListener("resize", () => frames.forEach(passSafeAreas));
 
-        edgeSwipe((dx, y, on) => {
-            if (!canGoBack()) { edgeIndicator(0, 0, false); return; }
-            edgeIndicator(dx, y, on);
-        }, go => { edgeIndicator(0, 0, false); if (go && canGoBack()) back(); });
+        gestures({
+            tabs: target => tabsAllowed() && !swipeBlocked(target),
+            tabMove,
+            tabEnd,
+            edgeMove: (dx, y, on) => { if (canGoBack()) edgeIndicator(dx, y, on); },
+            edgeEnd: go => { edgeIndicator(0, 0, false); if (go && canGoBack()) back(); }
+        });
+
+        // Get the other pages ready in the background (from the copy on the phone, so this is quick).
+        window.addEventListener("load", () => setTimeout(preload, 800));
+
+        // A new version of the app waits until it can take over without interrupting:
+        // when the app comes back after a while and no lesson is open, it reloads once.
+        let hiddenAt = 0;
+        document.addEventListener("visibilitychange", async () => {
+            if (document.hidden) { hiddenAt = Date.now(); return; }
+            if (!("serviceWorker" in navigator) || !hiddenAt) return;
+            const away = Date.now() - hiddenAt;
+            try {
+                const registration = await navigator.serviceWorker.getRegistration();
+                if (!registration) return;
+                if (away > 60 * 1000) registration.update().catch(() => {});
+                if (registration.waiting && away > 5 * 60 * 1000 && !document.body.classList.contains("in-session")) {
+                    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+                    registration.waiting.postMessage({ type: "skipWaiting" });
+                }
+            } catch (error) {}
+        });
     });
 })();
