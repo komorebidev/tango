@@ -369,8 +369,12 @@
     }
     function activeFrame() { return current === "home" ? null : (frames.get(current) || null); }
 
+    // The five tabs are side by side, not above one another: moving between them
+    // (Home included) always fades, never slides.
+    const TABS = new Set(["stats", "reading", "home", "search", "add"]);
     function direction(from, to) {
         if (from === to) return "same";
+        if (TABS.has(from) && TABS.has(to)) return "fade";
         let p = PARENT[from];
         while (p) { if (p === to) return "back"; p = PARENT[p]; }
         if ((DEPTH[to] || 0) > (DEPTH[from] || 0)) return "push";
@@ -389,7 +393,12 @@
         homeHooks.show({ deck: url.searchParams.get("deck"), dirty, fromFrame: Boolean(leaving) });
         if (leaving) {
             stack.classList.add("is-leaving");
-            await leave(leaving.el, dir === "back" ? "back" : "fade");
+            if (dir === "back") await leave(leaving.el, "back");
+            else {
+                // Same as the other tabs: Home rises into view as the page fades away.
+                const home = document.querySelector("main");
+                await Promise.all([leave(leaving.el, "fade"), home ? enter(home, "fade") : null]);
+            }
             stack.classList.remove("is-leaving");
             if (current === "home") frames.forEach(entry => show(entry.el, false));
         }
@@ -622,7 +631,8 @@
         window.addEventListener("popstate", event => {
             const url = new URL(location.href);
             const slot = slotOf(url) || "home";
-            go(url.href, { fromHistory: true, dir: direction(current, slot) === "push" ? "push" : "back" });
+            const d = direction(current, slot);
+            go(url.href, { fromHistory: true, dir: d === "push" ? "push" : (d === "back" ? "back" : "fade") });
         });
 
         // Saved data changed by a page in a frame (settings, mascot, a moved card…).

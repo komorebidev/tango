@@ -41,6 +41,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 - No scrolling on phones (393×852, larger text) except 記録 and the deck page's list. No text under 12px. Colour names from `tango.css` only.
 - All interface text in `tangoapp/i18n/ja.json` + `en.json`. AI hints, deck content and station names stay Japanese.
 - Restart the Flask server after editing templates when testing (templates are cached).
+- **App feel standard:** `APP-FEEL.md` (owner signed it off 2026-12-12). New pages: follow its checklist.
 - **Moving between pages in code:** use `TangoNav.go(url)`, never `location.href = …` (that would load the page inside a frame or reload Home). Normal `<a href>` links are handled for you. `nav.js` is included on every page through `_i18n.html`.
 - **Safe areas inside frames:** `env(safe-area-inset-…)` is 0 inside an iframe. Write `var(--sab, env(safe-area-inset-bottom, 0px))` (also `--sat`, `--sal`, `--sar`); Home passes the real values to each frame.
 

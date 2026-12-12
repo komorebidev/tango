@@ -9,6 +9,13 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-12 · ホーム fades like the other tabs; the app-feel standard written down
+- **Idea:** the owner was happy with how the app feels and wanted that standard kept; tapping ホーム played a slide-to-the-right that didn't match the other tabs.
+- **Asked for:** record the steps that made the site feel fast and app-like; make ホーム animate like the other tabs.
+- **Changed:** moving between the five tabs (ホーム included) now always fades and rises; ‹, ← ホーム and the edge swipe still slide back. New `APP-FEEL.md`: the standard, the ten steps that built it, a checklist and tests. Linked from `CLAUDE.md`, `README.md`, `LEARNINGS.md`, `HANDOVER.md` and the design system. Test added to `spatest.py`.
+
+---
+
 ## 2026-12-12 · Swipe between tabs; tabs never wait for the server
 
 - **Idea:** Tabs still felt slow, and swiping would be quicker than tapping the tab bar.
