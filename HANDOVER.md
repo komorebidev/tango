@@ -23,7 +23,7 @@ A Japanese vocabulary app: Flask + Jinja + plain JS, on Azure App Service. See `
 | Main tenant | `b021614f-bc20-4b53-b919-2a753834fa6f` |
 | Sign-in tenant | External ID `tangovocab.onmicrosoft.com` (email code, claims `email` + `given_name`) |
 | Data | Cosmos DB for Table (decks, words, users), Blob (progress, visits), Key Vault (secrets) |
-| Server | gunicorn, 1 worker, 4 threads (`tangoapp/gunicorn.conf.py`), `alwaysOn: false` |
+| Server | gunicorn, 1 worker, 4 threads (`tangoapp/gunicorn.conf.py`), `alwaysOn: false` in Bicep, but the owner turned Always On **on** by hand (2026-12-12); running `setup-accounts.ps1` turns it off again |
 
 ## How changes go live
 
@@ -57,7 +57,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 
 ## Ideas parked (not asked to build)
 
-- **Always On** (free on B1): biggest speed win; owner hasn't asked for it.
+- **Always On** (free on B1): on by hand since 2026-12-12; `flask.bicep` still says `false`, so the next `setup-accounts.ps1` run turns it off. Offer to change the Bicep to `true`.
 - **Pictures in hints:** emoji in the hint text + a live Wikipedia picture lookup, nothing stored. Owner doesn't want to keep or maintain pictures.
 - **Free tier:** asked for, then cancelled. If it comes back: the command is in `bicep/README.md`; `serviceplan.bicep` still says B1, so the setup script switches back.
 - **Sign-in with a client secret** (future work in `bicep/ACCOUNTS-SETUP.md`).
