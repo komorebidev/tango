@@ -9,6 +9,13 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-13 · Swipe the answer card away while it counts down
+- **Idea:** after a miss the answer card counts down and fades; the owner wanted to dismiss it when they feel like it.
+- **Asked for:** swipe the card away without waiting (card mode).
+- **Changed:** the card can now be swiped up or down at once; before, the first touch only stopped the countdown and the swipe needed a second touch. A tap still stops the countdown, a small drag springs back, an untouched card fades by itself. Design system page and its backup updated; new test `dev/scripts/missedswipe.py`.
+
+---
+
 ## 2026-12-12 · No ghost of the old page when tapping ホーム
 - **Idea:** the owner saw a faint after-image of the previous page (読解) while Home faded in.
 - **Asked for:** remove the flash.

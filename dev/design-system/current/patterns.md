@@ -43,7 +43,7 @@ Shown once per visit, then fades after 1.5s, or straight away when tapped. Full-
 
 ## Missed-word card
 
-Opens after もう一回. It shows the word, reading and meaning, with a countdown ring, then fades away after the time set in 設定 (4, 6 or 8 seconds; 4 by default). Tapping it stops the countdown. Swipe up or down to continue, with arrows showing the direction. After a wrong typed or chosen answer it adds an あなた：… line under the reading: 15px `ink-muted`, with the wrong characters underlined in `miss` and set in `miss-ink`.
+Opens after もう一回. It shows the word, reading and meaning, with a countdown ring, then fades away after the time set in 設定 (4, 6 or 8 seconds; 4 by default). Tapping it stops the countdown. Swipe up or down to continue, with arrows showing the direction. You can swipe straight away while it is counting down; a touch stops the countdown and the swipe follows the finger. After a wrong typed or chosen answer it adds an あなた：… line under the reading: 15px `ink-muted`, with the wrong characters underlined in `miss` and set in `miss-ink`.
 
 ## Reading flash
 

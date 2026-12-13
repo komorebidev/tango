@@ -3919,10 +3919,8 @@
         let missedDrag = null;
         missedDialog.addEventListener("pointerdown", event => {
             if (!missedDialog.classList.contains("is-auto") || event.target === missedDialog) return;
-            if (!missedDialog.classList.contains("is-paused")) {
-                pauseMissedCard();
-                return;
-            }
+            // A touch stops the countdown (a tap just does that), and a swipe can start right away.
+            pauseMissedCard();
             missedDrag = { y: event.clientY, t: performance.now(), dy: 0, id: event.pointerId };
             try { missedDialog.setPointerCapture(event.pointerId); } catch (error) {}
             missedDialog.classList.add("is-dragging");
