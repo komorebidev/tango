@@ -305,6 +305,21 @@ def signed_in_user():
     return user
 
 
+def my_vocabulary():
+    """The words in "My vocabulary", used by 検索 and 読解.
+    With accounts on: the signed-in person's own deck (their first deck if they deleted it).
+    Without accounts: the db.json file."""
+    user = signed_in_user()
+    if user is None:
+        return read_vocabulary("main")
+    decks = accounts.list_decks(user["id"])
+    if not decks:
+        return []
+    deck_ids = [deck["id"] for deck in decks]
+    home_deck = "main" if "main" in deck_ids else deck_ids[0]
+    return accounts.list_words(user["id"], home_deck)
+
+
 @app.route("/")
 def index():
     visit_count = None if accounts.ACCOUNTS_ENABLED else read_visit_count()
@@ -947,9 +962,9 @@ def search_vocabulary_database_first():
         return jsonify({"error": t("search.enterWord")}), 400
 
     try:
-        vocabulary = read_vocabulary("main")
-    except (requests.RequestException, ValueError, OSError, KeyError) as exc:
-        app.logger.exception("Could not check the main vocabulary database")
+        vocabulary = my_vocabulary()
+    except Exception as exc:
+        app.logger.exception("Could not check My vocabulary")
         return jsonify({"error": t("search.dbFailed"), "detail": str(exc)}), 502
 
     query = word.casefold()  # casefold = lower case, for any language
@@ -985,10 +1000,11 @@ READING_LENGTHS = {  # length: (about how many characters, how many of your word
 }
 
 
-def run_reading_job(job_id, level, length):
+def run_reading_job(job_id, level, length, my_words):
+    """Runs in the background: ask the AI for a passage that uses some of my_words."""
     try:
         update_job(job_id, stage="vocabulary")
-        vocabulary = [item for item in read_vocabulary("main")
+        vocabulary = [item for item in my_words
                       if isinstance(item, dict) and str(item.get("word", "")).strip()]
         if not vocabulary:
             raise ValueError("My vocabulary has no words available for reading practice.")
@@ -1047,7 +1063,13 @@ def start_reading():
     length = str(data.get("length", "medium"))
     if level not in ("N3", "N2", "N1") or length not in READING_LENGTHS:
         return jsonify({"error": "Invalid reading settings."}), 400
-    job_id = start_job(run_reading_job, level, length)
+    # Read the words here: the background job can't see who is signed in.
+    try:
+        my_words = my_vocabulary()
+    except Exception:
+        app.logger.exception("Could not read My vocabulary for reading practice")
+        return jsonify({"error": t("search.dbFailed")}), 502
+    job_id = start_job(run_reading_job, level, length, my_words)
     return jsonify({"job_id": job_id, "status_url": f"/api/reading/{job_id}"}), 202
 
 

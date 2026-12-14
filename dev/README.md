@@ -32,6 +32,7 @@ Restart the server after editing templates (they are cached).
 | `measure.py`, `measure_en.py`, `small.py`, `small_en.py` | No scrolling and no overlap at 393×852 and smaller phones (arg = height), Japanese and English |
 | `modeprev.py` | Renders the change-mode options A/B/C on the real summary screen |
 | `apptest.py` | The Flask app on its own (accounts off, temporary words file, AI faked): pages, deck reading, adding words, duplicates, search, Jisho, AI jobs, removed endpoints. Runs without a server: `python dev/scripts/apptest.py` |
+| `mywordstest.py` | With accounts on, 検索 and 読解 use your own My vocabulary (not the old GitHub `db.json`), and your first deck if My vocabulary was deleted. Runs without a server |
 | `logincookietest.py` | Tango's own 90-day login cookie: set when Azure signs you in, accepted when Azure forgets, refused if tampered, old or from a removed person, removed by ログアウト. Runs without a server |
 | `missedswipe.py` | The answer card after a miss (カード and 読み modes) can be swiped away straight away, a tap still stops the countdown, a small drag springs back, an untouched card fades by itself. Needs `python dev/scripts/serve.py` |
 | `spatest.py` | One-page app: tabs open in frames without reloading Home, back/edge swipe/history, ホーム fades like the other tabs, refresh after changes, haptics, pressed buttons (accounts server on 5071; `python dev/scripts/spatest.py http://127.0.0.1:5071 en-US` for English) |

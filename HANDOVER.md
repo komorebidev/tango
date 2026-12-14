@@ -53,7 +53,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 - Claude Code **can** reach the Tango design system artifact (slug `22110757-a0f3-453e-80af-87c88e8b84ff`); edit `project/patterns.md` there and update `lastChange` in `project/design-system.json`.
 - **Tango keeps you signed in itself since 2026-12-14** (`accounts.py`, "staying signed in"): a signed 90-day `tango_login` cookie, accepted when Azure's own sign-in has lapsed. Key made automatically in Blob `app/login-cookie-key.txt`. No secret to renew. Test: `dev/scripts/logincookietest.py`. Not yet tried on the owner's iPhone.
 - **Code review 2026-12-14:** `app.py` reorganised into numbered sections with one jobs system for all AI work; three unused endpoints removed (`/api/vocabulary/generate`, `/api/vocabulary/suggest`, `/api/stats`); every function in the app has a one-line comment. Test: `dev/scripts/apptest.py`.
-- **Known, not fixed:** with accounts on, 検索 (search your words) and 読解 (passage vocabulary) still read the old GitHub `db.json`, not the person's account deck.
+- **Fixed 2026-12-14:** with accounts on, 検索 (search your words) and 読解 (passage vocabulary) read the old GitHub `db.json`; they now use the person's own My vocabulary (`my_vocabulary()` in `app.py`; first deck if My vocabulary was deleted). Test: `dev/scripts/mywordstest.py`.
 - Nothing half-built in the code.
 
 ## Waiting on the owner
@@ -68,7 +68,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 - **Sign-in with a client secret** (future work in `bicep/ACCOUNTS-SETUP.md`). Owner doesn't want to maintain one; the 90-day login cookie covers the frequent sign-ins instead.
 - **Passkeys:** our own would be 1–2 days of work; parked.
 - **Automatic categories inside a deck:** free groups (verbs, katakana, shared kanji) plus AI labels once; parked, mockups offered.
-- **Clean-ups found in the review:** delete the old `tangoapp-preazure/` folder; split the very long `index.html` into smaller script files; maybe drop the no-accounts mode.
+- **Clean-ups found in the review:** splitting the very long `index.html` into smaller script files (owner said leave it, 2026-12-14); maybe drop the no-accounts mode. The old `tangoapp-preazure/` folder was deleted 2026-12-14.
 - **Language from the `xms_pl` claim:** parked; the UI already follows the phone's language.
 
 ## Tools and tips
