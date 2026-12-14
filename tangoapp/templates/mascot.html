@@ -163,6 +163,7 @@
     <script>
         const grid = document.getElementById("grid");
 
+        // Show the picked mascot in the big preview.
         function renderPreview() {
             const choice = TangoMascot.getChoice();
             const id = TangoMascot.current();
@@ -181,6 +182,7 @@
                 choice === "random" ? t("mascot.randomDesc") : info.desc;
         }
 
+        // Pick a mascot and mark its button.
         function select(value) {
             TangoMascot.setChoice(value);
             grid.querySelectorAll(".choice").forEach(button => {
@@ -189,6 +191,7 @@
             renderPreview();
         }
 
+        // Add one mascot button to the grid.
         function addChoice(value, inner, name, sub, special) {
             const button = document.createElement("button");
             button.type = "button";

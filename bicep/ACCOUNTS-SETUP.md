@@ -12,6 +12,17 @@
 > 2. Run `./setup-accounts.ps1 ... -UseClientSecret` and paste the value.
 > 3. Put the expiry date in your calendar.
 
+## Staying signed in for 90 days (no secret needed)
+
+Without a client secret, Azure's own sign-in lapses after a few hours, and the Home Screen app asked for the email code again and again. So **Tango now keeps you signed in itself**:
+
+- Each time Azure recognises you, Tango gives your browser its own signed login cookie (`tango_login`, good for 90 days, renewed on every visit).
+- When Azure has forgotten you, Tango accepts that cookie instead, so you go straight in.
+- The key that signs the cookie is made by Tango itself the first time and kept in Blob storage (`app/login-cookie-key.txt`). **Nothing to create, renew or put in a calendar.**
+- ログアウト in 設定 removes the cookie. To sign **everyone** out at once, delete `app/login-cookie-key.txt` in the storage account's Tango container (the one in the app setting `AZURE_STORAGE_CONTAINER_NAME`) (Tango makes a new key, and every old cookie stops working).
+- It does not help if the iPhone wipes the Home Screen app's data; then you sign in with the email code once more.
+- No Azure or Bicep change was needed. The client secret below is still optional.
+
 ## Two separate deploys: code vs. Azure setup
 
 | | **App code** (Python, pages, JS) | **Azure setup** (Bicep) |

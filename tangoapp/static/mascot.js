@@ -8,6 +8,7 @@
     const BLUSH = "#F2A7B4";
     const S = `stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"`;
 
+    // Draw the eyes, cheeks and mouth for an expression (happy, sad, sleepy...).
     function face(cx, cy, expr, { spread = 20, eyeR = 4.5, owl = false, mouthDy = 14 } = {}) {
         const lx = cx - spread;
         const rx = cx + spread;
@@ -42,6 +43,7 @@
         return out;
     }
 
+    // Little extras around the mascot: sparkles when cheering, "z z" when sleepy.
     function extras(expr) {
         if (expr === "cheer") {
             return `<path d="M168 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F5C542"/><path d="M32 46 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F2A7B4"/>`;
@@ -111,6 +113,7 @@
         return "winter";
     }
 
+    // The points of a star-shaped leaf (for the autumn decoration).
     function leafPoints(cx, cy) {
         const pts = [];
         for (let i = 0; i < 10; i++) {
@@ -136,6 +139,7 @@
             `<path d="M62 160 v8 M78 164 v8 M94 166 v8 M110 166 v8 M126 164 v8" stroke="#F2DDE0" stroke-width="3" stroke-linecap="round"/>`
     };
 
+    // Are seasonal decorations turned on in 設定?
     function seasonalOn() {
         return !window.TangoSettings || TangoSettings.get("seasonal") !== false;
     }
@@ -149,6 +153,7 @@
         { id: "neko", name: t("mascot.neko"), desc: t("mascot.nekoDesc") }
     ];
 
+    // Which mascot was picked in 設定 ("none", "random" or a mascot's ID).
     function getChoice() {
         try {
             const value = localStorage.getItem(KEY);
@@ -157,6 +162,7 @@
         return "random";
     }
 
+    // Remember the mascot picked in 設定.
     function setChoice(value) {
         try { localStorage.setItem(KEY, value); } catch (error) {}
     }
@@ -168,12 +174,14 @@
         return LIST[((day * 7) % LIST.length + LIST.length) % LIST.length].id;
     }
 
+    // The mascot to show now ("random" gives one per day), or null for none.
     function current() {
         const choice = getChoice();
         if (choice === "none") return null;
         return choice === "random" ? todaysRandom() : choice;
     }
 
+    // A mascot's details (name and so on) by its ID.
     function info(id) {
         return LIST.find(item => item.id === id) || null;
     }

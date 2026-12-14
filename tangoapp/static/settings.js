@@ -4,6 +4,7 @@
     const KEY = "tango-settings-v1";
     const DEFAULTS = { sound: true, volume: 0.6, goal: 20, seasonal: true, missedSeconds: 4 };
 
+    // All settings: what was saved on this phone, with defaults for the rest.
     function read() {
         try {
             const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -13,6 +14,7 @@
         }
     }
 
+    // Change one setting and save it.
     function set(key, value) {
         const settings = read();
         settings[key] = value;

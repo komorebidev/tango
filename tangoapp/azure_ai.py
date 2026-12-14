@@ -1,9 +1,18 @@
+"""Ask Azure's AI model (GPT-5 mini, in Azure AI Foundry) a question.
+
+Used for reading practice, and as the backup when Cloudflare's AI fails
+(see ai_fallback.py). Signs in with the app's own Azure identity, so there is
+no API key to keep.
+"""
 import logging
 import os
+
 import requests
 from azure.identity import DefaultAzureCredential
+
 logger = logging.getLogger(__name__)
 AZURE_AI_API_VERSION = "2024-10-21"
+
 
 def run_azure_ai(messages: list[dict], json_mode: bool = False, max_completion_tokens: int = 2000, read_timeout: int = 60) -> dict:
     """Return an Azure OpenAI chat-completions response matching Cloudflare's shape."""
@@ -11,6 +20,7 @@ def run_azure_ai(messages: list[dict], json_mode: bool = False, max_completion_t
     deployment = os.getenv("AZURE_AI_DEPLOYMENT", "")
     if not endpoint or not deployment:
         raise RuntimeError("Azure AI endpoint or deployment is not configured.")
+    # Get a short-lived pass for the AI service, using the app's Azure identity.
     credential = DefaultAzureCredential()
     token = credential.get_token("https://cognitiveservices.azure.com/.default").token
     url = f"{endpoint}/openai/deployments/{deployment}/chat/completions"
@@ -30,6 +40,7 @@ def run_azure_ai(messages: list[dict], json_mode: bool = False, max_completion_t
     except requests.RequestException:
         logger.exception("[azure-ai] inference request failed")
         raise
+    # Check the answer is complete before handing it back.
     if not result.get("choices"):
         raise RuntimeError("Azure AI returned no choices.")
     choice = result["choices"][0]

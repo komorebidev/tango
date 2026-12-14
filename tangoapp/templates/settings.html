@@ -213,6 +213,7 @@
         // ----- Account (only with accounts) -----
         if (document.getElementById("account-email")) {
             const syncLabel = document.getElementById("account-sync");
+            // Show the signed-in email and the account buttons.
             function renderAccount() {
                 const me = TangoAccount.me;
                 if (!me || !me.email) return;
@@ -259,6 +260,7 @@
 
         const SEASON_NAMES = { spring: t("season.spring"), summer: t("season.summer"), autumn: t("season.autumn"), winter: t("season.winter") };
 
+        // Show the mascot picked in 設定.
         function renderMascot() {
             const choice = TangoMascot.getChoice();
             const id = TangoMascot.current();
@@ -275,6 +277,7 @@
         const volume = document.getElementById("volume");
         const volumeRow = document.getElementById("volume-row");
 
+        // Show the sound switch and volume as saved.
         function renderSound() {
             const settings = TangoSettings.all();
             soundToggle.checked = settings.sound;
@@ -306,6 +309,7 @@
             });
             goal.appendChild(button);
         });
+        // Mark the picked daily goal.
         function renderGoal() {
             const current = TangoSettings.get("goal");
             goal.querySelectorAll("button").forEach(button => {
@@ -326,6 +330,7 @@
             });
             missedTime.appendChild(button);
         });
+        // Mark the picked time the answer card stays after a miss.
         function renderMissedTime() {
             const current = Number(TangoSettings.get("missedSeconds")) || 4;
             missedTime.querySelectorAll("button").forEach(button => {

@@ -31,6 +31,8 @@ Restart the server after editing templates (they are cached).
 | `enscan.py`, `enacct.py` | English UI: no Japanese interface text left, accounts in English |
 | `measure.py`, `measure_en.py`, `small.py`, `small_en.py` | No scrolling and no overlap at 393×852 and smaller phones (arg = height), Japanese and English |
 | `modeprev.py` | Renders the change-mode options A/B/C on the real summary screen |
+| `apptest.py` | The Flask app on its own (accounts off, temporary words file, AI faked): pages, deck reading, adding words, duplicates, search, Jisho, AI jobs, removed endpoints. Runs without a server: `python dev/scripts/apptest.py` |
+| `logincookietest.py` | Tango's own 90-day login cookie: set when Azure signs you in, accepted when Azure forgets, refused if tampered, old or from a removed person, removed by ログアウト. Runs without a server |
 | `missedswipe.py` | The answer card after a miss (カード and 読み modes) can be swiped away straight away, a tap still stops the countdown, a small drag springs back, an untouched card fades by itself. Needs `python dev/scripts/serve.py` |
 | `spatest.py` | One-page app: tabs open in frames without reloading Home, back/edge swipe/history, ホーム fades like the other tabs, refresh after changes, haptics, pressed buttons (accounts server on 5071; `python dev/scripts/spatest.py http://127.0.0.1:5071 en-US` for English) |
 | `speedtest.py` | Tabs open from the phone's copy in under 0.6 s while the server takes 2.5 s per request, and swiping between tabs. Needs `python dev/scripts/serve_slow.py 5074 owner@example.com` (slow while `/tmp/tango-slow` exists; the test creates it) |

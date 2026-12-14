@@ -8,10 +8,12 @@
     const MAX_ANSWERS = 20000;
     const MAX_SESSIONS = 3000;
 
+    // A new, empty study log.
     function emptyLog() {
         return { v: 1, answers: [], sessions: [], items: {}, moves: {} };
     }
 
+    // The study log saved on this phone (an empty one if there is none or it is damaged).
     function read() {
         try {
             const raw = localStorage.getItem(KEY);
@@ -27,6 +29,7 @@
         }
     }
 
+    // Save the study log, keeping only the newest answers and sessions so it stays small.
     function write(log) {
         if (log.answers.length > MAX_ANSWERS) log.answers = log.answers.slice(-MAX_ANSWERS);
         if (log.sessions.length > MAX_SESSIONS) log.sessions = log.sessions.slice(-MAX_SESSIONS);
@@ -37,11 +40,13 @@
         }
     }
 
+    // "2026-12-14": the day of a timestamp, in the phone's own time zone.
     function dayKey(timestamp) {
         const d = new Date(timestamp);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    // "main|食べる": how one card is named in the log (deck + word).
     function itemKey(deck, word) {
         return `${deck}|${word}`;
     }
@@ -97,6 +102,7 @@
         return key;
     }
 
+    // Record that a card moved to another deck (or was deleted, when to is empty).
     function setMove(log, from, to) {
         log.moves[from] = { to, at: Date.now() };
         if (to) delete log.moves[to];   // the new place is a live card again (e.g. undo)
@@ -126,6 +132,7 @@
         write(log);
     }
 
+    // Every word's answers in order (true = right, false = wrong), following moved cards.
     function historyByWord(log, deck) {
         const map = new Map();
         for (const a of log.answers) {
@@ -152,6 +159,7 @@
         return right >= 2 && results[results.length - 1] === 1;
     }
 
+    // Every word you keep getting wrong, in any deck (for the 苦手 deck).
     function strugglingItems() {
         const log = read();
         const items = [];
@@ -161,6 +169,7 @@
         return items;
     }
 
+    // The words you keep getting wrong in one deck.
     function strugglingWordSet(deck) {
         const log = read();
         const set = new Set();
@@ -170,6 +179,7 @@
         return set;
     }
 
+    // How many words in a deck count as learned.
     function learnedCount(deck) {
         const log = read();
         let count = 0;
@@ -179,6 +189,7 @@
         return count;
     }
 
+    // How many answers on each day: { "2026-12-14": 25, ... }.
     function dayCounts() {
         const counts = {};
         for (const a of read().answers) {
@@ -188,6 +199,7 @@
         return counts;
     }
 
+    // How many days in a row you have studied (today, or up to yesterday, counts).
     function streak() {
         const counts = dayCounts();
         const today = new Date();
@@ -214,6 +226,7 @@
         return { current, best: Math.max(best, current), studiedToday };
     }
 
+    // Share of right answers in the last few days (null if there were none).
     function accuracy(days) {
         const since = Date.now() - days * 86400000;
         const recent = read().answers.filter(a => a[0] >= since);
@@ -221,10 +234,12 @@
         return Math.round(recent.filter(a => a[3] === 1).length / recent.length * 100);
     }
 
+    // The whole log as text, for the backup on 記録.
     function exportJson() {
         return JSON.stringify(read());
     }
 
+    // Load a backup: add its answers to this phone's log (nothing is lost).
     function importJson(text) {
         const incoming = JSON.parse(text);
         if (!incoming || !Array.isArray(incoming.answers)) throw new Error(window.t ? t("log.notTango") : "Not a Tango progress file.");

@@ -1,7 +1,14 @@
+"""Ask Cloudflare's AI (Workers AI) a question. This is Tango's first choice for
+new cards, hints and explanations; ai_fallback.py switches to Azure if it fails.
+Needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN. Each step is logged with
+its timing, to see where slow requests spend their time.
+"""
 import logging
 import os
 import time
+
 import requests
+
 DEFAULT_MODEL = "@cf/qwen/qwen3.8-27b"
 CLOUDFLARE_API_URL = (
     "https://api.cloudflare.com/client/v4/accounts/"
@@ -46,6 +53,7 @@ def run_ai(messages: list[dict], read_timeout=None) -> dict:
     except requests.RequestException:
         logger.exception("[cloudflare-ai] http_request_failed elapsed_seconds=%.2f", time.perf_counter() - started)
         raise
+    # Cloudflare wraps the answer: {"success": true, "result": {...}}.
     try:
         result = response.json()
     except ValueError:

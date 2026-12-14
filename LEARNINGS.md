@@ -78,6 +78,7 @@ Each point: **what to do**, then *why* in a few words. Newest lessons are added 
 - **Make sign-up mode a switch** (open / invite-only) in the setup script from the start.
 - **Cosmos DB for Table role assignments need a newer preview API** (`2024-12-01-preview`); the old one fails with *BadRequest … too old for RBAC*. Serverless Cosmos plus the free 7-day backup is enough for a small app.
 - **Future work to plan for early:** sign-in with a client secret (code flow) instead of ID tokens only.
+- **Without a client secret, the built-in sign-in lapses after a few hours** (no refresh token), so a Home Screen app asks for the email code again and again. *Fix without a secret:* the app sets its own signed login cookie (90 days) whenever the built-in sign-in recognises you, and accepts it when that sign-in has lapsed. Keep the signing key in storage, made by the app on first use, so there is nothing to renew.
 
 ---
 
@@ -107,4 +108,5 @@ Each point: **what to do**, then *why* in a few words. Newest lessons are added 
 - **Ask "check, don't touch" first** for performance and cost questions, then decide.
 - **Log every prompt in `PROMPTS.md`** (one line: what was asked → what Claude did), in every repo. *Changes alone don't show why they happened or what was only asked about; the log keeps the app maintainable.* Make it a user-level rule (`~/.claude/CLAUDE.md`) so new repos get it too.
 - **Write a `HANDOVER.md` before moving tools** (chat → Claude Code): IDs, current state, what's waiting on the owner, parked ideas, and anything that lived only in the old workspace (Tango's test scripts did).
+- **Write code for a beginner to read.** Plain code over clever or faster code; one-line comment above every function saying what it is for. *Make it a house rule from the first day; cleaning up later took a whole review (three near-identical job systems in `app.py`, unused endpoints, minified scripts).*
 - **Add new lessons here** when something surprising happens.

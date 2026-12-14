@@ -178,17 +178,20 @@
   let selectedEntry = null;
   let searchRequestId = 0;
 
+  // Show a message under a button (type "error" changes its colour).
   function setStatus(element, message = '', type = '') {
     element.textContent = message;
     element.className = 'status' + (type ? ` ${type}` : '');
   }
 
+  // Read the server's JSON answer, or throw an error with its message.
   async function readResponse(response) {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
     return data;
   }
 
+  // Draw the AI progress steps (which step is running, or where it failed).
   function renderProgress(stage, elapsed, title, failed = false, failedAtStage = null) {
     aiProgress.classList.remove('hidden');
     progressTitle.textContent = failed ? t('add.progressFailed', { title }) : t('add.progressOf', { title });
@@ -212,6 +215,7 @@
     progressDots.classList.toggle('hidden', failed || stage === 'completed');
   }
 
+  // Start an AI job on the server, then check on it every second until it is done.
   async function runAiJob(endpoint, payload, title) {
     const startedAt = Date.now();
     let lastStage = 'request';
@@ -241,6 +245,7 @@
     }
   }
 
+  // Show one picked word in the detail box, with the button to add it.
   function showEntry(entry, originLabel, options = {}) {
     selectedEntry = {
       word: String(entry.word || '').trim(),
@@ -280,6 +285,7 @@
     selectedSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  // Show Jisho's results as cards; tapping one shows it in the detail box.
   function renderJishoResults(word, results) {
     resultsElement.replaceChildren();
     results.forEach((result, index) => {
@@ -343,6 +349,7 @@
     });
   }
 
+  // Show the AI's word ideas as cards; tapping one shows it in the detail box.
   function renderAiAlternatives(alternatives) {
     aiResults.replaceChildren();
     if (!Array.isArray(alternatives) || alternatives.length === 0) {
@@ -374,6 +381,7 @@
     });
   }
 
+  // Search Jisho for the typed word (an older search is ignored if a newer one starts).
   async function performSearch() {
     const word = searchWordInputValue();
     if (!word) return;
@@ -449,6 +457,7 @@
     }
   }
 
+  // Ask the AI about the typed word when Jisho has nothing.
   async function lookupWithAi() {
     const word = searchWord.value.trim();
     if (!word) return;
@@ -474,6 +483,7 @@
     }
   }
 
+  // Ask the AI for an example sentence for the picked word.
   async function generateExample() {
     if (!selectedEntry) return;
     generateExampleButton.disabled = true;
@@ -500,8 +510,10 @@
     }
   }
 
+  // The search box text without spaces at the ends.
   function searchWordInputValue() { return searchWord.value.trim(); }
 
+  // Open 追加 with the picked word filled in.
   function sendToAddVocabulary() {
     if (!selectedEntry) return;
     try {

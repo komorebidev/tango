@@ -5,6 +5,7 @@
     let ctx = null;
     let master = null;
 
+    // The phone's sound player, made the first time a sound plays.
     function audio() {
         if (!ctx) {
             const Context = window.AudioContext || window.webkitAudioContext;
@@ -26,6 +27,7 @@
         }, true);
     });
 
+    // Play one short tone: pitch, start, length, volume, optionally sliding to another pitch.
     function note(freq, start, dur, vol, to) {
         const c = audio();
         if (!c) return;
@@ -53,6 +55,7 @@
         hop: () => note(N.E6, 0, 0.14, 0.2, N.A5 * 2)
     };
 
+    // Play a named sound effect, unless sound is off in 設定.
     function play(name, { force = false, volume = null } = {}) {
         const settings = window.TangoSettings ? TangoSettings.all() : { sound: true, volume: 0.6 };
         if (!force && !settings.sound) return;
@@ -70,6 +73,7 @@
     // when a switch is flipped, so a hidden switch is flipped; iPhones follow
     // Settings → Sounds & Haptics → System Haptics.
     let switchLabel = null;
+    // iPhone has no vibrate(); toggling a hidden switch makes it tick instead (iOS 18 and later).
     function iosTick() {
         if (!switchLabel) {
             switchLabel = document.createElement("label");
@@ -87,6 +91,7 @@
         switchLabel.click();
         if (active && active !== document.activeElement && active.focus) active.focus({ preventScroll: true });
     }
+    // Vibrate: Android uses vibrate(); iPhone gets a tick.
     function buzz(pattern) {
         if (typeof navigator.vibrate === "function") {
             try { if (navigator.vibrate(pattern)) return; } catch (error) {}

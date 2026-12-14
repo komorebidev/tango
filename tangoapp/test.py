@@ -1,3 +1,4 @@
+"""By hand: check Cloudflare's AI answers (python test.py). Not part of the app."""
 from cloudflare_ai import run_ai
 
 

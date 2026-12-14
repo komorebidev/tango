@@ -13,6 +13,7 @@
     const ui = () => window.TangoAccount.ui;
     const esc = value => ui().escapeHtml(String(value == null ? "" : value));
 
+    // Call the server and get its JSON answer. If it says no, throw an error with its message.
     async function api(path, options = {}) {
         const response = await fetch(path, Object.assign({ headers: { "Content-Type": "application/json" }, cache: "no-store" }, options));
         let body = {};
@@ -32,6 +33,7 @@
         return String(text || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
     }
 
+    // The top of the page: deck name, colour dot and word count.
     function renderHeader() {
         document.getElementById("deck-name").textContent = state.deck.name;
         document.getElementById("deck-dot").style.background = COLORS[state.deck.color] || COLORS.sakura;
@@ -39,6 +41,7 @@
         document.title = `${state.deck.name} | Tango`;
     }
 
+    // Draw the word list, applying the search box and the filter pills.
     function render() {
         const query = normalize(state.query);
         const weak = window.TangoLog ? TangoLog.strugglingWordSet(deckId) : new Set();
@@ -71,6 +74,7 @@
         listElement.appendChild(fragment);
     }
 
+    // Load the deck and its words from the server, then draw them.
     async function load() {
         try {
             const data = await api(wordsUrl());
@@ -92,6 +96,7 @@
         ["translation", "add.translation", true]
     ];
 
+    // The edit sheet for one card: fields, AI example button, move, delete, save.
     function openEdit(item) {
         const fields = FIELDS.map(([name, label, long]) => {
             const id = `edit-${name}`;
@@ -190,6 +195,7 @@
         });
     }
 
+    // 元に戻す after deleting a card: put it back.
     async function undoDelete(entry) {
         try {
             await api(wordsUrl(), { method: "POST", body: JSON.stringify({ entry }) });
@@ -200,6 +206,7 @@
         }
     }
 
+    // The 別のデッキへ移動 sheet: pick another deck for this card.
     function openMove(item, closeEdit) {
         const others = (window.TangoAccount.decks() || []).filter(deck => deck.id !== deckId);
         const rows = others.length

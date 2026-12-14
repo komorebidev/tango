@@ -53,6 +53,7 @@
     // Pages that show words or decks: loaded again after words or decks change.
     const SHOWS_WORDS = new Set(["deck", "add"]);
 
+    // Does this request change words or decks? (Then pages that list them must reload.)
     function changesWords(method, path) {
         if (method === "GET" || method === "HEAD") return false;
         if (path === "/api/vocabulary/save") return true;
@@ -76,6 +77,7 @@
     // next or previous tab, following the finger. Everywhere else, in the installed app, a
     // swipe from the left edge goes back one step (the same place as ‹).
     const EDGE = 24, GO = 80;
+    // Should a sideways swipe starting here be left alone? (Text boxes, menus, rows that scroll sideways.)
     function swipeBlocked(target) {
         if (!target || !target.closest) return false;
         if (target.closest("input, textarea, select, [contenteditable], [data-no-tab-swipe], .tg-sheet, .tg-dialog, dialog")) return true;
@@ -130,6 +132,7 @@
 
     // The ‹ bubble that follows the finger.
     let edgeEl = null;
+    // Show the ‹ bubble that follows the finger during a swipe back from the left edge.
     function edgeIndicator(dx, y, show) {
         if (!edgeEl) {
             edgeEl = document.createElement("div");
@@ -214,6 +217,7 @@
     // Home tells the router what to do when it comes back into view (see index.html).
     let homeHooks = { show() {}, root() {}, back() { return false; }, canGoBack() { return false; }, atRoot() { return true; } };
 
+    // Light up the tab for this page in the tab bar (no tab for 設定 and マスコット).
     function setTab(slot) {
         const tab = TAB[slot] || null;
         document.querySelectorAll(".tg-tabbar .tg-tab").forEach(link => {
@@ -222,15 +226,18 @@
         });
     }
 
+    // Everything on Home except the frames, the tab bar and pop-ups (to hide or slide it).
     function homeParts() {
         return Array.from(document.body.children).filter(el =>
             el !== stack && !el.classList.contains("tg-tabbar") && !el.classList.contains("nav-edge") &&
             !/^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName) && !el.classList.contains("tg-toast"));
     }
+    // Make Home untouchable (inert) while a page is open on top of it, or usable again.
     function setHomeInert(on) {
         homeParts().forEach(el => { if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); });
     }
 
+    // Measure the real safe areas (around the notch and home bar) in pixels.
     function safeAreas() {
         const probe = document.createElement("div");
         probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
@@ -240,6 +247,7 @@
         probe.remove();
         return values;
     }
+    // Give a page in a frame the safe-area sizes; inside a frame the browser reports 0.
     function passSafeAreas(entry) {
         try {
             const values = safeAreas();
@@ -247,6 +255,7 @@
         } catch (error) {}
     }
 
+    // "/add-vocabulary?source=reading": the address without the site name.
     function pathOf(url) { return url.pathname + url.search; }
 
     // Words or decks changed (saved a word, edited a card, renamed a deck…).
@@ -255,6 +264,7 @@
         if (source !== "home") homeDirty.words = true;
     }
 
+    // Watch a page's fetch calls: saving words or decks marks the other pages as out of date.
     function watchFetch(win, source) {
         const raw = win.fetch;
         if (!raw || raw.__tangoWatched) return;
@@ -271,6 +281,7 @@
         win.fetch = wrapped;
     }
 
+    // A frame finished loading: wire it up (safe areas, fetch watching, title, address).
     function onFrameLoad(entry) {
         let doc, win;
         try {
@@ -303,6 +314,7 @@
         entry.el.title = doc.title || "";
     }
 
+    // Create a hidden frame (iframe) for a page.
     function makeFrame(slot, path) {
         const el = document.createElement("iframe");
         el.className = "nav-frame";
@@ -335,11 +347,13 @@
         });
     }
 
+    // Remove a frame and forget it.
     function dropFrame(entry) {
         if (frames.get(entry.slot) === entry) frames.delete(entry.slot);
         entry.el.remove();
     }
 
+    // Keep at most MAX_FRAMES pages loaded; close the ones used longest ago.
     function evict() {
         if (frames.size <= MAX_FRAMES) return;
         const list = Array.from(frames.values()).filter(entry => entry.slot !== current).sort((a, b) => a.used - b.used);
@@ -348,30 +362,36 @@
 
     const wait = (promise, ms) => Promise.race([promise, new Promise(resolve => setTimeout(resolve, ms))]);
 
+    // Play an animation on an element; returns a promise that finishes when it ends.
     function animate(el, keyframes, ms) {
         if (!el || !el.animate) return Promise.resolve();
         const animation = el.animate(keyframes, { duration: reduceMotion() ? Math.min(ms, 120) : ms, easing: "cubic-bezier(.2,.8,.2,1)" });
         return animation.finished.catch(() => {});
     }
+    // Animate a page coming in: slide from the right (going deeper) or fade and rise.
     function enter(el, dir) {
         if (dir === "push" && !reduceMotion()) return animate(el, [{ transform: "translateX(100%)" }, { transform: "translateX(0)" }], DURATION);
         return animate(el, [{ opacity: 0, transform: dir === "back" ? "none" : "translateY(8px)" }, { opacity: 1, transform: "none" }], 180);
     }
+    // Animate a page going away: slide to the right (going back) or fade out.
     function leave(el, dir) {
         if (dir === "back" && !reduceMotion()) return animate(el, [{ transform: "translateX(0)" }, { transform: "translateX(100%)" }], DURATION);
         return animate(el, [{ opacity: 1 }, { opacity: 0 }], 160);
     }
 
+    // Show or hide a frame (also for screen readers and the keyboard).
     function show(el, on) {
         el.classList.toggle("is-shown", on);
         el.setAttribute("aria-hidden", on ? "false" : "true");
         if (on) el.removeAttribute("inert"); else el.setAttribute("inert", "");
     }
+    // The frame on screen now, or null when Home is showing.
     function activeFrame() { return current === "home" ? null : (frames.get(current) || null); }
 
     // The five tabs are side by side, not above one another: moving between them
     // (Home included) always fades, never slides.
     const TABS = new Set(["stats", "reading", "home", "search", "add"]);
+    // Which animation to use from one page to another: "push", "back", "fade" or "same".
     function direction(from, to) {
         if (from === to) return "same";
         if (TABS.has(from) && TABS.has(to)) return "fade";
@@ -381,6 +401,7 @@
         return "fade";
     }
 
+    // Show Home: the open page goes away (fades, or slides right when going back).
     async function showHome(url, dir) {
         const leaving = activeFrame();
         current = "home";
@@ -407,6 +428,7 @@
         }
     }
 
+    // Show a page in its frame, loading it first if needed, with the right animation.
     async function showFrame(slot, url, dir, options) {
         const path = pathOf(url);
         let entry = frames.get(slot);
@@ -450,6 +472,7 @@
         evict();
     }
 
+    // Go to an address inside the app. Use this instead of location.href = ...
     function go(href, options = {}) {
         const url = new URL(href, location.href);
         if (url.origin !== location.origin) { location.href = url.href; return; }
@@ -476,6 +499,7 @@
         return busy;
     }
 
+    // Go back one step (the ‹ button and the swipe from the left edge).
     function back() {
         if (current === "home") { homeHooks.back(); return; }
         const entry = activeFrame();
@@ -489,11 +513,13 @@
     const ORDER = ["stats", "reading", "home", "search", "add"];
     const ONLINE_ONLY = new Set(["reading", "search", "add"]);
     let drag = null;
+    // May a sideways swipe switch tabs right now? (Not in a lesson or on Home's inner screens.)
     function tabsAllowed() {
         if (!ORDER.includes(current) || document.body.classList.contains("in-session")) return false;
         if (current === "home") return homeHooks.atRoot();
         return true;
     }
+    // Move a page sideways by x pixels (following the finger), or back to 0.
     function moveView(slot, x, animated) {
         const els = slot === "home" ? homeParts() : (frames.get(slot) ? [frames.get(slot).el] : []);
         els.forEach(el => {
@@ -501,6 +527,7 @@
             el.style.translate = x ? `${x}px 0` : "";
         });
     }
+    // Get the tab next to this one ready to slide in beside the finger.
     function prepare(slot) {
         if (slot === "home") return;      // Home is always underneath the frames
         let entry = frames.get(slot);
@@ -509,6 +536,7 @@
         entry.el.style.zIndex = "2";
         show(entry.el, true);
     }
+    // Put a tab back where it was after a swipe.
     function unprepare(slot) {
         moveView(slot, 0, false);
         if (slot === "home") return;
@@ -516,6 +544,7 @@
         if (entry) { entry.el.style.zIndex = ""; if (slot !== current) show(entry.el, false); }
         if (current === "home") stack.classList.remove("is-open");
     }
+    // The finger moved sideways: move this tab and the next one with it.
     function tabMove(dx) {
         if (!drag) drag = { from: current, index: ORDER.indexOf(current), to: null, width: window.innerWidth };
         let to = ORDER[drag.index + (dx < 0 ? 1 : -1)] || null;
@@ -529,6 +558,7 @@
         moveView(drag.from, x, false);
         if (to) moveView(to, x + (dx < 0 ? drag.width : -drag.width), false);
     }
+    // The finger let go: switch tabs if the swipe went far or fast enough, else spring back.
     function tabEnd(dx, fast, cancelled) {
         if (!drag) return;
         const { from, to, width } = drag;
@@ -575,10 +605,12 @@
         evict();
     }
 
+    // Is there anywhere to go back to? (Used by the swipe from the left edge.)
     function canGoBack() { return current !== "home" || homeHooks.canGoBack(); }
 
     // Load the main pages in the background so the first tap on a tab is instant.
     let preloaded = false;
+    // Load the main pages quietly, one by one, so each tab opens instantly later.
     function preload() {
         if (preloaded) return;
         preloaded = true;

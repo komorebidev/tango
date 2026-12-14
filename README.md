@@ -10,7 +10,7 @@ A Japanese vocabulary study app built with **Python, Flask, and AI**, designed t
 - **AI Vocabulary Assistance** — Generate example sentences, translations, and vocabulary explanations.
 - **Vocabulary Search** — Search your database by Japanese word, reading, or English meaning, with Jisho integration.
 - **Vocabulary Discovery** — Select unfamiliar words from generated reading passages and add them to your database.
-- **Accounts** — Sign in with an email code (no password). Anyone who signs up gets their own private decks and progress (or switch to invite-only later with the setup script), synced across iPhone, iPad and Safari. Make, rename, colour and delete decks from the ⋯ menu (deleting saves a backup first). Export a deck as JSON, edit it anywhere (even with an AI), and import it back with a preview and undo. 路線モード turns on the station features for any deck (off for new decks, and the train picker only appears when the deck has station names). The splash says hello by first name (おはよう/こんにちは/こんばんは), taken from the account's First name in External ID. Off until set up: see `bicep/ACCOUNTS-SETUP.md` (step-by-step, including creating the External ID tenant, and a list of problems hit during setup and their fixes). **⚠️ Future work:** sign-in runs without a client secret for now (works, nothing to renew, but not Microsoft's recommended setup); switching is described in that guide.
+- **Accounts** — Sign in with an email code (no password). Anyone who signs up gets their own private decks and progress (or switch to invite-only later with the setup script), synced across iPhone, iPad and Safari. Make, rename, colour and delete decks from the ⋯ menu (deleting saves a backup first). Export a deck as JSON, edit it anywhere (even with an AI), and import it back with a preview and undo. 路線モード turns on the station features for any deck (off for new decks, and the train picker only appears when the deck has station names). The splash says hello by first name (おはよう/こんにちは/こんばんは), taken from the account's First name in External ID. Off until set up: see `bicep/ACCOUNTS-SETUP.md` (step-by-step, including creating the External ID tenant, and a list of problems hit during setup and their fixes). Tango keeps you signed in for 90 days itself (renewed each time you use it), so the Home Screen app no longer asks for the email code every few hours. **⚠️ Future work:** sign-in runs without a client secret for now (works, nothing to renew, but not Microsoft's recommended setup); switching is described in that guide.
 - **Edit Decks and Cards** — ⋯ on a deck → 単語を見る・編集 opens every card in that deck: search, filter (苦手, 例文なし), and tap a card to fix it, add an example with AI, move it to another deck, or delete it (with undo). Your progress follows the card. Needs accounts.
 - **Multiple Decks** — My vocabulary, Common, School, and 駅名 (all Tokyo Metro and Toei subway stations).
 - **Type the Reading** — Type the kana in one simple field on a line (it shows how many letters, like 2 / 3 文字). Right answers move on by themselves. ⏎ (or 改行) checks early. Your answer decides: there is no 覚えた button when you type or pick. Wrong = the answer pops up with your wrong letters underlined, counts down and fades (swipe it up or down whenever you like, or tap it to stop the countdown; seconds: 設定 → まちがえた単語の表示時間, default 4). Stuck? Tap わからない or swipe left.
@@ -71,6 +71,10 @@ Colors, fonts and shared components live in `tangoapp/static/tango.css`. They fo
 Every push to `main` deploys to Azure automatically (`.github/workflows/deploy.yml`). Changes to only `.json` or `.md` files don't trigger a deploy.
 
 To set up the same for another Flask app, run `setup-github-deploy.ps1` once.
+
+## Code style
+
+The code is written for a beginner programmer: plain and readable over clever or fast, with a one-line comment above every function saying what it is for.
 
 ## Prompts and handover
 

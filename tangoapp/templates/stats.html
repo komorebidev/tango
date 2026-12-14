@@ -207,10 +207,12 @@
             { id: "stations", name: "駅名", color: "var(--deck-cocoa)" }
         ];
 
+        // A short month name ("Dec" or "12月") for the heatmap.
         function monthName(date) {
             return date.toLocaleDateString(TANGO_LANG === "ja" ? "ja-JP" : "en-US", { month: "short" });
         }
 
+        // Show the current and best streak.
         function renderStreak() {
             const streak = TangoLog.streak();
             document.getElementById("streak-value").textContent = t("stats.streak", { n: streak.current });
@@ -220,6 +222,7 @@
             document.getElementById("streak-sub").textContent = parts.join(" · ");
         }
 
+        // Draw the bars for answers on each of the last 7 days.
         function renderWeek() {
             const bars = document.getElementById("week-bars");
             const answers = TangoLog.read().answers;
@@ -260,6 +263,7 @@
             document.getElementById("week-total").textContent = total ? t("stats.weekTotal", { pct: Math.round(right / total * 100), n: total }) : t("stats.none");
         }
 
+        // Draw the calendar heatmap: one square per day, darker for more answers.
         function renderHeatmap() {
             const map = document.getElementById("heatmap");
             const counts = TangoLog.dayCounts();
@@ -299,6 +303,7 @@
                 `${monthName(start)}–${monthName(today)}`;
         }
 
+        // Show each deck with how many of its words are learned.
         async function renderDecks() {
             const me = await TangoAccount.ready;
             if (me && me.accounts && me.decks) {
@@ -335,6 +340,7 @@
             }
         }
 
+        // List the words you keep getting wrong.
         function renderWeak() {
             const box = document.getElementById("weak-words");
             const seen = new Set();
@@ -365,6 +371,7 @@
             }
         }
 
+        // Show the mascot at the top of the page.
         function renderMascotRow() {
             const choice = TangoMascot.getChoice();
             const id = TangoMascot.current();
@@ -372,6 +379,7 @@
 
         }
 
+        // Draw everything on the page.
         function renderAll() {
             renderMascotRow();
             renderStreak();

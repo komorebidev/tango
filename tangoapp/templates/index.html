@@ -1921,6 +1921,7 @@
                 greet.textContent = t(key, { name: greet.dataset.name });
             }
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            // Fade the opening splash screen out, then remove it.
             function leave() {
                 if (!splash.isConnected || splash.classList.contains("is-leaving")) return;
                 splash.classList.add("is-leaving");
@@ -2405,9 +2406,12 @@
         const levelSection = document.getElementById("level-section");
         const deckSection = document.getElementById("deck-section");
 
+        // Show or hide the lesson controls (top bar, progress) when a lesson starts or ends.
         function setSessionChrome(sessionActive) {
             if (!sessionActive && typeof hideMissedStrip === "function") hideMissedStrip();
-            if (!sessionActive && document.getElementById("missed-dialog").open && document.getElementById("missed-dialog").classList.contains("is-auto")) document.getElementById("missed-dialog").close();
+            // Leaving a lesson: close the answer card if it is still counting down.
+            const answerCard = document.getElementById("missed-dialog");
+            if (!sessionActive && answerCard.open && answerCard.classList.contains("is-auto")) answerCard.close();
             if (!sessionActive && document.activeElement && document.activeElement.id === "kana-input") {
                 document.activeElement.blur();
             }
@@ -2485,6 +2489,7 @@
                 .replace(/'/g, "&#39;");
         }
 
+        // Turn inline markdown (**bold**, `code`) in the AI tutor's text into safe HTML.
         function renderTutorInline(text) {
             const codeParts = [];
             const codeToken = index => `\uE000${index}\uE001`;
@@ -2506,18 +2511,22 @@
             return safeText;
         }
 
+        // Is this line a bullet ("- item")?
         function isTutorUnorderedList(line) {
             return /^\s*[-*+]\s+/.test(line);
         }
 
+        // Is this line a numbered item ("1. item")?
         function isTutorOrderedList(line) {
             return /^\s*\d+[.)]\s+/.test(line);
         }
 
+        // Is this line a divider ("---")?
         function isTutorRule(line) {
             return /^\s{0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(line);
         }
 
+        // Split a markdown table row "| a | b |" into its cells.
         function splitTutorTableRow(line) {
             let row = line.trim();
             if (row.startsWith("|")) row = row.slice(1);
@@ -2525,6 +2534,7 @@
             return row.split("|").map(cell => cell.trim());
         }
 
+        // Turn the AI tutor's markdown into HTML (headings, lists, tables, paragraphs).
         function renderTutorMarkdownFallback(markdown) {
             let source = String(markdown ?? "").replace(/\r\n?/g, "\n");
 
@@ -2669,6 +2679,7 @@
             renderTutorMarkdownFallback(source);
         }
 
+        // Draw the AI tutor's progress steps (or where it failed).
         function renderTutorProgress(stage, elapsedSeconds) {
             const isFailed = stage === "failed";
             const shownStage = isFailed ? lastObservedTutorStage : stage;
@@ -2697,6 +2708,7 @@
             tutorDots.classList.toggle("hidden", stage === "completed" || isFailed);
         }
 
+        // Draw the example-hint progress steps (or where it failed).
         function renderExampleHintProgress(stage, elapsedSeconds) {
             const failed = stage === "failed";
             const visibleStage = failed ? lastObservedExampleHintStage : stage;
@@ -2724,6 +2736,7 @@
             exampleHintDots.classList.toggle("hidden", stage === "completed" || failed);
         }
 
+        // Clear the example hint when a new card is shown.
         function resetExampleHintForNewCard() {
             exampleHintRequestId++;
             exampleHintPanel.classList.add("hidden");
@@ -2746,7 +2759,9 @@
         // shows it as ＿＿ until the answer is revealed.
         let exampleHintFull = "";
         let exampleHintMasked = "";
+        // In meaning and kanji modes the hint must hide the word itself.
         function hintNeedsMask() { return cardMode === "meaning" || cardMode === "kanji"; }
+        // The hint sentence with the word replaced by ＿＿.
         function maskedHint(result, item) {
             let masked = String(result.masked || "");
             if (!masked.includes("＿") || masked.includes(item.word)) masked = String(result.example || "").split(item.word).join("＿＿");
@@ -2760,10 +2775,12 @@
             }
             return masked.includes("＿") ? masked : null;   // null: couldn't hide the word
         }
+        // Show the full hint sentence, with the word.
         function unmaskHint() {
             if (exampleHintMasked && exampleHintFull) exampleHintSentence.textContent = exampleHintFull;
         }
 
+        // Ask the AI for an example sentence as a hint for this card.
         async function loadExampleHint(item) {
             if (!item || sessionFinished) return;
 
@@ -2867,6 +2884,7 @@
             exampleHintTranslationButton.textContent = willShow ? t("ai.hideTranslation") : t("ai.showTranslation");
         });
 
+        // Clear the AI tutor box when a new card is shown.
         function resetTutorForNewCard() {
             tutorRequestId++;
             currentTutorItem = null;
@@ -2882,6 +2900,7 @@
             lastObservedTutorStage = "sending";
         }
 
+        // Ask the AI tutor to explain this word (shown after a miss).
         async function loadTutorExplanation(item) {
             if (!item) return;
 
@@ -3027,6 +3046,7 @@
         const kanaLabel = document.getElementById("kana-label");
 
         var levelChoiceReady = false;   // set once the start button is wired up below
+        // Mark the picked study mode in the mode list.
         function renderModeOptions() {
             document.querySelectorAll(".mode-option").forEach(option => {
                 option.setAttribute("aria-checked", String(option.dataset.mode === selectedMode));
@@ -3043,6 +3063,7 @@
         });
         renderModeOptions();
 
+        // Record one answer: play a sound and save it in the study log.
         function logAnswer(item, ok) {
             if (window.TangoSound) TangoSound.play(ok ? "correct" : "wrong");
             if (window.TangoHaptics) TangoHaptics.answer(ok);
@@ -3065,6 +3086,7 @@
             return gap;
         }
 
+        // Take a card out of the "show again later" queue.
         function unqueueRepeat(item) {
             for (let i = currentDeck.length - 1; i > currentIndex; i--) {
                 if (currentDeck[i].__repeat && currentDeck[i].word === item.word) {
@@ -3075,23 +3097,28 @@
             }
         }
 
+        // The "again in N cards" text on the answer card.
         function againText(gap) {
             if (gap < 0) return "";
             return gap === 0 ? t("again.next") : t("again.later", { n: gap });
         }
 
+        // Make long words smaller so they fit on the card.
         function setWordLength(text) {
             wordElement.style.setProperty("--len", String(Math.max(2, Array.from(text || "").length)));
         }
 
+        // The first reading when a card has several ("たべる、くう" → "たべる").
         function firstReadingOf(item) {
             return String(item && item.reading || "").split(/[、,，/／・]/)[0].trim();
         }
 
+        // All cards that can be used as wrong answers in multiple-choice.
         function choicePool() {
             return originalDeck.filter(entry => entry && entry.word);
         }
 
+        // The mode for one card (falls back to reading mode if a card lacks what the mode needs).
         function modeForCard(item) {
             if (item.__prev) return "next";
             let mode = sessionMode;
@@ -3108,11 +3135,13 @@
             return TangoLines.stopsFor(item.word);
         }
 
+        // One station-number badge, like "JY 01".
         function badgeHtml(stop) {
             const [letter, number] = stop.number.split("-");
             return `<span class="line-badge" style="--line-color:${stop.line.color}" role="img" aria-label="${stop.line.label} ${stop.number}"><b>${letter}</b><i>${number}</i></span>`;
         }
 
+        // Show the line badges for a station card.
         function renderBadges(item, onlyLine) {
             const holder = document.getElementById("line-badges");
             let stops = stopsForItem(item);
@@ -3121,6 +3150,7 @@
             holder.classList.toggle("hidden", stops.length === 0);
         }
 
+        // Show the strip of stations before and after this one.
         function renderLineStrip(item) {
             const holder = document.getElementById("line-strip");
             let stops = stopsForItem(item);
@@ -3149,11 +3179,13 @@
         let selectedLineStyle = "order";
         let lastLineSession = null;
 
+        // The stations of one line, in order.
         function lineItems(line) {
             const byWord = new Map(originalDeck.map(item => [String(item.word).split(/[、,，/／]/)[0].trim(), item]));
             return line.stations.map(([name]) => byWord.get(name)).filter(Boolean);
         }
 
+        // The line picker for station decks.
         function renderLinePicker() {
             const picker = document.getElementById("line-picker");
             // Only when the deck has 路線モード on AND actually holds station names: a deck with no
@@ -3189,6 +3221,7 @@
             applyLineChoice();
         }
 
+        // Mark the picked line and style, and update the start button.
         function applyLineChoice() {
             document.querySelectorAll(".line-chip").forEach(chip => {
                 chip.setAttribute("aria-checked", String((chip.dataset.line || null) === (selectedLine ? selectedLine.code : null)));
@@ -3221,6 +3254,7 @@
             });
         });
 
+        // Start a lesson on one train line.
         function startLineSession(spec = { line: selectedLine, style: selectedLineStyle }) {
             const items = lineItems(spec.line);
             if (!items.length) return;
@@ -3239,6 +3273,7 @@
 
         document.getElementById("line-start").addEventListener("click", () => startLineSession());
 
+        // Show the question side of a card for the current mode.
         function renderPrompt(item) {
             wordElement.classList.remove("is-meaning", "is-kana");
             promptSub.classList.add("hidden");
@@ -3278,6 +3313,7 @@
             if (!("speechSynthesis" in window)) speakWordButton.classList.add("hidden");
         }
 
+        // A shuffled copy of a list (the original is left alone).
         function shuffledCopy(list) {
             const copy = [...list];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -3316,6 +3352,7 @@
             return drawChoices(item, shuffledCopy(others).slice(0, 3));
         }
 
+        // Draw the multiple-choice buttons: the right answer plus wrong ones, mixed.
         function drawChoices(item, distractors) {
             const options = shuffledCopy([item, ...distractors]);
             choiceGrid.textContent = "";
@@ -3335,6 +3372,7 @@
             choiceStatus.className = "kana-status";
         }
 
+        // Handle a tap on a multiple-choice button.
         function chooseOption(word) {
             if ((cardMode !== "kanji" && cardMode !== "next") || sessionFinished || answerShownAsFeedback || typedResult) return;
             const item = currentDeck[currentIndex];
@@ -3362,6 +3400,7 @@
         // Random mode: a slot reel spins and lands on the chosen mode.
         const modeReveal = document.getElementById("mode-reveal");
 
+        // ランダム mode: spin and show which mode was picked, then call done().
         function revealMode(mode, done, count) {
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             document.getElementById("mode-card-label").textContent = MODES[mode].label;
@@ -3400,6 +3439,7 @@
             return cardMode !== "flip";
         }
 
+        // Set the words on the two answer buttons for this mode.
         function setActionLabels(mode) {
             const left = missedButton.querySelector("span");
             const right = rememberedButton.querySelector("span");
@@ -3462,6 +3502,7 @@
             Object.keys(deckNames).forEach(key => { if (key !== "weak") delete deckNames[key]; });
             TangoAccount.decks().forEach(deck => { deckNames[deck.id] = deck.name; });
         }
+        // Is this a station (train line) deck?
         function isLineDeck(deckId) {
             if (!ACCOUNTS) return deckId === "stations";
             return window.TangoDecksUI ? TangoDecksUI.isLineDeck(deckId) : false;
@@ -3474,6 +3515,7 @@
         }
         if (ACCOUNTS) rebuildDeckNames();
 
+        // Where this deck's shuffle bag is saved on the phone.
         function getShuffleBagKey() {
             // Preserve the existing main-deck storage key so its rotation state survives this update.
             return activeDeckId === "main"
@@ -3499,6 +3541,7 @@
             return null;
         }
 
+        // Draw the deck cards on Home with their names, colours and counts.
         function renderDeckCards() {
             deckStack.querySelectorAll("[data-deck]").forEach(card => {
                 const deckId = card.dataset.deck;
@@ -3533,6 +3576,7 @@
         let sessionFinished = false;
         let sessionCounted = false;
 
+        // A shuffled copy of a list.
         function shuffle(array) {
             const result = [...array];
 
@@ -3544,10 +3588,12 @@
             return result;
         }
 
+        // Every word in the open deck.
         function getVocabularyWords() {
             return originalDeck.map(item => item.word);
         }
 
+        // Save the shuffle bag on the phone so the next lesson continues it.
         function saveShuffleProgress() {
             try {
                 localStorage.setItem(
@@ -3566,6 +3612,7 @@
             renderDeckCards();
         }
 
+        // Load the saved shuffle bag, adding new words and dropping deleted ones.
         function loadShuffleProgress() {
             const vocabularyWords = getVocabularyWords();
             const vocabularyWordSet = new Set(vocabularyWords);
@@ -3608,6 +3655,7 @@
             saveShuffleProgress();
         }
 
+        // The next words for a lesson, from the shuffle bag (refills it when empty).
         function getNextSessionWords(size) {
             if (nextBagIndex >= shuffleBag.length) {
                 shuffleBag = shuffle(getVocabularyWords());
@@ -3623,14 +3671,17 @@
                 .map(word => originalDeck.find(item => item.word === word));
         }
 
+        // A card's Japanese example sentence.
         function getExampleJapanese(item) {
             return item.example || item.example_japanese || "";
         }
 
+        // A card's English example translation.
         function getExampleEnglish(item) {
             return item.translation || item.example_english || "";
         }
 
+        // Hide the answer side of the card.
         function hideAnswer() {
             flashcard.classList.remove("is-answered");
             readingElement.classList.add("hidden");
@@ -3639,6 +3690,7 @@
             resetTutorForNewCard();
         }
 
+        // Show the answer side (reading, meaning, example).
         function showAnswer(item, asMissedFeedback = false) {
             readingElement.textContent = item.reading || "";
             meaningElement.textContent = item.meaning || "";
@@ -3684,6 +3736,7 @@
             }
         }
 
+        // Update the progress bar and count at the top.
         function updateProgress() {
             const total = currentDeck.length;
             const completed = Math.min(currentIndex, total);
@@ -3702,6 +3755,7 @@
             );
         }
 
+        // Show the current card, or finish the round when there are no more.
         function renderCard() {
             if (currentIndex >= currentDeck.length) {
                 finishRound();
@@ -3740,6 +3794,7 @@
             updateProgress();
         }
 
+        // Flip the card to show the answer.
         function revealCurrentAnswer() {
             if (sessionFinished || currentIndex >= currentDeck.length) {
                 return;
@@ -3767,12 +3822,14 @@
             }
         }
 
+        // Play the card flip animation.
         function flipCardAnimation() {
             flashcard.classList.remove("is-flipping", "is-entering");
             void flashcard.offsetWidth;
             flashcard.classList.add("is-flipping");
         }
 
+        // Remember a missed card for the review round and the summary.
         function recordMissed(item) {
             if (currentRound === 1) {
                 if (!missedThisRound.some(missed => missed.word === item.word)) {
@@ -3786,6 +3843,7 @@
             }
         }
 
+        // The "Again" answer: record the miss and show the answer card.
         function markMissed() {
             if (sessionFinished || currentIndex >= currentDeck.length) {
                 return;
@@ -3822,6 +3880,7 @@
         let missedStripItem = null;
         var missedStripTimer = null;
 
+        // Hide the small strip that shows the last missed word.
         function hideMissedStrip() {
             const strip = document.getElementById("missed-strip");
             if (typeof missedStripTimer !== "undefined") clearTimeout(missedStripTimer);
@@ -3829,6 +3888,7 @@
             strip.tabIndex = -1;
         }
 
+        // Show the small strip with the last missed word (tap it to see the card again).
         function showMissedStrip(item, gap = -1) {
             if (sessionFinished || cardArea.classList.contains("hidden")) return;
             missedStripItem = item;
@@ -3842,7 +3902,9 @@
             const stripMain = missedStrip.querySelector(".missed-strip-main");
             missedStrip.classList.remove("is-long", "no-meaning");
             missedStrip.classList.add("is-measuring");
-            if (stripMain.scrollWidth > stripMain.clientWidth + 1 || document.getElementById("missed-strip-word").scrollWidth > document.getElementById("missed-strip-word").clientWidth + 1) missedStrip.classList.add("is-long");
+            const stripWord = document.getElementById("missed-strip-word");
+            const tooWide = element => element.scrollWidth > element.clientWidth + 1;   // text doesn't fit
+            if (tooWide(stripMain) || tooWide(stripWord)) missedStrip.classList.add("is-long");
             // Too little room for the meaning to be readable: hide it (詳しく shows everything).
             missedStrip.classList.remove("no-meaning");
             if (document.getElementById("missed-strip-meaning").clientWidth < 56) missedStrip.classList.add("no-meaning");
@@ -3862,16 +3924,19 @@
         let missedCountTimer = null;
         let missedCountLeft = 0;
 
+        // How long the answer card stays after a miss (set in 設定).
         function missedSeconds() {
             const value = window.TangoSettings ? Number(TangoSettings.get("missedSeconds")) : 4;
             return [4, 6, 8].includes(value) ? value : 4;
         }
 
+        // Stop the answer card's countdown.
         function stopMissedCountdown() {
             clearInterval(missedCountTimer);
             missedCountTimer = null;
         }
 
+        // Show the answer card after a miss; it closes by itself after a few seconds.
         function showMissedCard(item, gap = -1) {
             if (sessionFinished || cardArea.classList.contains("hidden")) return;
             missedStripItem = item;
@@ -3897,6 +3962,7 @@
             }, 1000);
         }
 
+        // Stop the answer card's countdown (on a touch) so it stays until swiped away.
         function pauseMissedCard() {
             if (!missedDialog.classList.contains("is-auto") || missedDialog.classList.contains("is-paused")) return;
             stopMissedCountdown();
@@ -3930,6 +3996,7 @@
             missedDrag.dy = event.clientY - missedDrag.y;
             if (Math.abs(missedDrag.dy) > 4) missedDialog.style.transform = `translateY(${missedDrag.dy}px) rotate(${missedDrag.dy / 120}deg)`;
         });
+        // End a swipe on the answer card: close it if it moved far enough, else put it back.
         function endMissedDrag(event) {
             if (!missedDrag || event.pointerId !== missedDrag.id) return;
             const { dy, t } = missedDrag;
@@ -3945,6 +4012,7 @@
         missedDialog.addEventListener("pointerup", endMissedDrag);
         missedDialog.addEventListener("pointercancel", endMissedDrag);
 
+        // Open the answer card for the missed word (again from the strip, or automatically).
         function openMissedDialog(auto = false) {
             const item = missedStripItem;
             if (!item) return;
@@ -4007,6 +4075,7 @@
             return flashReading(item);   // 意味から and 次の駅: the kanji and its reading
         }
 
+        // Show a short floating text over the card (like the reading after a right answer).
         function flashText(small, big, english) {
             if (!big || sessionFinished) return;
             document.querySelectorAll(".reading-flash").forEach(el => el.remove());
@@ -4025,6 +4094,7 @@
             setTimeout(() => flash.remove(), 1600);
         }
 
+        // Flash the word's reading over the card after a right answer.
         function flashReading(item) {
             const reading = firstReadingOf(item);
             if (!reading || reading === item.word || sessionFinished) return;
@@ -4044,6 +4114,7 @@
             setTimeout(() => flash.remove(), 1600);
         }
 
+        // The "Got it" answer: record it and go to the next card.
         function markRemembered() {
             if (sessionFinished || currentIndex >= currentDeck.length) {
                 return;
@@ -4090,19 +4161,9 @@
             }, 450);
         }
 
+        // End of a round: start a review round of missed cards, or finish the lesson.
         function finishRound() {
             completedRounds++;
-
-            if (currentRound === 1) {
-                if (missedThisRound.length > 0) {
-                    beginReviewRound();
-                } else {
-                    finishSession();
-                }
-
-                return;
-            }
-
             if (missedThisRound.length > 0) {
                 beginReviewRound();
             } else {
@@ -4110,6 +4171,7 @@
             }
         }
 
+        // Start a round with only the cards missed in the round before.
         function beginReviewRound() {
             currentRound++;
             repeatCounts = new Map();
@@ -4155,6 +4217,7 @@
         let bubbleItem = null;
         let mainDeckPromise = null;
 
+        // Load the home deck's words once (used by the word of the day and the quiz).
         function getMainDeck() {
             if (!mainDeckPromise) {
                 const homeId = homeDeckId();
@@ -4167,6 +4230,7 @@
             return mainDeckPromise;
         }
 
+        // The home words saved on the phone, so Home shows a word right away.
         function readSavedHomeWords() {
             try {
                 const saved = JSON.parse(localStorage.getItem(HOME_WORDS_KEY) || "[]");
@@ -4176,12 +4240,14 @@
             }
         }
 
+        // Save a few home words on the phone for next time.
         function saveHomeWords(words) {
             const sample = shuffledCopy(words.filter(item => item && item.word)).slice(0, 60)
                 .map(item => ({ word: item.word, reading: item.reading || "", meaning: item.meaning || "" }));
             try { localStorage.setItem(HOME_WORDS_KEY, JSON.stringify(sample)); } catch (error) {}
         }
 
+        // How many answers today.
         function todaysCount() {
             if (!window.TangoLog) return 0;
             const start = new Date();
@@ -4189,6 +4255,7 @@
             return TangoLog.read().answers.filter(answer => answer[0] >= start.getTime()).length;
         }
 
+        // Fill the daily-goal ring; returns true when the goal is reached.
         function updateGoalRing() {
             const goal = window.TangoSettings ? TangoSettings.get("goal") : 20;
             const count = todaysCount();
@@ -4208,6 +4275,7 @@
             winter: '<svg viewBox="0 0 20 20"><g stroke="#9FB3C8" stroke-width="2" stroke-linecap="round"><path d="M10 2v16M3 6l14 8M17 6L3 14"/></g></svg>'
         };
 
+        // Show the seasonal decoration on Home (if turned on in 設定).
         function renderSeasonDecor() {
             const decor = document.getElementById("season-decor");
             const on = window.TangoMascot && TangoMascot.seasonalOn();
@@ -4230,6 +4298,7 @@
             }
         }
 
+        // Draw the Home mascot with an expression.
         function renderHomeMascot(expr = "happy") {
             if (updateGoalRing() && expr === "happy") expr = "cheer";
             const holder = document.getElementById("home-mascot");
@@ -4246,7 +4315,9 @@
             first: [t("talk.f1"), t("talk.f2")]
         };
         var loadingTalkTimer = null;
+        // Pick one line at random from a list.
         function pickTalk(list) { return list[Math.floor(Math.random() * list.length)]; }
+        // While Home words load, show something for the mascot to say.
         function startLoadingTalk() {
             const wait = document.getElementById("bubble-wait");
             if (!wait) return;
@@ -4259,6 +4330,7 @@
             }, 3000);
         }
 
+        // Set the Home word bubble to loading, empty or normal.
         function setHomeWordState(state) {
             if (state !== "loading") clearTimeout(loadingTalkTimer);
             const box = document.getElementById("home-word");
@@ -4266,6 +4338,7 @@
             box.classList.toggle("is-empty", state === "empty");
         }
 
+        // Show a word of the day in the mascot's speech bubble.
         function renderBubbleWord() {
             const words = (mainDeckWords.length ? mainDeckWords : readSavedHomeWords()).filter(item => item && item.word);
             if (!words.length) {
@@ -4299,6 +4372,7 @@
             return first || String(text || "").trim();
         }
 
+        // Show a small quiz in the bubble: pick the right meaning.
         function renderBubbleQuiz(item, words) {
             const box = document.getElementById("home-word");
             const choices = document.getElementById("bubble-choices");
@@ -4325,6 +4399,7 @@
             });
         }
 
+        // Handle an answer to the bubble quiz.
         function answerBubbleQuiz(item, ok) {
             const box = document.getElementById("home-word");
             const result = document.getElementById("bubble-result");
@@ -4398,6 +4473,7 @@
             meaning.title = full;
         }
 
+        // Set up the Home word bubble: saved words first, then fresh ones from the server.
         async function setupHomeWord() {
             const shownFromSaved = readSavedHomeWords().length > 0 && renderBubbleWord();
             renderHomeMascot(shownFromSaved ? "happy" : "encourage");
@@ -4413,6 +4489,7 @@
             }
         }
 
+        // Make the mascot hop when tapped.
         function hopMascot(event) {
             const art = event.currentTarget.querySelector("svg");
             if (!art) return;
@@ -4436,6 +4513,7 @@
             speak(reading || bubbleItem.word);
         });
 
+        // List the missed words on the lesson summary.
         function renderSummaryMissed() {
             const wrap = document.getElementById("summary-missed-wrap");
             const list = document.getElementById("summary-missed");
@@ -4475,6 +4553,7 @@
 
         const weakDeckButton = document.getElementById("weak-deck");
 
+        // Update the streak and counts on Home.
         function updateHomeStats() {
             if (!window.TangoLog) return;
             const streak = TangoLog.streak();
@@ -4490,6 +4569,7 @@
             document.getElementById("weak-deck-count").textContent = t("weak.count", { n: weakCount });
         }
 
+        // End of the lesson: save the shuffle bag and show the summary.
         function finishSession() {
             if (sessionFinished) {
                 return;
@@ -4571,6 +4651,7 @@
             }
         }
 
+        // Start a lesson with only the words missed in this lesson.
         function startReviewAgain() {
             if (missedFirstRound.length === 0) {
                 return;
@@ -4590,6 +4671,7 @@
             renderCard();
         }
 
+        // Start another lesson with the same settings.
         function repeatSameLevel() {
             if (!sessionFinished || !sessionDeck.length) return;
             if (lastLineSession) {
@@ -4641,6 +4723,7 @@
         }
         window.addEventListener("resize", () => fitHome());
 
+        // Go back to the Home screen.
         function showHome() {
             const previous = setScreen("home");
             if (deckStale) { originalDeck = []; deckStale = false; }
@@ -4657,6 +4740,7 @@
             resetTutorForNewCard();
         }
 
+        // Show the lesson setup screen (mode and number of cards).
         function showLevels() {
             const previous = setScreen("levels");
             setSessionChrome(false);
@@ -4688,6 +4772,7 @@
             goTo();
         }
 
+        // Start a lesson with this many cards (and maybe a fixed list or mode).
         function startSession(size, preset = null, forcedMode = null) {
             selectedLevelSize = size;
             if (!preset) lastLineSession = null;
@@ -4748,6 +4833,7 @@
             startSession(size, null, mode);
         }
 
+        // Get a deck's words (the 苦手 deck is made from the study log).
         async function fetchDeck(deckId) {
             if (deckId === "weak") {
                 const seen = new Set();
@@ -4772,6 +4858,7 @@
             return response.json();
         }
 
+        // Load the words of a deck, then open its setup screen if asked.
         async function loadVocabulary(deckId = activeDeckId, { openDeck = false } = {}) {
             setSessionChrome(false);
             const loadRequestId = ++vocabularyLoadRequestId;
@@ -4825,6 +4912,7 @@
             }
         }
 
+        // Switch to another deck.
         async function switchVocabularyDeck(deckId) {
             if (!Object.prototype.hasOwnProperty.call(deckNames, deckId)) return;
             // 苦手 only exists once some words are struggling; otherwise stay on the deck list.
@@ -4888,6 +4976,7 @@
         try { pickedSize = Number(localStorage.getItem(LEVEL_SIZE_KEY)) || 20; } catch (error) {}
         if (![10, 20, 40, 80].includes(pickedSize)) pickedSize = 20;
         const startSessionButton = document.getElementById("start-session");
+        // Mark the picked number of cards and update the start button.
         function renderLevelChoice() {
             document.querySelectorAll(".level-button").forEach(button => {
                 button.setAttribute("aria-checked", String(Number(button.dataset.size) === pickedSize));
@@ -4952,6 +5041,7 @@
         let touchStartY = null;
         let dragging = false;
 
+        // Move and tilt the card while it is being dragged.
         function setDrag(deltaX) {
             flashcard.style.transform = deltaX
                 ? `translateX(${deltaX}px) rotate(${deltaX / 22}deg)`
@@ -4961,12 +5051,14 @@
             stampLeft.style.opacity = deltaX < 0 ? strength : 0;
         }
 
+        // Slide the card back to the middle.
         function settleCard() {
             flashcard.classList.add("is-settling");
             setDrag(0);
             setTimeout(() => flashcard.classList.remove("is-settling"), 240);
         }
 
+        // Throw the card off screen to the left or right.
         function flyCard(direction) {
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const finish = () => {
@@ -5063,6 +5155,7 @@
                 .replace(/[\s〜~]/g, "");
         }
 
+        // All readings of a card ("たべる、くう" → ["たべる", "くう"]).
         function readingAlternatives(item) {
             return String(item && item.reading || "")
                 .split(/[、,，/／・]/)
@@ -5073,6 +5166,7 @@
         let kanaExpected = [];
         let kanaComposing = false;
 
+        // Get the answer area ready for a new card (typing box or choice buttons).
         function resetKanaAnswer(item) {
             const choosing = cardMode === "kanji" || cardMode === "next";
             choiceArea.querySelector(".kana-label").textContent = cardMode === "next" ? t("choice.next") : t("choice.kanji");
@@ -5098,11 +5192,13 @@
         }
 
         const flipHint = document.getElementById("flip-hint");
+        // Show the "tap to flip" hint, or hide it.
         function setFlipHint(state) {
             flipHint.classList.toggle("hidden", !state);
             flipHint.textContent = state === "back" ? t("flip.back") : t("flip.front");
         }
 
+        // Colour the typed answer and the check button.
         function updateKanaCheck(result) {
             const graded = Boolean(result || typedResult || answerShownAsFeedback);
             const typed = Array.from(toHiragana(kanaInput.value));
@@ -5116,6 +5212,7 @@
             }
         }
 
+        // Show the typed answer letter by letter, coloured right or wrong.
         function renderKanaField(result) {
             const target = Array.from(kanaExpected[0] || "");
             const typed = Array.from(toHiragana(kanaInput.value));
@@ -5142,6 +5239,7 @@
             kanaCount.classList.toggle("is-over", !result && typed.length > target.length);
         }
 
+        // Show where the typed reading differed from the right one.
         function showReadingDiff(typedText) {
             const target = Array.from(kanaExpected[0] || "");
             const item = currentDeck[currentIndex];
@@ -5160,6 +5258,7 @@
             });
         }
 
+        // Check the typed reading: right goes to the next card, wrong shows the answer card.
         function checkKanaAnswer() {
             if (sessionFinished || currentIndex >= currentDeck.length || !kanaExpected.length || typedResult) return;
             const typed = toHiragana(kanaInput.value);
@@ -5185,6 +5284,7 @@
         // Wrong answer in a typing or choice mode: a moment to see the mark, then the next card
         // and the missed-word pop-up (same as カード mode).
         var missedYours = { item: null, html: "" };
+        // A wrong answer: record it and show the answer card with what you typed.
         function missWithPopup(item, yours) {
             recordMissed(item);
             logAnswer(item, false);
@@ -5199,6 +5299,7 @@
             }, 700);
         }
 
+        // What you typed, with wrong letters marked.
         function yoursHtml(typed, target) {
             const want = Array.from(target || "");
             const esc = ch => ch.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5206,6 +5307,7 @@
             return t("answer.yours", { answer: marked });
         }
 
+        // Check the typed reading by itself once it is right or long enough.
         function maybeAutoCheck() {
             if (kanaComposing || typedResult || answerShownAsFeedback) return;
             const typed = toHiragana(kanaInput.value);
@@ -5292,6 +5394,7 @@
 
         // ----- Audio: the phone's built-in Japanese voice (Web Speech API, no server) -----
         let japaneseVoice = null;
+        // Pick a Japanese voice for reading words aloud.
         function pickVoice() {
             if (!("speechSynthesis" in window)) return;
             const voices = speechSynthesis.getVoices();
@@ -5307,6 +5410,7 @@
             speakExampleButton.classList.add("hidden");
         }
 
+        // Read a word aloud.
         function speak(text) {
             if (!text || !("speechSynthesis" in window)) return;
             speechSynthesis.cancel();
@@ -5333,6 +5437,7 @@
 
         weakDeckButton.addEventListener("click", () => switchVocabularyDeck("weak"));
 
+        // Mark the page as offline when there is no internet.
         function syncOnline() {
             document.body.classList.toggle("is-offline", !navigator.onLine);
         }
@@ -5350,6 +5455,7 @@
         // One-page app (static/nav.js): Home stays loaded while other pages open on top.
         // When it comes back into view it catches up with what changed meanwhile.
         var deckStale = false;   // var: showHome() may run before this line
+        // Home is shown again: redraw only what changed while you were away.
         function refreshHome(dirty) {
             if (dirty.saved) {
                 updateHomeStats();
@@ -5393,6 +5499,7 @@
             });
         }
 
+        // Draw Home for the first time.
         function startHome() {
             renderDeckCards();
             updateHomeStats();

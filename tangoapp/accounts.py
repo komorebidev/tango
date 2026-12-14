@@ -33,12 +33,14 @@ from urllib.parse import quote
 from flask import (
     Blueprint,
     Response,
+    current_app,
     g,
     jsonify,
     redirect,
     render_template,
     request,
 )
+from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 ACCOUNTS_ENABLED = os.getenv("ACCOUNTS_ENABLED", "").strip().lower() in ("1", "true", "yes")
 OWNER_EMAIL = os.getenv("OWNER_EMAIL", "").strip().lower()
@@ -78,6 +80,7 @@ _lock = threading.RLock()
 # --------------------------------------------------------------------------- who is signed in
 
 def _decode_principal(header_value):
+    """Azure's X-MS-CLIENT-PRINCIPAL header (base64 JSON) as a simple {claim name: value} dict."""
     try:
         padded = header_value + "=" * (-len(header_value) % 4)
         data = json.loads(base64.b64decode(padded).decode("utf-8"))
@@ -101,7 +104,7 @@ def current_user():
     user = None
     # App Service sets WEBSITE_AUTH_ENABLED when its sign-in is on; only then are the
     # X-MS-CLIENT-PRINCIPAL headers written by Azure rather than by the browser.
-    if os.getenv("WEBSITE_AUTH_ENABLED", "").lower() == "true":
+    if _azure_sign_in_on():
         claims = _decode_principal(request.headers.get("X-MS-CLIENT-PRINCIPAL", ""))
         user_id = (
             claims.get("http://schemas.microsoft.com/identity/claims/objectidentifier")
@@ -126,8 +129,83 @@ def current_user():
     elif DEV_USER_EMAIL:
         user = {"id": "dev-" + hashlib.sha1(DEV_USER_EMAIL.encode()).hexdigest()[:16], "email": DEV_USER_EMAIL,
                 "given_name": _clean_name(os.getenv("DEV_USER_GIVEN_NAME", ""))}
+    # Azure didn't say who this is: try Tango's own login cookie (see below).
+    if user is None and _azure_sign_in_on():
+        user = _user_from_login_cookie()
     g.tango_user = user
     return user
+
+
+def _azure_sign_in_on():
+    # App Service sets this when its sign-in is switched on.
+    return os.getenv("WEBSITE_AUTH_ENABLED", "").lower() == "true"
+
+
+# --------------------------------------------------------------------------- staying signed in
+# Azure's sign-in can forget you after a few hours. So whenever Azure does know you,
+# Tango also gives your browser its own login cookie, signed so nobody can fake or
+# change it. If Azure forgets you, Tango reads that cookie instead. Each visit
+# starts the 90 days again. Logging out deletes it.
+
+LOGIN_COOKIE = "tango_login"
+LOGIN_DAYS = 90
+_login_signer = None
+
+
+def _get_login_signer():
+    """The tool that signs and checks the cookie. Its secret key is made once and
+    kept in storage, so every server restart uses the same key."""
+    global _login_signer
+    if _login_signer is None:
+        key_file = "app/login-cookie-key.txt"
+        key, _ = store().blob_get(key_file)
+        if key is None:
+            try:
+                store().blob_put(key_file, secrets.token_hex(32).encode("utf-8"), "new")
+            except ConflictError:
+                pass  # another request made the key at the same moment; use that one
+            key, _ = store().blob_get(key_file)
+        _login_signer = URLSafeTimedSerializer(key.decode("utf-8"), salt="tango-login")
+    return _login_signer
+
+
+def _user_from_login_cookie():
+    """The person in Tango's login cookie, or None if there is none, or it's
+    too old, or it was changed."""
+    value = request.cookies.get(LOGIN_COOKIE)
+    if not value:
+        return None
+    try:
+        saved = _get_login_signer().loads(value, max_age=LOGIN_DAYS * 24 * 60 * 60)
+    except BadSignature:  # changed by hand, signed with another key, or too old
+        return None
+    except Exception:  # storage not reachable: act as signed out rather than crash
+        current_app.logger.exception("Could not check the login cookie")
+        return None
+    if not isinstance(saved, dict) or not saved.get("id"):
+        return None
+    return {"id": _safe_key(saved["id"]), "email": str(saved.get("email") or "").lower(),
+            "given_name": _clean_name(saved.get("given_name"))}
+
+
+def remember_login(response):
+    """after_request: give (or renew) the login cookie to anyone signed in and allowed."""
+    if not ACCOUNTS_ENABLED or not _azure_sign_in_on():
+        return response
+    if request.path == "/logout":  # logging out deletes the cookie; don't put it back
+        return response
+    user = g.get("tango_user")
+    if not user or not is_allowed(user):
+        return response
+    try:
+        value = _get_login_signer().dumps(user)
+    except Exception:  # storage not reachable: skip it this time
+        current_app.logger.exception("Could not make the login cookie")
+        return response
+    # httponly: page scripts can't read it. secure: only sent over https.
+    response.set_cookie(LOGIN_COOKIE, value, max_age=LOGIN_DAYS * 24 * 60 * 60,
+                        httponly=True, secure=True, samesite="Lax")
+    return response
 
 
 def _clean_name(value):
@@ -137,6 +215,7 @@ def _clean_name(value):
 
 
 def is_allowed(user):
+    """May this person use Tango? Everyone in "open" mode; otherwise only invited emails."""
     if not user:
         return False
     if SIGNUP_MODE == "open":
@@ -358,13 +437,14 @@ class AzureStore:
 
 
 class ConflictError(Exception):
-    pass
+    """Somebody else changed (or created) the file first."""
 
 
 _store = None
 
 
 def store():
+    """Where data lives: Azure when COSMOS_TABLE_ENDPOINT is set, local files otherwise."""
     global _store
     if _store is None:
         _store = AzureStore() if COSMOS_TABLE_ENDPOINT else LocalStore(LOCAL_STORE_DIR)
@@ -374,10 +454,13 @@ def store():
 # --------------------------------------------------------------------------- decks and words
 
 def normalize_word(word):
+    """Compare words the way a person would: ignore full-/half-width
+    differences and spaces, e.g. "ＡＩ 技術" matches "AI技術"."""
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(word or "")))
 
 
 def word_key(word):
+    """A short, fixed-length ID for a word (used as its row ID in the table)."""
     return hashlib.sha1(normalize_word(word).encode("utf-8")).hexdigest()[:32]
 
 
@@ -386,6 +469,7 @@ def _words_pk(user_id, deck_id):
 
 
 def _deck_out(entity, count=None):
+    """A deck as the pages see it."""
     deck = {
         "id": entity["RowKey"],
         "name": entity.get("name", ""),
@@ -399,6 +483,7 @@ def _deck_out(entity, count=None):
 
 
 def list_decks(user_id, with_counts=False):
+    """This person's decks, in their order."""
     rows = sorted(store().query("decks", user_id), key=lambda row: (int(row.get("order", 0)), row.get("created", 0)))
     decks = []
     for row in rows:
@@ -412,6 +497,7 @@ def get_deck(user_id, deck_id):
 
 
 def list_words(user_id, deck_id):
+    """Every word in a deck, in order. Each row keeps the whole card as JSON in "data"."""
     rows = store().query("words", _words_pk(user_id, deck_id))
     rows.sort(key=lambda row: int(row.get("pos", 0)))
     words = []
@@ -453,6 +539,7 @@ def write_deck_words(user_id, deck_id, words):
 
 
 def create_deck(user_id, name, color="sakura", line_mode=False, deck_id=None, order=None):
+    """A new, empty deck, placed last unless an order is given."""
     decks = store().query("decks", user_id)
     if len(decks) >= MAX_DECKS:
         raise ValueError(t("deck.max", n=MAX_DECKS))
@@ -472,6 +559,7 @@ def create_deck(user_id, name, color="sakura", line_mode=False, deck_id=None, or
 
 
 def delete_deck(user_id, deck_id):
+    """Remove a deck, its words and its undo copy."""
     pk = _words_pk(user_id, deck_id)
     rks = [row["RowKey"] for row in store().query("words", pk)]
     if rks:
@@ -481,6 +569,7 @@ def delete_deck(user_id, deck_id):
 
 
 def find_word_in_decks(user_id, word, decks=None):
+    """(deck, card) of the first deck holding this word, or (None, None)."""
     target = normalize_word(word)
     for deck in decks or list_decks(user_id):
         row = store().get("words", _words_pk(user_id, deck["id"]), word_key(word))
@@ -490,6 +579,7 @@ def find_word_in_decks(user_id, word, decks=None):
 
 
 def add_word(user_id, deck_id, entry):
+    """Put one new card into a deck, in reading order."""
     words = list_words(user_id, deck_id)
     words.append(entry)
     # Same order as the old db.json: by reading, then word.
@@ -566,6 +656,7 @@ def validate_words(raw):
 
 
 def diff_words(current, incoming):
+    """What an import would do: which words change, which are new, which would go."""
     current_by_key = {normalize_word(item.get("word")): item for item in current}
     incoming_keys = set()
     changed, added, unchanged = [], [], 0
@@ -584,6 +675,7 @@ def diff_words(current, incoming):
 
 
 def export_filename(deck_row):
+    """The file name for a deck's export, e.g. "My deck.json"."""
     if deck_row["RowKey"] in LEGACY_FILENAMES:
         return LEGACY_FILENAMES[deck_row["RowKey"]]
     name = re.sub(r'[\\/:*?"<>|]+', "", deck_row.get("name", "deck")).strip() or "deck"
@@ -593,6 +685,8 @@ def export_filename(deck_row):
 # --------------------------------------------------------------------------- routes
 
 def login_required(view):
+    """Put @login_required on an API route: it then only runs for a signed-in,
+    allowed person, and gets that person as its first argument."""
     @wraps(view)
     def wrapper(*args, **kwargs):
         if not ACCOUNTS_ENABLED:
@@ -608,6 +702,7 @@ def login_required(view):
 
 
 def _deck_or_404(user, deck_id):
+    """(deck row, None), or (None, a "deck not found" answer to send back)."""
     row = get_deck(user["id"], deck_id)
     if row is None:
         return None, (jsonify({"error": t("err.deckNotFound")}), 404)
@@ -642,16 +737,21 @@ def not_invited_page():
 
 @bp.route("/logout")
 def logout():
-    return redirect("/.auth/logout?post_logout_redirect_uri=/login")
+    # Sign out of Azure, and delete Tango's own login cookie too.
+    response = redirect("/.auth/logout?post_logout_redirect_uri=/login")
+    response.delete_cookie(LOGIN_COOKIE)
+    return response
 
 
 def _safe_next(value):
+    """Only allow going back to a page on this site after signing in."""
     value = str(value or "/")
     return value if value.startswith("/") and not value.startswith("//") else "/"
 
 
 @bp.route("/api/me")
 def api_me():
+    """Who am I, and which decks do I have? Each page asks this first."""
     if not ACCOUNTS_ENABLED:
         return jsonify({"accounts": False})
     user = current_user()
@@ -674,9 +774,10 @@ def api_me():
 
 @bp.route("/api/health/accounts")
 def api_health_accounts():
+    """Setup check: are accounts on, and can Tango reach its storage?"""
     report = {"accounts": ACCOUNTS_ENABLED, "owner_set": bool(OWNER_EMAIL), "signup_mode": SIGNUP_MODE,
               "allowed_emails": len(ALLOWED_EMAILS),
-              "sign_in": os.getenv("WEBSITE_AUTH_ENABLED", "").lower() == "true"}
+              "sign_in": _azure_sign_in_on()}
     try:
         report["storage"] = store().check()
         report["storage_ok"] = True
@@ -689,7 +790,7 @@ def api_health_accounts():
 @bp.route("/api/health/whoami")
 def api_health_whoami():
     """Setup check: what sign-in tells Tango about you (claim names, not their values)."""
-    if os.getenv("WEBSITE_AUTH_ENABLED", "").lower() != "true":
+    if not _azure_sign_in_on():
         return jsonify({"sign_in": False})
     claims = _decode_principal(request.headers.get("X-MS-CLIENT-PRINCIPAL", ""))
     user = current_user()
@@ -968,6 +1069,9 @@ def api_move_deck_word(user, deck_id, word_id):
     return jsonify({"entry": entry, "to": _deck_out(target)})
 
 
+# Progress (study log, settings, mascot) is one JSON file per person. The "etag" is
+# its version: a save only goes through if nobody saved a newer one in between.
+
 @bp.route("/api/progress", methods=["GET"])
 @login_required
 def api_get_progress(user):
@@ -997,6 +1101,7 @@ def api_put_progress(user):
 @bp.route("/api/account", methods=["DELETE"])
 @login_required
 def api_delete_account(user):
+    """Delete everything this person has. They must type 削除 (or DELETE) to confirm."""
     data = request.get_json(silent=True) or {}
     if data.get("confirm") not in ("削除", "DELETE"):
         return jsonify({"error": t("settings.confirmWrong")}), 400
@@ -1008,11 +1113,14 @@ def api_delete_account(user):
 
 
 def init_app(app, legacy_reader):
+    """Called once by app.py: add these routes, the sign-in check and the login cookie."""
     global _legacy_reader
     _legacy_reader = legacy_reader
     app.register_blueprint(bp)
     app.before_request(gate)
+    app.after_request(remember_login)
 
+    # Every page template can use accounts_enabled and given_name (for the splash greeting).
     @app.context_processor
     def accounts_context():
         given_name = ""

@@ -1,3 +1,5 @@
+"""By hand: zip this folder into ../app.zip for a manual upload. Not part of the app
+(GitHub Actions deploys without it)."""
 import os
 import zipfile
 

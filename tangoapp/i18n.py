@@ -5,7 +5,6 @@ window.t("key"), and both read the same files. Any language other than Japanese 
 AI hints and explanations are not interface text: they stay in Japanese for everyone.
 """
 import json
-import re
 from pathlib import Path
 
 from flask import g, has_request_context, request
@@ -17,6 +16,7 @@ STRINGS = {lang: json.loads((_DIR / f"{lang}.json").read_text(encoding="utf-8"))
 
 
 def current_lang():
+    """ "ja" or "en", from the browser's language list."""
     if not has_request_context():
         return FALLBACK
     if "tango_lang" not in g:
@@ -25,18 +25,24 @@ def current_lang():
 
 
 def t(key, lang=None, **values):
+    """The text for this key in the current language, e.g. t("deck.max", n=50).
+
+    "1 word|{n} words": the part before | is used when n is 1, the part after otherwise.
+    {n}, {word} and so on are replaced by the values given."""
     lang = lang or current_lang()
     text = STRINGS.get(lang, {}).get(key)
-    if text is None:
+    if text is None:  # missing in this language: use English, or the key itself
         text = STRINGS[FALLBACK].get(key, key)
     if "|" in text and "n" in values:
-        text = text.split("|")[0 if str(values["n"]) == "1" else 1]
-    if values:
-        text = re.sub(r"\{(\w+)\}", lambda m: str(values.get(m.group(1), m.group(0))), text)
+        one, many = text.split("|", 1)
+        text = one if str(values["n"]) == "1" else many
+    for name, value in values.items():
+        text = text.replace("{" + name + "}", str(value))
     return text
 
 
 def init_app(app):
+    """Let every page use t(), and give the page's scripts the same strings."""
     app.jinja_env.globals["t"] = t
 
     @app.context_processor
@@ -44,6 +50,7 @@ def init_app(app):
         lang = current_lang()
         return {"lang": lang, "i18n_strings": STRINGS[lang]}
 
+    # Tell caches that a page differs by language.
     @app.after_request
     def vary_on_language(response):
         if response.mimetype == "text/html":

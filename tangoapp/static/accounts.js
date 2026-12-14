@@ -32,10 +32,12 @@
     const rawSetItem = Storage.prototype.setItem;
     const rawRemoveItem = Storage.prototype.removeItem;
 
+    // The account details saved on this phone last time (so pages can start before the server answers).
     function readCache() {
         try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (error) { return null; }
     }
 
+    // Ask the server who is signed in. Not signed in: go to the login page.
     async function loadMe() {
         try {
             const response = await fetch("/api/me", { cache: "no-store", credentials: "same-origin" });
@@ -69,6 +71,7 @@
         return key === LOG_KEY || SIMPLE_KEYS.includes(key) || String(key).startsWith(BAG_PREFIX);
     }
 
+    // Which saved keys (localStorage) are synced: the fixed list plus every per-deck key.
     function trackedKeys() {
         const keys = new Set(SIMPLE_KEYS);
         for (let i = 0; i < localStorage.length; i++) {
@@ -78,6 +81,7 @@
         return keys;
     }
 
+    // This phone's copy of everything that is synced.
     function readLocal() {
         const keys = {};
         trackedKeys().forEach(key => {
@@ -89,6 +93,7 @@
         return { keys, log };
     }
 
+    // The last copy that this phone and the server agreed on (to see what changed since).
     function readBase() {
         try { return JSON.parse(localStorage.getItem(BASE_KEY) || "null"); } catch (error) { return null; }
     }
@@ -102,6 +107,7 @@
         return out;
     }
 
+    // Combine two study logs into one, keeping every answer from both phones once.
     function mergeLogs(a, b) {
         if (!a) return b || null;
         if (!b) return a;
@@ -139,6 +145,7 @@
         return { keys, log: mergeLogs(server.log, local.log) };
     }
 
+    // Save what came from the server onto this phone. Returns true if anything changed.
     function applyLocal(data) {
         let changed = false;
         const current = readLocal();
@@ -155,6 +162,7 @@
         return changed;
     }
 
+    // Sync now: send this phone's changes, get the other phones' changes, merge them.
     async function syncNow({ keepalive = false } = {}) {
         if (!state.me || !state.me.allowed) return;
         if (state.syncing) { state.pending = true; return; }
@@ -208,6 +216,7 @@
     }
 
     let timer = null;
+    // Sync a few seconds from now (many saves close together become one sync).
     function schedule(delay = 4000) {
         clearTimeout(timer);
         timer = setTimeout(() => syncNow(), delay);
@@ -225,6 +234,7 @@
         };
     }
 
+    // Start syncing: now, after each save, and when the app comes back to the screen.
     function startSync() {
         watchSaves(() => schedule());
         syncNow();
@@ -235,6 +245,7 @@
         window.addEventListener("online", () => schedule(500));
     }
 
+    // Tell everything that listens (onChange) that the account state changed.
     function notify() { listeners.forEach(fn => { try { fn(state); } catch (error) {} }); }
 
     // ----- Shared UI -----
@@ -242,12 +253,14 @@
         return String(text ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     }
 
+    // Put a pop-up on screen with a dark backdrop; tapping outside or Esc closes it.
     function overlay(element, { onClose } = {}) {
         const backdrop = document.createElement("div");
         backdrop.className = "tg-backdrop";
         document.body.append(backdrop, element);
         const previousFocus = document.activeElement;
         requestAnimationFrame(() => { backdrop.classList.add("is-open"); element.classList.add("is-open"); });
+        // Close the pop-up.
         function close() {
             backdrop.remove();
             element.remove();
@@ -255,6 +268,7 @@
             if (previousFocus && previousFocus.focus) previousFocus.focus({ preventScroll: true });
             if (onClose) onClose();
         }
+        // Esc key closes it.
         function onKey(event) { if (event.key === "Escape") close(); }
         backdrop.addEventListener("click", close);
         document.addEventListener("keydown", onKey);
@@ -265,6 +279,7 @@
         return close;
     }
 
+    // A sheet that slides up from the bottom (menus, edit forms).
     function sheet(html, { tall = false, label = "" } = {}) {
         const element = document.createElement("div");
         element.className = "tg-sheet" + (tall ? " is-tall" : "");
@@ -274,6 +289,7 @@
         return { element, close };
     }
 
+    // A dialog in the middle of the screen (questions and warnings).
     function dialog(html, { label = "" } = {}) {
         const element = document.createElement("div");
         element.className = "tg-dialog";
@@ -284,6 +300,7 @@
     }
 
     let toastTimer = null;
+    // A short message at the top of the screen, with an optional button such as 元に戻す.
     function toast(message, sub = "", action = null) {
         document.querySelectorAll(".tg-toast").forEach(el => el.remove());
         const element = document.createElement("div");
@@ -303,6 +320,7 @@
         toastTimer = setTimeout(() => { element.classList.remove("is-open"); setTimeout(() => element.remove(), 300); }, action ? 8000 : 4000);
     }
 
+    // Save text as a file on the phone (deck export).
     function download(filename, text) {
         const blob = new Blob([text], { type: "application/json" });
         const link = document.createElement("a");
@@ -313,6 +331,7 @@
         setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
     }
 
+    // "just now", "5 minutes ago"... for the sync status.
     function relativeTime(ms) {
         const seconds = Math.round((Date.now() - ms) / 1000);
         if (seconds < 60) return t("time.now");

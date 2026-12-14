@@ -16,9 +16,12 @@
     const ui = () => window.TangoAccount.ui;
     const esc = text => ui().escapeHtml(text);
 
+    // The decks of the signed-in account.
     function decks() { return A().decks(); }
+    // Find one deck by its ID.
     function deckById(id) { return decks().find(deck => deck.id === id); }
 
+    // Call the server and get its JSON answer. If it says no, throw an error with its message.
     async function api(path, options = {}) {
         const response = await fetch(path, Object.assign({ headers: { "Content-Type": "application/json" } }, options));
         let body = null;
@@ -32,6 +35,7 @@
         return body;
     }
 
+    // Get the deck list again from the server and redraw the deck cards.
     async function refreshDecks() {
         const list = await api("/api/decks", { method: "GET", headers: {} });
         A().setDecks(list);
@@ -71,12 +75,14 @@
         hooks.onChanged(null);
     }
 
+    // The four colour circles to pick a deck colour.
     function colorPicker(selected) {
         return `<div class="tg-colors" role="radiogroup" aria-label="${t("deck.color")}">${COLORS.map(color =>
             `<button type="button" class="tg-color" role="radio" aria-label="${color.label}" aria-checked="${color.id === selected}" data-color="${color.id}" style="background:${color.css}"></button>`
         ).join("")}</div>`;
     }
 
+    // Make the colour circles tappable (only one stays picked).
     function wireColors(root) {
         root.querySelectorAll(".tg-color").forEach(button => button.addEventListener("click", () => {
             root.querySelectorAll(".tg-color").forEach(b => b.setAttribute("aria-checked", String(b === button)));
@@ -122,6 +128,7 @@
         });
     }
 
+    // The 名前と色 sheet: rename a deck or change its colour.
     function openRename(deckId) {
         const deck = deckById(deckId);
         const { element, close } = ui().sheet(`
@@ -164,6 +171,7 @@
         }));
     }
 
+    // Make a new deck (optionally with words from a file), then show it.
     async function createDeck(name, color, words, close) {
         if (!name) { ui().toast(t("deck.needName")); return; }
         try {
@@ -200,6 +208,7 @@
         input.click();
     }
 
+    // Read a chosen file as JSON. If it isn't valid JSON, say which line is wrong.
     async function parseFile(file) {
         const text = await file.text();
         try {
@@ -211,29 +220,51 @@
                 const before = text.slice(0, Number(match[1]));
                 where = t("json.line", { n: before.split("\n").length });
             }
-            const box = ui().dialog(`<div class="tg-dialog-icon">⚠️</div><h2>${t("json.bad")}</h2><p>${where ? esc(t("json.badAt", { where })) : t("json.badFile")}<br>${t("json.nothingChanged")}</p><button type="button" class="tg-btn tg-btn-primary" data-close>${t("common.close")}</button>`);
-            box.element.querySelector("[data-close]").addEventListener("click", box.close);
+            const message = where ? esc(t("json.badAt", { where })) : t("json.badFile");
+            showWarning(t("json.bad"), `<p>${message}<br>${t("json.nothingChanged")}</p>`);
             return null;
         }
     }
 
-    function showProblems(body) {
-        const list = (body.problems || []).map(problem => `<li>${esc(problem)}</li>`).join("");
-        const more = body.more ? `<li>${t("json.more", { n: body.more })}</li>` : "";
-        const { element, close } = ui().dialog(`<div class="tg-dialog-icon">⚠️</div><h2>${t("json.problems")}</h2><p>${t("json.problemsSub")}</p><ul class="tg-problems">${list}${more}</ul><button type="button" class="tg-btn tg-btn-primary" data-close>${t("common.close")}</button>`);
+    // A ⚠️ dialog with a title, some HTML and a 閉じる button.
+    function showWarning(title, bodyHtml) {
+        const { element, close } = ui().dialog(`
+            <div class="tg-dialog-icon">⚠️</div>
+            <h2>${title}</h2>
+            ${bodyHtml}
+            <button type="button" class="tg-btn tg-btn-primary" data-close>${t("common.close")}</button>`);
         element.querySelector("[data-close]").addEventListener("click", close);
     }
 
+    // The server found problems in the file (missing fields, duplicates...): list them.
+    function showProblems(body) {
+        let list = (body.problems || []).map(problem => `<li>${esc(problem)}</li>`).join("");
+        if (body.more) list += `<li>${t("json.more", { n: body.more })}</li>`;
+        showWarning(t("json.problems"), `<p>${t("json.problemsSub")}</p><ul class="tg-problems">${list}</ul>`);
+    }
+
+    // What changed in one word: "<s>old</s> → <em>new</em>" for each field.
     function fieldsSummary(before, after) {
         const parts = [];
         ["reading", "meaning", "example", "translation"].forEach(field => {
-            if ((before[field] || "") !== (after[field] || "")) {
-                parts.push(before[field] ? `<s>${esc(before[field])}</s> → <em>${esc(after[field] || t("import.none"))}</em>` : `${t("import.added", { field: t("field." + field) })} <em>${esc(after[field])}</em>`);
+            if ((before[field] || "") === (after[field] || "")) return;
+            if (before[field]) {
+                parts.push(`<s>${esc(before[field])}</s> → <em>${esc(after[field] || t("import.none"))}</em>`);
+            } else {
+                parts.push(`${t("import.added", { field: t("field." + field) })} <em>${esc(after[field])}</em>`);
             }
         });
         return parts.join("<br>") || t("import.other");
     }
 
+    // One section of the import preview: a heading, then one row per word.
+    // Returns "" when there are no words, so empty sections don't show.
+    function importSection(heading, items, makeRow) {
+        if (!items.length) return "";
+        return `<p class="tg-import-sec">${heading}</p>` + items.map(makeRow).join("");
+    }
+
+    // Import a file into a deck: show what would change, then apply it if you agree.
     async function importIntoDeck(deckId, file) {
         const words = await parseFile(file);
         if (!words) return;
@@ -247,6 +278,18 @@
         }
         const deck = deckById(deckId);
         const total = preview.changed.length + preview.added.length;
+
+        // Changed words: what changes. New words: reading and meaning.
+        // Words only in Tango: a tick box to remove them as well.
+        const changedHtml = importSection(t("import.changed"), preview.changed, c =>
+            `<div class="tg-import-item"><b lang="ja">${esc(c.after.word)}</b><span>${fieldsSummary(c.before, c.after)}</span></div>`);
+        const addedHtml = importSection(t("import.addedSec"), preview.added, a =>
+            `<div class="tg-import-item"><b lang="ja">${esc(a.word)}</b><span>${esc(a.reading)} · ${esc(a.meaning)}</span></div>`);
+        const missingHtml = importSection(t("import.missingSec"), preview.missing, m =>
+            `<label class="tg-import-item"><input type="checkbox" data-remove="${esc(m.word)}"><b lang="ja">${esc(m.word)}</b><span>${esc(m.reading)} · ${esc(m.meaning)}</span></label>`);
+        const nothingHtml = !total && !preview.missing.length
+            ? `<p class="tg-sheet-sub" style="margin-top:16px">${t("import.noChanges")}</p>` : "";
+
         const { element, close } = ui().sheet(`
             <h2>${t("import.title")}</h2>
             <p class="tg-sheet-sub">${esc(file.name)} → ${esc(deck.name)}</p>
@@ -257,10 +300,10 @@
                 <span class="tg-pill">${t("import.nSame", { n: preview.unchanged })}</span>
             </div>
             <div class="tg-import-body">
-                ${preview.changed.length ? `<p class="tg-import-sec">${t("import.changed")}</p>${preview.changed.map(c => `<div class="tg-import-item"><b lang="ja">${esc(c.after.word)}</b><span>${fieldsSummary(c.before, c.after)}</span></div>`).join("")}` : ""}
-                ${preview.added.length ? `<p class="tg-import-sec">${t("import.addedSec")}</p>${preview.added.map(a => `<div class="tg-import-item"><b lang="ja">${esc(a.word)}</b><span>${esc(a.reading)} · ${esc(a.meaning)}</span></div>`).join("")}` : ""}
-                ${preview.missing.length ? `<p class="tg-import-sec">${t("import.missingSec")}</p>${preview.missing.map(m => `<label class="tg-import-item"><input type="checkbox" data-remove="${esc(m.word)}"><b lang="ja">${esc(m.word)}</b><span>${esc(m.reading)} · ${esc(m.meaning)}</span></label>`).join("")}` : ""}
-                ${!total && !preview.missing.length ? `<p class="tg-sheet-sub" style="margin-top:16px">${t("import.noChanges")}</p>` : ""}
+                ${changedHtml}
+                ${addedHtml}
+                ${missingHtml}
+                ${nothingHtml}
             </div>
             <div class="tg-import-foot">
                 <p>${t("import.undoNote")}</p>
@@ -291,6 +334,7 @@
         });
     }
 
+    // 元に戻す after an import: put the deck back as it was.
     async function undoImport(deckId) {
         try {
             const result = await api(`/api/decks/${encodeURIComponent(deckId)}/import/undo`, { method: "POST", body: "{}" });

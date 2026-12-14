@@ -245,6 +245,7 @@
     example: document.getElementById('entry-example'),
     translation: document.getElementById('entry-translation')
   };
+  // Show a message under a button (type "error" or "success" changes its colour).
   function setStatus(element, message = '', type = '') {
     element.textContent = message;
     element.className = 'status' + (type ? ` ${type}` : '');
@@ -262,6 +263,7 @@
       return null;
     }
   }
+  // The message shown when the word is already in one of your decks.
   function existingWordMessage(entry) {
     // The server names the deck the word is in (My vocabulary, Common, School, 駅名).
     if (entry.message) return entry.message;
@@ -279,6 +281,7 @@
     setStatus(statusElement);
     return false;
   }
+  // Read the server's JSON answer, or throw an error with its message.
   async function readResponse(response) {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
@@ -297,6 +300,7 @@
     response_received: t('ai.stage.response'),
     completed: t('add.stageDone')
   };
+  // Draw the AI progress steps (which step is running, or where it failed).
   function renderAiProgress(title, currentStage, elapsed, failed = false, failedAtStage = null) {
     aiProgress.classList.remove('hidden');
     aiProgress.classList.toggle('is-failed', Boolean(failed));
@@ -321,6 +325,7 @@
     // Deck-colour dots replace the elapsed-time counter while the AI works.
     aiProgressDots.classList.toggle('hidden', failed || currentStage === 'completed');
   }
+  // Start an AI job on the server, then check on it every second until it is done.
   async function runTrackedAiJob(endpoint, payload, title) {
     aiProgress.classList.remove('hidden');
     const clientStartedAt = Date.now();
@@ -363,6 +368,7 @@
       throw error;
     }
   }
+  // Show the AI's other word ideas as buttons; tapping one fills in the card.
   function renderSuggestionResults(inputWord, alternatives) {
     suggestSection.classList.remove('hidden');
     suggestResults.replaceChildren();
@@ -397,6 +403,7 @@
     });
     suggestSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
+  // Ask Jisho for the word's reading, which is more reliable than the AI's.
   async function preferJishoReading(entry) {
     try {
       setStatus(generateStatus, t("add.jishoChecking"));
@@ -419,6 +426,7 @@
       return t("add.readingJishoFailed");
     }
   }
+  // Ask the AI for other words when the typed one can't be made into a card.
   async function requestAlternativeSuggestions(inputWord, reason) {
     suggestSection.classList.remove('hidden');
     suggestResults.replaceChildren();
@@ -492,6 +500,7 @@
       generateButton.disabled = false;
     }
   });
+  // After a Jisho prefill: ask the AI for an example sentence for the word.
   async function tryGenerateJishoExample(result) {
     const word = fields.word.value.trim() || wordInput.value.trim();
     const reading = fields.reading.value.trim() || result.reading || '';
@@ -718,6 +727,7 @@
     setStatus(saveStatus);
     setStatus(generateStatus);
   });
+  // Coming from 辞書: fill in the card with the word picked there.
   function applyJishoPrefill() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('source') !== 'jisho') return;
@@ -758,6 +768,7 @@
     next.textContent = queue.length ? t('add.nextQueued', { n: queue.length }) : t('add.backToReading');
     next.onclick = () => { TangoNav.go(queue.length ? '/add-vocabulary?source=reading' : '/reading'); };
   }
+  // Coming from 読む: fill in the first word picked while reading.
   function applyReadingPrefill() {
     if (new URLSearchParams(location.search).get('source') !== 'reading') return;
     let queue;

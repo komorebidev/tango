@@ -9,6 +9,13 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-14 · Stay signed in for 90 days; simpler, commented code
+- **Idea:** the Home Screen app asked for the email code every few hours (sign-in has no client secret), and the owner doesn't want to maintain one. The owner also wants the code readable by a beginner programmer.
+- **Asked for:** Tango keeps you signed in itself; review the whole codebase for simple, human-maintainable code with a one-line comment on every important block; simple code is the standard from now on.
+- **Changed:** Tango now sets its own signed login cookie (90 days, renewed on every visit) whenever Azure recognises you, and accepts it when Azure has forgotten you; the signing key is made automatically in Blob storage, so nothing needs renewing; ログアウト removes it. `app.py` is regrouped into numbered sections with one jobs system for all AI work (three copies before); unused endpoints `/api/vocabulary/generate`, `/api/vocabulary/suggest` and `/api/stats` removed; `i18n.py` and the 読解 page rewritten in plain code; repeated code merged; a one-line comment above every function. No change in how the app looks or works. New "Simple code first" rule in `CLAUDE.md`; new tests `apptest.py` and `logincookietest.py`.
+
+---
+
 ## 2026-12-13 · Swipe the answer card away while it counts down
 - **Idea:** after a miss the answer card counts down and fades; the owner wanted to dismiss it when they feel like it.
 - **Asked for:** swipe the card away without waiting (card mode).

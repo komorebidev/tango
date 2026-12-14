@@ -9,6 +9,7 @@
 
 * Accounts sign-in currently runs **without a client secret** (ID-token / implicit flow): nothing expires, but it is not Microsoft's recommended setup
 * To switch to the recommended code flow, see "Future work: client secret" in ACCOUNTS-SETUP.md (`setup-accounts.ps1 -UseClientSecret`)
+* Staying signed in no longer depends on it: Tango keeps its own 90-day login cookie (key in Blob `app/login-cookie-key.txt`, made automatically). See "Staying signed in for 90 days" in ACCOUNTS-SETUP.md
 
 ### Secrets live in Key Vault
 
