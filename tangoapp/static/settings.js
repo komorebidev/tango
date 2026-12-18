@@ -2,7 +2,7 @@
 (function () {
     "use strict";
     const KEY = "tango-settings-v1";
-    const DEFAULTS = { sound: true, volume: 0.6, goal: 20, seasonal: true, missedSeconds: 4 };
+    const DEFAULTS = { sound: true, volume: 0.6, goal: 20, seasonal: true, missedSeconds: 4, newPerDay: 10 };
 
     // All settings: what was saved on this phone, with defaults for the rest.
     function read() {

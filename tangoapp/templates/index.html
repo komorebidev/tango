@@ -1303,6 +1303,24 @@
         .random-start-icon { width: auto !important; height: auto !important; background: none !important; }
         .random-start-text strong { font-size: 14px !important; color: var(--sakura-ink); }
 
+        /* 今日の分 / 自由に練習 tabs: each part of the setup screen belongs to one tab or both. */
+        .level-picker.is-today .free-only,
+        .level-picker:not(.is-today) .today-only { display: none !important; }
+        .setup-tabs { display: flex; background: var(--surface-sunken); border-radius: var(--radius-pill); padding: 4px; margin: var(--space-1) 0 var(--space-3); }
+        .setup-tabs.hidden { display: none; }
+        .setup-tabs button { flex: 1; min-height: 40px; border: 0; background: none; border-radius: var(--radius-pill); color: var(--ink-muted); font-size: 15px; font-weight: 700; }
+        .setup-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 26, 28, .14); }
+        .today-box { background: var(--surface-sunken); border-radius: var(--radius-lg); padding: var(--space-4); margin-bottom: var(--space-4); }
+        .today-title { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--ink); }
+        .today-sub { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+        .today-nums { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
+        .today-nums.hidden { display: none; }
+        .today-num { flex: 1; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); }
+        .today-num strong { font-size: 26px; line-height: 30px; font-weight: 700; color: var(--ink); }
+        .today-num span { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+        .today-num em { font-style: normal; font-size: 12px; line-height: 16px; color: var(--sakura-ink); }
+        .start-session:disabled { opacity: .45; }
+
         .mode-reveal {
             position: fixed;
             inset: 0;
@@ -1636,6 +1654,8 @@
             .tg-deck-pct { order: 3; flex-shrink: 0; padding-top: 0; font-size: 14px; opacity: .75; }
             .tg-deck-pct::before { content: "· "; }
             .tg-deck-pct:empty { display: none; }
+            /* 「今日 34枚」: a white badge while today's cards are waiting */
+            .tg-deck-foot .tg-chip.is-today { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; opacity: 1; }
             .tg-deck-arrow { display: none !important; }
             .tg-deck-stack > .tg-deck + .tg-deck { margin-top: calc(-1 * var(--tuck)); }
             .tg-deck-stack.is-tight .tg-deck { --tuck: 16px; padding-top: 8px; padding-bottom: 8px; }
@@ -1689,6 +1709,25 @@
             }
             .level-options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
             .level-button { min-height: 64px; padding: var(--space-2) 4px; }
+            @media (max-height: 800px) {
+                /* Shorter phones: slimmer tabs; with the train-line picker, drop the small description lines. */
+                .setup-tabs { margin-bottom: var(--space-2); }
+                .setup-tabs button { min-height: 34px; }
+                .level-picker.has-lines .mode-text span,
+                .level-picker.has-lines .level-button span { display: none; }
+                .level-picker.has-lines .mode-option { min-height: 42px !important; }
+                .level-picker.has-lines .level-button { min-height: 44px !important; }
+                .level-picker.has-lines .line-chip { min-height: 54px; }
+                .level-picker.has-lines .line-styles { margin-top: var(--space-2); gap: 6px; }
+                .level-picker.has-lines .line-style { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+                .level-picker.has-lines .line-style[aria-checked="true"] { padding-top: 5px; padding-bottom: 5px; }
+                .level-picker.has-lines .line-start { margin-top: var(--space-3); }
+            }
+            @media (max-height: 700px) {
+                /* Small phones (iPhone SE) with the train-line picker: the tabs already say what this screen is. */
+                .level-picker.has-lines h2 { display: none; }
+                .level-picker.has-lines .line-chip { min-height: 48px; gap: 2px; }
+            }
             .level-button strong { font-size: 12px; line-height: 16px; white-space: nowrap; letter-spacing: -0.02em; }
             .level-button span { font-size: 13px; }
             .level-note { display: none; }
@@ -2088,7 +2127,21 @@
             <p class="active-deck-label" id="active-deck-label"></p>
             <h2 id="level-heading">{{ t("setup.heading") }}</h2>
 
-            <div class="line-picker hidden" id="line-picker">
+            <!-- Two kinds of practice: 今日の分 (spaced repetition, the main one) and 自由に練習 (pick a word count). -->
+            <div class="setup-tabs" id="setup-tabs" role="tablist" aria-label="{{ t("setup.tabs") }}">
+                <button type="button" role="tab" data-tab="today">{{ t("setup.tabToday") }}</button>
+                <button type="button" role="tab" data-tab="free">{{ t("setup.tabFree") }}</button>
+            </div>
+            <div class="today-box today-only" id="today-box">
+                <p class="today-title" id="today-title">{{ t("today.title") }}</p>
+                <p class="today-sub" id="today-sub">{{ t("today.sub") }}</p>
+                <div class="today-nums">
+                    <div class="today-num"><strong id="today-due">0</strong><span>{{ t("today.review") }}</span></div>
+                    <div class="today-num"><strong id="today-new">0</strong><span>{{ t("today.new") }}</span><em id="today-kanji"></em></div>
+                </div>
+            </div>
+
+            <div class="line-picker free-only hidden" id="line-picker">
                 <h3 class="level-subheading step-heading">{{ t("setup.line") }} <span>{{ t("setup.lineOptional") }}</span></h3>
                 <div class="line-grid" id="line-grid" role="radiogroup" aria-label="{{ t("setup.line") }}"></div>
                 <div class="line-styles hidden" id="line-styles" role="radiogroup" aria-label="{{ t("setup.lineStyle") }}">
@@ -2114,11 +2167,11 @@
                 </button>
             </div>
 
-            <button type="button" class="tg-btn tg-btn-primary line-start hidden" id="line-start">{{ t("setup.start") }}</button>
+            <button type="button" class="tg-btn tg-btn-primary line-start free-only hidden" id="line-start">{{ t("setup.start") }}</button>
 
-            <h3 class="level-subheading step-heading" id="level-subheading">{{ t("setup.count") }}</h3>
+            <h3 class="level-subheading step-heading free-only" id="level-subheading">{{ t("setup.count") }}</h3>
 
-            <div class="level-options" role="radiogroup" aria-labelledby="level-subheading">
+            <div class="level-options free-only" role="radiogroup" aria-labelledby="level-subheading">
                 <button type="button" class="level-button" role="radio" aria-checked="false" data-size="10">
                     <strong>{{ t("setup.nWords", n=10) }}</strong>
                     <span>{{ t("level.light") }}</span>
@@ -2139,12 +2192,12 @@
 
             <button type="button" class="tg-btn tg-btn-primary start-session" id="start-session">{{ t("setup.start") }}</button>
 
-            <button type="button" class="random-start" id="random-start" aria-label="{{ t("setup.randomA11y") }}">
+            <button type="button" class="random-start free-only" id="random-start" aria-label="{{ t("setup.randomA11y") }}">
                 <span class="random-start-icon" aria-hidden="true"><svg class="tg-icon"><use href="#i-shuffle"/></svg></span>
                 <span class="random-start-text"><strong>{{ t("setup.random") }}</strong></span>
             </button>
 
-            <p class="level-note">{{ t("setup.note") }}</p>
+            <p class="level-note free-only">{{ t("setup.note") }}</p>
         </section>
 
         <section id="study-section">
@@ -2179,6 +2232,7 @@
                             <svg class="tg-icon" aria-hidden="true"><use href="#i-speaker"/></svg>
                         </button>
                         <span class="repeat-badge hidden" id="repeat-badge">↻ {{ t("card.repeat") }}</span>
+                        <span class="repeat-badge hidden" id="new-badge">✦ {{ t("card.new") }}</span>
                         <span class="sr-only" id="card-label" aria-live="polite"></span>
                         <div class="line-badges hidden" id="line-badges"></div>
                         <div class="word" id="word" lang="ja"></div>
@@ -3034,12 +3088,21 @@
         let selectedMode = "reading";
         try { selectedMode = localStorage.getItem(MODE_KEY) || "reading"; } catch (e) {}
         if (!MODES[selectedMode]) selectedMode = "reading";   // old "random" setting → 読み
+        // 今日の分 remembers its own mode, and starts with カード.
+        const TODAY_MODE_KEY = "tango-today-mode-v1";
+        let todayMode = "flip";
+        try { todayMode = localStorage.getItem(TODAY_MODE_KEY) || "flip"; } catch (e) {}
+        if (!MODES[todayMode]) todayMode = "flip";
+        var setupTab = "today";   // which tab of どう練習する？ is open: "today" (今日の分) or "free" (自由に練習)
+        var todaySession = false; // true while a 今日の分 lesson is running
+        var sessionUsesBag = true; // false for lessons with a fixed list (今日の分, lines): they don't move the shuffle bag
         let sessionMode = "reading";   // the mode this session uses (random resolves to one)
         let cardMode = "reading";      // the current card (falls back to 読み if the card can't do the mode)
         let sessionStartedAt = 0;
         let repeatCounts = new Map();  // short-term repetition: how often each word was re-queued
         const promptSub = document.getElementById("prompt-sub");
         const repeatBadge = document.getElementById("repeat-badge");
+        const newBadge = document.getElementById("new-badge");
         const choiceArea = document.getElementById("choice-area");
         const choiceGrid = document.getElementById("choice-grid");
         const choiceStatus = document.getElementById("choice-status");
@@ -3048,16 +3111,22 @@
         var levelChoiceReady = false;   // set once the start button is wired up below
         // Mark the picked study mode in the mode list.
         function renderModeOptions() {
+            const picked = setupTab === "today" ? todayMode : selectedMode;
             document.querySelectorAll(".mode-option").forEach(option => {
-                option.setAttribute("aria-checked", String(option.dataset.mode === selectedMode));
+                option.setAttribute("aria-checked", String(option.dataset.mode === picked));
             });
             if (levelChoiceReady) renderLevelChoice();
         }
 
         document.querySelectorAll(".mode-option").forEach(option => {
             option.addEventListener("click", () => {
-                selectedMode = option.dataset.mode;
-                try { localStorage.setItem(MODE_KEY, selectedMode); } catch (e) {}
+                if (setupTab === "today") {
+                    todayMode = option.dataset.mode;
+                    try { localStorage.setItem(TODAY_MODE_KEY, todayMode); } catch (e) {}
+                } else {
+                    selectedMode = option.dataset.mode;
+                    try { localStorage.setItem(MODE_KEY, selectedMode); } catch (e) {}
+                }
                 renderModeOptions();
             });
         });
@@ -3193,6 +3262,7 @@
             const isStations = isLineDeck(activeDeckId) && Boolean(window.TangoLines)
                 && originalDeck.some(item => TangoLines.stopsFor(item.word).length > 0);
             picker.classList.toggle("hidden", !isStations);
+            levelSection.classList.toggle("has-lines", isStations);   // the line picker takes room: other parts get slimmer
             if (!isStations) {
                 selectedLine = null;
                 applyLineChoice();
@@ -3552,14 +3622,22 @@
                 const percentElement = card.querySelector('[data-role="percent"]');
                 const countElement = card.querySelector('[data-role="count"]');
 
-                countElement.textContent = total ? t("count.words", { n: total }) : (ACCOUNTS ? t("count.words", { n: 0 }) : t("count.notStudied"));
-
-                if (saved && saved.total) {
-                    const percent = Math.min(100, Math.round((saved.done / saved.total) * 100));
-                    percentElement.textContent = `${percent}%`;
-                    percentElement.title = t("deck.pctTitle");
-                } else {
+                // 今日の分: a 「今日 34枚」 badge while cards are waiting, then the word count and ✓.
+                // The open deck's words are loaded, so count it exactly; other decks from their word count.
+                let todayCount = 0;
+                if (window.TangoLog && isActive && originalDeck.length) {
+                    const pile = TangoLog.todaysCards(deckId, originalDeck, newPerDay());
+                    todayCount = pile.due.length + pile.fresh.length;
+                } else if (window.TangoLog && total) {
+                    todayCount = TangoLog.todayCount(deckId, total, newPerDay());
+                }
+                countElement.classList.toggle("is-today", todayCount > 0);
+                if (todayCount > 0) {
+                    countElement.textContent = t("deck.today", { n: todayCount });
                     percentElement.textContent = "";
+                } else {
+                    countElement.textContent = total ? t("count.words", { n: total }) : (ACCOUNTS ? t("count.words", { n: 0 }) : t("count.notStudied"));
+                    percentElement.textContent = total ? "✓" : "";
                 }
                 card.setAttribute("aria-label", t("deck.open", { deck: deckNames[deckId] || deckId }) + (total ? ` (${t("count.words", { n: total })})` : ""));
             });
@@ -3772,6 +3850,7 @@
             deckChipName.textContent = (deckNames[chipDeck] || "") + modeSuffix;
             deckChipDot.style.background = deckColors[chipDeck] || "var(--sakura)";
             repeatBadge.classList.toggle("hidden", !item.__repeat);
+            newBadge.classList.toggle("hidden", !item.__new || Boolean(item.__repeat));
             hideAnswer();
             renderPrompt(item);
             resetExampleHintForNewCard();
@@ -4583,11 +4662,13 @@
 
             // Advance the vocabulary cycle only after this session and its missed-word review finish.
             // If the page is closed before completion, this batch will be offered again.
-            nextBagIndex = Math.min(
-                sessionStartIndex + selectedSessionSize,
-                shuffleBag.length
-            );
-            saveShuffleProgress();
+            if (sessionUsesBag) {
+                nextBagIndex = Math.min(
+                    sessionStartIndex + selectedSessionSize,
+                    shuffleBag.length
+                );
+                saveShuffleProgress();
+            }
 
             studySection.classList.add("hidden");
             summarySection.classList.remove("hidden");
@@ -4629,6 +4710,7 @@
             }
             renderSummaryMissed();
             updateHomeStats();
+            renderDeckCards();
 
             // Count this completed session once. Optional review-again rounds
             // remain part of the same session and must not increment again.
@@ -4674,6 +4756,12 @@
         // Start another lesson with the same settings.
         function repeatSameLevel() {
             if (!sessionFinished || !sessionDeck.length) return;
+            if (todaySession) {
+                renderToday();
+                if (todayPile.due.length + todayPile.fresh.length) startTodaySession();
+                else showLevels();
+                return;
+            }
             if (lastLineSession) {
                 startLineSession(lastLineSession);
                 return;
@@ -4729,6 +4817,7 @@
             if (deckStale) { originalDeck = []; deckStale = false; }
             setSessionChrome(false);
             updateHomeStats();
+            renderDeckCards();   // today's card counts may have changed
             renderHomeMascot();
             document.getElementById("season-decor").classList.toggle("hidden", !document.getElementById("season-decor").childElementCount);
             summarySection.classList.add("hidden");
@@ -4751,6 +4840,11 @@
             errorMessage.classList.add("hidden");
             deckSection.classList.add("hidden");
             levelSection.classList.remove("hidden");
+            const hasToday = activeDeckId !== "weak";
+            document.getElementById("setup-tabs").classList.toggle("hidden", !hasToday);
+            if (!hasToday) showSetupTab("free");
+            else if (!previous || previous === "home") showSetupTab("today");
+            else showSetupTab(setupTab);
             if (previous !== "levels") slideIn(levelSection, !previous || previous === "home" ? "push" : "back");
             resetTutorForNewCard();
             window.scrollTo({ top: 0 });
@@ -4773,8 +4867,10 @@
         }
 
         // Start a lesson with this many cards (and maybe a fixed list or mode).
-        function startSession(size, preset = null, forcedMode = null) {
+        function startSession(size, preset = null, forcedMode = null, isToday = false) {
             selectedLevelSize = size;
+            todaySession = isToday;
+            sessionUsesBag = !preset;
             if (!preset) lastLineSession = null;
             currentDeck = preset ? [...preset] : getNextSessionWords(size);
             sessionDeck = [...currentDeck];
@@ -4981,7 +5077,74 @@
             document.querySelectorAll(".level-button").forEach(button => {
                 button.setAttribute("aria-checked", String(Number(button.dataset.size) === pickedSize));
             });
+            if (setupTab === "today") {
+                // 今日の分: "カードで今日の分をはじめる（34枚）", or greyed out when today's cards are done.
+                const count = todayPile ? Math.min(TODAY_MAX, todayPile.due.length + todayPile.fresh.length) : 0;
+                startSessionButton.disabled = count === 0;
+                startSessionButton.innerHTML = count
+                    ? `${escapeTutorHtml(t("today.start", { mode: MODES[todayMode].label, n: count }))} <span aria-hidden="true">›</span>`
+                    : escapeTutorHtml(t("today.done"));
+                return;
+            }
+            startSessionButton.disabled = false;
             startSessionButton.innerHTML = `${escapeTutorHtml(t("setup.startWith", { mode: MODES[selectedMode] ? MODES[selectedMode].label : "", n: pickedSize }))} <span aria-hidden="true">›</span>`;
+        }
+
+        // ---------------------------------------------------------------- 今日の分 (spaced repetition)
+        // Which cards are due is worked out by study-log.js from your past answers.
+        const TODAY_MAX = 40;   // one 今日の分 lesson has at most this many cards; the rest wait for the next one
+        let todayPile = null;   // { due, fresh, kanji } for the open deck
+
+        // New words per day, from 設定.
+        function newPerDay() {
+            return (window.TangoSettings && Number(TangoSettings.get("newPerDay"))) || 10;
+        }
+
+        // Fill the 今日の分 box: how many cards to review and how many new ones today.
+        function renderToday() {
+            todayPile = window.TangoLog
+                ? TangoLog.todaysCards(activeDeckId, originalDeck, newPerDay())
+                : { due: [], fresh: [], kanji: [] };
+            const total = todayPile.due.length + todayPile.fresh.length;
+            document.getElementById("today-due").textContent = todayPile.due.length;
+            document.getElementById("today-new").textContent = todayPile.fresh.length;
+            document.getElementById("today-kanji").textContent = todayPile.kanji.length
+                ? t("today.groups", { kanji: todayPile.kanji.join("・") }) : "";
+            document.getElementById("today-title").textContent = total ? t("today.title") : t("today.done");
+            document.getElementById("today-sub").textContent = total ? t("today.sub") : t("today.doneSub");
+            document.querySelector(".today-nums").classList.toggle("hidden", total === 0);
+            renderLevelChoice();
+        }
+
+        // Open one tab of どう練習する？: "today" (今日の分) or "free" (自由に練習).
+        function showSetupTab(tab) {
+            setupTab = tab;
+            levelSection.classList.toggle("is-today", tab === "today");
+            document.querySelectorAll("#setup-tabs [data-tab]").forEach(button => {
+                button.setAttribute("aria-selected", String(button.dataset.tab === tab));
+            });
+            if (tab === "today") {
+                // The train-line choice belongs to 自由に練習: undo what it hides.
+                ["start-session", "mode-options", "mode-step"].forEach(id => document.getElementById(id).classList.remove("hidden"));
+                renderToday();
+            } else {
+                applyLineChoice();
+            }
+            renderModeOptions();
+        }
+        document.querySelectorAll("#setup-tabs [data-tab]").forEach(button => {
+            button.addEventListener("click", () => showSetupTab(button.dataset.tab));
+        });
+
+        // Start 今日の分: the due cards first (mixed), then the new ones (words sharing a kanji together).
+        function startTodaySession() {
+            if (!todayPile) renderToday();
+            const newCards = todayPile.fresh.map(item => ({ ...item, __new: true }));
+            const cards = [...todayPile.due, ...newCards].slice(0, TODAY_MAX);
+            if (!cards.length) return;
+            randomSession = null;
+            lastLineSession = null;
+            startSession(cards.length, cards, todayMode, true);
         }
         document.querySelectorAll(".level-button").forEach(button => {
             button.addEventListener("click", () => {
@@ -4991,6 +5154,10 @@
             });
         });
         startSessionButton.addEventListener("click", () => {
+            if (setupTab === "today") {
+                startTodaySession();
+                return;
+            }
             randomSession = null;
             startSession(pickedSize);
         });

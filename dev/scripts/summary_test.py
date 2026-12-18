@@ -9,7 +9,7 @@ with sync_playwright() as p:
         ctx.add_init_script("sessionStorage.setItem('tango-splash-seen','1'); localStorage.setItem('tango-mascot-v1','owl')")
         pg=ctx.new_page(); pg.goto("http://127.0.0.1:5055/"); pg.wait_for_timeout(1800)
         pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(500)
-        pg.tap(".mode-option[data-mode=flip]"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(600)
+        pg.tap("#setup-tabs [data-tab='free']"); pg.tap(".mode-option[data-mode=flip]"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(600)
         for i in range(60):
             if pg.is_visible("#summary-section"): break
             if pg.evaluate("currentRound")==1 and pg.evaluate("currentIndex") < 7 and not pg.evaluate("currentDeck[currentIndex] && currentDeck[currentIndex].__repeat"):

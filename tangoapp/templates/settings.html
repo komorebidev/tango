@@ -101,6 +101,12 @@
         }
         .account-delete { display: block; margin: var(--space-3) auto 0; padding: 8px 12px; border: 0; background: none; color: var(--miss-ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
         #missed-time { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        /* A setting with its name on the left and its choices on the right. */
+        .setting-row { display: flex; align-items: center; gap: var(--space-3); }
+        .setting-row + .card-sub + .setting-row, .setting-row + .setting-row { margin-top: var(--space-2); }
+        .setting-row .card-title { flex: none; width: 40%; }
+        .setting-row .segment { flex: 1; margin-top: 0 !important; }
+        .setting-row .segment button { min-height: 36px; padding: 0 2px; white-space: nowrap; }
         .segment button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 26, 28, .12); }
         .segment button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
         @media (max-width: 720px) {
@@ -176,16 +182,23 @@
             <p class="card-sub">{{ t("settings.silentNote") }}</p>
         </section>
 
+        <!-- Study settings in one card, one row each (name left, choices right), so 設定 fits on a phone. -->
         <section class="card" aria-labelledby="goal-title">
-            <p class="card-title" id="goal-title">{{ t("settings.goal") }}</p>
+            <div class="setting-row">
+                <p class="card-title" id="goal-title">{{ t("settings.goal") }}</p>
+                <div class="segment" role="radiogroup" aria-labelledby="goal-title" id="goal"></div>
+            </div>
             <p class="card-sub">{{ t("settings.goalSub") }}</p>
-            <div class="segment" role="radiogroup" aria-labelledby="goal-title" id="goal"></div>
-        </section>
-
-        <section class="card" aria-labelledby="missed-time-title">
-            <p class="card-title" id="missed-time-title">{{ t("settings.missedTime") }}</p>
+            <div class="setting-row">
+                <p class="card-title" id="new-per-day-title">{{ t("settings.newPerDay") }}</p>
+                <div class="segment" role="radiogroup" aria-labelledby="new-per-day-title" id="new-per-day"></div>
+            </div>
+            <p class="card-sub">{{ t("settings.newPerDaySub") }}</p>
+            <div class="setting-row">
+                <p class="card-title" id="missed-time-title">{{ t("settings.missedTime") }}</p>
+                <div class="segment" role="radiogroup" aria-labelledby="missed-time-title" id="missed-time"></div>
+            </div>
             <p class="card-sub">{{ t("settings.missedTimeSub") }}</p>
-            <div class="segment" role="radiogroup" aria-labelledby="missed-time-title" id="missed-time"></div>
         </section>
 
         <section class="card card-row" aria-labelledby="season-title">
@@ -316,6 +329,29 @@
                 button.setAttribute("aria-checked", String(Number(button.dataset.value) === current));
             });
         }
+
+        // 1日の新しい単語: how many never-seen words join 今日の分 each day.
+        const newPerDay = document.getElementById("new-per-day");
+        [5, 10, 20, 30].forEach(value => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.setAttribute("role", "radio");
+            button.dataset.value = value;
+            button.textContent = t("settings.nNew", { n: value });
+            button.addEventListener("click", () => {
+                TangoSettings.set("newPerDay", value);
+                renderNewPerDay();
+            });
+            newPerDay.appendChild(button);
+        });
+        // Mark the picked number of new words per day.
+        function renderNewPerDay() {
+            const current = Number(TangoSettings.get("newPerDay")) || 10;
+            newPerDay.querySelectorAll("button").forEach(button => {
+                button.setAttribute("aria-checked", String(Number(button.dataset.value) === current));
+            });
+        }
+        renderNewPerDay();
 
         const missedTime = document.getElementById("missed-time");
         [4, 6, 8].forEach(value => {

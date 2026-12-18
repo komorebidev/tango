@@ -17,9 +17,9 @@ def run(port,W,H,tag):
             out[name]=(fit,bad)
         pg.goto(f"http://127.0.0.1:{port}/"); pg.wait_for_timeout(2000)
         pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(800); check("levels")
-        pg.tap(".mode-option[data-mode='reading']"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(400); check("study")
+        pg.tap("#setup-tabs [data-tab='free']"); pg.tap(".mode-option[data-mode='reading']"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(400); check("study")
         pg.evaluate("showHome()"); pg.wait_for_timeout(400); pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(800)
-        pg.tap(".mode-option[data-mode='flip']"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(400)
+        pg.tap("#setup-tabs [data-tab='free']"); pg.tap(".mode-option[data-mode='flip']"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(400)
         for _ in range(40):
             if pg.evaluate("sessionFinished"): break
             pg.click("#remembered-button"); pg.wait_for_timeout(30)

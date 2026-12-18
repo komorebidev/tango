@@ -25,7 +25,7 @@ with sync_playwright() as p:
     def start(mode):
         pg.goto(BASE + "/"); pg.wait_for_timeout(1800)
         pg.tap(".tg-deck[data-deck='main']"); pg.wait_for_timeout(400)
-        pg.tap(f".mode-option[data-mode={mode}]"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(700)
+        pg.tap("#setup-tabs [data-tab='free']"); pg.tap(f".mode-option[data-mode={mode}]"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(700)
     def center():
         return pg.evaluate("(() => {const r = missedDialog.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]})()")
     for mode, miss in (("flip", None), ("reading", "#missed-button")):

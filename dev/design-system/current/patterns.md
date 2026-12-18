@@ -61,7 +61,13 @@ One line is picked at random. Long lines break at a natural point (shown here wi
 
 ## Study setup
 
-Numbered steps: **1** mode, **2** word count. The step numbers are 22px `brand-fill` circles with `on-brand-fill` numbers. The big primary 学習を始める stays disabled-looking until both steps are chosen. おまかせ (random mode and count) is a separate button at the bottom.
+Two tabs at the top in a `surface-sunken` pill: **今日の分** (the main one, always open first) and **自由に練習**. The picked tab is a `surface` pill with `ink` text; the other is `ink-muted`.
+
+**今日の分** (spaced repetition): a `surface-sunken` box (radius-lg) titled 今日の分 with two white number tiles, 復習 (cards due today) and 新しい単語 (new words, with a `sakura-ink` line such as 「世・向 でまとめて」 when new words share a kanji). Below it the mode step (カード is picked by default; 今日の分 remembers its own mode) and the big start button 「カードで今日の分をはじめる（34枚）」. When nothing is left the box says 今日の分はおわり and the button is greyed out.
+
+**自由に練習**: numbered steps, **1** mode, **2** word count. The step numbers are 22px `brand-fill` circles with `on-brand-fill` numbers. おまかせ (random mode and count) is a text button at the bottom. Train-line decks add the line picker here as step 1.
+
+Home's deck rows show a white `surface` pill 「今日 34枚」 (ink, 13px bold) while today's cards wait, then the word count and ✓. In a lesson, a never-seen card has a 「✦ 新しい」 tag, the same shape as 「↻ もう一度」.
 
 ## Deck ⋯ menu and sheets
 
@@ -98,7 +104,7 @@ Opened from a deck's ⋯ menu (単語を見る・編集 / View and edit words, t
 
 ## 設定 (settings)
 
-An account card (email, sync status, ログアウト), then cards of rows with segmented controls such as the missed-word time. アカウントを削除 is a `miss-ink` text link that opens a dialog, where you have to type 削除 before it continues. The whole page fits without scrolling. On short phones, card subtitles hide and the delete link moves into the header row.
+An account card (email, sync status, ログアウト), then cards of rows with segmented controls. The study settings share one card, one row each with the name on the left and the choices on the right: 1日の目標, 1日の新しい単語 (5/10/20/30), まちがえた単語の表示時間. アカウントを削除 is a `miss-ink` text link that opens a dialog, where you have to type 削除 before it continues. The whole page fits without scrolling. On short phones, card subtitles hide and the delete link moves into the header row.
 
 ## Login
 

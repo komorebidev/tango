@@ -38,6 +38,7 @@ Restart the server after editing templates (they are cached).
 | `spatest.py` | One-page app: tabs open in frames without reloading Home, back/edge swipe/history, ホーム fades like the other tabs, refresh after changes, haptics, pressed buttons (accounts server on 5071; `python dev/scripts/spatest.py http://127.0.0.1:5071 en-US` for English) |
 | `speedtest.py` | Tabs open from the phone's copy in under 0.6 s while the server takes 2.5 s per request, and swiping between tabs. Needs `python dev/scripts/serve_slow.py 5074 owner@example.com` (slow while `/tmp/tango-slow` exists; the test creates it) |
 | `navtest.py` | Straight-line navigation: back goes one step, Home from every step, no scrolling (JA/EN, 852 and 667) |
+| `srstest.py` | 今日の分 (spaced repetition): boxes and due dates from a seeded study log, kanji groups for new words, new words a day setting, the today tab and its start button, the 今日 N枚 badge on Home, ✦ 新しい tag. Needs `python dev/scripts/serve.py`. The other study tests tap the 自由に練習 tab first |
 | `navprev.py` | Renders the straight-line navigation options D/E/F on the setup, lesson and summary screens (`python dev/scripts/navprev.py 852`; uses the built-in Chromium) |
 
 The rest are one-off helpers from earlier changes (`patch_*.py`, `edit*.py` and similar edited files that are already in the repo), kept for the record.
@@ -48,7 +49,7 @@ The rest are one-off helpers from earlier changes (`patch_*.py`, `edit*.py` and 
 
 ## mockups/
 
-Screenshots of every option shown to the owner (e.g. `modeprev/` for changing mode after a lesson, `glass/`, `decks/`, `acct/`), plus before/after phone-size checks.
+Screenshots of every option shown to the owner (e.g. `srs/` for 今日の分 (options A/B/C, H1/H2, and `built-*` screenshots of what was built), `modeprev/` for changing mode after a lesson, `glass/`, `decks/`, `acct/`), plus before/after phone-size checks.
 
 ## i18n-builder/
 
@@ -58,7 +59,7 @@ How `tangoapp/i18n/en.json` and `ja.json` were first built: `strings.json` (key 
 
 Local copies of the Tango design system page and other canvases made in Claude (`ds`, `ds2`, `tds`, `tsc`, `canvas`, `loadcanvas`). The live design system is the "Tango design system" artifact in the owner's Claude account.
 
-**`current/`** is an exact backup of the live design system's own files (taken 2026-12-12, version `1797128425-126e`); see `current/BACKUP.md`. The other folders are older working copies.
+**`current/`** is an exact backup of the live design system's own files (taken 2026-12-18, version `1797588577-d27c`); see `current/BACKUP.md`. The other folders are older working copies.
 
 ## stations-builder/
 

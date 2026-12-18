@@ -87,7 +87,7 @@ with sync_playwright() as p:
     # A lesson, then 記録 shows it (the stats frame refreshes)
     before = frame("stats").evaluate("document.body.innerText")
     first_deck.click(position={"x": 60, "y": 30}); pg.wait_for_timeout(900)
-    pg.tap(".mode-option[data-mode=flip]"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(700)
+    pg.tap("#setup-tabs [data-tab='free']"); pg.tap(".mode-option[data-mode=flip]"); pg.tap(".level-button[data-size='10']"); pg.tap("#start-session"); pg.wait_for_timeout(700)
     check(pg.evaluate("getComputedStyle(document.querySelector('.tg-tabbar')).display") == "none", "tab bar hidden during a lesson")
     for i in range(120):
         if pg.is_visible("#summary-section"): break

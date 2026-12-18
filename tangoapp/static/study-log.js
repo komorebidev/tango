@@ -1,6 +1,6 @@
-// Tango study log: every answer and finished session, kept on this device only
-// (localStorage). Powers the summary, streaks, the stats page and 苦手 (struggling words).
-// Nothing is sent to the server. In a private/incognito tab it simply starts empty.
+// Tango study log: every answer and finished session, kept on this device (localStorage)
+// and, when signed in, synced to your account by accounts.js. Powers the summary, streaks,
+// the stats page, 苦手 (struggling words) and 今日の分 (spaced repetition).
 (function () {
     "use strict";
 
@@ -189,6 +189,132 @@
         return count;
     }
 
+    // ---------------------------------------------------------------- 今日の分 (spaced repetition)
+    // Every card sits in a box. Right answer: one box up. Wrong answer: back to box 1.
+    // The box says how many days the card waits before it comes back.
+    // Nothing is stored for this: it is worked out from the answers above each time.
+    const BOX_DAYS = [1, 3, 7, 14, 30, 90];   // box 1 → 1 day, box 2 → 3 days, … box 6 → 90 days
+    const KANJI = /[\u4E00-\u9FFF々]/g;        // one kanji character
+
+    // Midnight at the start of a timestamp's day, in the phone's own time zone.
+    function startOfDay(timestamp) {
+        const date = new Date(timestamp);
+        date.setHours(0, 0, 0, 0);
+        return date.getTime();
+    }
+
+    // Midnight a number of days later (setDate copes with month ends and summer time).
+    function addDays(dayStart, days) {
+        const date = new Date(dayStart);
+        date.setDate(date.getDate() + days);
+        return date.getTime();
+    }
+
+    // Where each card of a deck stands: Map word → { box, due, firstDay }.
+    // due = midnight of the day it comes back; firstDay = the day it was first answered.
+    // Only the first answer of each day counts, and the Home quiz doesn't count.
+    function cardSchedule(deck) {
+        const log = read();
+        const answers = [...log.answers].sort((a, b) => a[0] - b[0]);
+        const cards = new Map();
+        for (const [time, answerDeck, answerWord, ok, mode] of answers) {
+            if (mode === "quiz") continue;
+            const key = resolveKey(log, itemKey(answerDeck, answerWord));
+            if (!key || key.slice(0, key.indexOf("|")) !== deck) continue;
+            const word = key.slice(key.indexOf("|") + 1);
+            const day = startOfDay(time);
+            let card = cards.get(word);
+            if (!card) {
+                card = { box: 0, due: day, firstDay: day, lastDay: null };
+                cards.set(word, card);
+            }
+            if (card.lastDay === day) continue;   // this card already counted today
+            card.lastDay = day;
+            card.box = ok === 1 ? Math.min(card.box + 1, BOX_DAYS.length) : 1;
+            card.due = addDays(day, BOX_DAYS[card.box - 1]);
+        }
+        return cards;
+    }
+
+    // A shuffled copy of a list.
+    function shuffled(list) {
+        const copy = [...list];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // Put new words that share a kanji next to each other, biggest families first
+    // (食事, 食品, 食堂, then 手紙, 手当, …). Returns the words in that order.
+    function groupByKanji(words) {
+        // How many of the words use each kanji.
+        const count = {};
+        for (const item of words) {
+            for (const kanji of new Set(item.word.match(KANJI) || [])) count[kanji] = (count[kanji] || 0) + 1;
+        }
+        // Each word joins the family of its most shared kanji (or stays on its own).
+        const families = new Map();
+        for (const item of shuffled(words)) {
+            let family = item.word;
+            for (const kanji of item.word.match(KANJI) || []) {
+                if (count[kanji] >= 2 && (family === item.word || count[kanji] > count[family])) family = kanji;
+            }
+            if (!families.has(family)) families.set(family, []);
+            families.get(family).push(item);
+        }
+        const ordered = [...families.values()].sort((a, b) => b.length - a.length);
+        return ordered.flat();
+    }
+
+    // How many new cards (never answered before) were started today.
+    function newCardsToday(schedule) {
+        const today = startOfDay(Date.now());
+        let count = 0;
+        for (const card of schedule.values()) {
+            if (card.firstDay === today) count++;
+        }
+        return count;
+    }
+
+    // 今日の分 for one deck: cards due today, plus a few new ones (newPerDay a day, from 設定).
+    // words = the deck's cards. Returns { due: [cards], fresh: [cards], kanji: ["食", "手"] }.
+    function todaysCards(deck, words, newPerDay) {
+        const schedule = cardSchedule(deck);
+        const today = startOfDay(Date.now());
+        const due = [];
+        const unseen = [];
+        for (const item of words) {
+            if (!item || !item.word) continue;
+            const card = schedule.get(item.word);
+            if (!card) unseen.push(item);
+            else if (card.due <= today) due.push(item);
+        }
+        const newLeft = Math.max(0, newPerDay - newCardsToday(schedule));
+        const fresh = groupByKanji(unseen).slice(0, newLeft);
+        // The kanji that two or more of today's new words share (shown as 「食・手 でまとめて」).
+        const count = {};
+        for (const item of fresh) {
+            for (const kanji of new Set(item.word.match(KANJI) || [])) count[kanji] = (count[kanji] || 0) + 1;
+        }
+        const kanji = Object.keys(count).filter(k => count[k] >= 2).slice(0, 3);
+        return { due: shuffled(due), fresh, kanji };
+    }
+
+    // How many cards 今日の分 has for a deck, from its word count only (for Home's badge).
+    function todayCount(deck, wordCount, newPerDay) {
+        const schedule = cardSchedule(deck);
+        const today = startOfDay(Date.now());
+        let due = 0;
+        for (const card of schedule.values()) {
+            if (card.due <= today) due++;
+        }
+        const unseen = Math.max(0, wordCount - schedule.size);
+        const newLeft = Math.max(0, newPerDay - newCardsToday(schedule));
+        return due + Math.min(unseen, newLeft);
+    }
+
     // How many answers on each day: { "2026-12-14": 25, ... }.
     function dayCounts() {
         const counts = {};
@@ -269,6 +395,9 @@
         strugglingItems,
         strugglingWordSet,
         learnedCount,
+        cardSchedule,
+        todaysCards,
+        todayCount,
         dayCounts,
         dayKey,
         streak,

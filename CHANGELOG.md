@@ -9,6 +9,13 @@ Root `.md` and `.json` files don't trigger a deploy, so updating this file is fr
 
 ---
 
+## 2026-12-18 · 今日の分 (spaced repetition)
+- **Idea:** decks have grown too big to cycle through, and the owner asked whether SRS was possible now that the words live in a database.
+- **Asked for:** SRS as the main way to study (カード by default) with the other modes still available; option B (tabs) on どう練習する？ and H2 (badge) on Home, from the mockups in `dev/mockups/srs/`.
+- **Changed:** どう練習する？ now opens on a 今日の分 tab: today's review cards plus a few new words (grouped by a shared kanji), up to 40 cards, in カード or any mode. The old steps moved to a 自由に練習 tab. Each card's next day (1, 3, 7, 14, 30, 90) is worked out from the study log you already have, so nothing was added to cards. Home deck rows show a white 「今日 N枚」 badge, then ✓. New words show a ✦ 新しい tag. New setting 設定 → 1日の新しい単語 (5/10/20/30, default 10); to keep 設定 on one screen, the goal, new words and missed-time settings now share one card as rows (a small change from mockup S). Small phones: slimmer tabs and train-line steps. Fix: a train-line lesson no longer moves the deck's shuffle along. New test `srstest.py`; design system page and backup updated.
+
+---
+
 ## 2026-12-14 · Stay signed in for 90 days; simpler, commented code
 - **Idea:** the Home Screen app asked for the email code every few hours (sign-in has no client secret), and the owner doesn't want to maintain one. The owner also wants the code readable by a beginner programmer.
 - **Asked for:** Tango keeps you signed in itself; review the whole codebase for simple, human-maintainable code with a one-line comment on every important block; simple code is the standard from now on. Then: fix 検索 and 読解 reading the wrong word list, and delete the old pre-Azure folder.
