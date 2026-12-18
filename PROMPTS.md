@@ -118,3 +118,4 @@ Older history (before 2026-12-09, accounts work) is in `CHANGELOG.md`. The 2026-
 ## 2026-12-18
 
 - How do I add a way to pick the topic of cards to study? The words have English meanings, so can an AI call find the theme, or a local Python library? (planning) → tried a local library (WordNet) on the words in `db.json`: free but gives grammar-style groups, not study topics; recommended the AI labelling each card once from a fixed topic list, new cards labelled when made, plus a テーマ choice on どう練習する？; explained the steps and cost; nothing built, HANDOVER updated.
+- Suggest other solutions; I don't want to label the cards → suggested ways that store nothing on cards: the AI picks matching cards at lesson time from a typed topic, a plain meaning/kanji search filter, groups by shared kanji, word-type groups; recommended AI-at-lesson-time with the instant search as first step; nothing built, HANDOVER updated.

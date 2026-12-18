@@ -67,7 +67,7 @@ All are in `CLAUDE.md`. The ones that bit before:
 - **Free tier:** asked for, then cancelled. If it comes back: the command is in `bicep/README.md`; `serviceplan.bicep` still says B1, so the setup script switches back.
 - **Sign-in with a client secret** (future work in `bicep/ACCOUNTS-SETUP.md`). Owner doesn't want to maintain one; the 90-day login cookie covers the frequent sign-ins instead.
 - **Passkeys:** our own would be 1–2 days of work; parked.
-- **Pick the topic of cards (automatic categories inside a deck):** planned 2026-12-18, not built. Recommended: the AI labels each card once with 1–2 topics from a fixed list (stored on the card, new cards labelled in the same AI call that makes them), and a テーマ choice on どう練習する？. A local library (WordNet) was tried on db.json and gave grammar-style groups ("particle" → substance), not study topics. Mockups needed before building.
+- **Pick the topic of cards:** planning only (2026-12-18). The owner doesn't want topics labelled or stored on cards. Options given: (A) type a topic, the AI picks matching cards from the deck's meanings at lesson time, nothing saved; (B) a plain search filter on meaning/kanji, no AI; (C) by shared kanji; (D) word-type groups (verbs, adjectives, katakana). Recommended A with B as the instant first step. WordNet (local library) was tried and gave grammar-style groups, not topics. Mockups needed before building.
 - **Clean-ups found in the review:** splitting the very long `index.html` into smaller script files (owner said leave it, 2026-12-14); maybe drop the no-accounts mode. The old `tangoapp-preazure/` folder was deleted 2026-12-14.
 - **Language from the `xms_pl` claim:** parked; the UI already follows the phone's language.
 
